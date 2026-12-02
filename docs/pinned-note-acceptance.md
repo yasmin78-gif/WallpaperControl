@@ -10,6 +10,16 @@ Papier und Nadel sind getrennte transparente PNG-Ressourcen, anhand des bereitge
 
 Alle Nachrichten und ihre Positionen liegen als Sammlung in den vorhandenen Widget-Registry-Einstellungen. Ein bisheriger Einzelzettel wird einschließlich seiner Position übernommen; eine ausdrücklich leere Sammlung verhindert das Wiederauftauchen alter Zettel. Direkte Nachrichtenänderungen bleiben unabhängig vom Speichern oder Verwerfen anderer Widget-Einstellungen erhalten. Deutsche, englische, französische, spanische und japanische Oberflächentexte sind ergänzt.
 
+## Schreibdialog im Widget-Stil
+
+Der Schreibdialog übernimmt den aktuell gewählten Pinnzettel-Stil Minimal, Clean oder Glow über die gemeinsame `NotesDialogStyle`-Gestaltung. Das gilt beim Öffnen über das Desktop-Widget, über die Hauptansicht und beim Bearbeiten per Doppelklick auf einen Zettel. Hintergrund, Textfeld und Schaltflächen berücksichtigen außerdem das helle/dunkle App-Design; Fehlermeldungen behalten eine kontrastreiche Warnfarbe. Enter, Umschalt+Enter, Anpinnen und Abbrechen bleiben wie beschrieben bedienbar.
+
+![Schreibdialog im Stil Clean, dunkles App-Design](pinned-note/editor-Clean-dark.png)
+
+![Schreibdialog im Stil Glow, dunkles App-Design](pinned-note/editor-Glow-dark.png)
+
+![Schreibdialog im Stil Clean, helles App-Design](pinned-note/editor-Clean-light.png)
+
 ## Zufällige Pin-Farben
 
 Neue Zettel erhalten automatisch und unabhängig eine zufällige Pin-Farbe aus Rot, Blau, Grün, Lila, Orange und Türkis. Gleiche Farben auf mehreren Zetteln sind möglich. Der Benutzer kann die Farbe weder auswählen noch nachträglich ändern. Die zugewiesene Farbe bleibt beim Bearbeiten, Verschieben, Speichern von Einstellungen und nach einem Neustart erhalten. Bestehende Zettel ohne gespeicherte Farbinformation behalten ihren roten Pin.
@@ -34,7 +44,7 @@ Bei voller Kapazität zeigt der Schreibdialog vor dem Verfassen neuer Zettel ein
 - `dotnet run --project WallpaperControl.RegressionTests --artifacts-path artifacts/pinned-font-build -- --pinned-note-checks artifacts/pinned-note`
 - Für die Schriftanpassung wurde ein separates Build-Verzeichnis verwendet, da die laufende Debug-Instanz die regulären Build-Dateien sperrt.
 - Bestehende Navigationsprüfung (`--widget-navigation`) erneut erfolgreich: 1172 Prüfungen, einschließlich Pinnzettel in allen fünf Sprachen bei 100/150/200 % Testskalierung.
-- 85 Prüfungen (einschließlich zufälliger Pin-Farben mit Farberhalt beim Bearbeiten/Verschieben und über Prozessneustarts, mehrerer Zettel, Migration, individueller Bearbeitung/Löschung, Kapazitätsgrenzen, gemischter DPI-Werte und Desktop-Schreibdialog, dauerhaftem Nachrichten-Widget, Einstellungen, Stilen, Vorschau/Verwerfen, automatischer Schriftgröße und der gemeldeten Nachricht): Textpassung und Zeilenumbrüche, Dialogvalidierung, Enter/Umschalt+Enter, Bearbeiten/Abbrechen, Persistenz in neuen Instanzen und separaten Prozessen, Klick auf die Nadel mit Animation, Löschung nach Prozessneustart, Anbindung an den Windows-Desktop und Renderer-Abmessungen bei 96/144/192 DPI.
+- 109 Prüfungen (einschließlich Dialogdarstellung in allen drei Stilen bei hellem/dunklem App-Design und kontrastreicher Überlängenwarnung, zufälliger Pin-Farben mit Farberhalt beim Bearbeiten/Verschieben und über Prozessneustarts, mehrerer Zettel, Migration, individueller Bearbeitung/Löschung, Kapazitätsgrenzen, gemischter DPI-Werte und Desktop-Schreibdialog, dauerhaftem Nachrichten-Widget, Einstellungen, Stilen, Vorschau/Verwerfen, automatischer Schriftgröße und der gemeldeten Nachricht): Textpassung und Zeilenumbrüche, Dialogvalidierung, Enter/Umschalt+Enter, Bearbeiten/Abbrechen, Persistenz in neuen Instanzen und separaten Prozessen, Klick auf die Nadel mit Animation, Löschung nach Prozessneustart, Anbindung an den Windows-Desktop und Renderer-Abmessungen bei 96/144/192 DPI.
 - Die nachstehenden Screenshots wurden mit `CopyFromScreen` von tatsächlich angezeigten WinForms-Widgetfenstern aufgenommen. Die einfarbigen Testhintergründe dienen der Kontrastprüfung; es sind keine Bildmontagen.
 
 ![Nachrichten-Widget als tatsächliches Desktopfenster, Stil Clean](pinned-note/widget-composer-100.png)

@@ -75,7 +75,7 @@ internal sealed partial class WidgetManager
         try
         {
             using var editor=new PinnedNoteEditorForm(message,settings.ClockLanguageCode,
-                text=>SavePinnedMessage(id,text),()=>id!=null||settings.PinnedNotes.Count<PinnedCapacity());
+                text=>SavePinnedMessage(id,text),()=>id!=null||settings.PinnedNotes.Count<PinnedCapacity(),settings.PinnedComposerStyle);
             editor.ShowDialog(owner); ApplyPinnedWidget();
         }
         finally { pinnedEditorOpen=false; }

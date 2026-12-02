@@ -262,11 +262,39 @@ internal static class PinnedNoteTests
         }
         finally { foreach(var note in widgets) { note.Close(); note.Dispose(); } background.Close(); }
     }
+    private static void EditorStyles(string output)
+    {
+        foreach(var style in Enum.GetValues<App.SystemWidgetStyle>())
+        foreach(bool dark in new[]{true,false})
+        {
+            using var editor=new App.PinnedNoteEditorForm("Die Katze hat Futter.","de",_=>true,style:style,darkMode:dark);
+            var palette=App.WidgetDrawing.GetPalette(style);
+            Color background=dark?Color.FromArgb(255,palette.panel):App.AppTheme.WindowBackground(false);
+            Color input=dark?Color.FromArgb(background.R+10,background.G+12,background.B+15):App.AppTheme.InputBackground(false);
+            Check(editor.BackColor==background,$"{style}/{dark} editor uses shared dialog background");
+            Check(editor.MessageBox.BackColor==input&&editor.MessageBox.ForeColor==(dark?Color.FromArgb(255,palette.text):App.AppTheme.TextPrimary(false)),
+                $"{style}/{dark} message input uses readable widget theme");
+            Check(editor.PinButton.FlatStyle==FlatStyle.Flat&&editor.PinButton.FlatAppearance.BorderColor==(dark?Color.FromArgb(255,palette.accent):Color.FromArgb(29,105,184)),
+                $"{style}/{dark} buttons use widget accent");
+            editor.StartPosition=FormStartPosition.Manual; editor.Location=new Point(180,160); editor.TopMost=true; editor.Show(); editor.Activate(); Pump(180);
+            using(var capture=new Bitmap(editor.Width,editor.Height))
+            {
+                using(var g=Graphics.FromImage(capture))g.CopyFromScreen(editor.Location,Point.Empty,editor.Size);
+                capture.Save(Path.Combine(output,$"editor-{style}-{(dark?"dark":"light")}.png"));
+            }
+            editor.MessageBox.Text=new string('x',1000);
+            var error=(Label)typeof(App.PinnedNoteEditorForm).GetField("error",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(editor)!;
+            Check(!editor.PinButton.Enabled&&error.Text.Length>0&&error.ForeColor==(dark?Color.FromArgb(245,160,145):Color.Firebrick),
+                $"{style}/{dark} overflow warning keeps contrasting error color");
+            editor.Close();
+        }
+    }
     private static void Ui(string output)
     {
         Directory.CreateDirectory(output);
         Multiple(output);
         PinColors(output);
+        EditorStyles(output);
         const string sample="Die Katze hat Futter.";
         Check(App.PinnedNoteRenderer.Fits(sample),"Sample fits");
         const string screenshotMessage = "Die Katze hat schon Futter";
