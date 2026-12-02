@@ -1972,4 +1972,15 @@
   <data name="NotesEveryFormat" xml:space="preserve"><value>{0} {1}ごと</value></data>
   <data name="NotesIntervalInvalid" xml:space="preserve"><value>正の整数を入力してください。</value></data>
   <data name="NotesIntervalTooLarge" xml:space="preserve"><value>日付の範囲を超えています。</value></data>
+<data name="PinnedTitle" xml:space="preserve"><value>伝言メモ</value></data>
+<data name="PinnedEdit" xml:space="preserve"><value>メッセージを残す …</value></data>
+<data name="PinnedSave" xml:space="preserve"><value>ピン留め</value></data>
+<data name="PinnedCancel" xml:space="preserve"><value>キャンセル</value></data>
+<data name="PinnedRemove" xml:space="preserve"><value>メモを外す</value></data>
+<data name="PinnedTooLong" xml:space="preserve"><value>メッセージが長すぎます。短くしてください。</value></data>
+<data name="PinnedHint" xml:space="preserve"><value>Enterでピン留め、Shift+Enterで改行します。</value></data>
+<data name="PinnedComposerEnabled" xml:space="preserve"><value>デスクトップにメッセージウィジェットを表示</value></data>
+<data name="PinnedLimit" xml:space="preserve"><value>接続された画面には最大{0}枚のメモを貼れます。先にメモを外してください。</value></data>
+<data name="PinnedLimitChanged" xml:space="preserve"><value>新しいメモを貼る画面スペースが足りません。</value></data>
+<data name="PinnedEditHint" xml:space="preserve"><value>ダブルクリックで編集</value></data>
 </root>

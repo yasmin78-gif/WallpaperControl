@@ -121,6 +121,9 @@ namespace WallpaperControl
             settings.PackageAutomaticRefresh = previewSettings.PackageAutomaticRefresh;
             settings.PackageRefreshMinutes = previewSettings.PackageRefreshMinutes;
             settings.PackageMaximumHeight = previewSettings.PackageMaximumHeight;
+            settings.PinnedComposerEnabled = previewSettings.PinnedComposerEnabled;
+            settings.PinnedComposerLocked = previewSettings.PinnedComposerLocked;
+            settings.PinnedComposerStyle = previewSettings.PinnedComposerStyle;
             settings.NotesEnabled = previewSettings.NotesEnabled;
             settings.NotesLocked = previewSettings.NotesLocked;
             settings.NotesMaximumHeight = previewSettings.NotesMaximumHeight;
@@ -197,6 +200,8 @@ namespace WallpaperControl
             committedSettings.PriceWatch.TestSelection = settings.PriceWatch.TestSelection;
             committedSettings.PriceWatch.LiveSelection = settings.PriceWatch.LiveSelection;
             PreserveFeedContents(committedSettings); committedSettings.NowPlaying.Location = settings.NowPlaying.Location; committedSettings.Clipboard.Location = settings.Clipboard.Location;
+            committedSettings.PinnedComposerLocation = settings.PinnedComposerLocation;
+            committedSettings.PinnedNotes = settings.PinnedNotes.ToList();
             settings = committedSettings.Clone();
             settings.Web.CopyGeometry(webGeometry);
             settings.Visitor.Location = visitorLocation;
@@ -227,6 +232,8 @@ namespace WallpaperControl
             previewMode = false;
             originalSettings.Launcher.Entries=settings.Launcher.Entries.ToList();
             PreserveFeedContents(originalSettings, preserveLocation: false);
+            originalSettings = originalSettings.Clone();
+            originalSettings.PinnedNotes = settings.PinnedNotes.ToList();
             settings = originalSettings.Clone();
 
             // Nothing was persisted during preview, so restoring the original
@@ -253,7 +260,7 @@ namespace WallpaperControl
             ApplyFeedWidget(target, restoreLocations);
             ApplyPriceWatch(target, restoreLocations);
             ApplyNowPlayingWidget(target, restoreLocations);
-            ApplyClipboardWidget(target, restoreLocations); ApplyLauncherWidget(target,restoreLocations);
+            ApplyPinnedWidget(restoreLocations); ApplyClipboardWidget(target, restoreLocations); ApplyLauncherWidget(target,restoreLocations);
             ApplyWebWidget(target, restoreLocations);
             bool effectiveClockLocked = target.ClockLocked;
             bool effectiveNextLocked = target.NextLocked;
@@ -804,7 +811,7 @@ namespace WallpaperControl
         /// </summary>
         public void Dispose()
         {
-            DisposeVisitorWidget();
+            DisposePinnedComposer(); DisposePinnedWidget(); DisposeVisitorWidget();
             DisposeEmailWatcher();
             DisposeTwitch();
             DisposeFeeds();

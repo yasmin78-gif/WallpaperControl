@@ -2000,4 +2000,15 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="NotesEveryFormat" xml:space="preserve"><value>Alle {0} {1}</value></data>
   <data name="NotesIntervalInvalid" xml:space="preserve"><value>Bitte eine positive ganze Zahl eingeben.</value></data>
   <data name="NotesIntervalTooLarge" xml:space="preserve"><value>Das Intervall ist zu groß: Der nächste Termin ist nicht darstellbar.</value></data>
+<data name="PinnedTitle" xml:space="preserve"><value>Pinnzettel</value></data>
+<data name="PinnedEdit" xml:space="preserve"><value>Nachricht hinterlassen …</value></data>
+<data name="PinnedSave" xml:space="preserve"><value>Anpinnen</value></data>
+<data name="PinnedCancel" xml:space="preserve"><value>Abbrechen</value></data>
+<data name="PinnedRemove" xml:space="preserve"><value>Zettel abnehmen</value></data>
+<data name="PinnedTooLong" xml:space="preserve"><value>Die Nachricht passt nicht lesbar auf den Zettel. Bitte kürzen.</value></data>
+<data name="PinnedHint" xml:space="preserve"><value>Nachricht eingeben. Enter pinnt an, Umschalt+Enter fügt einen Zeilenumbruch ein.</value></data>
+<data name="PinnedComposerEnabled" xml:space="preserve"><value>Nachrichten-Widget auf dem Desktop anzeigen</value></data>
+<data name="PinnedLimit" xml:space="preserve"><value>Maximal {0} Zettel passen auf die angeschlossenen Bildschirme. Bitte zuerst einen Zettel abnehmen.</value></data>
+<data name="PinnedLimitChanged" xml:space="preserve"><value>Die Bildschirmfläche reicht für einen weiteren Zettel nicht mehr aus.</value></data>
+<data name="PinnedEditHint" xml:space="preserve"><value>Doppelklick zum Bearbeiten</value></data>
 </root>

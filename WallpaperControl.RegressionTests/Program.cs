@@ -8,6 +8,8 @@ try
 {
     if(args.Length==3&&args[0]=="--visitor-handoff-kill-child") return VisitorHandoffTests.KillChild(args[1], args[2]);
     if(args.Length==1&&args[0]=="--launcher-child")return 0;
+    if(args.Length==3&&args[0]=="--pinned-note-reload") return PinnedNoteTests.Reload(args[1],args[2]);
+    if(args.Length>=1&&args[0]=="--pinned-note-checks") { PinnedNoteTests.Run(args.Length>1?args[1]:"artifacts/pinned-note"); return 0; }
     if (args.Contains("--fail-test")) throw new Exception("Intentional test failure.");
     if (args.Length == 5 && args[0] == "--mpv-application-loop")
     { MpvApplicationLoopProbe.Run(args[1], args[2], args[3], int.Parse(args[4])); return 0; }

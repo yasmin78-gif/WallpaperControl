@@ -10,6 +10,11 @@ namespace WallpaperControl
     {
         internal const string RegistryPath = @"Software\WallpaperControl";
         private bool loadFailed;
+        public bool PinnedComposerEnabled { get; set; }
+        public bool PinnedComposerLocked { get; set; }
+        public SystemWidgetStyle PinnedComposerStyle { get; set; } = SystemWidgetStyle.Minimal;
+        public Point PinnedComposerLocation { get; set; } = new(420, 540);
+        public List<PinnedNoteEntry> PinnedNotes { get; set; } = new();
         public WebWidgetSettings Web { get; set; } = new();
         public NotificationSoundKind NotificationSound { get; set; } = NotificationSoundKind.Chime;
         public NotificationSoundPreferences NotificationTones { get; set; } = new();
@@ -105,6 +110,13 @@ namespace WallpaperControl
                 result.Visitor = VisitorWidgetSettings.Load(key);
                 result.EmailWatcher=EmailWatcherSettings.Parse(key.GetValue("EmailWatcherConfiguration") as string ?? "{}");
                 result.Launcher = LauncherSettings.Parse(key.GetValue("LauncherWidgetConfiguration") as string ?? "{}");
+                result.PinnedComposerEnabled = ReadBool(key, "PinnedComposerEnabled", false);
+                result.PinnedComposerLocked = ReadBool(key, "PinnedComposerLocked", false);
+                result.PinnedComposerStyle = ReadSystemStyle(key, "PinnedComposerStyle", SystemWidgetStyle.Minimal);
+                result.PinnedComposerLocation = new(ReadInt(key, "PinnedComposerX", 420), ReadInt(key, "PinnedComposerY", 540));
+                if (key.GetValue("PinnedNotes") is string notes) result.PinnedNotes = PinnedNotePlacement.Parse(notes);
+                else if (key.GetValue("PinnedMessage") is string legacy && !string.IsNullOrWhiteSpace(legacy))
+                    result.PinnedNotes.Add(new(Guid.NewGuid(), legacy, ReadInt(key,"PinnedX",420),ReadInt(key,"PinnedY",180)));
                 result.Clipboard = ClipboardWidgetSettings.Parse(key.GetValue("ClipboardWidgetConfiguration") as string ?? "{}");
                 result.NowPlaying = NowPlayingSettings.Parse(key.GetValue("NowPlayingConfiguration") as string ?? "{}");
                 result.PriceWatch = key.GetValue("PriceWatchWidgetConfiguration") is string priceWatch
@@ -213,6 +225,22 @@ namespace WallpaperControl
             catch(Exception ex) when(ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
             { SettingsPersistence.ReportFailure("Launcher entries could not be saved.",ex); return false; }
         }
+        internal bool SavePinnedNotes(List<PinnedNoteEntry> notes, string registryPath)
+        {
+            if(loadFailed)
+            {
+                SettingsPersistence.ReportFailure("Pinned notes were not saved after an incomplete load.",new InvalidOperationException());
+                return false;
+            }
+            try
+            {
+                using var key=Registry.CurrentUser.CreateSubKey(registryPath);
+                key.SetValue("PinnedNotes",System.Text.Json.JsonSerializer.Serialize(notes),RegistryValueKind.String);
+                PinnedNotes=notes.ToList();
+                return true;
+            }
+            catch(Exception ex) { SettingsPersistence.ReportFailure("Pinned notes could not be saved.",ex); return false; }
+        }
         public void Save(string registryPath = RegistryPath)
         {
             // A partial read must never replace preferences that were not read.
@@ -225,6 +253,12 @@ namespace WallpaperControl
             try
             {
                 using RegistryKey key = Registry.CurrentUser.CreateSubKey(registryPath);
+                key.SetValue("PinnedComposerEnabled", PinnedComposerEnabled ? 1 : 0);
+                key.SetValue("PinnedComposerLocked", PinnedComposerLocked ? 1 : 0);
+                key.SetValue("PinnedComposerStyle", (int)PinnedComposerStyle);
+                key.SetValue("PinnedComposerX", PinnedComposerLocation.X); key.SetValue("PinnedComposerY", PinnedComposerLocation.Y);
+                key.SetValue("PinnedNotes", System.Text.Json.JsonSerializer.Serialize(PinnedNotes), RegistryValueKind.String);
+                key.DeleteValue("PinnedMessage", false); key.DeleteValue("PinnedX", false); key.DeleteValue("PinnedY", false);
                 Web.Normalize();
                 key.SetValue("NotificationSound", (int)NotificationSounds.Normalize((int)NotificationSound), RegistryValueKind.DWord);
                 key.SetValue("NotificationTones", System.Text.Json.JsonSerializer.Serialize(NotificationTones), RegistryValueKind.String);
@@ -327,6 +361,9 @@ namespace WallpaperControl
         public WidgetSettings Clone() => new()
         {
             loadFailed = loadFailed,
+            PinnedNotes = PinnedNotes.ToList(),
+            PinnedComposerEnabled = PinnedComposerEnabled, PinnedComposerLocked = PinnedComposerLocked,
+            PinnedComposerStyle = PinnedComposerStyle, PinnedComposerLocation = PinnedComposerLocation,
             Visitor = Visitor.Clone(),
             Web = Web.Clone(),
             PriceWatch = PriceWatch.Clone(),

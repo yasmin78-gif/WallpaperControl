@@ -2000,4 +2000,15 @@ Would you like to open the release page?</value>
   <data name="NotesEveryFormat" xml:space="preserve"><value>Every {0} {1}</value></data>
   <data name="NotesIntervalInvalid" xml:space="preserve"><value>Enter a positive whole number.</value></data>
   <data name="NotesIntervalTooLarge" xml:space="preserve"><value>The interval is too large to represent the next date.</value></data>
+<data name="PinnedTitle" xml:space="preserve"><value>Pinned note</value></data>
+<data name="PinnedEdit" xml:space="preserve"><value>Leave a message …</value></data>
+<data name="PinnedSave" xml:space="preserve"><value>Pin note</value></data>
+<data name="PinnedCancel" xml:space="preserve"><value>Cancel</value></data>
+<data name="PinnedRemove" xml:space="preserve"><value>Take down note</value></data>
+<data name="PinnedTooLong" xml:space="preserve"><value>This message is too long to fit legibly. Please shorten it.</value></data>
+<data name="PinnedHint" xml:space="preserve"><value>Enter a message. Enter pins it; Shift+Enter inserts a line break.</value></data>
+<data name="PinnedComposerEnabled" xml:space="preserve"><value>Show message widget on the desktop</value></data>
+<data name="PinnedLimit" xml:space="preserve"><value>The connected displays have room for {0} notes. Take down a note first.</value></data>
+<data name="PinnedLimitChanged" xml:space="preserve"><value>There is no longer enough screen space for another note.</value></data>
+<data name="PinnedEditHint" xml:space="preserve"><value>Double-click to edit</value></data>
 </root>

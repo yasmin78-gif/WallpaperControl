@@ -42,6 +42,7 @@
 		<EmbeddedResource Include="Assets/EmailWatcher/Fanfare.wav" LogicalName="WallpaperControl.EmailWatcher.Sounds.Fanfare.wav" />
 		<Content Include="Assets/EmailWatcher/Licenses/*.txt" TargetPath="licenses/EmailWatcher/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
 		<EmbeddedResource Include="WallpaperControl.ico" />
+        <EmbeddedResource Include="Assets/PinnedNote/*.png" LogicalName="WallpaperControl.PinnedNote.%(Filename)%(Extension)" />
 
         <EmbeddedResource Include="Assets/NotificationSoft.wav" LogicalName="WallpaperControl.NotificationSoft.wav" />
         <EmbeddedResource Include="Assets/NotificationBell.wav" LogicalName="WallpaperControl.NotificationBell.wav" />

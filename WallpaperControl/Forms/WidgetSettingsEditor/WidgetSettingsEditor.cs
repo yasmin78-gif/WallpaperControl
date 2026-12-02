@@ -39,6 +39,7 @@ namespace WallpaperControl
                 LoadTwitchControls(value);
                 LoadPriceWatchControls(value);
                 LoadFeedControls(value); LoadNowPlayingControls(value); LoadClipboardControls(value); LoadLauncherControls(value);
+                LoadPinnedControls(value);
                 notesEnabled.Checked = value.NotesEnabled;
                 notesLocked.Checked = value.NotesLocked;
                 notesMaximumHeight.Value = Math.Clamp(value.NotesMaximumHeight, (int)notesMaximumHeight.Minimum, (int)notesMaximumHeight.Maximum);
@@ -96,6 +97,7 @@ namespace WallpaperControl
             try
             {
                 Localize(Controls);
+                RefreshWidgetStyleChoices(pinnedComposerStyle, (SystemWidgetStyle)Math.Max(0, pinnedComposerStyle.SelectedIndex));
                 RefreshWidgetStyleChoices(visitorStyle, (SystemWidgetStyle)Math.Max(0, visitorStyle.SelectedIndex));
                 RefreshWidgetStyleChoices(webStyle, (SystemWidgetStyle)Math.Max(0, webStyle.SelectedIndex));
                 launcherList.ApplyPresentation(language,(SystemWidgetStyle)Math.Max(0,launcherStyle.SelectedIndex),dark);

@@ -27,6 +27,7 @@
             TabPage calendarWidgetPage = AddPage("SettingsNavCalendar", "▣");
             TabPage wallpaperInfoPage = AddPage("WallpaperInfoTitle", "ⓘ"); InitializeWallpaperInfoPage(wallpaperInfoPage);
             TabPage notesPage = AddPage("NotesTitle", "▤"); InitializeNotesPage(notesPage);
+            InitializePinnedPage(AddPage("PinnedTitle", "●"));
             InitializeWebPage(AddPage("WebTitle", "⊕"));
             InitializePackagePage(AddPage("PackageTitle", "◇"));
             InitializeFeedPage(AddPage("FeedTitle", "≋"));

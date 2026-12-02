@@ -60,6 +60,7 @@
             widgetManager.LauncherEntriesChanged=widgetEditor.RefreshLauncherEntries;
             widgetEditor.ConfigureFeeds(() => widgetManager.ShowFeeds(this, Localization.CurrentLanguage));
             widgetEditor.ConfigureNotesManager(widgetManager.ShowNotesManager);
+            widgetEditor.ConfigurePinnedMessage(() => widgetManager.EditPinnedMessage(this));
             widgetEditor.ConfigurePackages(widgetManager.ShowPackages, widgetManager.PackageHasCredential);
             widgetEditor.ConfigureTwitch(widgetManager.Twitch, widgetManager.ShowTwitchConnection);
             widgetEditSession = new WidgetEditSession(widgetManager, widgetEditor.ReadWidgetSettings, widgetEditor.LoadSettings);
