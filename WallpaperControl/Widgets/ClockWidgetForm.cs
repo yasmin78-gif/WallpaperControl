@@ -144,7 +144,11 @@ namespace WallpaperControl
                 culture = Localization.CurrentCulture;
             }
 
+#if MARKETING_EXPORT
+            DateTime now = MarketingTime ?? DateTime.Now;
+#else
             DateTime now = DateTime.Now;
+#endif
             string time = now.ToString(showSeconds ? "HH:mm:ss" : "HH:mm", culture);
             string date = FormatDate(now, culture);
 
@@ -176,6 +180,28 @@ namespace WallpaperControl
         /// <param name="value">The date to format using the clock language.</param>
         /// <param name="culture">The culture used to format the date.</param>
         /// <returns>The date formatted with the clock&apos;s language-specific layout.</returns>
+#if MARKETING_EXPORT
+        private DateTime? MarketingTime;
+
+        // Reuse the native paint path, without WinForms' opaque background
+        // or colour-key substitution. Never show a window for an export.
+        internal Bitmap RenderMarketingBitmap(DateTime time)
+        {
+            MarketingTime = time;
+            Bitmap bitmap = MarketingRenderSurface.Create(ClientSize.Width, ClientSize.Height);
+            bitmap.SetResolution(96, 96);
+            try
+            {
+                using Graphics graphics = Graphics.FromImage(bitmap);
+                graphics.Clear(Color.Transparent);
+                MarketingRenderSurface.Offset(graphics);
+                using PaintEventArgs args = new(graphics, new Rectangle(Point.Empty, bitmap.Size));
+                OnPaint(args);
+                return bitmap;
+            }
+            catch { bitmap.Dispose(); throw; }
+        }
+#endif
         private static string FormatDate(DateTime value, CultureInfo culture)
         {
             string language = culture.TwoLetterISOLanguageName;

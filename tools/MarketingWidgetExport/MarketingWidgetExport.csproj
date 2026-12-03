@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WallpaperControl.MarketingWidgetExport</AssemblyName>
+    <ApplicationManifest>../../WallpaperControl/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <Target Name="RequireIsolatedBuild" BeforeTargets="PrepareForBuild" Condition="'$(MarketingExport)' != 'true' Or '$(ArtifactsPath)' == ''">
+    <Error Text="Internal tool: build with -p:MarketingExport=true and --artifacts-path pointing to an isolated build directory. See README.md." />
+  </Target>
+  <ItemGroup>
+    <ProjectReference Include="../../WallpaperControl/WallpaperControl.csproj" />
+  </ItemGroup>
+  <Target Name="RemoveUnusedWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+</Project>

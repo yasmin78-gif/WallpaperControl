@@ -12,7 +12,13 @@ namespace WallpaperControl
     internal sealed class SystemWidgetForm : Form
     {
         private readonly WidgetDragHandler dragHandler;
+#if MARKETING_EXPORT
+        // Export builds never initialize hardware drivers or sample the host.
+        private readonly SystemMonitorService? monitor = null;
+        internal void SetMarketingSnapshot(SystemMonitorSnapshot value) => snapshot = value;
+#else
         private readonly SystemMonitorService monitor = new();
+#endif
         private readonly System.Windows.Forms.Timer timer;
         private SystemMonitorSnapshot snapshot = new();
         private bool locked;
@@ -175,6 +181,9 @@ namespace WallpaperControl
         /// </summary>
         private async void RefreshSnapshot()
         {
+#if MARKETING_EXPORT
+            if (monitor == null) return;
+#endif
             if (activitySuspended || refreshInProgress || disposingWidget || IsDisposed)
                 return;
 
@@ -219,10 +228,20 @@ namespace WallpaperControl
 
         internal Bitmap RenderBitmap()
         {
+#if MARKETING_EXPORT
+            Bitmap bitmap = MarketingRenderSurface.Create(WidgetWidth, CalculateHeight());
+#else
             Bitmap bitmap = new(WidgetWidth,CalculateHeight(),PixelFormat.Format32bppPArgb);
+#endif
             using (Graphics g = Graphics.FromImage(bitmap))
             {
                 g.Clear(Color.Transparent);
+#if MARKETING_EXPORT
+                MarketingRenderSurface.Offset(g);
+                int drawingWidth = WidgetWidth, drawingHeight = CalculateHeight();
+#else
+                int drawingWidth = bitmap.Width, drawingHeight = bitmap.Height;
+#endif
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.CompositingMode = CompositingMode.SourceOver;
                 g.CompositingQuality = CompositingQuality.HighQuality;
@@ -234,13 +253,13 @@ namespace WallpaperControl
                 if (style == SystemWidgetStyle.Glow)
                 {
                     using Pen outerGlow = new(Color.FromArgb(48, accentColor), 5f);
-                    using GraphicsPath glowPath = WidgetDrawing.RoundedRectangle(new RectangleF(3f, 3f, bitmap.Width - 6f, bitmap.Height - 6f), 14f);
+                    using GraphicsPath glowPath = WidgetDrawing.RoundedRectangle(new RectangleF(3f, 3f, drawingWidth - 6f, drawingHeight - 6f), 14f);
                     g.DrawPath(outerGlow, glowPath);
                 }
 
                 using SolidBrush panel = new(panelColor);
                 using Pen border = new(borderColor, 1f);
-                using GraphicsPath path = WidgetDrawing.RoundedRectangle(new RectangleF(0.5f, 0.5f, bitmap.Width - 1f, bitmap.Height - 1f), 14f);
+                using GraphicsPath path = WidgetDrawing.RoundedRectangle(new RectangleF(0.5f, 0.5f, drawingWidth - 1f, drawingHeight - 1f), 14f);
                 g.FillPath(panel, path);
                 g.DrawPath(border, path);
 
@@ -491,7 +510,11 @@ namespace WallpaperControl
                 disposingWidget = true;
                 timer.Stop();
                 timer.Dispose();
+#if MARKETING_EXPORT
+                monitor?.Dispose();
+#else
                 monitor.Dispose();
+#endif
             }
             base.Dispose(disposing);
         }

@@ -66,9 +66,17 @@ internal sealed class VisitorModeWidgetForm : Form
         Color panel = settings.BackgroundArgb is int background ? Color.FromArgb(background) : palette.panel;
         panel = Color.FromArgb(settings.BackgroundOpacityPercent is int opacity ? opacity * 255 / 100 : palette.panel.A, panel);
         Color text = settings.TextArgb is int foreground ? Color.FromArgb(255, Color.FromArgb(foreground)) : palette.title;
+#if MARKETING_EXPORT
+        Bitmap bitmap = MarketingRenderSurface.Create((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale));
+#else
         Bitmap bitmap = new((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale), PixelFormat.Format32bppPArgb);
+#endif
         using Graphics g = Graphics.FromImage(bitmap);
-        g.Clear(Color.Transparent); g.ScaleTransform(scale, scale); g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.Clear(Color.Transparent);
+#if MARKETING_EXPORT
+        MarketingRenderSurface.Offset(g);
+#endif
+        g.ScaleTransform(scale, scale); g.SmoothingMode = SmoothingMode.AntiAlias;
         if (settings.ShowTitle)
         {
             using (var path = WidgetDrawing.RoundedRectangle(new RectangleF(.5f, .5f, width - 1, height - 1), 12))

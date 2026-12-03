@@ -115,12 +115,20 @@ namespace WallpaperControl
             float contentHeight = groups.Sum(group => 26 + group.Entries.Sum(RowHeight))
                 + (done.Length > 0 ? 26 + (completedExpanded ? done.Sum(RowHeight) : 0) : 0);
             viewport.Update(Math.Max(40, contentHeight), Math.Clamp(settings.NotesMaximumHeight, 300, 1000), heightLimit, dpi);
+#if MARKETING_EXPORT
+            Bitmap? bitmap = MarketingRenderSurface.Create((int)Math.Ceiling(LogicalWidth * viewport.Scale), viewport.PhysicalHeight);
+#else
             Bitmap? bitmap = new((int)Math.Ceiling(LogicalWidth * viewport.Scale), viewport.PhysicalHeight, PixelFormat.Format32bppPArgb);
+#endif
             try
             {
                 bitmap.SetResolution(96, 96);
                 using Graphics g = Graphics.FromImage(bitmap);
-                g.Clear(Color.Transparent); g.ScaleTransform(viewport.Scale, viewport.Scale);
+                g.Clear(Color.Transparent);
+#if MARKETING_EXPORT
+                MarketingRenderSurface.Offset(g);
+#endif
+                g.ScaleTransform(viewport.Scale, viewport.Scale);
                 g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                 var palette = WidgetDrawing.GetPalette(settings.NotesStyle);
                 using GraphicsPath panel = WidgetDrawing.RoundedRectangle(new RectangleF(1, 1, LogicalWidth - 2, viewport.LogicalHeight - 2), 12);

@@ -252,13 +252,20 @@ namespace WallpaperControl
             if (ClientSize != size) ClientSize = size;
             float drawingWidth = WidgetWidth;
             float drawingHeight = viewport.LogicalHeight;
+#if MARKETING_EXPORT
+            Bitmap bitmap = MarketingRenderSurface.Create(size.Width, size.Height);
+#else
             Bitmap bitmap = new(size.Width, size.Height, PixelFormat.Format32bppPArgb);
+#endif
             bitmap.SetResolution(96, 96);
             try
             {
                 using (Graphics g = Graphics.FromImage(bitmap))
                 {
                     g.Clear(Color.Transparent);
+#if MARKETING_EXPORT
+                    MarketingRenderSurface.Offset(g);
+#endif
                     g.ScaleTransform(viewport.Scale, viewport.Scale);
                     g.SmoothingMode = SmoothingMode.AntiAlias;
                     g.CompositingMode = CompositingMode.SourceOver;
@@ -447,11 +454,19 @@ namespace WallpaperControl
         /// </summary>
         /// <param name="date">The date to display using the selected language.</param>
         /// <returns>The localized heading for the requested calendar day.</returns>
+#if MARKETING_EXPORT
+        internal DateTime? MarketingToday;
+#endif
         private string FormatDayHeading(DateTime date)
         {
-            if (date.Date == DateTime.Today)
+#if MARKETING_EXPORT
+            DateTime today = MarketingToday?.Date ?? DateTime.Today;
+#else
+            DateTime today = DateTime.Today;
+#endif
+            if (date.Date == today)
                 return $"{Localization.Get("CalendarToday", languageCode)} · {FormatDate(date)}";
-            if (date.Date == DateTime.Today.AddDays(1))
+            if (date.Date == today.AddDays(1))
                 return $"{Localization.Get("CalendarTomorrow", languageCode)} · {FormatDate(date)}";
             return FormatDate(date);
         }

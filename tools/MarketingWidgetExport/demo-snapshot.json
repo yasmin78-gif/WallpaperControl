@@ -1,0 +1,20 @@
+{
+  "Schema": 1,
+  "Now": "2026-11-26T12:43:26",
+  "CalendarColorArgb": -7618561,
+  "ZOrder": ["clock", "system", "calendar", "notes", "visitor"],
+  "Metrics": {
+    "CpuLoad": 5,
+    "CpuTemperature": null,
+    "MemoryLoad": 37,
+    "MemoryUsedGb": 2.9,
+    "MemoryTotalGb": 8,
+    "GpuLoad": null,
+    "GpuTemperature": null,
+    "VramUsedGb": null,
+    "VramTotalGb": null,
+    "DownloadBytesPerSecond": 0,
+    "UploadBytesPerSecond": 0,
+    "Drives": [{"Name": "C:\\", "FreeBytes": 65498251264, "TotalBytes": 84825604096}]
+  }
+}
