@@ -15,20 +15,21 @@ Desktop gerenderte Übergangseffekte und optionale Desktop-Widgets. Dabei
 integriert es sich sauber in den Windows-Desktop und stellt beim Beenden
 der Anwendung die native Wallpaper-Verwaltung von Windows wieder her.
 
-**Aktuelle Version: v2.6.1 · Android-Remote-App: v1.1.7**
+**Aktuelle Version: v2.7.0 · Android-Remote-App: v1.1.7**
 
-## ✨ Neu in 2.6.1
+## ✨ Neu in 2.7.0
 
-- Neues PriceWatch-Desktop-Widget mit Spiele-Beobachtungsliste, Händlervergleich, Wunschpreisbenachrichtigungen und Preisverlauf.
-- Notizen & Reminder mit monatlicher, jährlicher und individueller Wiederholung; Serientermine erscheinen erst ab Fälligkeit.
-- WallpaperControl vom Android-Handy im privaten Heimnetz steuern: Besuchermodus, Pause/Fortsetzen, nächstes Bild, Intervall, Zufallsreihenfolge, Darstellung und hinterlegte Videowiedergabe.
-- Sicher über den PC-QR-Code und übereinstimmende Vergleichscodes koppeln. Die Fernsteuerung bleibt standardmäßig aus; Geräte haben eigene, widerrufbare Rechte. Das Ausschalten des Besuchermodus benötigt eine gesonderte Berechtigung.
-- Native Android-Besuchermodus-Widgets in **1×1** und **2×1** hinzufügen. Aktivieren mit einem Tipp ohne Appfenster; Ausschalten nur mit frisch bestätigtem Zustand und Sicherheitsabfrage.
-- Bestehende Kopplung beim App-Update erhalten. Absturz beim Beenden der PC-Suche korrigiert und Desktop-Icon im Android-Launcher zugeordnet.
+- **Pinnzettel:** Mehrere unabhängige Nachrichten auf buttergelbem Papier mit eingerollter Ecke, Handschrift und zufällig zugewiesenen Pin-Farben hinterlassen.
+- **Direkt vom Desktop schreiben:** Unter **Widgets → Pinnzettel** das Nachrichten-Widget einschalten und **Nachricht hinterlassen …** wählen. Der Dialog übernimmt Minimal, Clean oder Glow sowie das App-Design.
+- **Lesbar und dauerhaft:** Automatischer Zeilenumbruch und Schriftanpassung bis zu einer lesbaren Mindestgröße. Enter pinnt an, Umschalt+Enter fügt einen Zeilenumbruch ein. Nachrichten, Positionen und Farben bleiben nach Neustarts erhalten.
+- **Unabhängig bedienen:** Jeden Zettel verschieben, per Doppelklick auf das Papier bearbeiten oder mit einem Klick auf den Pin abnehmen. Die Obergrenze richtet sich nach der Arbeitsfläche aller Monitore und der Windows-Skalierung; bei weniger Bildschirmfläche bleiben vorhandene Zettel erhalten.
+- Android Remote bleibt bei **1.1.7**; die unveränderte, bereits abgenommene APK ist enthalten.
 
-[Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl-2.6.1-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/SHA256SUMS.txt) · [Release Notes](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.6.1)
+**Prüfung von 2.7.0:** 6.317 Desktop-Regressionsprüfungen, 109 Pinnzettel-Prüfungen, 102 Remote-Prüfungen und 84 isolierte Installerprüfungen erfolgreich.
 
-**Android einrichten:** Android 12 oder neuer, ARM64. Die APK ohne vorherige Deinstallation als Update installieren. Am PC unter **Einstellungen → Allgemein → WallpaperControl Remote** den privaten Netzwerkadapter freigeben und per QR-Code koppeln. Anschließend im Widget-Auswahldialog des Handys eine Variante hinzufügen. Android kann Hintergrundaktualisierungen verzögern; die Statusanzeige trägt einen Zeitstempel. Bei unbekanntem oder veraltetem Zustand aktiviert ein Tipp ausschließlich, statt blind auszuschalten. [Einrichtungsanleitung](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.6.1/docs/REMOTE_PRODUCTION_GUIDE.md).
+[Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [Release Notes](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+
+**Android einrichten:** Android 12 oder neuer, ARM64. Die APK ohne vorherige Deinstallation als Update installieren. Am PC unter **Einstellungen → Allgemein → WallpaperControl Remote** den privaten Netzwerkadapter freigeben und per QR-Code koppeln. Anschließend im Widget-Auswahldialog des Handys eine Variante hinzufügen. Android kann Hintergrundaktualisierungen verzögern; die Statusanzeige trägt einen Zeitstempel. Bei unbekanntem oder veraltetem Zustand aktiviert ein Tipp ausschließlich, statt blind auszuschalten. [Einrichtungsanleitung](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md).
 
 ## 📱 WallpaperControl Remote für Android
 
@@ -44,7 +45,7 @@ Die dunkle Kartenoberfläche steuert Besuchermodus, Pause/Fortsetzen, nächstes 
 
 HTTPS und WebSocket verwenden TLS-SPKI-Pinning und individuelle Geräteauthentifizierung. Zugangsdaten werden durch Windows-DPAPI beziehungsweise Android SecureStorage/Keystore geschützt. Anfragen sind begrenzt; Zeitlimits und Befehls-Deduplizierung verhindern unnötige Wiederholungen. Unklar ausgeführte Befehle werden nicht automatisch wiederholt. Die signierte APK verwendet einen dauerhaften Update-Schlüssel. Windows-Installer und APK werden mit einzelnen und gemeinsamen SHA-256-Prüfsummen veröffentlicht.
 
-Release-Prüfung: **6.302 Desktop-Regressionstests, 102 Remote-Prüfungen, 15 Android-Packagingprüfungen und 84 Installerprüfungen** erfolgreich. Echte Pixel-Tests umfassten Kaltstart, Statusrückmeldung beider Widgets und den vollständigen Aktivierungs-/Deaktivierungsablauf. Alle fünf README-Sprachen, Einrichtungsanleitungen und technischen Berichte wurden aktualisiert.
+Prüfung des bisherigen Releases 2.6.1: **6.302 Desktop-Regressionstests, 102 Remote-Prüfungen, 15 Android-Packagingprüfungen und 84 Installerprüfungen** erfolgreich. Echte Pixel-Tests umfassten Kaltstart, Statusrückmeldung beider Widgets und den vollständigen Aktivierungs-/Deaktivierungsablauf. Alle fünf README-Sprachen, Einrichtungsanleitungen und technischen Berichte wurden aktualisiert.
 
 ## ✨ Funktionen
 

@@ -15,20 +15,21 @@ transición renderizados directamente en el escritorio y widgets
 opcionales. Se integra limpiamente con el escritorio de Windows y
 restaura la gestión nativa de fondos al cerrar la aplicación.
 
-**Versión actual: v2.6.1 · Aplicación Android Remote: v1.1.7**
+**Versión actual: v2.7.0 · Aplicación Android Remote: v1.1.7**
 
-## ✨ Novedades de la versión 2.6.1
+## ✨ Novedades de la versión 2.7.0
 
-- Nuevo widget PriceWatch: lista de juegos, comparación de tiendas, avisos de precio objetivo e historial.
-- Notas y recordatorios: repetición mensual, anual y personalizada; las tareas aparecen desde su vencimiento.
-- Controla WallpaperControl desde Android en tu red local privada: modo Visitante, pausa/reanudación, imagen siguiente, intervalo, orden aleatorio, presentación y vídeo ya configurado.
-- Vincula el teléfono mediante el código QR del PC y los códigos de confirmación coincidentes. El control remoto está desactivado por defecto; cada dispositivo tiene permisos revocables. Desactivar el modo Visitante requiere un permiso adicional.
-- Añade widgets nativos de Android del modo Visitante de **1×1** y **2×1**. Un toque activa el modo sin abrir la aplicación; desactivarlo exige un estado confirmado recientemente y una confirmación de seguridad.
-- Conserva la vinculación al actualizar la aplicación. Se corrige el cierre inesperado al detener la búsqueda del PC y se utiliza el icono de escritorio en el lanzador Android.
+- **Notas fijadas:** deja varios mensajes independientes en papel amarillo mantequilla, con una esquina curvada, letra manuscrita y chinchetas de color asignado al azar.
+- **Escribir desde el escritorio:** activa el widget de mensajes en **Widgets → Nota fijada** y selecciona **Dejar un mensaje …**. El diálogo utiliza Minimal, Clean o Glow y el tema de la aplicación.
+- **Legible y persistente:** ajuste de líneas y reducción automática hasta un tamaño mínimo legible. Intro fija la nota; Mayús+Intro inserta un salto de línea. Los mensajes, las posiciones y los colores se conservan tras reiniciar.
+- **Control independiente:** mueve cada nota, haz doble clic en el papel para editarla o pulsa su chincheta para retirarla. El máximo depende del área de trabajo de los monitores y de la escala de Windows; reducir ese espacio no elimina las notas existentes.
+- Android Remote sigue en la versión **1.1.7**; se incluye el mismo APK previamente validado.
 
-[Instalador Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl-2.6.1-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl.Remote-1.1.7.apk) · [Sumas SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/SHA256SUMS.txt) · [Notas de versión](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.6.1)
+**Validación de 2.7.0:** superadas 6.317 comprobaciones de regresión de escritorio, 109 de notas fijadas, 102 de Remote y 84 pruebas aisladas del instalador.
 
-**Configuración Android:** Android 12 o posterior, ARM64; la interfaz de la aplicación está actualmente en alemán. Instala la APK como actualización sin desinstalar. En el PC, abre **Ajustes → General → WallpaperControl Remote**, habilita el adaptador de la red privada y vincula mediante el código QR. Añade después un widget desde el selector del teléfono. Android puede retrasar las actualizaciones en segundo plano; el estado lleva una marca de tiempo. Si el estado es desconocido o está desactualizado, tocar el widget solo intenta activar el modo, nunca desactivarlo a ciegas. [Guía de configuración (alemán)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.6.1/docs/REMOTE_PRODUCTION_GUIDE.md).
+[Instalador Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sumas SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [Notas de versión](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+
+**Configuración Android:** Android 12 o posterior, ARM64; la interfaz de la aplicación está actualmente en alemán. Instala la APK como actualización sin desinstalar. En el PC, abre **Ajustes → General → WallpaperControl Remote**, habilita el adaptador de la red privada y vincula mediante el código QR. Añade después un widget desde el selector del teléfono. Android puede retrasar las actualizaciones en segundo plano; el estado lleva una marca de tiempo. Si el estado es desconocido o está desactualizado, tocar el widget solo intenta activar el modo, nunca desactivarlo a ciegas. [Guía de configuración (alemán)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md).
 
 ## 📱 WallpaperControl Remote para Android
 
@@ -44,7 +45,7 @@ Compacto **1×1** e interruptor **2×1**, independientes. Un toque activa explí
 
 Fijación TLS SPKI para HTTPS y WebSocket, autenticación individual y almacenamiento protegido por Windows DPAPI y Android SecureStorage/Keystore. Límites de solicitudes, tiempos de espera y deduplicación; no se repiten automáticamente órdenes de ejecución incierta. APK firmada con clave permanente de actualización; instalador Windows y APK publicados con sumas SHA-256 individuales y conjuntas.
 
-Validación: **6.302 pruebas de regresión de escritorio, 102 comprobaciones Remote, 15 de empaquetado Android y 84 del instalador** superadas. Pruebas reales en Pixel: arranque en frío, estado de ambos widgets y ciclo completo de activación/desactivación. Actualizados los cinco README, guías e informes técnicos.
+Validación de la versión anterior 2.6.1: **6.302 pruebas de regresión de escritorio, 102 comprobaciones Remote, 15 de empaquetado Android y 84 del instalador** superadas. Pruebas reales en Pixel: arranque en frío, estado de ambos widgets y ciclo completo de activación/desactivación. Actualizados los cinco README, guías e informes técnicos.
 
 ## ✨ Funciones
 

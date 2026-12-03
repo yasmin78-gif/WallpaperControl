@@ -13,20 +13,21 @@ Windows
 デスクトップに自然に統合され、アプリケーション終了時には Windows
 標準の壁紙処理を復元します。
 
-**現在のリリース: v2.6.1 · Android Remote アプリ: v1.1.7**
+**現在のリリース: v2.7.0 · Android Remote アプリ: v1.1.7**
 
-## ✨ 2.6.1 の新機能
+## ✨ 2.7.0 の新機能
 
-- 新しい PriceWatch ウィジェット：ゲームの監視リスト、価格比較、目標価格通知、価格履歴。
-- メモ＆リマインダー：毎月、毎年、任意の間隔に対応し、期限日から表示。
-- プライベートなローカルネットワーク上の Android 端末から、来客モード、一時停止・再開、次の画像、切り替え間隔、シャッフル、表示方法、設定済み動画の再生を操作できます。
-- PC の QR コードを読み取り、確認コードを照合して安全にペアリングします。リモート操作は初期状態では無効です。端末ごとにアクセス権を取り消すことができ、来客モードの解除には別途権限が必要です。
-- **1×1** と **2×1** のネイティブ Android 来客モードウィジェットを追加できます。アプリを開かずにワンタップで有効化でき、解除には最新の確認済み状態と安全確認が必要です。
-- アプリの更新時もペアリングを保持します。PC 検索終了時のクラッシュを修正し、Android ランチャーにデスクトップ版と同じアイコンを表示します。
+- **伝言メモ：** バター色の紙、丸まった角、手書き風文字とランダムに選ばれるピンの色で、複数の独立したメッセージを残せます。
+- **デスクトップから作成：** **ウィジェット → 伝言メモ** でメッセージウィジェットを有効にし、**メッセージを残す …** を選びます。入力画面は Minimal、Clean、Glow とアプリのテーマに合わせて表示されます。
+- **読みやすく保存：** 自動改行と、読みやすい最小サイズまでの自動文字縮小に対応します。Enter でピン留めし、Shift+Enter で改行します。メッセージ、位置、色は再起動後も保持されます。
+- **個別に操作：** メモを移動し、紙をダブルクリックして編集し、ピンをクリックして外せます。各モニターの作業領域と Windows の拡大率から上限を計算し、画面領域が減っても既存のメモは削除しません。
+- Android Remote は **1.1.7** のままです。検証済みの同一 APK を同梱しています。
 
-[Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl-2.6.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/SHA256SUMS.txt) · [リリースノート](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.6.1)
+**2.7.0 の検証：** デスクトップ回帰検証 6,317 件、伝言メモ検証 109 件、Remote 検証 102 件、独立したインストーラー検証 84 件に成功しました。
 
-**Android の設定:** Android 12 以降、ARM64 が必要です。アプリの画面は現在ドイツ語です。既存アプリをアンインストールせず、APK を更新としてインストールしてください。PC の **設定 → 全般 → WallpaperControl Remote** でプライベートネットワークのアダプターを有効にし、QR コードでペアリングします。端末のウィジェット一覧から各ウィジェットを追加できます。Android の制限によりバックグラウンド更新が遅れる場合があるため、状態には確認時刻を表示します。状態が不明または古い場合、タップは有効化のみを試み、確認なしで解除することはありません。[設定ガイド（ドイツ語）](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.6.1/docs/REMOTE_PRODUCTION_GUIDE.md)。
+[Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [リリースノート](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+
+**Android の設定:** Android 12 以降、ARM64 が必要です。アプリの画面は現在ドイツ語です。既存アプリをアンインストールせず、APK を更新としてインストールしてください。PC の **設定 → 全般 → WallpaperControl Remote** でプライベートネットワークのアダプターを有効にし、QR コードでペアリングします。端末のウィジェット一覧から各ウィジェットを追加できます。Android の制限によりバックグラウンド更新が遅れる場合があるため、状態には確認時刻を表示します。状態が不明または古い場合、タップは有効化のみを試み、確認なしで解除することはありません。[設定ガイド（ドイツ語）](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md)。
 
 ## 📱 Android 用 WallpaperControl Remote
 
@@ -42,7 +43,7 @@ Windows
 
 HTTPS と WebSocket の TLS SPKI ピンニング、端末別認証、Windows DPAPI と Android SecureStorage/Keystore による保護を採用。リクエスト制限、タイムアウト、命令の重複排除を行い、実行結果が不明な命令は自動再試行しません。永続的な更新キーで署名した APK と Windows インストーラーを個別および共通の SHA-256 チェックサム付きで公開します。
 
-**デスクトップ回帰テスト 6,302 件、Remote 検証 102 件、Android パッケージ検証 15 件、インストーラー検証 84 件** に成功。実機 Pixel でコールドスタート、両ウィジェットの状態通知、有効化・解除の全手順を確認しました。5 言語の README、設定ガイド、技術報告を更新しました。
+旧バージョン 2.6.1 の検証：**デスクトップ回帰テスト 6,302 件、Remote 検証 102 件、Android パッケージ検証 15 件、インストーラー検証 84 件** に成功。実機 Pixel でコールドスタート、両ウィジェットの状態通知、有効化・解除の全手順を確認しました。5 言語の README、設定ガイド、技術報告を更新しました。
 
 ## ✨ 機能
 

@@ -15,20 +15,21 @@ optional desktop widgets, while integrating cleanly with the Windows
 desktop and restoring native wallpaper handling when the application
 exits.
 
-**Current release: v2.6.1 · Android Remote app: v1.1.7**
+**Current release: v2.7.0 · Android Remote app: v1.1.7**
 
-## ✨ New in 2.6.1
+## ✨ New in 2.7.0
 
-- New PriceWatch desktop widget: game watchlist, retailer comparison, target-price alerts and price history.
-- Notes & Reminders: monthly, yearly and custom recurrence; recurring tasks appear only from their due date.
-- Control WallpaperControl from your Android phone over your private local network: Visitor Mode, pause/resume, next image, interval, shuffle, layout, and configured video playback.
-- Pair securely by scanning the PC's QR code and comparing the confirmation codes. Remote control is disabled by default; devices have individual, revocable permissions. Turning off Visitor Mode requires a separate permission.
-- Add native Android Visitor Mode widgets in **1×1** and **2×1** sizes. Activate with one tap without opening the app; deactivation requires a fresh confirmed state and a safety prompt.
-- Keep the existing pairing when updating the Android app. Fix the discovery shutdown crash and show the desktop icon in the Android launcher.
+- **Pinned notes:** Leave multiple independent messages on butter-yellow paper with curled corners, handwriting and randomly assigned pin colors.
+- **Write from the desktop:** Enable the message widget under **Widgets → Pinned note** and choose **Leave a message …**. The editor follows Minimal, Clean or Glow and the app theme.
+- **Readable and persistent:** Text wraps and automatically shrinks to a readable minimum. Enter pins; Shift+Enter adds a line break. Messages, positions and colors survive restarts.
+- **Independent control:** Move each note, double-click the paper to edit or click its pin to take it down. The maximum number of notes follows the connected monitors’ working areas and Windows scaling; existing notes remain when screen space decreases.
+- Android Remote remains **1.1.7**; the unchanged, previously accepted APK is included.
 
-[Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl-2.6.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.6.1/SHA256SUMS.txt) · [Release notes](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.6.1)
+**2.7.0 validation:** 6,317 desktop regression checks, 109 pinned-note checks, 102 Remote checks and 84 isolated installer checks passed.
 
-**Android setup:** Android 12 or newer, ARM64; the app currently uses a German interface. Install the APK as an update without uninstalling. On the PC, open **Settings → General → WallpaperControl Remote**, enable the private network adapter, and pair using the QR code. Add either widget from the phone's widget picker. Background widget status can be delayed by Android and is timestamped; an unknown or stale tap only activates, never blindly toggles off. [Setup guide (German)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.6.1/docs/REMOTE_PRODUCTION_GUIDE.md).
+[Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [Release notes](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+
+**Android setup:** Android 12 or newer, ARM64; the app currently uses a German interface. Install the APK as an update without uninstalling. On the PC, open **Settings → General → WallpaperControl Remote**, enable the private network adapter, and pair using the QR code. Add either widget from the phone's widget picker. Background widget status can be delayed by Android and is timestamped; an unknown or stale tap only activates, never blindly toggles off. [Setup guide (German)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md).
 
 ## 📱 WallpaperControl Remote for Android
 
@@ -44,7 +45,7 @@ Choose Compact **1×1** or Switch **2×1** independently. One tap explicitly act
 
 HTTPS and WebSocket use TLS SPKI pinning and individual device authentication. Credentials are protected by Windows DPAPI and Android SecureStorage/Keystore. Request limits, timeouts and command deduplication are enforced; commands with uncertain execution are not automatically retried. The signed APK uses a persistent update key. The Windows installer and APK are published with individual and combined SHA-256 checksums.
 
-Release validation: **6,302 desktop regression tests, 102 remote checks, 15 Android packaging checks and 84 installer checks** passed. Physical Pixel tests covered cold start, both widgets' status feedback and the full activation/deactivation flow. All five desktop README languages, setup guides and technical reports were updated.
+Validation of the previous 2.6.1 release: **6,302 desktop regression tests, 102 remote checks, 15 Android packaging checks and 84 installer checks** passed. Physical Pixel tests covered cold start, both widgets' status feedback and the full activation/deactivation flow. All five desktop README languages, setup guides and technical reports were updated.
 
 ## ✨ Features
 
