@@ -7,6 +7,7 @@ using System.IO.Pipes;
 try
 {
     if(args.Length==3&&args[0]=="--visitor-handoff-kill-child") return VisitorHandoffTests.KillChild(args[1], args[2]);
+    if(args.Length==4&&args[0]=="--launcher-persistence-child")return LauncherPersistenceTests.Child(args[1],args[2],args[3]);
     if(args.Length==1&&args[0]=="--launcher-child")return 0;
     if(args.Length==3&&args[0]=="--pinned-note-reload") return PinnedNoteTests.Reload(args[1],args[2]);
     if(args.Length>=1&&args[0]=="--pinned-note-checks") { PinnedNoteTests.Run(args.Length>1?args[1]:"artifacts/pinned-note"); return 0; }
@@ -144,6 +145,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-website-icon-checks") { LauncherWebsiteIconTests.Run(Check); Console.WriteLine($"All {passed} website icon checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--widget-display-position-checks") { WidgetDisplayPositionTests.Run(Check); Console.WriteLine($"All {passed} widget display position checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--launcher-persistence-checks") { LauncherPersistenceTests.Run(Check); Console.WriteLine($"All {passed} launcher persistence checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-document-checks") { LauncherDocumentTests.Run(Check); Console.WriteLine($"All {passed} launcher document checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-widget-checks") { LauncherWidgetTests.Run(Check); Console.WriteLine($"All {passed} launcher widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--clipboard-native-image-checks") { ClipboardNativeImageTests.Run(Check); Console.WriteLine($"All {passed} native clipboard image checks passed."); return 0; }
@@ -196,6 +198,7 @@ try
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
     LauncherDocumentTests.Run(Check);
+    LauncherPersistenceTests.Run(Check);
     PostRefreshTests.Run(Check);
     PackageRefreshTests.Run(Check);
     AmazonLogisticsTests.Run(Check);

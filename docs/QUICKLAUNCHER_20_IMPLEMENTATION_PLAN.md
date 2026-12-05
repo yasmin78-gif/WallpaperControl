@@ -111,3 +111,18 @@ Anforderungs-IDs: [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md). Testgruppen
 
 `00-Freigabe → 01a → 01b → 01c → 02a/b/c → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
+
+## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
+
+Phase 00 und 01A vollständig freigegeben, einschließlich D01–D12 und technischer
+Modellschutzbudgets. Phase 01A als `827460c` gesichert. Phase 01B ist implementiert und wartet
+auf manuelle Freigabe; siehe QUICKLAUNCHER_20_PHASE_01B_REPORT.md.
+Phase 01C bleibt bis zur manuellen Abnahme gesperrt.
+
+Aktiver Entwicklungsbranch: `feature/quicklauncher-20-phase-01`.
+Dokumentationsbranch: `feature/quicklauncher-20-phase-00`.
+Geerbter Ausgangsbranch: `feature/marketing-widget-export`; dessen Marketing-
+Änderungen sind vor späterer Integration gesondert zu prüfen. Die lokalen
+Umbenennungen haben keine Commit-IDs oder Abstammungen geändert. Remote-Branches
+wurden nicht geändert. Neue Branches verwenden `feature/`, `fix/`, `refactor/`,
+`docs/` oder `release/` gemäß AGENTS.md. Historische Berichte bleiben unverändert.

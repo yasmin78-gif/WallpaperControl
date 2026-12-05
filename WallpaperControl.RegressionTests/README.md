@@ -101,3 +101,23 @@ regression runner. Keep the existing `--launcher-widget-checks` and
 
 See [the Phase 01A report](../docs/QUICKLAUNCHER_20_PHASE_01A_REPORT.md) for the JSON
 contract, limits, results and approval boundary before Phase 01B.
+
+## Quick launcher V2 persistence checks (Phase 01B)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-persistence-checks
+```
+
+This isolated suite covers repository state classification, revision/hash conflicts,
+concurrent writers, DTO isolation, commit/readback faults, backup integrity and
+retention, restore, resource leases and filesystem containment. It uses unique
+`Software\WallpaperControl.LauncherPersistence-<GUID>` test keys and temporary
+fixture directories only. Controlled subprocesses are killed at six checkpoints;
+a separate two-process race verifies the named store mutex. A local junction and
+hardlink are created only within fixture directories and removed afterward.
+The child entry point rejects non-fixture paths. No production V2 activation,
+legacy migration, real user configuration or active resource cleanup is involved.
+The group is also included in the full runner. Run native/UI suites serially.
+
+See [the Phase 01B report](../docs/QUICKLAUNCHER_20_PHASE_01B_REPORT.md) for the store
+contract, backup limits, fault matrix and manual approval boundary before Phase 01C.
