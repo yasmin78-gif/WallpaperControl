@@ -11,6 +11,8 @@ internal sealed record LauncherEntry(Guid Id, string Name, string Target, string
 internal sealed class LauncherSettings
 {
     internal const int MaximumEntries = 100;
+    internal LauncherUiBinding? Binding { get; set; }
+    internal int EntryLimit => Binding == null ? MaximumEntries : int.MaxValue;
     public bool Enabled { get; set; }
     public bool Locked { get; set; }
     public SystemWidgetStyle Style { get; set; } = SystemWidgetStyle.Glow;
@@ -19,7 +21,7 @@ internal sealed class LauncherSettings
     public int MaximumHeight { get; set; } = 500;
     public Point Location { get; set; } = new(700, 500);
     public List<LauncherEntry> Entries { get; set; } = [];
-    internal LauncherSettings Clone() => new() { Enabled=Enabled, Locked=Locked, Style=Style, ShowNames=ShowNames, Columns=Columns, MaximumHeight=MaximumHeight, Location=Location, Entries=Entries.ToList() };
+    internal LauncherSettings Clone() => new() { Binding=Binding, Enabled=Enabled, Locked=Locked, Style=Style, ShowNames=ShowNames, Columns=Columns, MaximumHeight=MaximumHeight, Location=Location, Entries=Entries.ToList() };
     internal static LauncherSettings Parse(string json)
     {
         try

@@ -46,27 +46,35 @@ namespace WallpaperControl
         /// <param name="next">The callback that requests the next wallpaper.</param>
         public WidgetManager(Action next, Func<bool, WallpaperInfoSnapshot>? wallpaperInfoSource = null,
             string registryPath = WidgetSettings.RegistryPath, NotesStore? notesStore = null,
-            PackageTrackingService? packageTrackingService = null, TrackingCredentialStore? packageCredentials = null, Func<IEmailMailbox>? emailMailboxFactory = null)
+            PackageTrackingService? packageTrackingService = null, TrackingCredentialStore? packageCredentials = null, Func<IEmailMailbox>? emailMailboxFactory = null, LauncherAggregateContext? launcherContext = null)
         {
+            if (launcherContext?.IsStopping == true) throw new ObjectDisposedException(nameof(LauncherAggregateContext));
+            if (launcherContext != null && launcherContext.RegistryPath != registryPath) throw new ArgumentException("Launcher context/store mismatch.");
+            this.launcherContext = launcherContext;
             this.emailMailboxFactory=emailMailboxFactory;
             this.next = next;
             this.wallpaperInfoSource = wallpaperInfoSource;
             this.registryPath = registryPath;
-            this.notesStore = notesStore ?? new NotesStore();
+            this.notesStore = notesStore ?? (launcherContext == null ? new NotesStore() : new NotesStore(Path.Combine(launcherContext.Root, "notes.json")));
             packages = packageTrackingService;
             packageCredentialStore = packageCredentials ?? new TrackingCredentialStore();
-            settings = WidgetSettings.Load(registryPath);
+            settings = WidgetSettings.LoadWithLauncherContext(registryPath, launcherContext);
             previousPriceWatchShops = settings.PriceWatch.ShopIds.ToArray();
             snapping=new(()=>desktopWidgets,new AppSettingsStore(registryPath).LoadWidgetSnapping());
             NotificationSound = settings.NotificationSound;
             desktopShowMonitor = new DesktopShowMonitor(RestoreDesktopWidgetBand);
+            ConnectLauncherContext();
         }
 
-        public WidgetSettings Settings => settings.Clone();
+        public WidgetSettings Settings
+        {
+            get { var value = settings.Clone(); if (launcherContext != null) value.Launcher = launcherContext.Project(); return value; }
+        }
 
         internal void SetEditing(bool active)
         {
             previewMode = active;
+            if (active) launcherContext?.BeginPresentation(); else launcherContext?.CancelPresentation();
             priceWatchWidget?.Apply(settings.PriceWatch, settings.ClockLanguageCode, active);
         }
 
@@ -75,6 +83,11 @@ namespace WallpaperControl
         /// </summary>
         public void Start()
         {
+            if (launcherContext != null)
+            {
+                if(launcherStartTask==null) { launcherStartTask=StartLauncherAsync(); launcherContext.TrackUiWork(launcherStartTask); }
+                return;
+            }
             previewMode = false;
             visitorWidgetsStarted = true;
             ApplyVisualState(settings, restoreLocations: true);
@@ -98,7 +111,8 @@ namespace WallpaperControl
             webPreview.CopyGeometry(settings.Web);
             settings.Web = webPreview;
             var emailLocation=settings.EmailWatcher.Location; settings.EmailWatcher=previewSettings.EmailWatcher.Clone(); settings.EmailWatcher.Location=emailLocation;
-            var launcherLocation=settings.Launcher.Location; var launcherEntries=settings.Launcher.Entries; settings.Launcher=previewSettings.Launcher.Clone(); settings.Launcher.Location=launcherLocation; settings.Launcher.Entries=launcherEntries;
+            if (launcherContext != null) { launcherContext.Preview(previewSettings.Launcher); settings.Launcher = launcherContext.Project(); }
+            else { var launcherLocation=settings.Launcher.Location; var launcherEntries=settings.Launcher.Entries; settings.Launcher=previewSettings.Launcher.Clone(); settings.Launcher.Location=launcherLocation; settings.Launcher.Entries=launcherEntries; }
             var clipboardLocation = settings.Clipboard.Location; settings.Clipboard = previewSettings.Clipboard.Clone(); settings.Clipboard.Location = clipboardLocation;
             var mediaLocation = settings.NowPlaying.Location; settings.NowPlaying = previewSettings.NowPlaying.Clone(); settings.NowPlaying.Location = mediaLocation;
             settings.PriceWatch.Enabled = previewSettings.PriceWatch.Enabled;
@@ -179,6 +193,11 @@ namespace WallpaperControl
         /// <param name="committedSettings">The accepted widget preferences to persist.</param>
         public void CommitPreview(WidgetSettings committedSettings)
         {
+            if (launcherContext != null) throw new InvalidOperationException("Use CommitPreviewAsync for V2.");
+            CommitPreviewCore(committedSettings);
+        }
+        private void CommitPreviewCore(WidgetSettings committedSettings)
+        {
             // Preserve locations collected by the live preview. The dialog only
             // owns the enable/lock/size values; drag operations belong to the
             // widget windows themselves.
@@ -194,8 +213,9 @@ namespace WallpaperControl
             Point weatherLocation = settings.WeatherLocation;
             Point calendarLocation = settings.CalendarLocation;
 
+            if (launcherContext != null) { committedSettings.LauncherContext = launcherContext; committedSettings.Launcher = launcherContext.Project(); }
             committedSettings.EmailWatcher.Location=settings.EmailWatcher.Location;
-            committedSettings.Launcher.Location=settings.Launcher.Location; committedSettings.Launcher.Entries=settings.Launcher.Entries.ToList();
+            if (launcherContext == null) { committedSettings.Launcher.Location=settings.Launcher.Location; committedSettings.Launcher.Entries=settings.Launcher.Entries.ToList(); }
             committedSettings.PriceWatch.Location = settings.PriceWatch.Location;
             committedSettings.PriceWatch.TestSelection = settings.PriceWatch.TestSelection;
             committedSettings.PriceWatch.LiveSelection = settings.PriceWatch.LiveSelection;
@@ -230,7 +250,8 @@ namespace WallpaperControl
         public void CancelPreview(WidgetSettings originalSettings)
         {
             previewMode = false;
-            originalSettings.Launcher.Entries=settings.Launcher.Entries.ToList();
+            if (launcherContext != null) { launcherContext.CancelPresentation(); originalSettings.LauncherContext = launcherContext; originalSettings.Launcher = launcherContext.Project(); }
+            else originalSettings.Launcher.Entries=settings.Launcher.Entries.ToList();
             PreserveFeedContents(originalSettings, preserveLocation: false);
             originalSettings = originalSettings.Clone();
             originalSettings.PinnedNotes = settings.PinnedNotes.ToList();
@@ -811,6 +832,7 @@ namespace WallpaperControl
         /// </summary>
         public void Dispose()
         {
+            DisconnectLauncherContext();
             DisposePinnedComposer(); DisposePinnedWidget(); DisposeVisitorWidget();
             DisposeEmailWatcher();
             DisposeTwitch();

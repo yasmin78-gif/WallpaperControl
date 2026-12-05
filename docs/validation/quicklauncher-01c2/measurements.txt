@@ -1,0 +1,4 @@
+Synthetic host run; 54 paired bitmap renders (96/144/192 DPI, 2/4/6 columns, names on/off, all styles).
+Burst20=2613,0ms
+80 shared PNGs; 10 commits median=312,3ms max=357,3ms
+No general pixel-identity or real-desktop claim.

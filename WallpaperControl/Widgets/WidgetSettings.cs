@@ -10,6 +10,7 @@ namespace WallpaperControl
     {
         internal const string RegistryPath = @"Software\WallpaperControl";
         private bool loadFailed;
+        internal LauncherAggregateContext? LauncherContext { get; set; }
         public bool PinnedComposerEnabled { get; set; }
         public bool PinnedComposerLocked { get; set; }
         public SystemWidgetStyle PinnedComposerStyle { get; set; } = SystemWidgetStyle.Minimal;
@@ -100,16 +101,19 @@ namespace WallpaperControl
         /// </summary>
         /// <param name="registryPath">The registry subkey containing these preferences; tests use an isolated subkey.</param>
         /// <returns>The loaded widget preferences with safe defaults for unavailable values.</returns>
-        public static WidgetSettings Load(string registryPath = RegistryPath)
+        public static WidgetSettings Load(string registryPath = RegistryPath) => LoadWithLauncherContext(registryPath, null);
+        internal static WidgetSettings LoadWithLauncherContext(string registryPath, LauncherAggregateContext? launcherContext)
         {
-            WidgetSettings result = new();
+            if (launcherContext != null && launcherContext.RegistryPath != registryPath) throw new ArgumentException("Launcher context/store mismatch.");
+            WidgetSettings result = new() { LauncherContext = launcherContext, ClockLanguageCode = launcherContext?.Language ?? Localization.CurrentLanguage };
+            if (launcherContext != null) result.Launcher = launcherContext.Project();
             try
             {
                 using RegistryKey? key = Registry.CurrentUser.OpenSubKey(registryPath);
                 if (key == null) return result;
                 result.Visitor = VisitorWidgetSettings.Load(key);
                 result.EmailWatcher=EmailWatcherSettings.Parse(key.GetValue("EmailWatcherConfiguration") as string ?? "{}");
-                result.Launcher = LauncherSettings.Parse(key.GetValue("LauncherWidgetConfiguration") as string ?? "{}");
+                if (launcherContext == null) result.Launcher = LauncherSettings.Parse(key.GetValue("LauncherWidgetConfiguration") as string ?? "{}");
                 result.PinnedComposerEnabled = ReadBool(key, "PinnedComposerEnabled", false);
                 result.PinnedComposerLocked = ReadBool(key, "PinnedComposerLocked", false);
                 result.PinnedComposerStyle = ReadSystemStyle(key, "PinnedComposerStyle", SystemWidgetStyle.Minimal);
@@ -152,7 +156,7 @@ namespace WallpaperControl
                 result.ClockSize = Math.Clamp(ReadInt(key, "ClockWidgetSize", 150), 70, 240);
                 result.ClockShowSeconds = ReadBool(key, "ClockWidgetShowSeconds", false);
                 result.ClockStyle = ReadClockStyle(key, "ClockWidgetStyle", ClockWidgetStyle.Chrome);
-                result.ClockLanguageCode = Localization.CurrentLanguage;
+                result.ClockLanguageCode = launcherContext?.Language ?? Localization.CurrentLanguage;
                 result.ClockLocation = new Point(ReadInt(key, "ClockWidgetX", 40), ReadInt(key, "ClockWidgetY", 40));
                 result.WallpaperInfoEnabled = ReadInt(key, "WallpaperInfoWidgetEnabled", 0) == 1;
                 result.WallpaperInfoLocked = ReadInt(key, "WallpaperInfoWidgetLocked", 0) == 1;
@@ -212,6 +216,8 @@ namespace WallpaperControl
         /// <param name="registryPath">The registry subkey containing these preferences; tests use an isolated subkey.</param>
         internal bool SaveLauncherEntries(List<LauncherEntry> entries, string registryPath)
         {
+            // V2 projections are read-only capabilities. All actual UI actions use ID commands.
+            if (LauncherContext != null) return false;
             if(loadFailed) { SettingsPersistence.ReportFailure("Launcher entries were not saved after an incomplete load.",new InvalidOperationException()); return false; }
             try
             {
@@ -243,6 +249,7 @@ namespace WallpaperControl
         }
         public void Save(string registryPath = RegistryPath)
         {
+            if (LauncherContext != null && LauncherContext.RegistryPath != registryPath) throw new ArgumentException("Launcher context/store mismatch.");
             // A partial read must never replace preferences that were not read.
             if (loadFailed)
             {
@@ -263,7 +270,7 @@ namespace WallpaperControl
                 key.SetValue("NotificationSound", (int)NotificationSounds.Normalize((int)NotificationSound), RegistryValueKind.DWord);
                 key.SetValue("NotificationTones", System.Text.Json.JsonSerializer.Serialize(NotificationTones), RegistryValueKind.String);
                 key.SetValue("EmailWatcherConfiguration", System.Text.Json.JsonSerializer.Serialize(EmailWatcher), RegistryValueKind.String);
-                key.SetValue("LauncherWidgetConfiguration", System.Text.Json.JsonSerializer.Serialize(Launcher), RegistryValueKind.String);
+                if (LauncherContext == null) key.SetValue("LauncherWidgetConfiguration", System.Text.Json.JsonSerializer.Serialize(Launcher), RegistryValueKind.String);
                 key.SetValue("ClipboardWidgetConfiguration", System.Text.Json.JsonSerializer.Serialize(Clipboard), RegistryValueKind.String);
                 key.SetValue("NowPlayingConfiguration", System.Text.Json.JsonSerializer.Serialize(NowPlaying), RegistryValueKind.String);
                 key.SetValue("PriceWatchWidgetConfiguration", System.Text.Json.JsonSerializer.Serialize(PriceWatch), RegistryValueKind.String);
@@ -360,7 +367,7 @@ namespace WallpaperControl
         /// <returns>An independent settings object containing the same preferences and positions.</returns>
         public WidgetSettings Clone() => new()
         {
-            loadFailed = loadFailed,
+            loadFailed = loadFailed, LauncherContext = LauncherContext,
             PinnedNotes = PinnedNotes.ToList(),
             PinnedComposerEnabled = PinnedComposerEnabled, PinnedComposerLocked = PinnedComposerLocked,
             PinnedComposerStyle = PinnedComposerStyle, PinnedComposerLocation = PinnedComposerLocation,

@@ -25,9 +25,12 @@ internal sealed class LauncherResourceProtection
                 }
                 else if (value is IList list) foreach (var child in list) if (child != null) stack.Push(child);
         }
-        var id = Guid.NewGuid();
-        lock (sync) leases.Add(id, (paths, unknown));
-        return new ResourceLease(this, id);
+        return HoldPaths(paths, unknown);
+    }
+    internal IDisposable HoldPaths(IEnumerable<string?> paths, bool unknown = false)
+    {
+        var frozen = paths.Where(p => !string.IsNullOrWhiteSpace(p)).Cast<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var id = Guid.NewGuid(); lock (sync) leases.Add(id, (frozen, unknown)); return new ResourceLease(this, id);
     }
     internal LauncherResourceProof Inspect()
     {

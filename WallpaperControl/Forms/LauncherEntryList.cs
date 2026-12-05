@@ -1,6 +1,9 @@
 namespace WallpaperControl;
 internal sealed class LauncherEntryList : UserControl
 {
+    private LauncherAggregateContext? launcherContext;
+    private bool pendingAction;
+    private LauncherEntryForm? activeDialog;
     private readonly ListBox list=new() { Dock=DockStyle.Fill,DisplayMember="Name",IntegralHeight=false };
     private readonly FlowLayoutPanel buttons=new() { Dock=DockStyle.Bottom,Height=42,WrapContents=false };
     private readonly List<Button> actions=[];
@@ -9,22 +12,56 @@ internal sealed class LauncherEntryList : UserControl
     private string language;
     private SystemWidgetStyle style;
     private bool dark;
-    internal LauncherEntryList(Func<List<LauncherEntry>> read,Action<List<LauncherEntry>> save,string language,SystemWidgetStyle style,bool dark)
+    internal LauncherEntryList(Func<List<LauncherEntry>> read,Action<List<LauncherEntry>> save,string language,SystemWidgetStyle style,bool dark,LauncherAggregateContext? launcherContext=null)
     {
+        this.launcherContext=launcherContext;
         this.read=read; this.save=save; this.language=language; this.style=style; this.dark=dark;
         Size=new(550,245); Controls.Add(list); Controls.Add(buttons);
         string[] keys=["LauncherAdd","LauncherEdit","LauncherDelete","LauncherUp","LauncherDown"];
         for(int i=0;i<keys.Length;i++) { int action=i; var button=new Button { AutoSize=true,Tag=keys[i] }; button.Click+=(_,_)=>Act(action); actions.Add(button); buttons.Controls.Add(button); }
         list.SelectedIndexChanged+=(_,_)=>UpdateButtons(); list.DoubleClick+=(_,_)=>Act(1); RefreshEntries(); ApplyPresentation(language,style,dark);
     }
-    internal void Configure(Func<List<LauncherEntry>> getter,Action<List<LauncherEntry>> setter) { read=getter; save=setter; RefreshEntries(); }
+    internal void Configure(Func<List<LauncherEntry>> getter,Action<List<LauncherEntry>> setter,LauncherAggregateContext? context=null) { launcherContext=context??launcherContext; read=getter; save=setter; RefreshEntries(); }
     internal void ApplyPresentation(string lang,SystemWidgetStyle value,bool darkMode)
     { language=lang; style=value; dark=darkMode; list.BackColor=AppTheme.InputBackground(dark); list.ForeColor=AppTheme.TextPrimary(dark); foreach(var button in actions)button.Text=Localization.Get((string)button.Tag!,language); UpdateButtons(); }
     internal void RefreshEntries(int selected=-1)
     { list.BeginUpdate(); try { list.Items.Clear(); foreach(var entry in read())list.Items.Add(entry); list.SelectedIndex=list.Items.Count==0?-1:Math.Clamp(selected,0,list.Items.Count-1); } finally { list.EndUpdate(); } UpdateButtons(); }
     private void UpdateButtons()
-    { int index=list.SelectedIndex; actions[0].Enabled=list.Items.Count<LauncherSettings.MaximumEntries; actions[1].Enabled=actions[2].Enabled=index>=0; actions[3].Enabled=index>0; actions[4].Enabled=index>=0&&index<list.Items.Count-1; }
-    private void Act(int action)
+    { if(launcherContext!=null&&(pendingAction||launcherContext.Project().Binding?.Editable!=true)) { foreach(var b in actions)b.Enabled=false; return; } int index=list.SelectedIndex; actions[0].Enabled=list.Items.Count<(launcherContext==null?LauncherSettings.MaximumEntries:int.MaxValue); actions[1].Enabled=actions[2].Enabled=index>=0; actions[3].Enabled=index>0; actions[4].Enabled=index>=0&&index<list.Items.Count-1; }
+    private async void Act(int action)
+    {
+        if(launcherContext==null) { ActLegacy(action); return; }
+        if(pendingAction)return; pendingAction=true; UpdateButtons();
+        try
+        {
+            var projection=launcherContext.Project(); var binding=projection.Binding!;
+            if(!binding.Editable)return;
+            // Bind actions to the IDs actually displayed, even if a newer snapshot arrived.
+            int index=list.SelectedIndex; var entries=list.Items.Cast<LauncherEntry>().ToList();
+            LauncherCommitResult result;
+            if(action==0||action==1)
+            {
+                if(action==1&&(index<0||index>=entries.Count))return;
+                var before=action==1?entries[index]:null;
+                using var dialog=new LauncherEntryForm(before,language,style,dark,cachedEntries:entries,draftSession:launcherContext.CreateDraft());
+                activeDialog=dialog;
+                if(dialog.ShowDialog(FindForm())!=DialogResult.OK||dialog.Result==null)return;
+                result=before==null?await binding.AddAsync(dialog.Result):await binding.EditAsync(before,dialog.Result,dialog.IconIntent);
+            }
+            else
+            {
+                if(index<0||index>=entries.Count)return;
+                result=action==2?await binding.RemoveAsync(entries[index]):await binding.MoveAsync(entries,index,action==3?-1:1);
+            }
+            if(!IsDisposed) { binding.Report(result,language); RefreshEntries(index); }
+        }
+        catch(OperationCanceledException) { }
+        catch(ObjectDisposedException) { }
+        finally { activeDialog=null; pendingAction=false; if(!IsDisposed)UpdateButtons(); }
+    }
+    protected override void Dispose(bool disposing)
+    { if(disposing)activeDialog?.Close(); base.Dispose(disposing); }
+    private void ActLegacy(int action)
     {
         var entries=read().ToList(); int index=list.SelectedIndex;
         if(action==0||action==1)

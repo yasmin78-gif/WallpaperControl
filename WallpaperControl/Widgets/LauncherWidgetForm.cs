@@ -4,6 +4,11 @@ namespace WallpaperControl;
 internal sealed class LauncherWidgetForm : Form
 {
     private LauncherSettings settings;
+    private readonly List<LauncherEntryForm> activeEditors=[];
+    private bool entryActionPending;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal Func<LauncherEntry?,string?,LauncherEntry?>? EntryEditorForChecks { get; set; }
+    internal Task AddForChecksAsync(string? target=null)=>AddV2Async(target);
     private string language;
     private bool dark=NotesDialogStyle.ResolveDarkMode(),suspended,powerSuspended,disposed,thumbDragging;
     private readonly WidgetDragHandler drag;
@@ -135,7 +140,7 @@ internal sealed class LauncherWidgetForm : Form
     private void StopDrag() { thumbDragging=false; if(Capture)Capture=false; }
     private void Start(LauncherEntry entry,bool parent=false)
     {
-        try { LauncherTargets.Start(entry,parent); }
+        try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent); }
         catch(Exception ex) when(ex is IOException or ArgumentException or System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException or System.Security.SecurityException)
         { AppLogger.Info($"Launcher start failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherStartFailed",language),entry.Name,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
@@ -151,30 +156,43 @@ internal sealed class LauncherWidgetForm : Form
             else if(LauncherTargets.Kind(entry.Target)!=LauncherTargetKind.Folder)menu.Items.Add(L("LauncherOpenFolder"),null,(_,_)=>Start(entry,true));
             menu.Items.Add(L("LauncherEdit"),null,(_,_)=>Edit(entry));
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(L("LauncherDelete"),null,(_,_)=>saveEntries(settings.Entries.Where(e=>e.Id!=entry.Id).ToList()));
+            menu.Items.Add(L("LauncherDelete"),null,async (_,_)=>
+            {
+                if(settings.Binding is { } binding) { var result=await binding.RemoveAsync(entry); if(!disposed)binding.Report(result,language); }
+                else saveEntries(settings.Entries.Where(e=>e.Id!=entry.Id).ToList());
+            });
             menu.Items.Add(new ToolStripSeparator());
         }
         menu.Items.Add(L("LauncherAdd"),null,(_,_)=>Add(null)); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); ContextMenuTheme.Apply(menu,dark);
     }
-    private void Edit(LauncherEntry entry)
-    { using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.Select(e=>e.Id==entry.Id?dialog.Result:e).ToList(); saveEntries(entries); }
-    private void Add(string? target)
-    { if(settings.Entries.Count>=LauncherSettings.MaximumEntries)return; using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.ToList(); entries.Add(dialog.Result); saveEntries(entries); }
-    internal bool CanDrop(IDataObject? data)=>!suspended&&!powerSuspended&&data!=null&&settings.Entries.Count<LauncherSettings.MaximumEntries&&(DropTargets(data).Any()||LauncherShellDrop.Offered(data));
+    private async void Edit(LauncherEntry entry)
+    {
+        if(settings.Binding!=null) { await EditV2Async(entry); return; }
+        using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.Select(e=>e.Id==entry.Id?dialog.Result:e).ToList(); saveEntries(entries); }
+    private async void Add(string? target)
+    {
+        if(settings.Binding!=null) { await AddV2Async(target); return; }
+        if(settings.Entries.Count>=LauncherSettings.MaximumEntries)return; using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.ToList(); entries.Add(dialog.Result); saveEntries(entries); }
+    internal bool CanDrop(IDataObject? data)=>!suspended&&!powerSuspended&&data!=null&&settings.Entries.Count<settings.EntryLimit&&(settings.Binding==null||settings.Binding.Editable)&&(DropTargets(data,settings.EntryLimit).Any()||LauncherShellDrop.Offered(data));
     private void HandleDrop(DragEventArgs e)
     {
         LogDrop("Drop",e); e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data)); if(e.Effect==DragDropEffects.None||e.Data==null)return;
-        var staging=Path.Combine(Path.GetTempPath(),"WallpaperControl.LauncherDrop-"+Guid.NewGuid().ToString("N"));
+        var staging=Path.Combine(settings.Binding?.Context.Root??Path.GetTempPath(),"WallpaperControl.LauncherDrop-"+Guid.NewGuid().ToString("N"));
         bool deferred=false;
         try
         {
-            var paths=DropTargets(e.Data);
+            var paths=DropTargets(e.Data,settings.EntryLimit);
             if(paths.Length==0||paths.Any(path=>!LauncherTargets.IsWebsite(path)&&!System.IO.File.Exists(path)&&!Directory.Exists(path)))
                 paths=LauncherShellDrop.Materialize(e.Data,staging).ToArray();
             AppLogger.Info($"Launcher drop resolved: targets={paths.Length}");
             // Copy/materialize OLE data now; never retain IDataObject past this callback.
             var resolved=paths.ToArray();
-            deferred=LauncherDropDispatch.TryPost(this,()=>AddDroppedTargets(resolved),()=>CleanupDropStaging(staging));
+            if(settings.Binding is { } binding)
+            {
+                deferred=LauncherDropDispatch.TryPostAsync(this,async ()=> { foreach(var path in resolved) { if(disposed)break; await AddV2Async(path); } },()=>CleanupDropStaging(staging),out var completion);
+                binding.Context.TrackUiWork(completion);
+            }
+            else deferred=LauncherDropDispatch.TryPost(this,()=>AddDroppedTargets(resolved),()=>CleanupDropStaging(staging));
             AppLogger.Info($"Launcher drop dialogs queued: accepted={deferred}; targets={resolved.Length}");
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or COMException or NotSupportedException)
@@ -224,10 +242,44 @@ internal sealed class LauncherWidgetForm : Form
         }
         catch(Exception ex) { return $"formats=unavailable errorType={ex.GetType().Name}"; }
     }
-    internal static string[] DropTargets(IDataObject? data)
-    { if(data?.GetData(DataFormats.FileDrop) is string[] paths)return paths.Take(LauncherSettings.MaximumEntries).ToArray(); if(data?.GetData(DataFormats.UnicodeText) is string text&&LauncherTargets.IsWebsite(text.Trim()))return [text.Trim()]; return []; }
+    internal static string[] DropTargets(IDataObject? data,int maximum=LauncherSettings.MaximumEntries)
+    { if(data?.GetData(DataFormats.FileDrop) is string[] paths)return paths.Take(maximum).ToArray(); if(data?.GetData(DataFormats.UnicodeText) is string text&&LauncherTargets.IsWebsite(text.Trim()))return [text.Trim()]; return []; }
+    private async Task AddV2Async(string? target)
+    {
+        if(entryActionPending||settings.Binding?.Editable!=true)return; entryActionPending=true;
+        var binding=settings.Binding; var cached=settings.Entries.ToArray();
+        try
+        {
+            if(EntryEditorForChecks!=null)
+            {
+                var result=EntryEditorForChecks(null,target); if(result!=null) { var saved=await binding.AddAsync(result); if(!disposed)binding.Report(saved,language); } return;
+            }
+            using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:cached,draftSession:binding.Context.CreateDraft());
+            activeEditors.Add(dialog);
+            if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return;
+            var committed=await binding.AddAsync(dialog.Result); if(!disposed)binding.Report(committed,language);
+        }
+        catch(OperationCanceledException) { }
+        catch(ObjectDisposedException) { }
+        finally { activeEditors.RemoveAll(d=>d.IsDisposed); entryActionPending=false; }
+    }
+    private async Task EditV2Async(LauncherEntry entry)
+    {
+        if(entryActionPending||settings.Binding?.Editable!=true)return; entryActionPending=true; var binding=settings.Binding;
+        try
+        {
+            using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries,draftSession:binding.Context.CreateDraft());
+            activeEditors.Add(dialog);
+            if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return;
+            var committed=await binding.EditAsync(entry,dialog.Result,dialog.IconIntent); if(!disposed)binding.Report(committed,language);
+        }
+        catch(OperationCanceledException) { }
+        catch(ObjectDisposedException) { }
+        finally { activeEditors.RemoveAll(d=>d.IsDisposed); entryActionPending=false; }
+    }
     protected override void Dispose(bool disposing)
     {
+        if(disposing)foreach(var editor in activeEditors.ToArray())if(!editor.IsDisposed)editor.Close();
         if(disposing&&!disposed) { lock(completed)disposed=true; iconTimer.Dispose(); drag.Dispose(); tooltip.Dispose(); menu.Dispose(); foreach(var icon in icons.Values)icon.Dispose(); icons.Clear(); while(completed.TryDequeue(out var value))value.Icon?.Dispose(); cells.Clear(); }
         base.Dispose(disposing);
     }

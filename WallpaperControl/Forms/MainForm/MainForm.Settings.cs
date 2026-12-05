@@ -116,12 +116,12 @@ namespace WallpaperControl
         /// </summary>
         /// <param name="sender">The object that raised the event.</param>
         /// <param name="e">The event data supplied by WinForms or the event source.</param>
-        private void SettingsButton_Click(
+        private async void SettingsButton_Click(
             object? sender,
             EventArgs e)
         {
-            if (!ResolveWidgetNavigation()) return;
-            try { ShowGeneralSettings(); }
+            if (!await ResolveWidgetNavigationAsync()) return;
+            try { await ShowGeneralSettingsAsync(); }
             finally
             {
                 UpdateWidgetPresentation();
@@ -129,7 +129,7 @@ namespace WallpaperControl
             }
         }
 
-        private void ShowGeneralSettings()
+        private async Task ShowGeneralSettingsAsync()
         {
             using SettingsForm dialog =
                 new SettingsForm(
@@ -304,7 +304,7 @@ namespace WallpaperControl
             {
                 notificationSettings.NotificationSound = dialog.NotificationSound;
                 notificationSettings.NotificationTones = dialog.NotificationTones;
-                widgetManager.CommitPreview(notificationSettings);
+                await widgetManager.CommitPreviewAsync(notificationSettings);
             }
             widgetEditor?.LoadSettings(widgetManager.Settings);
             UpdateWidgetPresentation();
@@ -323,7 +323,7 @@ namespace WallpaperControl
             {
                 WidgetSettings localizedWidgets = widgetManager.Settings;
                 localizedWidgets.ClockLanguageCode = Localization.CurrentLanguage;
-                widgetManager.CommitPreview(localizedWidgets);
+                await widgetManager.CommitPreviewAsync(localizedWidgets);
                 ApplyLocalization();
             }
 

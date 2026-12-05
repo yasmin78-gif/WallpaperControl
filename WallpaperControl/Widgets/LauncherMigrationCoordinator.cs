@@ -39,7 +39,7 @@ internal sealed record LauncherMigrationResult(LauncherMigrationOutcome Outcome,
     Guid? BackupId = null, LauncherCommitResult? Commit = null, string? ErrorCode = null);
 
 internal sealed class LauncherMigrationCoordinator(ILauncherLegacySource legacy, ILauncherDocumentStore v2,
-    LauncherBackupStore backups, LauncherManagedAssets assets, string localizedTitle, Action<string>? checkpoint = null)
+    LauncherBackupStore backups, LauncherManagedAssets assets, string localizedTitle, Action<string>? checkpoint = null, LauncherRepository? repository = null)
 {
     // Explicit invocation only. No startup hook, no live WidgetSettings/WidgetManager dependency.
     internal LauncherMigrationResult Run(string? expectedSourceHash = null)
@@ -48,8 +48,9 @@ internal sealed class LauncherMigrationCoordinator(ILauncherLegacySource legacy,
         try
         {
             using var storeGate = v2.Acquire();
-            using var repository = new LauncherRepository(v2, backups, assets);
-            var state = repository.Load();
+            using var ownedRepository = repository == null ? new LauncherRepository(v2, backups, assets) : null;
+            var activeRepository = repository ?? ownedRepository!;
+            var state = activeRepository.Load();
             if (state.Status == LauncherLoadStatus.Valid) return new(LauncherMigrationOutcome.ExistingV2);
             if (state.Status != LauncherLoadStatus.Missing) return new(LauncherMigrationOutcome.ExistingV2Blocked, ErrorCode: state.Status.ToString());
             using var sourceGate = legacy.Acquire();
@@ -76,7 +77,7 @@ internal sealed class LauncherMigrationCoordinator(ILauncherLegacySource legacy,
             if (legacy.Read() != source) return new(LauncherMigrationOutcome.SourceConflict, plan, backupId, ErrorCode: "SourceChangedBeforeInitialize");
             var candidate = plan.GetCandidate()!;
             candidate.Migration!.Status = "Completed";
-            committed = repository.Initialize(candidate);
+            committed = activeRepository.Initialize(candidate);
             if (!committed.Confirmed) return new(committed.Status == LauncherCommitStatus.Indeterminate ? LauncherMigrationOutcome.Indeterminate : LauncherMigrationOutcome.InitializationFailed, plan, backupId, committed);
             checkpoint?.Invoke("MigrationAfterInitialize");
             if (legacy.Read() != source) return new(LauncherMigrationOutcome.SourceConflict, plan, backupId, committed, "SourceChangedAfterConfirmedInitialization");

@@ -30,8 +30,35 @@ namespace WallpaperControl
         {
             if (Active) manager.Preview(value);
         }
+        private bool saving;
+        internal async Task<bool> SaveAsync()
+        {
+            if(manager.LauncherContext==null)return Save();
+            if(!Active)return true; if(saving)return false; saving=true;
+            try
+            {
+                WidgetSettings value=read(true);
+                if(value.Web.Enabled&&!WebWidgetSettings.IsValidUrl(value.Web.Url))return false;
+                if(value.EmailWatcher.Enabled&&(!value.EmailWatcher.Account.IsConfigured||value.EmailWatcher.Rules.Any(rule=>!EmailRuleMatcher.IsValid(rule))))return false;
+                if(!await manager.CommitPreviewAsync(value))return false;
+                manager.SetEditing(true); baseline=manager.Settings; load(baseline); return true;
+            }
+            finally { saving=false; }
+        }
+        internal async Task<bool> TryLeaveAsync(Func<WidgetEditDecision> choose)
+        {
+            if(manager.LauncherContext==null)return TryLeave(choose);
+            if(!Active)return true; if(saving)return false;
+            if(IsDirty)
+            {
+                var decision=choose(); if(decision==WidgetEditDecision.Cancel)return false;
+                if(decision==WidgetEditDecision.Save) { if(!await SaveAsync())return false; } else Discard();
+            }
+            manager.SetEditing(false); baseline=null; return true;
+        }
         internal bool Save()
         {
+            if(manager.LauncherContext!=null)return false;
             if (!Active) return true;
             long revision = SettingsPersistence.FailureRevision;
             WidgetSettings value = read(true);
@@ -46,7 +73,7 @@ namespace WallpaperControl
         }
         internal void Discard()
         {
-            if (baseline == null) return;
+            if (baseline == null || saving) return;
             manager.CancelPreview(baseline);
             load(baseline);
             manager.SetEditing(true);
@@ -72,6 +99,7 @@ namespace WallpaperControl
             var comparable = right.Clone();
             comparable.PinnedNotes = left.PinnedNotes.ToList();
             comparable.Launcher.Entries = left.Launcher.Entries.ToList();
+            if(left.LauncherContext!=null)comparable.Launcher.Location=left.Launcher.Location;
             comparable.Feed.Sources = left.Feed.Sources.ToList(); comparable.Feed.Selected = left.Feed.Selected; comparable.Feed.Display = left.Feed.Display; comparable.Feed.Period = left.Feed.Period;
             return JsonSerializer.Serialize(left) == JsonSerializer.Serialize(comparable);
         }

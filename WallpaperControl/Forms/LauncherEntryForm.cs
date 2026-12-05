@@ -1,6 +1,9 @@
 namespace WallpaperControl;
 internal sealed class LauncherEntryForm : Form
 {
+    private readonly LauncherDraftSession? draftSession;
+    private CancellationTokenRegistration stoppingRegistration;
+    internal bool IconIntent => draftSession?.IconIntent == true;
     private readonly PictureBox websitePreview=new() { SizeMode=PictureBoxSizeMode.Zoom,Location=new(18,165),Size=new(64,64) };
     private readonly CancellationTokenSource iconLifetime=new();
     private readonly LauncherWebsiteIcons iconStore;
@@ -16,9 +19,11 @@ internal sealed class LauncherEntryForm : Form
     private bool iconsDisposed;
     private bool iconPreviewClosed;
     internal LauncherEntry? Result { get; private set; }
-    internal LauncherEntryForm(LauncherEntry? entry,string language,SystemWidgetStyle style,bool dark,string? dropped=null,IEnumerable<LauncherEntry>? cachedEntries=null,LauncherWebsiteIcons? websiteIcons=null)
+    internal LauncherEntryForm(LauncherEntry? entry,string language,SystemWidgetStyle style,bool dark,string? dropped=null,IEnumerable<LauncherEntry>? cachedEntries=null,LauncherWebsiteIcons? websiteIcons=null,LauncherDraftSession? draftSession=null)
     {
-        iconStore=websiteIcons??new(LauncherWebsiteIcons.DefaultDirectory);
+        this.draftSession=draftSession;
+        iconStore=websiteIcons??draftSession?.Context.CreateIconStore()??new(LauncherWebsiteIcons.DefaultDirectory);
+        if(draftSession!=null)stoppingRegistration=draftSession.Context.StoppingToken.Register(()=> { if(IsHandleCreated&&!IsDisposed)try { BeginInvoke((Action)Close); } catch(InvalidOperationException) { } });
         customIcon=entry?.CustomIcon;
         manualName=entry!=null;
         foreach(var cached in (cachedEntries??[]).Concat(entry==null?[]:[entry]))
@@ -65,7 +70,7 @@ internal sealed class LauncherEntryForm : Form
             catch(Exception) { if(!IsDisposed&&!iconPreviewClosed)MessageBox.Show(this,L("LauncherInvalidIcon"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
             finally { if(!IsDisposed&&!iconPreviewClosed)choose.Enabled=reset.Enabled=save.Enabled=true; }
         };
-        reset.Click+=(_,_)=> { customIcon=null; RefreshIconPreview(); };
+        reset.Click+=(_,_)=> { if(draftSession!=null)draftSession.IconIntent=true; customIcon=null; RefreshIconPreview(); };
         save.Click+=(_,_)=> { try { var created=LauncherTargets.Create(name.Text,target.Text,LauncherTargets.IsWebsite(target.Text.Trim())?"":arguments.Text,entry?.Id);
                 Result=created with { CustomIcon=LauncherTargets.IsWebsite(created.Target)?customIcon:null,Favicon=automaticIcons.GetValueOrDefault(created.Target)??entry?.Favicon,FaviconFor=automaticIcons.ContainsKey(created.Target)?created.Target:entry?.FaviconFor }; DialogResult=DialogResult.OK; }
             catch(Exception ex) when(ex is ArgumentException or IOException or NotSupportedException or System.Security.SecurityException)
@@ -77,7 +82,9 @@ internal sealed class LauncherEntryForm : Form
     }
     internal async Task SelectCustomIconAsync(string source)
     {
-        var file=await iconStore.ImportAsync(source,iconLifetime.Token);
+        if(draftSession!=null) { draftSession.Context.RequireSyntheticFile(source); draftSession.IconIntent=true; }
+        var file=await (draftSession==null?iconStore.ImportAsync(source,iconLifetime.Token):draftSession.WorkAsync(token=>iconStore.ImportAsync(source,token),iconLifetime.Token));
+        draftSession?.Track(file);
         if(iconsDisposed||iconPreviewClosed) { iconStore.DeleteUnused([file],Result==null?[]:[Result]); return; }
         draftIcons.Add(file); customIcon=file; RefreshIconPreview();
     }
@@ -100,7 +107,8 @@ internal sealed class LauncherEntryForm : Form
         bool needIcon=customIcon==null&&websitePreview.Image==null;
         if(!IsHandleCreated||(!needName&&!needIcon))return;
         var request=CancellationTokenSource.CreateLinkedTokenSource(iconLifetime.Token); previewRequest=request;
-        _=LoadIconPreviewAsync(url,request,needName,needIcon);
+        var previewTask=LoadIconPreviewAsync(url,request,needName,needIcon);
+        draftSession?.Context.TrackUiWork(previewTask);
     }
     private void SetAutomaticName(string value)
     {
@@ -115,10 +123,17 @@ internal sealed class LauncherEntryForm : Form
             await Task.Delay(400,request.Token);
             Action<string>? discoveredName=needName?value=>
             {
-                if(iconsDisposed||iconPreviewClosed||request.IsCancellationRequested||target.Text.Trim()!=url)return;
-                automaticNames[url]=value; SetAutomaticName(value);
+                void ApplyName()
+                {
+                    if(iconsDisposed||iconPreviewClosed||request.IsCancellationRequested||target.Text.Trim()!=url)return;
+                    automaticNames[url]=value; SetAutomaticName(value);
+                }
+                if(InvokeRequired) { if(IsHandleCreated&&!IsDisposed)try { BeginInvoke((Action)ApplyName); } catch(InvalidOperationException) { } }
+                else ApplyName();
             }:null;
-            var file=await iconStore.FetchAsync(url,request.Token,discoveredName,downloadIcon:needIcon);
+            var file=await (draftSession==null?iconStore.FetchAsync(url,request.Token,discoveredName,downloadIcon:needIcon)
+                :draftSession.WorkAsync(token=>iconStore.FetchAsync(url,token,discoveredName,downloadIcon:needIcon),request.Token));
+            draftSession?.Track(file);
             if(file==null)return;
             if(iconsDisposed||iconPreviewClosed||request.IsCancellationRequested||target.Text.Trim()!=url)
             { iconStore.DeleteUnused([file],Result==null?[]:[Result]); return; }
@@ -132,7 +147,7 @@ internal sealed class LauncherEntryForm : Form
     }
     protected override void Dispose(bool disposing)
     {
-        if(disposing&&!iconsDisposed) { iconsDisposed=true; iconLifetime.Cancel(); iconStore.DeleteUnused(draftIcons,Result==null?[]:[Result]); websitePreview.Image?.Dispose(); websitePreview.Image=null; iconStore.Dispose(); iconLifetime.Dispose(); }
+        if(disposing&&!iconsDisposed) { stoppingRegistration.Dispose(); draftSession?.Dispose(); iconsDisposed=true; iconLifetime.Cancel(); iconStore.DeleteUnused(draftIcons,Result==null?[]:[Result]); websitePreview.Image?.Dispose(); websitePreview.Image=null; iconStore.Dispose(); iconLifetime.Dispose(); }
         base.Dispose(disposing);
     }
 }

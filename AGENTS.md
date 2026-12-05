@@ -18,13 +18,15 @@ Historische Abschlussberichte behalten ihre damaligen Branch-Bezeichnungen.
 
 ## Schnellstarter 2.0
 
-Phase 00, 01A und 01B sind vollständig freigegeben, einschließlich D01–D12,
-Modellbudgets und Backup-/Retention-Parametern. Aktuell ist ausschließlich 01C.1
-beauftragt: isolierter Migrationsleser/-plan/-koordinator, Rohdatenerhalt,
-geschützte Legacy-Sicherungen und Tests. Keine realen Benutzerkonfigurationen
-lesen oder migrieren, keine produktive V2-Initialisierung oder UI-/Writer-Umstellung.
-Änderungen für 01C.1 uncommittet zur manuellen Abnahme lassen.
-01C.2 (Repository-Integration) und 01C.3 (kontrollierte produktive Migration)
-erst nach gesonderter ausdrücklicher Freigabe. Backup-Diagnose für Phase 07 planen,
-noch keine Oberfläche implementieren. Kein Merge, Rebase, Push, produktiver
-Installationslauf oder Versionswechsel.
+Phase 00, 01A, 01B und 01C.1 sind vollständig freigegeben, einschließlich
+D01–D12, Modellbudgets, Backup-/Retention-Parametern und der beiden
+16-MiB-Migrationsbudgets. 01C.1 wurde auf ausdrücklichen Auftrag als `9b83519`
+gesichert. Aktuell ist ausschließlich 01C.2 beauftragt: vollständige technische
+Repository-/UI-Integration im isolierten synthetischen V2-Betrieb. Der normale
+Programmstart bleibt Legacy; ProductionV2 ist gesperrt. Keine realen
+Benutzerkonfigurationen lesen/migrieren, keine produktive Installation oder
+Ressourcenlöschung. Alle 01C.2-Änderungen uncommittet und unstaged zur manuellen
+Abnahme lassen. Bericht: docs/QUICKLAUNCHER_20_PHASE_01C2_REPORT.md.
+01C.3 erst nach gesonderter ausdrücklicher Freigabe; vorbereiteter Ablauf:
+docs/QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md. Backup-Diagnose für Phase 07 planen,
+noch keine Oberfläche implementieren. Kein Merge, Rebase, Push oder Versionswechsel.

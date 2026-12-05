@@ -3,7 +3,7 @@ namespace WallpaperControl;
 
 internal sealed class LauncherMigrationArchiveException(string code) : IOException(code)
 {
-    internal string Code => code;
+    internal string Code { get; } = code;
 }
 internal static class LauncherMigrationEncoding
 {

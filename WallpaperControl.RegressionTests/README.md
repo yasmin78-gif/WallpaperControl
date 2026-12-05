@@ -139,3 +139,26 @@ runner. Existing model, persistence, widget and website-icon suites stay intact.
 `--launcher-migration-plan-example` prints a fixed synthetic plan using the same
 reader, without filesystem or registry access. See the [complete example](../docs/QUICKLAUNCHER_20_MIGRATION_PLAN_EXAMPLE.json)
 and [Phase 01C.1 report](../docs/QUICKLAUNCHER_20_PHASE_01C1_REPORT.md).
+
+## Quick launcher isolated V2 integration (Phase 01C.2)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-integration-checks
+```
+
+This STA suite exercises the aggregate worker, ID operations, stale tokens,
+presentation overlays, actual launcher/dialog/settings controls, queued OLE drop
+imports, asynchronous names/icons, resource leases, fault outcomes, shutdown and
+restart. It uses only `Software\WallpaperControl.LauncherIntegration-<GUID>` keys
+and temporary roots with the same prefix; an injected shell adapter records
+controlled starts without opening user applications. HTTP responses are synthetic.
+Normal startup remains Legacy and ProductionV2 is unavailable. The five prior
+launcher suites are unchanged. Run UI suites serially.
+
+From the repository root, the suite also refreshes the paired synthetic render
+and timing artifacts in `docs/validation/quicklauncher-01c2/`. Its 54 paired
+renders cover 96/144/192 DPI, 2/4/6 columns, names on/off and all existing styles.
+These are controlled bitmap fixtures, not proof of general desktop pixel parity.
+The full runner includes this group; targeted execution avoids unrelated suites
+that may use broader application fixtures. See the [integration report](../docs/QUICKLAUNCHER_20_PHASE_01C2_REPORT.md)
+and [manual rollout plan](../docs/QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md).

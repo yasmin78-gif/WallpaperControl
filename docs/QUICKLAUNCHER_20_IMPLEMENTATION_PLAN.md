@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Freigaben vom 05.12.2026: Phase 00, 01A und 01B einschließlich D01–D12, Modellbudgets und Backup-/Retention-Parametern sind vollständig bestätigt. Ausschließlich 01C.1 ist aktuell beauftragt. 01C.2 und 01C.3 benötigen jeweils eine eigene manuelle Freigabe.
+> Freigabestand 05.12.2026: Phase 00, 01A, 01B und 01C.1 einschließlich D01–D12 und Schutzbudgets sind freigegeben; 01C.1 ist als `9b83519` gesichert. 01C.2 ist ausschließlich isoliert implementiert und liegt uncommittet/unstaged zur manuellen Abnahme vor. Produktiver Standard bleibt Legacy. 01C.3 ist gesperrt; siehe [Integrationsbericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) und [vorbereiteten Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md). Die nachstehenden ursprünglichen Planungsbefunde bleiben als Ausgangslage erkennbar.
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -134,7 +134,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 - **Arbeitspakete 07a:** Requirement→Test-Nachweis schließen, vollständige Regression und Release-Build, Migration aus allen synthetischen Altvarianten und Crash-/Restore-Matrix wiederholen.
 - **Arbeitspakete 07b:** Manuelle Desktop-/Mixed-DPI-/Design-/DE/EN-/Explorer-/Power-Abnahme, Langlauf/GDI/Performance; Downgrade in isoliertem Profil prüfen.
 - **Arbeitspakete 07c:** Dokumentation und bekannte technische Grenzen aktualisieren; reproduzierbare Release-Checkliste und offene Befunde bewerten. Veröffentlichung/Installation/Versionsanhebung nur durch separate spätere Freigabe.
-- **Arbeitspakete 07d (zusätzlich freigegebener Planungspunkt):** Benutzerfreundliche Backup-Verwaltung bzw. Diagnose planen und dann separat implementieren: belegter/freier Sicherungsplatz, Anzahl/Status/Alter, geschützte Legacy-Sicherung, fehlende/beschädigte/unklare Pakete und konkrete Schreibblocker verständlich in DE/EN darstellen. Keine solche Oberfläche in Phase 01C.1. Automatisierte Status-/Quota-/Korruptionsprüfungen und manuelle Abnahme mit für normale Benutzer nachvollziehbaren Handlungsoptionen; keine automatische Löschung geschützter/unklarer Daten.
+- **Arbeitspakete 07d (zusätzlich freigegebener Planungspunkt):** Benutzerfreundliche Backup-Verwaltung bzw. Diagnose planen und dann separat implementieren: belegter/freier Sicherungsplatz, Anzahl/Status/Alter, geschützte Legacy-Sicherung, fehlende/beschädigte/unklare Pakete und konkrete Schreibblocker verständlich in DE/EN darstellen. Keine solche Oberfläche in Phase 01C.1/01C.2. Automatisierte Status-/Quota-/Korruptionsprüfungen und manuelle Abnahme mit für normale Benutzer nachvollziehbaren Handlungsoptionen; keine automatische Löschung geschützter/unklarer Daten.
 - **Abhängigkeiten:** Phasen 01–06 abgeschlossen, D01–D12 entschieden, Referenzhardware/Budgets festgelegt.
 - **Risiken:** Native Umgebungsunterschiede, nicht getestete Altbestände, unvollständiges Backup oder scheinbar erfolgreiche Shell-Starts.
 - **Automatisiert:** Alle Matrixgruppen, bestehender vollständiger Runner und Release-Build; keine entschärften oder still ausgelassenen Bestandsprüfungen.
@@ -149,14 +149,9 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
 Phase 00, 01A und 01B vollständig freigegeben. 01A ist als `827460c`, 01B samt
-Branch-Konvention als `59d0511` gesichert. Nur 01C.1 ist beauftragt und implementiert, die manuelle Freigabe steht aus.
-Umsetzung und Tests stehen im QUICKLAUNCHER_20_PHASE_01C1_REPORT.md. 01C.2 und 01C.3 bleiben
-jeweils bis zur gesonderten manuellen Freigabe gesperrt.
-
-Aktiver Entwicklungsbranch: `feature/quicklauncher-20-phase-01`.
-Dokumentationsbranch: `feature/quicklauncher-20-phase-00`.
-Geerbter Ausgangsbranch: `feature/marketing-widget-export`; dessen Marketing-
-Änderungen sind vor späterer Integration gesondert zu prüfen. Die lokalen
-Umbenennungen haben keine Commit-IDs oder Abstammungen geändert. Remote-Branches
-wurden nicht geändert. Neue Branches verwenden `feature/`, `fix/`, `refactor/`,
-`docs/` oder `release/` gemäß AGENTS.md. Historische Berichte bleiben unverändert.
+Branch-Konvention als `59d0511` gesichert. 01C.1 wurde freigegeben und als `9b83519`
+committet. 01C.2 ist im isolierten V2-Modus umgesetzt; Änderungen bleiben uncommittet
+und unstaged. Ergebnisse: [01C.2-Bericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md).
+**Manueller Freigabehalt vor 01C.3.** Der [Ablaufplan](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md)
+ist ausschließlich vorbereitet. Geerbte Marketing-Export-Änderungen weiterhin vor
+Integration gesondert prüfen. Aktiver Branch: `feature/quicklauncher-20-phase-01`.

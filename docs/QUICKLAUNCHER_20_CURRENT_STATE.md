@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Bestandsaufnahme
 
-> Freigabe vom 05.12.2026: Phase 00 einschließlich Architektur, Migration, Testkonzept, Phasenplan und D01–D12 vollständig freigegeben. Ausschließlich Phase 01A (Modell, Serialisierung, Validierung und isolierte Tests) ist beauftragt. Phase 01B bleibt gesperrt bis zur manuellen Abnahme. Frühere Freigabevorbehalte im folgenden Phase-00-Stand sind historisch. Visuelle Parameter und technische Schutzbudgets bleiben in den jeweiligen Phasen zu prüfen.
+> Freigabestand 05.12.2026: Phase 00, 01A, 01B und 01C.1 einschließlich D01–D12 und Schutzbudgets sind freigegeben; 01C.1 ist als `9b83519` gesichert. 01C.2 ist ausschließlich isoliert implementiert und liegt uncommittet/unstaged zur manuellen Abnahme vor. Produktiver Standard bleibt Legacy. 01C.3 ist gesperrt; siehe [Integrationsbericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) und [vorbereiteten Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md). Die nachstehenden ursprünglichen Planungsbefunde bleiben als Ausgangslage erkennbar.
 
 Stand: 05.12.2026; Quellcodebasis `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.
 Die folgenden Pfade sind relativ zum Repository. Methoden- und Typnamen dienen als überprüfbare Fundstellen.

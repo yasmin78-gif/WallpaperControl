@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -2011,4 +2011,13 @@ Möchtest du die Release-Seite öffnen?</value>
 <data name="PinnedLimit" xml:space="preserve"><value>Maximal {0} Zettel passen auf die angeschlossenen Bildschirme. Bitte zuerst einen Zettel abnehmen.</value></data>
 <data name="PinnedLimitChanged" xml:space="preserve"><value>Die Bildschirmfläche reicht für einen weiteren Zettel nicht mehr aus.</value></data>
 <data name="PinnedEditHint" xml:space="preserve"><value>Doppelklick zum Bearbeiten</value></data>
+  <data name="LauncherV2Missing" xml:space="preserve"><value>Keine Schnellstarter-Konfiguration vorhanden. Der isolierte V2-Betrieb bleibt deaktiviert.</value></data>
+  <data name="LauncherV2Blocked" xml:space="preserve"><value>Der Schnellstarter-Speicherzustand ist unbekannt, beschädigt oder gesperrt. Änderungen wurden nicht freigegeben. Keine automatische Wiederherstellung.</value></data>
+  <data name="LauncherV2UnsupportedView" xml:space="preserve"><value>Dieses Dokument kann in der bisherigen Schnellstarter-Ansicht nicht vollständig bearbeitet werden. Die Daten bleiben erhalten.</value></data>
+  <data name="LauncherV2Conflict" xml:space="preserve"><value>Der betroffene Eintrag wurde inzwischen geändert. Die Änderung wurde nicht übernommen. Bitte den aktuellen Stand prüfen.</value></data>
+  <data name="LauncherV2BackupFailed" xml:space="preserve"><value>Die erforderliche Sicherung ist fehlgeschlagen. Die Änderung wurde nicht gespeichert. Bitte Speicherplatz und blockierende Sicherungen prüfen.</value></data>
+  <data name="LauncherV2Invalid" xml:space="preserve"><value>Die Änderung enthält ungültige Daten und wurde nicht gespeichert.</value></data>
+  <data name="LauncherV2WriteFailed" xml:space="preserve"><value>Die Schnellstarter-Änderung konnte nicht bestätigt werden. Bitte den aktuellen Speicherstatus prüfen.</value></data>
+  <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} Einträge wurden repariert, {1} archiviert. Das unveränderte Original wurde geschützt gesichert.</value></data>
+  <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Die isolierte Migration ist gesperrt oder fehlgeschlagen. Die Originaldaten bleiben erhalten; Änderungen sind deaktiviert.</value></data>
 </root>

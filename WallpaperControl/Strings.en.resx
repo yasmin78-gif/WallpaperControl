@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -2011,4 +2011,13 @@ Would you like to open the release page?</value>
 <data name="PinnedLimit" xml:space="preserve"><value>The connected displays have room for {0} notes. Take down a note first.</value></data>
 <data name="PinnedLimitChanged" xml:space="preserve"><value>There is no longer enough screen space for another note.</value></data>
 <data name="PinnedEditHint" xml:space="preserve"><value>Double-click to edit</value></data>
+  <data name="LauncherV2Missing" xml:space="preserve"><value>No launcher configuration is available. Isolated V2 remains disabled.</value></data>
+  <data name="LauncherV2Blocked" xml:space="preserve"><value>Launcher storage is unknown, damaged or blocked. Changes are disabled. No automatic restore is performed.</value></data>
+  <data name="LauncherV2UnsupportedView" xml:space="preserve"><value>This document cannot be fully edited in the existing launcher view. Its data is preserved.</value></data>
+  <data name="LauncherV2Conflict" xml:space="preserve"><value>The affected item has changed. This change was not applied. Please review the current state.</value></data>
+  <data name="LauncherV2BackupFailed" xml:space="preserve"><value>The required backup failed. The change was not saved. Check free space and blocking backups.</value></data>
+  <data name="LauncherV2Invalid" xml:space="preserve"><value>The change contains invalid data and was not saved.</value></data>
+  <data name="LauncherV2WriteFailed" xml:space="preserve"><value>The launcher change could not be confirmed. Please check the current storage status.</value></data>
+  <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} entries were repaired and {1} archived. The unchanged original was protected in a backup.</value></data>
+  <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Isolated migration is blocked or failed. Original data is preserved; changes are disabled.</value></data>
 </root>

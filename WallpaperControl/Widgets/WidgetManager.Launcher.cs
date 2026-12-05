@@ -14,9 +14,10 @@ internal sealed partial class WidgetManager
     private LauncherShortcutStore LauncherShortcuts => launcherShortcuts ??= new(registryPath==WidgetSettings.RegistryPath?LauncherShortcutStore.DefaultDirectory:
         Path.Combine(Path.GetTempPath(),"WallpaperControl.LauncherTests",Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(registryPath)))));
     internal Action? LauncherEntriesChanged { get; set; }
-    internal List<LauncherEntry> LauncherEntries=>settings.Launcher.Entries.ToList();
+    internal List<LauncherEntry> LauncherEntries=>launcherContext?.Project().Entries ?? settings.Launcher.Entries.ToList();
     internal void SaveLauncherEntries(List<LauncherEntry> entries)
     {
+        if (launcherContext != null) { launcherContext.Report("LauncherV2Conflict", settings.ClockLanguageCode); return; }
         try
         {
             var previous=settings.Launcher.Entries.ToList();
@@ -41,12 +42,13 @@ internal sealed partial class WidgetManager
     private void ShowLauncherManager()
     {
         using var dialog=new Form { Text=Localization.Get("LauncherManage",settings.ClockLanguageCode),ClientSize=new(620,330),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,MinimizeBox=false };
-        using var list=new LauncherEntryList(()=>LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()) { Dock=DockStyle.Fill };
+        using var list=new LauncherEntryList(()=>LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode(),launcherContext) { Dock=DockStyle.Fill };
         var close=new Button { Text=Localization.Get("ClipboardClose",settings.ClockLanguageCode),Dock=DockStyle.Bottom,Height=36,DialogResult=DialogResult.OK };
         dialog.Controls.Add(list); dialog.Controls.Add(close); dialog.CancelButton=close; NotesDialogStyle.Apply(dialog,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()); dialog.ShowDialog();
     }
     private void ApplyLauncherWidget(WidgetSettings target,bool restoreLocations)
     {
+        if (launcherContext != null) { ApplyV2Launcher(restoreLocations); return; }
         QueueLauncherFavicons();
         if(!launcherShortcutsMigrated)
         {
@@ -77,6 +79,7 @@ internal sealed partial class WidgetManager
     private void DisposeLauncher() { launcherWidget?.Close(); launcherWidget?.Dispose(); launcherWidget=null; }
     private void QueueLauncherFavicons()
     {
+        if (launcherContext != null) { launcherContext.QueueMissingFavicons(); return; }
         // Isolated regression registries must not contact real websites.
         if(launcherIconsDisposed||registryPath!=WidgetSettings.RegistryPath)return;
         var missing=settings.Launcher.Entries.Where(e=>LauncherTargets.IsWebsite(e.Target)&&e.CustomIcon==null&&!HasValidLauncherFavicon(e)).ToArray();

@@ -25,7 +25,7 @@ public partial class MainForm
     {
         visitorNavigation = MainNavigationButton("VisitorTitle", "◉", 120);
         visitorNavigation.TabIndex = 2; mainNavigation!.Controls.Add(visitorNavigation);
-        visitorNavigation.Click += (_, _) => SelectVisitorSection();
+        visitorNavigation.Click += async (_, _) => await SelectVisitorSectionAsync();
         visitorPage = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Visible = false, Padding = new Padding(24) };
         FlowLayoutPanel content = new() { Dock = DockStyle.Top, AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false };
         Label Label(string key) => new() { Text = Localization.Get(key), Tag = key, AutoSize = true, MaximumSize = new Size(670, 0), Margin = new Padding(3, 12, 3, 5) };
@@ -81,7 +81,13 @@ public partial class MainForm
 
     private void SelectVisitorSection()
     {
-        if (!ResolveWidgetNavigation()) return;
+        var task=SelectVisitorSectionAsync();
+        if(widgetManager.LauncherContext is { } context)context.TrackUiWork(task);
+        else task.GetAwaiter().GetResult();
+    }
+    private async Task SelectVisitorSectionAsync()
+    {
+        if (!await ResolveWidgetNavigationAsync()) return;
         showingWidgets = false; showingVisitor = true;
         widgetsPage!.Visible = wallpaperPage!.Visible = false; visitorPage!.Visible = true;
         mainNavigation!.SendToBack(); PerformLayout(); ApplyVisitorPresentation(); UpdateWidgetPresentation();

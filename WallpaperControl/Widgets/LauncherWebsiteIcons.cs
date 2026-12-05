@@ -9,6 +9,7 @@ internal sealed class LauncherWebsiteIcons : IDisposable
     internal const int MaximumImageBytes=4*1024*1024;
     internal static string DefaultDirectory=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WallpaperControl","Launcher","Icons");
     private readonly string directory;
+    private readonly bool retainFiles;
     private readonly HttpClient http;
     private readonly Func<Uri,int,CancellationToken,Task<HttpResponseMessage?>>? forbiddenIconFallback;
     private readonly SemaphoreSlim downloads=new(2);
@@ -17,8 +18,9 @@ internal sealed class LauncherWebsiteIcons : IDisposable
     private readonly object sync=new();
     private int active;
     private bool retired;
-    internal LauncherWebsiteIcons(string directory,HttpClient? client=null,Func<Uri,int,CancellationToken,Task<HttpResponseMessage?>>? forbiddenIconFallback=null)
+    internal LauncherWebsiteIcons(string directory,HttpClient? client=null,Func<Uri,int,CancellationToken,Task<HttpResponseMessage?>>? forbiddenIconFallback=null,bool retainFiles=false)
     {
+        this.retainFiles=retainFiles;
         this.directory=Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar);
         http=client??new HttpClient(new HttpClientHandler { AllowAutoRedirect=false,UseCookies=false }) { Timeout=Timeout.InfiniteTimeSpan };
         this.forbiddenIconFallback=forbiddenIconFallback??(client==null?LauncherCurlIcons.DownloadAsync:null);
@@ -34,6 +36,7 @@ internal sealed class LauncherWebsiteIcons : IDisposable
     { for(var item=new DirectoryInfo(directory);item!=null;item=item.Parent)if(item.Exists&&(item.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Redirected website icon storage."); }
     internal void DeleteUnused(IEnumerable<string?> candidates,IEnumerable<LauncherEntry> entries)
     {
+        if(retainFiles)return;
         var referenced=entries.SelectMany(e=>new[]{e.CustomIcon,e.Favicon}).Where(s=>s!=null).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach(var file in candidates.Where(Owns).Distinct(StringComparer.OrdinalIgnoreCase))
         {

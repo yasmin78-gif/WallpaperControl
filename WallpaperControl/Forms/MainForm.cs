@@ -268,9 +268,22 @@ namespace WallpaperControl
         /// </summary>
         /// <param name="e">The event data supplied by WinForms or the event source.</param>
         private bool videoShutdownStarted, videoShutdownFinished;
+        private bool launcherCloseReady;
+        private Task? launcherCloseTask;
+        private async Task FinishLauncherCloseAsync()
+        {
+            await Task.Yield(); // Assign the owned task before navigation can complete synchronously.
+            if(!await ResolveWidgetNavigationAsync()) { launcherCloseTask=null; return; }
+            if(!(closeToTrayEnabled&&!exitRequested))await widgetManager.StopLauncherAsync();
+            launcherCloseReady=true; if(!IsDisposed)Close();
+        }
         protected override void OnFormClosing(
             FormClosingEventArgs e)
         {
+            if(widgetManager.LauncherContext!=null&&!launcherCloseReady)
+            {
+                e.Cancel=true; launcherCloseTask ??= FinishLauncherCloseAsync(); base.OnFormClosing(e); return;
+            }
             if (!servicesEnabled) { base.OnFormClosing(e); return; }
             if (!ResolveWidgetNavigation())
             {
@@ -286,7 +299,7 @@ namespace WallpaperControl
                 e.Cancel = true;
 
                 HideMainWindowToTray();
-
+                launcherCloseReady=false; launcherCloseTask=null;
                 base.OnFormClosing(e);
                 return;
             }
