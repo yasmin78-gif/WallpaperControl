@@ -2020,4 +2020,6 @@ Would you like to open the release page?</value>
   <data name="LauncherV2WriteFailed" xml:space="preserve"><value>The launcher change could not be confirmed. Please check the current storage status.</value></data>
   <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} entries were repaired and {1} archived. The unchanged original was protected in a backup.</value></data>
   <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Isolated migration is blocked or failed. Original data is preserved; changes are disabled.</value></data>
+  <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>The launcher could not attach to the desktop. Stored data is preserved.</value></data>
+  <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>V2 activation was blocked. Review the target profile, approval and unchanged migration preview. A replacement Legacy writer was not started.</value></data>
 </root>

@@ -13,7 +13,7 @@ internal sealed partial class WidgetManager
         get
         {
             if (twitch != null) return twitch;
-            twitch = new(new TwitchApi(), new TwitchTokenStore());
+            twitch = new(new TwitchApi(), registryPath==WidgetSettings.RegistryPath ? new TwitchTokenStore() : new TwitchTokenStore(registryPath));
             twitchNotifications = new(twitch, stream => ShowTwitchNotification?.Invoke(stream, settings.ClockLanguageCode));
             twitchScheduler = new(twitch); twitchScheduler.Configure(false);
             twitchScheduler.SetSuspended(activitySuspended); twitchScheduler.SetPowerSuspended(packagePowerSuspended);

@@ -7,6 +7,7 @@ namespace WallpaperControl
     internal sealed partial class WidgetManager : IDisposable
     {
         private readonly string registryPath;
+        internal string SettingsRegistryPath => registryPath;
         private readonly NotesStore notesStore;
         private NoteReminderService? noteReminders;
         private readonly NotificationSounds notificationSounds = new();
@@ -744,6 +745,11 @@ namespace WallpaperControl
         /// <param name="widget">The widget to restore when it is currently available.</param>
         private void RestoreDesktopWidget(Form? widget)
         {
+            if(widget!=null&&!widget.IsDisposed&&ReferenceEquals(widget,launcherWidget)&&launcherContext?.DesktopHost is { } desktop)
+            {
+                if(!desktop.Keep(widget)) { desktop.Show(widget); if(!desktop.Attach(widget,settings.Launcher.Location))widget.Hide(); }
+                return;
+            }
             if (widget == null || widget.IsDisposed || !ModeAllowsWidget(widget) || !widget.IsHandleCreated || !widget.Visible)
                 return;
 

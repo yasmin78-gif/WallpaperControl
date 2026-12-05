@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Freigabestand 05.12.2026: Phase 00, 01A, 01B und 01C.1 einschließlich D01–D12 und Schutzbudgets sind freigegeben; 01C.1 ist als `9b83519` gesichert. 01C.2 ist ausschließlich isoliert implementiert und liegt uncommittet/unstaged zur manuellen Abnahme vor. Produktiver Standard bleibt Legacy. 01C.3 ist gesperrt; siehe [Integrationsbericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) und [vorbereiteten Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md). Die nachstehenden ursprünglichen Planungsbefunde bleiben als Ausgangslage erkennbar.
+> Freigabestand 05.12.2026: 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben; 01C.2 ist als `bba9246` gesichert. Aktuell ausschließlich Vorbereitung 01C.3: produktiver Host, isolierte Tests und lesende konkrete Migrationsvorschau. Standard bleibt Legacy. Echte Migration, Aktivierung und Änderungen am produktiven Betrieb sind bis zur gesonderten Freigabe untersagt. Siehe [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md). Ursprüngliche Planungsbefunde darunter bleiben als Ausgangslage erkennbar.
 
 Stand: 05.12.2026. Architekturvorschlag, noch nicht implementiert.
 Grundlage: [Bestandsaufnahme](QUICKLAUNCHER_20_CURRENT_STATE.md), [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md).

@@ -22,6 +22,12 @@ namespace WallpaperControl
             using SingleInstanceGuard instance = new();
             if (!instance.IsPrimary)
             {
+                if(Environment.GetCommandLineArgs().Any(a=>a.StartsWith("--launcher-v2",StringComparison.OrdinalIgnoreCase)))
+                {
+                    ApplicationConfiguration.Initialize(); Localization.Initialize();
+                    MessageBox.Show(Localization.Get("LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                    return; // Activation must never be forwarded to an existing Legacy process.
+                }
                 // The first process may still be creating its window and pipe.
                 DateTime deadline = DateTime.UtcNow.AddSeconds(5);
                 do
@@ -55,7 +61,20 @@ namespace WallpaperControl
             ApplicationConfiguration.Initialize();
             Localization.Initialize();
 
-            MainForm form = new MainForm();
+            LauncherAggregateContext? launcher = null;
+            try
+            {
+                string? approvalPath=LauncherActivationArguments.ExplicitApproval(Environment.GetCommandLineArgs().Skip(1));
+                if(approvalPath!=null)launcher=LauncherAggregateContext.CreateProduction(LauncherProductionApproval.Read(approvalPath),instance,Localization.CurrentLanguage);
+            }
+            catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException)
+            {
+                AppLogger.Info($"Launcher production activation refused: type={ex.GetType().Name}");
+                MessageBox.Show(Localization.Get("LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                return; // Never fall back to a Legacy writer after an explicit failed V2 request.
+            }
+            using var launcherLifetime=launcher;
+            MainForm form = launcher==null ? new MainForm() : new MainForm(launcher);
             using RemoteCommandServer remoteServer =
                 new RemoteCommandServer(form.ExecuteRemoteCommand);
 

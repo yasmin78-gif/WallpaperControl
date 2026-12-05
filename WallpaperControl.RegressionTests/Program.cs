@@ -6,6 +6,7 @@ using System.IO.Pipes;
 
 try
 {
+    if(args.Length==2&&args[0]=="--launcher-production-preview") { LauncherProductionPreviewCommand.Run(args[1]); return 0; }
     if(args.Length==3&&args[0]=="--visitor-handoff-kill-child") return VisitorHandoffTests.KillChild(args[1], args[2]);
     if(args.Length==1&&args[0]=="--launcher-migration-plan-example") { Console.WriteLine(LauncherMigrationTests.ExamplePlan()); return 0; }
     if(args.Length==4&&args[0]=="--launcher-migration-child")return LauncherMigrationTests.Child(args[1],args[2],args[3]);
@@ -147,6 +148,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-website-icon-checks") { LauncherWebsiteIconTests.Run(Check); Console.WriteLine($"All {passed} website icon checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--widget-display-position-checks") { WidgetDisplayPositionTests.Run(Check); Console.WriteLine($"All {passed} widget display position checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--launcher-production-host-checks") { LauncherProductionHostTests.Run(Check); Console.WriteLine($"All {passed} production host checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-integration-checks") { LauncherIntegrationTests.Run(Check); Console.WriteLine($"All {passed} launcher integration checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-migration-checks") { LauncherMigrationTests.Run(Check); Console.WriteLine($"All {passed} launcher migration checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-persistence-checks") { LauncherPersistenceTests.Run(Check); Console.WriteLine($"All {passed} launcher persistence checks passed."); return 0; }
@@ -201,6 +203,7 @@ try
     if (args.Contains("--packages")) { PackageTrackingTests.Run(Check); Console.WriteLine($"All {passed} package checks passed."); return 0; }
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
+    LauncherProductionHostTests.Run(Check);
     LauncherIntegrationTests.Run(Check);
     LauncherDocumentTests.Run(Check);
     LauncherPersistenceTests.Run(Check);

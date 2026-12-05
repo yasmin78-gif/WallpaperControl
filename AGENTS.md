@@ -18,15 +18,16 @@ Historische Abschlussberichte behalten ihre damaligen Branch-Bezeichnungen.
 
 ## Schnellstarter 2.0
 
-Phase 00, 01A, 01B und 01C.1 sind vollständig freigegeben, einschließlich
-D01–D12, Modellbudgets, Backup-/Retention-Parametern und der beiden
-16-MiB-Migrationsbudgets. 01C.1 wurde auf ausdrücklichen Auftrag als `9b83519`
-gesichert. Aktuell ist ausschließlich 01C.2 beauftragt: vollständige technische
-Repository-/UI-Integration im isolierten synthetischen V2-Betrieb. Der normale
-Programmstart bleibt Legacy; ProductionV2 ist gesperrt. Keine realen
-Benutzerkonfigurationen lesen/migrieren, keine produktive Installation oder
-Ressourcenlöschung. Alle 01C.2-Änderungen uncommittet und unstaged zur manuellen
-Abnahme lassen. Bericht: docs/QUICKLAUNCHER_20_PHASE_01C2_REPORT.md.
-01C.3 erst nach gesonderter ausdrücklicher Freigabe; vorbereiteter Ablauf:
-docs/QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md. Backup-Diagnose für Phase 07 planen,
-noch keine Oberfläche implementieren. Kein Merge, Rebase, Push oder Versionswechsel.
+Phase 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben, einschließlich
+D01–D12, Schutzbudgets und dokumentierter Einschränkungen. 01C.1: `9b83519`;
+01C.2: `bba9246` (39 Dateien). Aktuell nur Vorbereitung von 01C.3 beauftragt:
+produktive Fabrik/Host-Anbindung implementieren und isoliert prüfen, tatsächliches
+Zielprofil anhand Prozess/SID/Profil/Autostart identifizieren und ausschließlich
+lesende konkrete Migrationsvorschau erstellen. Private Rohdaten/Pläne/Audits nur
+außerhalb des Repositorys. Normaler Start bleibt Legacy; keine aktive produktive
+Freigabedatei erzeugen. Produktive Migration/Initialisierung/Sicherung/Aktivierung,
+Prozessende, Autostartänderung, Installation, Austausch, Restore, Bereinigung,
+Versionserhöhung und Phase 02 sind bis zur gesonderten Freigabe der konkreten
+Vorschau untersagt. Neue Änderungen uncommittet/unstaged vorlegen.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md.
+Backup-Diagnose bleibt Phase 07. Kein Merge, Rebase oder Push.

@@ -16,6 +16,7 @@ namespace WallpaperControl
         /// Builds controls and subscriptions in dependency order, then loads preferences and starts slideshow coordination.
         /// </summary>
         public MainForm() : this(null, true) { }
+        internal MainForm(LauncherAggregateContext launcher) : this(null,true,launcherContext:launcher) { }
 
         // Isolated UI construction allows navigation tests without activating desktop services.
         internal MainForm(WidgetManager isolatedWidgets, Func<DesktopSlideshowState>? nativeStatus = null,
@@ -23,14 +24,15 @@ namespace WallpaperControl
             : this(isolatedWidgets, false, nativeStatus, visitorSettings) { readCurrentWallpaperForTests = currentWallpaper; }
 
         private MainForm(WidgetManager? widgets, bool startServices, Func<DesktopSlideshowState>? nativeStatus = null,
-            VisitorModeSettings? visitorSettings = null)
+            VisitorModeSettings? visitorSettings = null, LauncherAggregateContext? launcherContext = null)
         {
+            appSettings = new AppSettingsStore(widgets?.SettingsRegistryPath ?? WidgetSettings.RegistryPath);
             servicesEnabled = startServices;
             readNativeSlideshowStatus = nativeStatus ?? ReadNativeSlideshowStatus;
             pauseOnFullscreen = appSettings.LoadPauseOnFullscreen();
             widgetManager = widgets ?? new WidgetManager(() =>
                 AdvanceWallpaper(DesktopSlideshowDirection.Forward),
-                advanced => WallpaperInfoSnapshot.Create(lastDisplayedWallpaperPath, activeWallpaperCount, statistics.ViewCounts, advanced));
+                advanced => WallpaperInfoSnapshot.Create(lastDisplayedWallpaperPath, activeWallpaperCount, statistics.ViewCounts, advanced), launcherContext:launcherContext);
             statistics.Changed += widgetManager.RefreshWallpaperInfo;
             InitializeVisitorMode(visitorSettings);
 

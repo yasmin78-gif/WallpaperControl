@@ -28,7 +28,8 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     private readonly Action<System.Diagnostics.ProcessStartInfo>? start;
     private LauncherRepositoryState state = new(LauncherLoadStatus.StorageError, null, [new("NotInitialized", "$")]);
     private long sequence;
-    internal LauncherOperatingMode Mode => LauncherOperatingMode.IsolatedV2;
+    internal LauncherOperatingMode Mode { get; }
+    internal bool UsesProductionHost { get; private set; }
     internal string RegistryPath { get; }
     internal string Root { get; }
     internal string IconDirectory => Path.Combine(Root, "Icons");
@@ -58,7 +59,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         }
     }
     internal static void RequireMode(LauncherOperatingMode mode)
-    { if (mode == LauncherOperatingMode.ProductionV2) throw new NotSupportedException("Production V2 activation remains disabled until Phase 01C.3."); }
+    { if (mode == LauncherOperatingMode.ProductionV2) throw new NotSupportedException("Explicit production approval and primary instance ownership are required."); }
     internal static void ValidateIsolation(string registryPath, string root)
     {
         if (!registryPath.StartsWith(RegistryPrefix, StringComparison.Ordinal) || !Guid.TryParseExact(registryPath[RegistryPrefix.Length..], "N", out _)) throw new ArgumentException("Explicit integration test registry required.");
@@ -68,9 +69,13 @@ internal sealed partial class LauncherAggregateContext : IDisposable
             || !Path.GetFileName(full).StartsWith(prefix, StringComparison.Ordinal) || !Guid.TryParseExact(Path.GetFileName(full)[prefix.Length..], "N", out _)) throw new ArgumentException("Explicit temporary integration root required.");
     }
     private LauncherAggregateContext(string registryPath, string root, ILauncherDocumentStore store, ILauncherLegacySource legacy,
-        Func<HttpMessageHandler>? factory, Action<System.Diagnostics.ProcessStartInfo>? start, string language, bool showWindows)
+        Func<HttpMessageHandler>? factory, Action<System.Diagnostics.ProcessStartInfo>? start, string language, bool showWindows,
+        LauncherOperatingMode mode=LauncherOperatingMode.IsolatedV2, LauncherProductionApproval? approval=null)
     {
         stoppingToken = lifetime.Token;
+        Mode=mode; UsesProductionHost=mode==LauncherOperatingMode.ProductionV2;
+        DesktopHost=UsesProductionHost ? new WindowsLauncherDesktopHost() : null;
+        productionApproval=approval; productionLegacy=approval==null?null:legacy;
         RegistryPath = registryPath; Root = Path.GetFullPath(root); this.store = store; this.start = start; Language = language; ShowWindows = showWindows;
         using (var safe = new LauncherSafeDirectory(Root, true)) { }
         httpFactory = factory ?? (() => new OfflineHandler());
@@ -99,7 +104,13 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         lock (lifecycle) return initialization ??= Enqueue(() =>
         {
             var loaded = repository.Load();
-            if (loaded.Status == LauncherLoadStatus.Missing) MigrationResult = migration.Run();
+            if(productionApproval!=null)
+            {
+                try { productionApproval.VerifyState(loaded,productionLegacy!.Read(),Assets,Language,Root); }
+                catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+                { Publish(new(LauncherLoadStatus.StorageError,loaded.Stored,[new("ProductionApprovalMismatch","$")]),new(LauncherCommitStatus.Blocked,ErrorCode:ex.GetType().Name),true); return State; }
+            }
+            if (loaded.Status == LauncherLoadStatus.Missing) MigrationResult = migration.Run(productionApproval?.LegacyHash);
             Publish(repository.Load(), null, true); return State;
         }, State);
     }
@@ -154,8 +165,10 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     internal IDisposable HoldPaths(IEnumerable<string?> paths, bool unknown = false) => protection.HoldPaths(paths, unknown);
     internal void Retain(IEnumerable<string?> paths) { lock (retained) retained.Add(HoldPaths(paths)); }
     internal void RequireSyntheticFile(string path)
-    { if (!Path.GetFullPath(path).StartsWith(Path.TrimEndingDirectorySeparator(Root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IOException("Isolated imports must remain inside their fixture root."); }
-    internal LauncherWebsiteIcons CreateIconStore() => new(IconDirectory, new HttpClient(httpFactory()) { Timeout = Timeout.InfiniteTimeSpan }, retainFiles: true);
+    { if (Mode==LauncherOperatingMode.IsolatedV2 && !Path.GetFullPath(path).StartsWith(Path.TrimEndingDirectorySeparator(Root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IOException("Isolated imports must remain inside their fixture root."); }
+    internal LauncherWebsiteIcons CreateIconStore() => Mode==LauncherOperatingMode.ProductionV2
+        ? new(IconDirectory,retainFiles:true) // Preserve the existing User-Agent and controlled 403 fallback.
+        : new(IconDirectory, new HttpClient(httpFactory()) { Timeout = Timeout.InfiniteTimeSpan }, retainFiles: true);
     internal LauncherDraftSession CreateDraft() => IsStopping ? throw new ObjectDisposedException(nameof(LauncherAggregateContext)) : new(this);
     internal System.Diagnostics.ProcessStartInfo StartInfo(Guid id, bool parent = false)
     {

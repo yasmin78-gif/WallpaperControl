@@ -12,7 +12,7 @@ namespace WallpaperControl
     public partial class MainForm
     {
         // Shared services and owned resources
-        private readonly AppSettingsStore appSettings = new();
+        private readonly AppSettingsStore appSettings;
         private readonly List<Font> ownedFonts = new();
         private readonly WidgetManager widgetManager;
         private readonly DesktopNotifications desktopNotifications;

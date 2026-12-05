@@ -1,7 +1,9 @@
 # Schnellstarter 2.0 – vorbereiteter Ablauf Phase 01C.3
 
-Stand: 05.12.2026. **Nicht ausgeführt.** Erst nach ausdrücklicher Abnahme von
-01C.2 und gesondertem Auftrag für 01C.3. Kein Installationslauf, Versionswechsel,
+Stand: 05.12.2026. **Produktiver Ablauf nicht ausgeführt.** 01C.2 ist abgenommen.
+Die beauftragte Vorbereitung 01C.3 samt lesender Vorschau steht im
+[Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md).
+Für reale Migration/Aktivierung ist weiterhin eine gesonderte Freigabe nötig. Kein Installationslauf, Versionswechsel,
 Merge, Rebase oder Push ist durch diesen Ablauf freigegeben.
 
 ## 1. Ziel und Voraussetzungen konkret freigeben
@@ -17,7 +19,7 @@ Merge, Rebase oder Push ist durch diesen Ablauf freigegeben.
 - Produktive Aktivierung erst als separate, reviewbare Erweiterung vorbereiten:
   explizite Profilfreigabe und zentralen Kontext an den Host übergeben; bewusster
   Shell-Startadapter; kein Abschwächen der `CreateIsolated`-Schlüssel-/Temp-Grenze.
-  `ProductionV2` ist im aktuellen Stand absichtlich nicht konstruierbar.
+  Die vorbereitete produktive Fabrik verlangt eine ausdrücklich genehmigte, profil-/quellgebundene Datei und die echte primäre Instanz. Es existiert keine aktive Freigabedatei.
 
 ## 2. Prozesse und ausschließlich lesende Bestandsaufnahme
 

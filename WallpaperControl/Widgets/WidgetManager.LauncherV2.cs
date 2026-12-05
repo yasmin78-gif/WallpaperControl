@@ -40,7 +40,11 @@ internal sealed partial class WidgetManager
     {
         await launcherContext!.InitializeAsync();
         if (launcherManagerDisposed) return;
-        settings.Launcher = launcherContext.Project(); ApplyV2Launcher(true); LauncherEntriesChanged?.Invoke();
+        settings.Launcher = launcherContext.Project();
+        if(launcherContext.UsesProductionHost)
+        { previewMode=false; visitorWidgetsStarted=true; ApplyVisualState(settings,true); UpdateVisitorWidget(); }
+        else ApplyV2Launcher(true);
+        LauncherEntriesChanged?.Invoke();
     }
     private void ApplyV2Launcher(bool restoreLocations)
     {
@@ -56,13 +60,21 @@ internal sealed partial class WidgetManager
             }, SaveLauncherEntries, ShowLauncherManager);
             launcherWidget.Location = projected.Location;
             launcherWidget.SetActivitySuspended(activitySuspended); launcherWidget.SetPowerSuspended(packagePowerSuspended);
-            if (launcherContext.ShowWindows) launcherWidget.Show(); // Isolated top-level window, never attach to desktop.
+            if (launcherContext.DesktopHost is { } desktop)
+            {
+                RegisterDesktopWidget(launcherWidget); desktop.Show(launcherWidget);
+                if(!desktop.Attach(launcherWidget,projected.Location)) { launcherWidget.Hide(); LauncherFeedback(Localization.Get("LauncherV2DesktopFailed",settings.ClockLanguageCode)); }
+            }
+            else if (launcherContext.ShowWindows) launcherWidget.Show(); // Isolated top-level window.
         }
         else
         {
             launcherWidget.Apply(projected, settings.ClockLanguageCode);
-            if (restoreLocations || !previewMode) launcherWidget.Location = projected.Location;
+            if (restoreLocations || !previewMode) launcherWidget.Location = launcherContext.UsesProductionHost ? WidgetSettings.EnsureVisible(projected.Location,launcherWidget.Size) : projected.Location;
+            if(launcherContext.DesktopHost is { } desktop && !desktop.Keep(launcherWidget))
+                { desktop.Show(launcherWidget); if(!desktop.Attach(launcherWidget,projected.Location))launcherWidget.Hide(); }
         }
+        if(previewMode)launcherContext.DesktopHost?.Interact(launcherWidget);
         if (projected.Entries.Any(e=>LauncherTargets.IsWebsite(e.Target)))
         {
             if(launcherFaviconRetryTimer==null) { launcherFaviconRetryTimer=new() { Interval=60_000 }; launcherFaviconRetryTimer.Tick+=(_,_)=>launcherContext.QueueMissingFavicons(); }

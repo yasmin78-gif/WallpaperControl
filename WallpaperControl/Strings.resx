@@ -2020,4 +2020,6 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherV2WriteFailed" xml:space="preserve"><value>Die Schnellstarter-Änderung konnte nicht bestätigt werden. Bitte den aktuellen Speicherstatus prüfen.</value></data>
   <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} Einträge wurden repariert, {1} archiviert. Das unveränderte Original wurde geschützt gesichert.</value></data>
   <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Die isolierte Migration ist gesperrt oder fehlgeschlagen. Die Originaldaten bleiben erhalten; Änderungen sind deaktiviert.</value></data>
+  <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>Der Schnellstarter konnte nicht an den Desktop angebunden werden. Die gespeicherten Daten bleiben erhalten.</value></data>
+  <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>Die V2-Aktivierung wurde gesperrt. Bitte Zielprofil, Freigabe und unveränderte Migrationsvorschau prüfen. Es wurde kein Legacy-Ersatzbetrieb gestartet.</value></data>
 </root>

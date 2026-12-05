@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Freigabestand 05.12.2026: Phase 00, 01A, 01B und 01C.1 einschließlich D01–D12 und Schutzbudgets sind freigegeben; 01C.1 ist als `9b83519` gesichert. 01C.2 ist ausschließlich isoliert implementiert und liegt uncommittet/unstaged zur manuellen Abnahme vor. Produktiver Standard bleibt Legacy. 01C.3 ist gesperrt; siehe [Integrationsbericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) und [vorbereiteten Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md). Die nachstehenden ursprünglichen Planungsbefunde bleiben als Ausgangslage erkennbar.
+> Freigabestand 05.12.2026: 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben; 01C.2 ist als `bba9246` gesichert. Aktuell ausschließlich Vorbereitung 01C.3: produktiver Host, isolierte Tests und lesende konkrete Migrationsvorschau. Standard bleibt Legacy. Echte Migration, Aktivierung und Änderungen am produktiven Betrieb sind bis zur gesonderten Freigabe untersagt. Siehe [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md). Ursprüngliche Planungsbefunde darunter bleiben als Ausgangslage erkennbar.
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -148,10 +148,10 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 00, 01A und 01B vollständig freigegeben. 01A ist als `827460c`, 01B samt
-Branch-Konvention als `59d0511` gesichert. 01C.1 wurde freigegeben und als `9b83519`
-committet. 01C.2 ist im isolierten V2-Modus umgesetzt; Änderungen bleiben uncommittet
-und unstaged. Ergebnisse: [01C.2-Bericht](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md).
-**Manueller Freigabehalt vor 01C.3.** Der [Ablaufplan](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md)
-ist ausschließlich vorbereitet. Geerbte Marketing-Export-Änderungen weiterhin vor
-Integration gesondert prüfen. Aktiver Branch: `feature/quicklauncher-20-phase-01`.
+00 bis 01C.2 vollständig freigegeben. 01A: `827460c`, 01B: `59d0511`,
+01C.1: `9b83519`, 01C.2: `bba9246`. Aktiver Branch:
+`feature/quicklauncher-20-phase-01`. Die aktuelle 01C.3-Vorbereitung einschließlich
+Marketing-Review und konkreter lesender Vorschau liegt im
+[Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md).
+**Manueller Halt vor jeder produktiven Migration/Aktivierung.**
+Private Details außerhalb des Repositorys; neue Änderungen uncommittet/unstaged.

@@ -162,3 +162,31 @@ These are controlled bitmap fixtures, not proof of general desktop pixel parity.
 The full runner includes this group; targeted execution avoids unrelated suites
 that may use broader application fixtures. See the [integration report](../docs/QUICKLAUNCHER_20_PHASE_01C2_REPORT.md)
 and [manual rollout plan](../docs/QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md).
+
+## Production launcher host preparation (Phase 01C.3)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-production-host-checks
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --widget-navigation-checks
+```
+
+The host suite uses only integration GUID keys/temp roots and a fake desktop
+adapter. The real production factory is tested only for refusal before real
+access; profile/source/preview policy uses synthetic inputs. MainForm now binds
+its AppSettingsStore to an injected manager's explicit key before any reads, and
+nonproduction manager Twitch stores use that same isolated key. The unchanged
+navigation suite can therefore run without real application preferences.
+
+Normal/tray startup remains Legacy. Production mode requires one explicit
+`--launcher-v2-approval=ABSOLUTE_PRIVATE_FILE` request, a separately approved
+profile/source/resource fingerprint and ownership of the real primary instance.
+No approval file is created automatically. The live installed app is never
+started/stopped by these suites. Marketing builds cannot activate ProductionV2.
+
+`--launcher-production-preview ABSOLUTE_PRIVATE_AUDIT_DIRECTORY` is a separate,
+explicitly authorized read-only audit command, never part of any test suite or
+normal/full runner. It requires existing process/SID/profile evidence in a local
+`.codex/private-audits` directory and writes private analysis files only there.
+It reads actual launcher configuration/resources and must not be used without
+explicit permission. No registry/resource directories, backups or V2 values are
+created. Do not copy its outputs into the repository.
