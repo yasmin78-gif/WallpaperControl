@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
+> Stand 05.12.2026: Phase 02C und Phase-07-Release-Gates R20/R21 als `63e9319` gesichert. Konkrete produktive Mehrinstanzabnahme nur vorbereitet: separater normaler Kandidat, zwölf grüne Prüfgruppen und private Bestands-/Format-2-Prüfung. Prozess nicht beendet, kein produktiver Wechsel. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md); Halt vor Aktivierung und Phase 03.
 
 **D01–D12: jeweils freigegeben.** Die bisherigen Empfehlungen gelten als verbindliche Produktentscheidungen; die aufgeführten Zeitpunkte bezeichnen die Implementierungsabhängigkeiten.
 

@@ -179,3 +179,29 @@ Rollback auf den Vorab-Snapshot. Die Entscheidung erfolgt erst mit dem Benutzer.
 
 Dieser Ablaufplan ist vorbereitet. Produktiver Wechsel, Format-2-Datei,
 Mehrinstanzabnahme, Autostart und Phase 03 wurden nicht ausgeführt.
+
+## Konkret vorbereiteter Wechsel (05.12.2026)
+
+Kandidat aus Commit `63e93192dfd8b4e9b06106b77200bb1f6aa3607d`, normaler separater Self-contained-Build,
+Version 2.7.0.0, kein Marketing-Export. Alle zwölf Gruppen mit 2.259 Prüfungen
+und Release-Build erfolgreich. Private aktuelle Bytekopie: ein Widget, 11 Einträge,
+Revision 2, geschützte Herkunft passend; keine unbelegten Gleichrevisionsbackups.
+Die vollständige private Format-2-Datei ist vorbereitet, nicht produktiv benutzt.
+
+[Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md)
+und [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md).
+Exakte Pfade, Dokument-/Paket-/Freigabehashes und vorgeschlagene Startargumente
+liegen ausschließlich im privaten Prüfverzeichnis. Vor späterer Ausführung
+gegen den dann aktuellen Bestand prüfen; nach autorisiertem Stop frische
+vollständige ruhende Sicherung anlegen. Jetzt weder beenden noch umstellen.
+
+Die private Prüfung gegen die tatsächliche eingefrorene Phase-01-DLL bestätigt:
+vor Änderungen kompatibel; nach zusätzlichen Widget-IDs verweigert deren
+Format-1-Vertrag den Bestand. Neue Darstellung kann trotz passender IDs vom
+alten Renderer nicht unterstützt werden. Der alte Build versteht neue
+Recovery-Belege nicht; geschlossene Belege sind kein bedingungsloser Rückkehrpass,
+offene Transaktionen verbieten einen Ausweichstart. Kein automatischer Rollback.
+
+Vor öffentlichem Release sind R20 sichere Journal-Fortführung und R21 bedienbarer
+Wiederherstellungsassistent zwingend in Phase 07 umzusetzen und abnehmen zu lassen;
+hier wurden beide ausschließlich dokumentiert.

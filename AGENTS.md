@@ -25,15 +25,19 @@ Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
 Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
 geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
 Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Phasen 01, 02A, 02B und 02C sind isoliert freigegeben. Phase 02C einschließlich
-Planung R20/R21 darf gemäß Folgeauftrag committet werden. Auf demselben Branch
-nur nicht invasive konkrete Vorbereitung der produktiven Mehrinstanzabnahme:
-separater normaler Kandidat aus dem Commit, alle zwölf Suiten/Release-Build,
-private lesende Bestandsprüfung/Kopie, vorbereitete konkrete Format-2-Datei,
-Runbook und Bericht. Laufenden Prozess NICHT beenden, Kandidaten NICHT produktiv
-starten, reale Registry, bestehende Freigabe, Daten, Ressourcen, Backups,
-Autostart und installierte 2.7.0 unverändert lassen. Keine Remigration/Cleanup.
-R20 sichere Journal-Fortführung und R21 bedienbarer Wiederherstellungsassistent
-sind verpflichtende Phase-07-Release-Gates, jetzt nur dokumentiert. Keine
-vorgezogene Implementierung ohne gesonderte Freigabe. Kein Merge/Rebase/Push,
-kein Versionswechsel und keine Phase 03. Private Belege/Freigaben außerhalb Git.
+Phase 02C einschließlich Planung R20/R21 ist als 63e9319 freigegeben und
+committet. Nicht invasive konkrete Vorbereitung der produktiven Mehrinstanz-
+abnahme abgeschlossen; Bericht und Checkliste:
+docs/QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md,
+docs/QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md.
+Separater normaler Kandidat, private Bytekopie und private konkrete Format-2-Datei
+sind nur vorbereitet. Ohne neue ausdrückliche Wechsel-Freigabe laufenden Prozess
+NICHT beenden, Kandidaten NICHT produktiv starten. Reale Registry, bestehende
+Freigabe, Daten, Ressourcen, Backups, Autostart und installierte 2.7.0 unverändert
+lassen. Keine Remigration/Cleanup, kein Merge/Rebase/Push und keine Phase 03.
+Vor einem künftig freigegebenen Wechsel konkrete private Quell-/Paket-/Freigabe-
+Hashes erneut prüfen und nach regulärem Stop einen frischen ruhenden Bestand
+vollständig sichern. R20 Journal-Fortführung und R21 Wiederherstellungsassistent
+sind verpflichtende Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
+Private Belege/Freigaben außerhalb Git. Vorbereitungsergebnisse nicht mit der
+bereits abgeschlossenen 02C-Implementierung vermischen.

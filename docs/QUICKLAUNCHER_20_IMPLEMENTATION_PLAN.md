@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
+> Stand 05.12.2026: Phase 02C und Phase-07-Release-Gates R20/R21 als `63e9319` gesichert. Konkrete produktive Mehrinstanzabnahme nur vorbereitet: separater normaler Kandidat, zwölf grüne Prüfgruppen und private Bestands-/Format-2-Prüfung. Prozess nicht beendet, kein produktiver Wechsel. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md); Halt vor Aktivierung und Phase 03.
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -149,17 +149,15 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 01 vollständig abgenommen (`953d5b7`), Phase 02A (`bfab584`) und Phase 02B
-(`0c9463f`) isoliert freigegeben und gesichert. Auf demselben Branch
-feature/quicklauncher-20-phase-02 ist 02C isoliert umgesetzt: vollständige
-Duplizierung, Async-Absicherung und begrenzte überprüfbare Recovery-Abschlussbelege
-für Format 2. [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
-Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend.**
-[Produktiven Abnahmeplan](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_RUNBOOK.md) nur
-vorbereitet; kein produktiver Wechsel und kein Beginn von Phase 03.
-Bisheriger separater V2-Testbetrieb, Freigabe, Daten und Autostart unverändert.
-Keine Installation, Remigration, Ressourcenbereinigung, Versionsanhebung oder
-Merge/Rebase/Push.
+Phase 02C ist isoliert freigegeben und einschließlich R20/R21 als `63e93192dfd8b4e9b06106b77200bb1f6aa3607d`
+auf `feature/quicklauncher-20-phase-02` gesichert. Ein separater normaler
+Release-Kandidat wurde ausschließlich aus einem Export dieses Commits gebaut.
+Alle zwölf Gruppen (2.259 Prüfungen) und vollständiger Release-Build erfolgreich.
+Private bytegenaue Bestandskopie, Layoutvergleich und Format-2-Vorbereitung sind
+abgeschlossen. [Konkreter Bericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md).
+**Manuelle Wechsel-Freigabe ausstehend:** alten Prozess nicht beenden, Kandidaten
+nicht produktiv starten; keine produktive Registry-/Freigabe-/Daten-/Autostart-
+Änderung. Phase 03 nicht begonnen. R20/R21 weiterhin ausschließlich geplant.
 
 ## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
 
