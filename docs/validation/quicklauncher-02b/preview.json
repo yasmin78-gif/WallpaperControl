@@ -1,0 +1,64 @@
+{
+  "SyntheticOnly": true,
+  "RealWindowsShown": true,
+  "ProductionDesktopAttachment": false,
+  "Widgets": [
+    {
+      "Id": "5d16ff6c-f8c6-4c44-948c-dd7b1e4c849a",
+      "Name": "Recherche \uD83C\uDF10",
+      "Geometry": {
+        "X": 40,
+        "Y": 30,
+        "Width": 650,
+        "Height": 350
+      },
+      "Presentation": {
+        "Style": 2,
+        "ShowNames": true,
+        "ShowTitle": true,
+        "IconSize": 48,
+        "LegacyLayout": false,
+        "Columns": 6,
+        "MaximumHeight": 500
+      }
+    },
+    {
+      "Id": "5f04ff50-f83f-4701-bba4-751239879b31",
+      "Name": "Werkzeuge",
+      "Geometry": {
+        "X": 380,
+        "Y": 70,
+        "Width": 240,
+        "Height": 600
+      },
+      "Presentation": {
+        "Style": 2,
+        "ShowNames": true,
+        "ShowTitle": true,
+        "IconSize": 64,
+        "LegacyLayout": false,
+        "Columns": 4,
+        "MaximumHeight": 500
+      }
+    },
+    {
+      "Id": "04215d14-328b-4cd3-87df-211ee4ec1dea",
+      "Name": "Entw\u00FCrfe \u65E5\u672C\u8A9E",
+      "Geometry": {
+        "X": 720,
+        "Y": 110,
+        "Width": 290,
+        "Height": 200
+      },
+      "Presentation": {
+        "Style": 2,
+        "ShowNames": false,
+        "ShowTitle": false,
+        "IconSize": 24,
+        "LegacyLayout": false,
+        "Columns": 3,
+        "MaximumHeight": 500
+      }
+    }
+  ]
+}

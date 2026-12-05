@@ -151,7 +151,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
             && w.Presentation.Columns is >= 2 and <= 6 && w.Presentation.MaximumHeight is >= 300 and <= 1400
             && w.Root.Items.All(i => i is SingleLauncherItem);
     }
-    internal static bool CanPresentWidget(LauncherWidgetSettings w) => w.Presentation.LegacyLayout && w.Presentation.ShowTitle && w.Presentation.IconSize == 32
+    internal static bool CanPresentWidget(LauncherWidgetSettings w) => (w.Presentation.LegacyLayout || w.Geometry.Width is >=180 and <=2400 && w.Geometry.Height is >=120 and <=1400) && w.Presentation.IconSize is 24 or 32 or 48 or 64
         && w.Presentation.Columns is >= 2 and <= 6 && w.Presentation.MaximumHeight is >= 300 and <= 1400 && w.Root.Items.All(i=>i is SingleLauncherItem);
     internal IReadOnlyList<LauncherWidgetSettings> Widgets => State.GetDocument()?.Widgets ?? [];
     // Compatibility facade: old single-view callers never flatten a multi-widget document.
@@ -161,7 +161,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     {
         var snapshot=State; var w=snapshot.GetDocument()?.Widgets.FirstOrDefault(w=>w.Id==id);
         if(w==null||!CanPresentWidget(w))return BlockedProjection(id);
-        var settings = new LauncherSettings { DisplayTitle=w.Name, Enabled=w.Enabled,Locked=w.Locked,Style=w.Presentation.Style,
+        var settings = new LauncherSettings { DisplayTitle=w.Name, ShowTitle=w.Presentation.ShowTitle, IconSize=(int)w.Presentation.IconSize, LegacyLayout=w.Presentation.LegacyLayout, LogicalSize=new((int)w.Geometry.Width,(int)w.Geometry.Height), Enabled=w.Enabled,Locked=w.Locked,Style=w.Presentation.Style,
             ShowNames=w.Presentation.ShowNames,Columns=w.Presentation.Columns,MaximumHeight=(int)w.Presentation.MaximumHeight,
             Location=new((int)w.Geometry.X,(int)w.Geometry.Y),Entries=w.Root.Items.Cast<SingleLauncherItem>().Select(ToEntry).ToList(),
             Binding=new(this,w.Id,snapshot.Version,!IsStopping) };

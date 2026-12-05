@@ -2,9 +2,9 @@ using System.Globalization;
 namespace WallpaperControl;
 internal static class WidgetHeader
 {
-    internal static void Draw(Graphics graphics,string title,string language,SystemWidgetStyle style,float width,float actionsWidth,Color text,Color accent,float fontSize=11)
+    internal static void Draw(Graphics graphics,string title,string language,SystemWidgetStyle style,float width,float actionsWidth,Color text,Color accent,float fontSize=11,string fontFamily="Segoe UI Semibold")
     {
-        using var font=new Font("Segoe UI Semibold",fontSize,FontStyle.Bold);
+        using var font=new Font(fontFamily,fontSize,FontStyle.Bold);
         title=title.ToUpper(CultureInfo.GetCultureInfo(language));
         float available=Math.Max(0,width-actionsWidth-32);
         if(graphics.MeasureString(title,font).Width>available)

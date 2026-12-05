@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Migrationskonzept
 
-> Stand 05.12.2026: Phase 01 vollständig persönlich abgenommen und mit `953d5b7` abgeschlossen. Phase 02A auf `feature/quicklauncher-20-phase-02` isoliert umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02B und produktiver Aktivierung. Siehe [Bericht 02A](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
+> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
 
 Stand: 05.12.2026. Nur Planung; keine echten Benutzerdaten wurden gelesen oder migriert.
 

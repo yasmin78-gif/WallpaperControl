@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 
 namespace WallpaperControl
 {
@@ -166,7 +166,7 @@ namespace WallpaperControl
                 DisposeEmailControls();
                 DisposeWebControls();
                 DisposeTwitchControls();
-                navigation.Dispose(); pages.Dispose();
+                launcherTitleTip.Dispose();launcherEnabled.Dispose(); navigation.Dispose(); pages.Dispose();
                 calendarMaximumHeightNumeric?.Dispose(); notesManageButton.Dispose();
                 notesEnabled.Dispose(); notesLocked.Dispose(); notesMaximumHeight.Dispose(); notesStyle.Dispose(); wallpaperInfoFontSize.Dispose();
                 foreach (Font font in ownedFonts) font.Dispose(); ownedFonts.Clear();

@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Stand 05.12.2026: Phase 01 vollständig persönlich abgenommen und mit `953d5b7` abgeschlossen. Phase 02A auf `feature/quicklauncher-20-phase-02` isoliert umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02B und produktiver Aktivierung. Siehe [Bericht 02A](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
+> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -148,13 +148,13 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 01 einschließlich aller neun persönlichen Prüfungen vollständig abgenommen.
-Abschlusscommit `953d5b75f270552150a36fe0c478d8f38691fd10`; neuer Branch
-`feature/quicklauncher-20-phase-02` direkt daraus. Phase 02A implementiert:
-ID-basierte Fensterverwaltung, unabhängige Zustände und Entwürfe, Verwaltung der
-Sammlung, zentraler Writer und isoliert geprüfter Aktivierungsvertrag Format 2.
-[Bericht und Nachweise](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
-Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend; Halt vor 02B.**
-Der freigegebene separate V2-Testbetrieb läuft unverändert mit Revision 2 und
-bisheriger Format-1-Freigabe. Keine Installation, Aktivierung, Remigration,
-Autostartumstellung, Ressourcenbereinigung, Versionsanhebung oder Merge/Rebase/Push.
+Phase 01 vollständig abgenommen (`953d5b7`), anschließend Phase 02A einschließlich
+visueller Vorschauen und Format-2-Sicherheitsgrenzen isoliert freigegeben.
+Abschlusscommit 02A `bfab584a7de51b03df3b2c5b0ea5f67d94154171` auf
+`feature/quicklauncher-20-phase-02`. Phase 02B ergänzt individuelle Titel,
+Titelanzeige, Icongrößen sowie automatisches/individuelles Layout und Geometrie
+im bestehenden Renderer und D12-Vertrag. [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend; Halt vor 02C.**
+Der freigegebene separate V2-Testbetrieb, Freigabe und Autostart bleiben unverändert.
+Keine Installation, Aktivierung, Remigration, Ressourcenbereinigung,
+Versionsanhebung oder Merge/Rebase/Push.

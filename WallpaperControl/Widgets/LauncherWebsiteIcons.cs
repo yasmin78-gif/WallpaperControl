@@ -60,12 +60,12 @@ internal sealed class LauncherWebsiteIcons : IDisposable
     }
     private async Task<string> SaveImageAsync(byte[] bytes,CancellationToken cancellation)
     {
-        using var bitmap=await DecodeAsync(bytes,cancellation); cancellation.ThrowIfCancellationRequested();
+        using var bitmap=await DecodeAsync(bytes,cancellation,256); cancellation.ThrowIfCancellationRequested();
         VerifyDirectory(); Directory.CreateDirectory(directory); VerifyDirectory(); var file=Path.Combine(directory,Guid.NewGuid().ToString("N")+".png");
         try { using var output=new MemoryStream(); bitmap.Save(output,System.Drawing.Imaging.ImageFormat.Png); await System.IO.File.WriteAllBytesAsync(file,output.ToArray(),cancellation); return file; }
         catch { DeleteUnused([file],[]); throw; }
     }
-    internal static async Task<Bitmap> DecodeAsync(byte[] bytes,CancellationToken cancellation=default)
+    internal static async Task<Bitmap> DecodeAsync(byte[] bytes,CancellationToken cancellation=default,int resolution=128)
     {
         if(bytes.Length<12||bytes.Length>MaximumImageBytes)throw new InvalidDataException();
         bool png=bytes.AsSpan(0,8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}),jpg=bytes[0]==255&&bytes[1]==216&&bytes[2]==255;
@@ -78,15 +78,16 @@ internal sealed class LauncherWebsiteIcons : IDisposable
         if(ico)
             for(uint i=1;i<Math.Min(decoder.FrameCount,64);i++) { var candidate=await decoder.GetFrameAsync(i).AsTask(cancellation); if((long)candidate.PixelWidth*candidate.PixelHeight>(long)frame.PixelWidth*frame.PixelHeight)frame=candidate; }
         if(frame.PixelWidth==0||frame.PixelHeight==0||frame.PixelWidth>8192||frame.PixelHeight>8192||(long)frame.PixelWidth*frame.PixelHeight>16_000_000)throw new InvalidDataException();
-        double scale=128d/Math.Max(frame.PixelWidth,frame.PixelHeight); uint width=Math.Max(1,(uint)Math.Round(frame.PixelWidth*scale)),height=Math.Max(1,(uint)Math.Round(frame.PixelHeight*scale));
+        resolution=Math.Clamp(resolution,128,256);
+        double scale=resolution/(double)Math.Max(frame.PixelWidth,frame.PixelHeight); uint width=Math.Max(1,(uint)Math.Round(frame.PixelWidth*scale)),height=Math.Max(1,(uint)Math.Round(frame.PixelHeight*scale));
         var pixels=await frame.GetPixelDataAsync(BitmapPixelFormat.Bgra8,BitmapAlphaMode.Premultiplied,new BitmapTransform { ScaledWidth=width,ScaledHeight=height,InterpolationMode=BitmapInterpolationMode.Fant },ExifOrientationMode.IgnoreExifOrientation,ColorManagementMode.ColorManageToSRgb).AsTask(cancellation);
         var data=pixels.DetachPixelData();
         if(data.Length!=(int)(width*height*4))throw new InvalidDataException();
         using var decoded=new Bitmap((int)width,(int)height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         var bits=decoded.LockBits(new(0,0,decoded.Width,decoded.Height),System.Drawing.Imaging.ImageLockMode.WriteOnly,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         try { Marshal.Copy(data,0,bits.Scan0,data.Length); } finally { decoded.UnlockBits(bits); }
-        var result=new Bitmap(128,128,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
-        using(var graphics=Graphics.FromImage(result)) { graphics.Clear(Color.Transparent); graphics.DrawImage(decoded,(128-decoded.Width)/2,(128-decoded.Height)/2,decoded.Width,decoded.Height); }
+        var result=new Bitmap(resolution,resolution,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        using(var graphics=Graphics.FromImage(result)) { graphics.Clear(Color.Transparent); graphics.DrawImage(decoded,(resolution-decoded.Width)/2,(resolution-decoded.Height)/2,decoded.Width,decoded.Height); }
         return result;
     }
     internal async Task<string?> FetchAsync(string website,CancellationToken cancellation=default,Action<string>? pageName=null,bool downloadIcon=true)

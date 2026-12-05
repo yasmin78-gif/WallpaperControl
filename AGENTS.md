@@ -25,10 +25,10 @@ Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
 Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
 geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
 Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Phase 01 ist mit 953d5b7 abgeschlossen. Phase 02A ist auf
-feature/quicklauncher-20-phase-02 isoliert umgesetzt und wartet auf manuelle
-Freigabe; Bericht: docs/QUICKLAUNCHER_20_PHASE_02A_REPORT.md.
-Kein eigenständiger Beginn von 02B und keine produktive Übernahme.
-Keine produktive Aktivierung/Installation von 02A, kein Cleanup, Versionswechsel,
-Merge/Rebase/Push oder Beginn 02B. Änderungen 02A unstaged/uncommittet vorlegen.
+Phase 01 ist mit 953d5b7 abgeschlossen, Phase 02A mit bfab584 freigegeben und
+committet. Phase 02B wird auf feature/quicklauncher-20-phase-02 ausschließlich
+isoliert umgesetzt; Bericht: docs/QUICKLAUNCHER_20_PHASE_02B_REPORT.md.
+Änderungen 02B unstaged/uncommittet zur manuellen Freigabe vorlegen.
+Keine produktive Aktivierung/Installation von 02A/02B, kein Cleanup,
+Versionswechsel, Merge/Rebase/Push oder eigenständiger Beginn von 02C.
 Private Daten/Pläne/Freigaben/Bilder außerhalb Git.

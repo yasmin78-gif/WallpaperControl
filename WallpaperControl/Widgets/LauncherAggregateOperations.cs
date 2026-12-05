@@ -8,9 +8,9 @@ internal sealed partial class LauncherAggregateContext
     private readonly Dictionary<Guid,PresentationDraft> previews = [];
     private long previewSerial;
     private readonly Dictionary<Guid,IDisposable> previewLeases = [];
-    private sealed record Values(bool Enabled, bool Locked, SystemWidgetStyle Style, bool Names, int Columns, int Height)
+    private sealed record Values(bool Enabled, bool Locked, SystemWidgetStyle Style, bool Names, int Columns, int Height, string? Title, bool ShowTitle, int IconSize, bool LegacyLayout, int Width, int FixedHeight)
     {
-        internal static Values Read(LauncherSettings s) => new(s.Enabled, s.Locked, s.Style, s.ShowNames, s.Columns, s.MaximumHeight);
+        internal static Values Read(LauncherSettings s) => new(s.Enabled, s.Locked, s.Style, s.ShowNames, s.Columns, s.MaximumHeight, s.DisplayTitle, s.ShowTitle, s.IconSize, s.LegacyLayout, s.LogicalSize.Width, s.LogicalSize.Height);
     }
     private sealed record PresentationDraft(Guid WidgetId, LauncherVersion Version, Values Baseline, Values Desired, long Serial);
     private static LauncherCommitResult Rejected => new(LauncherCommitStatus.Blocked, ErrorCode: "ContextStopping");
@@ -169,6 +169,7 @@ internal sealed partial class LauncherAggregateContext
     }
     internal void Preview(LauncherSettings requested)
     {
+        if(!LauncherAppearance.ValidTitle(requested.DisplayTitle))return;
         Guid? id=requested.Binding?.WidgetId;BeginPresentation(id);
         lock(previewLock)
         {
@@ -186,6 +187,9 @@ internal sealed partial class LauncherAggregateContext
             if(v.Enabled!=b.Enabled)settings.Enabled=v.Enabled;if(v.Locked!=b.Locked)settings.Locked=v.Locked;
             if(v.Style!=b.Style)settings.Style=v.Style;if(v.Names!=b.Names)settings.ShowNames=v.Names;
             if(v.Columns!=b.Columns)settings.Columns=v.Columns;if(v.Height!=b.Height)settings.MaximumHeight=v.Height;
+            if(v.Title!=b.Title)settings.DisplayTitle=v.Title;if(v.ShowTitle!=b.ShowTitle)settings.ShowTitle=v.ShowTitle;
+            if(v.IconSize!=b.IconSize)settings.IconSize=v.IconSize;if(v.LegacyLayout!=b.LegacyLayout)settings.LegacyLayout=v.LegacyLayout;
+            settings.LogicalSize=new(v.Width!=b.Width?v.Width:settings.LogicalSize.Width,v.FixedHeight!=b.FixedHeight?v.FixedHeight:settings.LogicalSize.Height);
         }
     }
     internal void CancelPresentation(Guid? widgetId=null)
@@ -205,13 +209,21 @@ internal sealed partial class LauncherAggregateContext
                 {
                     lock(previewLock)if(!previews.TryGetValue(p.WidgetId,out var active)||active.Serial!=p.Serial)return LauncherOperationDecision.Reject("PreviewCanceled");
                     var w=d.Widgets.FirstOrDefault(w=>w.Id==p.WidgetId);if(w==null||!CanPresentWidget(w))return LauncherOperationDecision.Reject("MissingOwner");
-                    var c=new Values(w.Enabled,w.Locked,w.Presentation.Style,w.Presentation.ShowNames,w.Presentation.Columns,(int)w.Presentation.MaximumHeight);
+                    var c=new Values(w.Enabled,w.Locked,w.Presentation.Style,w.Presentation.ShowNames,w.Presentation.Columns,(int)w.Presentation.MaximumHeight,w.Name,w.Presentation.ShowTitle,(int)w.Presentation.IconSize,w.Presentation.LegacyLayout,(int)w.Geometry.Width,(int)w.Geometry.Height);
                     var b=p.Baseline;var v=p.Desired;
                     bool Conflict<T>(T was,T desired,T now)=>!Equals(was,desired)&&!Equals(now,was)&&!Equals(now,desired);
-                    if(Conflict(b.Enabled,v.Enabled,c.Enabled)||Conflict(b.Locked,v.Locked,c.Locked)||Conflict(b.Style,v.Style,c.Style)||Conflict(b.Names,v.Names,c.Names)||Conflict(b.Columns,v.Columns,c.Columns)||Conflict(b.Height,v.Height,c.Height))return LauncherOperationDecision.Reject("PresentationFieldChanged");
+                    if(Conflict(b.Enabled,v.Enabled,c.Enabled)||Conflict(b.Locked,v.Locked,c.Locked)||Conflict(b.Style,v.Style,c.Style)||Conflict(b.Names,v.Names,c.Names)||Conflict(b.Columns,v.Columns,c.Columns)||Conflict(b.Height,v.Height,c.Height)||Conflict(b.Title,v.Title,c.Title)||Conflict(b.ShowTitle,v.ShowTitle,c.ShowTitle)||Conflict(b.IconSize,v.IconSize,c.IconSize)||Conflict(b.LegacyLayout,v.LegacyLayout,c.LegacyLayout)||Conflict(b.Width,v.Width,c.Width)||Conflict(b.FixedHeight,v.FixedHeight,c.FixedHeight))return LauncherOperationDecision.Reject("PresentationFieldChanged");
                     if(v.Enabled!=b.Enabled)w.Enabled=v.Enabled;if(v.Locked!=b.Locked)w.Locked=v.Locked;
                     if(v.Style!=b.Style)w.Presentation.Style=v.Style;if(v.Names!=b.Names)w.Presentation.ShowNames=v.Names;
                     if(v.Columns!=b.Columns)w.Presentation.Columns=v.Columns;if(v.Height!=b.Height)w.Presentation.MaximumHeight=v.Height;
+                    if(!LauncherAppearance.ValidTitle(v.Title)||v.IconSize is not (24 or 32 or 48 or 64)||!v.LegacyLayout&&(v.Width<180||v.FixedHeight<120||v.Width>2400||v.FixedHeight>1400))return LauncherOperationDecision.Reject("InvalidAppearance");
+                    if(v.Title!=b.Title)w.Name=v.Title!;
+                    if(v.ShowTitle!=b.ShowTitle)w.Presentation.ShowTitle=v.ShowTitle;
+                    if(v.IconSize!=b.IconSize)w.Presentation.IconSize=v.IconSize;
+                    if(v.LegacyLayout!=b.LegacyLayout)w.Presentation.LegacyLayout=v.LegacyLayout;
+                    if(v.Width!=b.Width)w.Geometry.Width=v.Width;
+                    if(v.FixedHeight!=b.FixedHeight)w.Geometry.Height=v.FixedHeight;
+
                 }
                 return LauncherOperationDecision.Applied;
             });

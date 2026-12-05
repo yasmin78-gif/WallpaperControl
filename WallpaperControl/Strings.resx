@@ -2030,4 +2030,15 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>„{0}“ mit sämtlichen Einträgen entfernen? Die anderen Schnellstarter bleiben erhalten.</value></data>
   <data name="LauncherInstanceHint" xml:space="preserve"><value>Neue und entfernte Schnellstarter werden sofort gespeichert. Die Darstellungsvorschau gilt jeweils für den ausgewählten Schnellstarter.</value></data>
   <data name="LauncherV2Hint" xml:space="preserve"><value>Einträge werden sofort gespeichert. Dateien, Programme, Dateisystemordner und HTTP-/HTTPS-Adressen können auch auf den jeweiligen Schnellstarter gezogen werden.</value></data>
+  <data name="LauncherGeneral" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="LauncherWidgetTitle" xml:space="preserve"><value>Widget-Titel (1–160 Zeichen)</value></data>
+  <data name="LauncherShowTitle" xml:space="preserve"><value>Widget-Titel anzeigen</value></data>
+  <data name="LauncherAppearance" xml:space="preserve"><value>Darstellung</value></data>
+  <data name="LauncherIconSize" xml:space="preserve"><value>Symbolgröße (logische Pixel)</value></data>
+  <data name="LauncherDimensions" xml:space="preserve"><value>Abmessungen</value></data>
+  <data name="LauncherAutomaticLayout" xml:space="preserve"><value>Automatisches Layout</value></data>
+  <data name="LauncherWidth" xml:space="preserve"><value>Breite (logische Pixel)</value></data>
+  <data name="LauncherHeight" xml:space="preserve"><value>Höhe (logische Pixel)</value></data>
+  <data name="LauncherLayoutHint" xml:space="preserve"><value>Breite und Höhe gelten unabhängig. Passen weniger Spalten, wird vertikal gescrollt. Im automatischen Layout gilt die maximale Höhe. Ziehen am Eckgriff ändert die Größe; bei geöffneten Einstellungen als Vorschau.</value></data>
+  <data name="LauncherInvalidTitle" xml:space="preserve"><value>Bitte einen Titel mit 1–160 Zeichen ohne Steuerzeichen eingeben.</value></data>
 </root>

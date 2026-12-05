@@ -230,3 +230,21 @@ screenshots. No productive activation file or profile is changed. The new suite
 also participates in the full runner. The existing nine focused suites remain
 unchanged. See [the Phase 02A report](../docs/QUICKLAUNCHER_20_PHASE_02A_REPORT.md)
 for results, approval limits, and the required manual stop before Phase 02B.
+
+## Individual launcher appearance and geometry (Phase 02B)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-appearance-checks
+```
+
+The isolated STA group exercises Unicode/invalid/duplicate titles, per-widget
+presentation field patches, direct resize versus settings preview, restart and
+write failures. Its rendering matrix covers 24/32/48/64 logical pixels, title and
+entry-name visibility, 2/4/6 preferred columns, both layouts and 96/120/144/192 DPI.
+It checks that icon/hitbox columns fit and that the final entry remains reachable.
+Additional checks exercise high-resolution caches, the real editor, shared writer
+and conservative activation handling after a failed commit. The suite briefly
+opens three synthetic widgets and a synthetic editor, closes them, and generates
+`docs/validation/quicklauncher-02b/` without productive data. PNGs are rendered
+controls/composites, not desktop screenshots. The new group also runs in the full
+runner. See [the report](../docs/QUICKLAUNCHER_20_PHASE_02B_REPORT.md).

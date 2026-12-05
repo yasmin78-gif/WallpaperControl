@@ -2030,4 +2030,15 @@ Would you like to open the release page?</value>
   <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>Remove “{0}” and all its entries? Other launchers are preserved.</value></data>
   <data name="LauncherInstanceHint" xml:space="preserve"><value>New and removed launchers are saved immediately. Presentation preview applies to the selected launcher.</value></data>
   <data name="LauncherV2Hint" xml:space="preserve"><value>Entries are saved immediately. Files, programs, filesystem folders and HTTP/HTTPS addresses can also be dropped onto the corresponding launcher.</value></data>
+  <data name="LauncherGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="LauncherWidgetTitle" xml:space="preserve"><value>Widget title (1–160 characters)</value></data>
+  <data name="LauncherShowTitle" xml:space="preserve"><value>Show widget title</value></data>
+  <data name="LauncherAppearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="LauncherIconSize" xml:space="preserve"><value>Icon size (logical pixels)</value></data>
+  <data name="LauncherDimensions" xml:space="preserve"><value>Dimensions</value></data>
+  <data name="LauncherAutomaticLayout" xml:space="preserve"><value>Automatic layout</value></data>
+  <data name="LauncherWidth" xml:space="preserve"><value>Width (logical pixels)</value></data>
+  <data name="LauncherHeight" xml:space="preserve"><value>Height (logical pixels)</value></data>
+  <data name="LauncherLayoutHint" xml:space="preserve"><value>Width and height are independent. If fewer columns fit, content scrolls vertically. Automatic layout uses maximum height. Drag the corner to resize; while settings are open this is a preview.</value></data>
+  <data name="LauncherInvalidTitle" xml:space="preserve"><value>Enter a title with 1–160 characters and no control characters.</value></data>
 </root>

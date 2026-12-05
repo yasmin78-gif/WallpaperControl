@@ -19,7 +19,11 @@ internal sealed partial class WidgetManager
     internal void SelectLauncherWidget(Guid id) { if(launcherContext?.Widgets.Any(w=>w.Id==id)!=true)return; selectedLauncherId=id;settings.Launcher=CurrentLauncherProjection; if(previewMode)launcherContext.BeginPresentation(id); }
     private void ForEachLauncher(Action<LauncherWidgetForm> apply) { if(launcherContext==null) { if(launcherWidget!=null)apply(launcherWidget); } else foreach(var window in launcherWindows.Values.ToArray())apply(window); }
     private bool IsLauncherWindow(Form window)=>ReferenceEquals(window,launcherWidget)||launcherWindows.Values.Any(w=>ReferenceEquals(w,window));
-    private Point LauncherWindowLocation(Form window) { var id=launcherWindows.FirstOrDefault(p=>ReferenceEquals(p.Value,window)).Key;return launcherContext?.ProjectWidget(id).Location??settings.Launcher.Location; }
+    private Point LauncherWindowLocation(Form window)
+    {
+        var id=launcherWindows.FirstOrDefault(p=>ReferenceEquals(p.Value,window)).Key;var projection=launcherContext?.ProjectWidget(id)??settings.Launcher;
+        return projection.LegacyLayout?projection.Location:LauncherAppearance.VisibleLocation(projection.Location,window.Size,Screen.FromPoint(projection.Location).WorkingArea);
+    }
     private void CloseLauncherWindow(Guid id) { if(launcherWindows.Remove(id,out var window)) { window.Close();window.Dispose(); } launcherRendered.Remove(id); }
 
     private void ConnectLauncherContext()
@@ -67,28 +71,37 @@ internal sealed partial class WidgetManager
         foreach(var projected in visible)
         {
             Guid id=projected.Binding!.WidgetId;
-            string fingerprint=System.Text.Json.JsonSerializer.Serialize(new { projected.Enabled,projected.Locked,projected.Style,projected.ShowNames,projected.Columns,projected.MaximumHeight,projected.Location,projected.DisplayTitle,projected.Entries,Language=settings.ClockLanguageCode });
+            string fingerprint=System.Text.Json.JsonSerializer.Serialize(new { projected.Enabled,projected.Locked,projected.Style,projected.ShowNames,projected.Columns,projected.MaximumHeight,projected.Location,projected.DisplayTitle,projected.ShowTitle,projected.IconSize,projected.LegacyLayout,projected.LogicalSize,projected.Entries,Language=settings.ClockLanguageCode });
             if(!launcherWindows.TryGetValue(id,out var window)||window.IsDisposed)
             {
                 window=new(projected,settings.ClockLanguageCode,point=>
                 {
                     var binding=context.ProjectWidget(id).Binding!;
                     context.ObserveUiOperation(context.PositionAsync(id,binding.Version,point),settings.ClockLanguageCode);
-                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id));
+                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id),async(size,was,wasLegacy)=>
+                {
+                    var current=context.ProjectWidget(id);var confirmed=context.Widgets.FirstOrDefault(w=>w.Id==id);if(confirmed==null)return;
+                    if(previewMode) {current.LegacyLayout=false;current.LogicalSize=size;context.Preview(current);ApplyV2Launcher(false);LauncherEntriesChanged?.Invoke();}
+                    else
+                    {
+                        var result=await context.ResizeWidgetAsync(id,current.Binding!.Version,was,wasLegacy,size);
+                        if(!launcherManagerDisposed) {launcherRendered.Remove(id);ApplyV2Launcher(false);if(!result.Confirmed)context.Report(LauncherAggregateContext.ErrorKey(result),settings.ClockLanguageCode);}
+                    }
+                });
                 launcherWindows[id]=window;window.Location=projected.Location;
                 window.SetActivitySuspended(activitySuspended);window.SetPowerSuspended(packagePowerSuspended);
                 if(context.DesktopHost is { } desktop)
                 {
                     RegisterDesktopWidget(window);desktop.Show(window);
-                    if(!desktop.Attach(window,projected.Location)) {window.Hide();LauncherFeedback(Localization.Get("LauncherV2DesktopFailed",settings.ClockLanguageCode));}
+                    if(!desktop.Attach(window,projected.LegacyLayout?projected.Location:LauncherAppearance.VisibleLocation(projected.Location,window.Size,Screen.FromPoint(projected.Location).WorkingArea))) {window.Hide();LauncherFeedback(Localization.Get("LauncherV2DesktopFailed",settings.ClockLanguageCode));}
                 }
                 else if(context.ShowWindows)window.Show();
             }
             else if(restoreLocations||launcherRendered.GetValueOrDefault(id)!=fingerprint)
             {
                 window.Apply(projected,settings.ClockLanguageCode);
-                window.Location=context.UsesProductionHost?WidgetSettings.EnsureVisible(projected.Location,window.Size):projected.Location;
-                if(context.DesktopHost is { } desktop&&!desktop.Keep(window)) {desktop.Show(window);if(!desktop.Attach(window,projected.Location))window.Hide();}
+                window.Location=!projected.LegacyLayout?LauncherAppearance.VisibleLocation(projected.Location,window.Size,Screen.FromPoint(projected.Location).WorkingArea):context.UsesProductionHost?WidgetSettings.EnsureVisible(projected.Location,window.Size):projected.Location;
+                if(context.DesktopHost is { } desktop&&!desktop.Keep(window)) {desktop.Show(window);if(!desktop.Attach(window,projected.LegacyLayout?projected.Location:LauncherAppearance.VisibleLocation(projected.Location,window.Size,Screen.FromPoint(projected.Location).WorkingArea)))window.Hide();}
             }
             launcherRendered[id]=fingerprint;if(previewMode)context.DesktopHost?.Interact(window);
         }
@@ -104,6 +117,7 @@ internal sealed partial class WidgetManager
     internal async Task<bool> CommitPreviewAsync(WidgetSettings value)
     {
         if (launcherContext == null) { long before = SettingsPersistence.FailureRevision; CommitPreview(value); return before == SettingsPersistence.FailureRevision; }
+        if(value.Launcher.Binding?.Editable==true&&!LauncherAppearance.ValidTitle(value.Launcher.DisplayTitle)) {launcherContext.Report("LauncherInvalidTitle",settings.ClockLanguageCode);return false;}
         launcherContext.Preview(value.Launcher);
         var result = await launcherContext.CommitPresentationAsync();
         if (launcherManagerDisposed) return false;

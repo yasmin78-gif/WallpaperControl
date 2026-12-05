@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -32,7 +32,8 @@ namespace WallpaperControl
             preview.Visitor = ReadVisitorControls();
             preview.EmailWatcher=ReadEmailControls();
             if(initialWidgetSettings.LauncherContext is { } launcherContext)preview.Launcher=launcherContext.ProjectWidget(launcherSelection);
-            preview.Launcher.Enabled=launcherEnabled.Checked; preview.Launcher.Locked=launcherLocked.Checked; preview.Launcher.Style=(SystemWidgetStyle)Math.Max(0,launcherStyle.SelectedIndex); preview.Launcher.ShowNames=launcherNames.Checked; preview.Launcher.Columns=(int)launcherColumns.Value; preview.Launcher.MaximumHeight=(int)launcherHeight.Value; preview.Launcher.Entries=initialWidgetSettings.LauncherContext?.ProjectWidget(launcherSelection).Entries??launcherRead?.Invoke()??launcherEntries.ToList();
+            if(initialWidgetSettings.LauncherContext!=null) {preview.Launcher.DisplayTitle=launcherTitle.Text;preview.Launcher.ShowTitle=launcherShowTitle.Checked;preview.Launcher.IconSize=launcherIconSize.SelectedItem is int size?size:32;preview.Launcher.LegacyLayout=launcherAutoLayout.Checked;if(!launcherAutoLayout.Checked)preview.Launcher.LogicalSize=new((int)launcherWidth.Value,(int)launcherFixedHeight.Value);}
+            else preview.Launcher.Enabled=launcherEnabled.Checked; preview.Launcher.Locked=launcherLocked.Checked; preview.Launcher.Style=(SystemWidgetStyle)Math.Max(0,launcherStyle.SelectedIndex); preview.Launcher.ShowNames=launcherNames.Checked; preview.Launcher.Columns=(int)launcherColumns.Value; preview.Launcher.MaximumHeight=(int)launcherHeight.Value; preview.Launcher.Entries=initialWidgetSettings.LauncherContext?.ProjectWidget(launcherSelection).Entries??launcherRead?.Invoke()??launcherEntries.ToList();
             preview.Clipboard.Enabled = clipboardEnabled.Checked; preview.Clipboard.Locked = clipboardLocked.Checked; preview.Clipboard.Style = (SystemWidgetStyle)Math.Max(0,clipboardStyle.SelectedIndex); preview.Clipboard.Capacity = clipboardCapacity.SelectedItem is int count ? count : 10; preview.Clipboard.MaximumHeight = (int)clipboardHeight.Value;
             preview.Clipboard.CaptureScreenshots=clipboardCaptureScreenshots.Checked; preview.Clipboard.KeepScreenshots=clipboardKeepScreenshots.Checked;
             preview.Clipboard.ScreenshotCapacity=clipboardScreenshotCapacity.SelectedItem is int imageCount?imageCount:20;
