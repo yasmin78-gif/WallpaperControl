@@ -81,7 +81,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         using (var safe = new LauncherSafeDirectory(Root, true)) { }
         httpFactory = factory ?? (() => new OfflineHandler());
         Assets = new(ShortcutDirectory, IconDirectory); Backups = new(Path.Combine(Root, "Backups"), Assets);
-        repository = new(store, Backups, Assets, protection);
+        repository = new(store, Backups, Assets, protection,recovery:approval?.FormatVersion==2?new LauncherRecoveryJournal(Root,approval.RecoveryBinding(Root)):null);
         migration = new(legacy, store, Backups, Assets, Localization.Get("LauncherTitle", language), repository: repository);
         worker = Task.Factory.StartNew(() => { foreach (var action in queue.GetConsumingEnumerable()) action(); }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
@@ -119,6 +119,8 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     internal Task DrainAsync() => Enqueue(() => true, false);
     private void Publish(LauncherRepositoryState snapshot, LauncherCommitResult? result, bool initializing = false)
     {
+        foreach(var previous in state.GetDocument()?.Widgets??[])
+            if(snapshot.GetDocument()?.Widgets.FirstOrDefault(w=>w.Id==previous.Id) is not { } current||current.Enabled!=previous.Enabled)widgetGenerations.AddOrUpdate(previous.Id,1,(_,old)=>checked(old+1));
         Volatile.Write(ref state, snapshot); LastResult = result;
         if(snapshot.Status==LauncherLoadStatus.Valid)lock(previewLock)foreach(var id in previews.Keys.ToArray())
             if(!snapshot.GetDocument()!.Widgets.Any(w=>w.Id==id))CancelPresentation(id);
@@ -135,7 +137,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         var notice = new LauncherContextNotice(Interlocked.Increment(ref sequence), result, key);
         foreach (var handler in Changed?.GetInvocationList() ?? []) try { ((Action<LauncherContextNotice>)handler)(notice); } catch { /* Subscriber failure cannot roll back confirmed state. */ }
     }
-    internal static string ErrorKey(LauncherCommitResult result) => result.Status switch
+    internal static string ErrorKey(LauncherCommitResult result) => result.ErrorCode?.StartsWith("LauncherRecovery",StringComparison.Ordinal)==true?result.ErrorCode:result.Status switch
     {
         LauncherCommitStatus.Conflict or LauncherCommitStatus.OperationFailed => "LauncherV2Conflict",
         LauncherCommitStatus.BackupFailed => "LauncherV2BackupFailed",

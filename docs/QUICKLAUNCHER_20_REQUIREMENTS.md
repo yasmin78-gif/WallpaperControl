@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
 
 **D01–D12: jeweils freigegeben.** Die bisherigen Empfehlungen gelten als verbindliche Produktentscheidungen; die aufgeführten Zeitpunkte bezeichnen die Implementierungsabhängigkeiten.
 
@@ -27,6 +27,8 @@ Stand: 05.12.2026. Verbindlicher Funktionsumfang aus dem Phase-00-Auftrag; konkr
 | R17 | Automatische idempotente Migration bewahrt sämtliche Einträge, Namen, Icons, Ziele, Reihenfolge, Position, Geometrie und Einstellungen; Backup/Restore | 01 | MIG |
 | R18 | Kein Datenverlust bei ungültigen Konfigurationen, Save-/Ressourcenfehlern oder gescheiterten Moves; Neustart stellt bestätigten Zustand her | 01–07 | SER, TX, REC |
 | R19 | Phase 00 ausschließlich Dokumentation, eigener Branch, keine Benutzer-/Produktivänderung, kein Push/Merge/Versionswechsel; Halt vor Phase 01 | 00 | DOC |
+| R20 | Sichere Journal-Kompaktierung/Archivierung/Checkpoint-Fortführung vor öffentlichem Release; keine dauerhaft unauflösbare Sperre an 4096; alle Schutzverträge erhalten | 07 | TX, REC, REG |
+| R21 | Verständlicher Diagnose-/Wiederherstellungsassistent vor öffentlichem Release; gewöhnliche Fälle ohne Codex/Registry-/Journalmanipulation, fail-closed und ohne stillen Datenverlust | 07 | REC, UI, L10N, REG |
 
 ## Begriffe und Kompatibilitätsvertrag
 
@@ -52,3 +54,20 @@ Erhalten werden alle bisher unterstützten Funktionen und alle im Altformat vorh
 | D12 | Änderungen während geöffneter Einstellungen | Inhalte/Struktur sofort speichern; Präsentation per Instanz verwerfbar. Neu/Entfernen/Duplizieren als explizite sofortige Strukturaktion kennzeichnen. Vor 02 |
 
 Die Empfehlungen sind zur Planung ausreichend, ersetzen aber keine Freigabe. Technische Empfehlungen mit Auswirkungen auf die geforderte vollständige Abwärtskompatibilität sind vor Implementierung zu bestätigen.
+
+## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
+
+- **R20 – Sichere Journal-Fortführung:** Vor öffentlichem Release eine sichere
+  Kompaktierungs-, Archivierungs- oder Checkpoint-Fortführung implementieren und
+  prüfen. Die Grenze von 4096 Transaktionen darf im regulären Betrieb keine
+  dauerhaft unauflösbare Schreibsperre verursachen. Sicherheits-, Backup-,
+  Revisions- und Herkunftsverträge bleiben vollständig erhalten.
+- **R21 – Benutzerfreundliche Wiederherstellung:** Vor öffentlichem Release ein
+  verständlicher Diagnose-/Wiederherstellungsassistent für unaufgelöste
+  Transaktionen und vergleichbare Startsperren. Gewöhnliche Fälle müssen ohne
+  Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
+  behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
+
+Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
+in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.

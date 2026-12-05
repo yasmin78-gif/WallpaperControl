@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Testkonzept
 
-> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
 
 Stand: 05.12.2026. Geplante Tests sind von bereits ausgeführten Bestandsprüfungen zu unterscheiden; Ergebnisse stehen im Phase-00-Bericht.
 
@@ -64,3 +64,20 @@ dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-w
 ```
 
 Neue Gruppen in diesem Dokument sind geplante Suite-Zuordnungen, noch keine vorhandenen CLI-Schalter. In Phase 07 vollständigen bestehenden Regressionstest-Runner sowie Release-Build ausführen; diese Dokumentationsphase benötigt keinen kompletten Produkt-Testlauf. Native Desktop-/UAC-/Explorer- und echte Mixed-DPI-Szenarien werden nicht durch Modelltests ersetzt.
+
+## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
+
+- **R20 – Sichere Journal-Fortführung:** Vor öffentlichem Release eine sichere
+  Kompaktierungs-, Archivierungs- oder Checkpoint-Fortführung implementieren und
+  prüfen. Die Grenze von 4096 Transaktionen darf im regulären Betrieb keine
+  dauerhaft unauflösbare Schreibsperre verursachen. Sicherheits-, Backup-,
+  Revisions- und Herkunftsverträge bleiben vollständig erhalten.
+- **R21 – Benutzerfreundliche Wiederherstellung:** Vor öffentlichem Release ein
+  verständlicher Diagnose-/Wiederherstellungsassistent für unaufgelöste
+  Transaktionen und vergleichbare Startsperren. Gewöhnliche Fälle müssen ohne
+  Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
+  behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
+
+Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
+in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.

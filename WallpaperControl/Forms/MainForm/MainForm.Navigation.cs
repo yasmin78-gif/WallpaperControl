@@ -1,4 +1,4 @@
-﻿namespace WallpaperControl
+namespace WallpaperControl
 {
     public partial class MainForm
     {
@@ -58,6 +58,7 @@
             widgetEditor.EmailStatusSource=()=>widgetManager.EmailStatus;
             widgetEditor.ConfigureLauncher(()=>widgetManager.LauncherEntries,widgetManager.SaveLauncherEntries,widgetManager.LauncherContext,widgetManager.SelectLauncherWidget);
             widgetManager.LauncherEntriesChanged=widgetEditor.RefreshLauncherEntries;
+            widgetManager.LauncherSelectionRequested=widgetEditor.SelectLauncherWidget;
             widgetEditor.ConfigureFeeds(() => widgetManager.ShowFeeds(this, Localization.CurrentLanguage));
             widgetEditor.ConfigureNotesManager(widgetManager.ShowNotesManager);
             widgetEditor.ConfigurePinnedMessage(() => widgetManager.EditPinnedMessage(this));

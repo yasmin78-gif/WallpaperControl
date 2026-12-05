@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -139,7 +139,8 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 - **Risiken:** Native Umgebungsunterschiede, nicht getestete Altbestände, unvollständiges Backup oder scheinbar erfolgreiche Shell-Starts.
 - **Automatisiert:** Alle Matrixgruppen, bestehender vollständiger Runner und Release-Build; keine entschärften oder still ausgelassenen Bestandsprüfungen.
 - **Manuelle Abnahme:** Sämtliche acht Schritte des Testkonzepts mit protokolliertem Ergebnis; keine Datenintegritäts-/Migrationsblocker; Bedienung und Designsprache bestätigt.
-- **Abschluss:** Alle R01–R19 nachgewiesen oder ausdrücklich freigegebene Einschränkung dokumentiert; Restore praktisch verifiziert; Review und manuelle Release-Freigabe ausstehend bzw. erteilt. Kein automatischer Merge/Push.
+- **Arbeitspakete 07e/07f (verpflichtende Release-Gates):** R20 sichere Journal-Fortführung und R21 bedienbarer Wiederherstellungsassistent vor öffentlichem Release implementieren und separat abnehmen; jetzt nur dokumentiert, keine vorgezogene Implementierung.
+- **Abschluss:** Alle R01–R21 nachgewiesen oder ausdrücklich freigegebene Einschränkung dokumentiert; Restore praktisch verifiziert; Review und manuelle Release-Freigabe ausstehend bzw. erteilt. Kein automatischer Merge/Push.
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
@@ -148,13 +149,31 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 01 vollständig abgenommen (`953d5b7`), anschließend Phase 02A einschließlich
-visueller Vorschauen und Format-2-Sicherheitsgrenzen isoliert freigegeben.
-Abschlusscommit 02A `bfab584a7de51b03df3b2c5b0ea5f67d94154171` auf
-`feature/quicklauncher-20-phase-02`. Phase 02B ergänzt individuelle Titel,
-Titelanzeige, Icongrößen sowie automatisches/individuelles Layout und Geometrie
-im bestehenden Renderer und D12-Vertrag. [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
-Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend; Halt vor 02C.**
-Der freigegebene separate V2-Testbetrieb, Freigabe und Autostart bleiben unverändert.
-Keine Installation, Aktivierung, Remigration, Ressourcenbereinigung,
-Versionsanhebung oder Merge/Rebase/Push.
+Phase 01 vollständig abgenommen (`953d5b7`), Phase 02A (`bfab584`) und Phase 02B
+(`0c9463f`) isoliert freigegeben und gesichert. Auf demselben Branch
+feature/quicklauncher-20-phase-02 ist 02C isoliert umgesetzt: vollständige
+Duplizierung, Async-Absicherung und begrenzte überprüfbare Recovery-Abschlussbelege
+für Format 2. [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
+Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend.**
+[Produktiven Abnahmeplan](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_RUNBOOK.md) nur
+vorbereitet; kein produktiver Wechsel und kein Beginn von Phase 03.
+Bisheriger separater V2-Testbetrieb, Freigabe, Daten und Autostart unverändert.
+Keine Installation, Remigration, Ressourcenbereinigung, Versionsanhebung oder
+Merge/Rebase/Push.
+
+## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
+
+- **R20 – Sichere Journal-Fortführung:** Vor öffentlichem Release eine sichere
+  Kompaktierungs-, Archivierungs- oder Checkpoint-Fortführung implementieren und
+  prüfen. Die Grenze von 4096 Transaktionen darf im regulären Betrieb keine
+  dauerhaft unauflösbare Schreibsperre verursachen. Sicherheits-, Backup-,
+  Revisions- und Herkunftsverträge bleiben vollständig erhalten.
+- **R21 – Benutzerfreundliche Wiederherstellung:** Vor öffentlichem Release ein
+  verständlicher Diagnose-/Wiederherstellungsassistent für unaufgelöste
+  Transaktionen und vergleichbare Startsperren. Gewöhnliche Fälle müssen ohne
+  Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
+  behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
+
+Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
+in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.

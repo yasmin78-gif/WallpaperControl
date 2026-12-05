@@ -248,3 +248,23 @@ opens three synthetic widgets and a synthetic editor, closes them, and generates
 `docs/validation/quicklauncher-02b/` without productive data. PNGs are rendered
 controls/composites, not desktop screenshots. The new group also runs in the full
 runner. See [the report](../docs/QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+
+## Launcher duplication and recovery (Phase 02C)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-completion-checks
+```
+
+This isolated STA group covers confirmed deep duplication, names/IDs/resources,
+copy-on-write edits, preview preservation, UI/menu selection and shared downloads.
+It tests optional format-2 recovery metadata with repeated failed writes, verified
+old/new outcomes, backup retention, explicit valid-lineage restore, malformed or
+missing evidence and unresolved reads. Eight child-process checkpoints are
+actually terminated and verified on restart. The child entry point is internal
+test support and accepts only strict synthetic integration key/root identities.
+The suite briefly opens synthetic widgets/editor/context menus and writes four
+rendered previews plus synthetic metadata to `docs/validation/quicklauncher-02c/`.
+It never activates a productive profile or changes a real approval. The group
+also participates in the full runner; all eleven previous groups remain intact.
+See [the report](../docs/QUICKLAUNCHER_20_PHASE_02C_REPORT.md) and
+[prepared acceptance runbook](../docs/QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_RUNBOOK.md).

@@ -25,10 +25,15 @@ Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
 Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
 geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
 Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Phase 01 ist mit 953d5b7 abgeschlossen, Phase 02A mit bfab584 freigegeben und
-committet. Phase 02B wird auf feature/quicklauncher-20-phase-02 ausschließlich
-isoliert umgesetzt; Bericht: docs/QUICKLAUNCHER_20_PHASE_02B_REPORT.md.
-Änderungen 02B unstaged/uncommittet zur manuellen Freigabe vorlegen.
-Keine produktive Aktivierung/Installation von 02A/02B, kein Cleanup,
-Versionswechsel, Merge/Rebase/Push oder eigenständiger Beginn von 02C.
-Private Daten/Pläne/Freigaben/Bilder außerhalb Git.
+Phasen 01, 02A, 02B und 02C sind isoliert freigegeben. Phase 02C einschließlich
+Planung R20/R21 darf gemäß Folgeauftrag committet werden. Auf demselben Branch
+nur nicht invasive konkrete Vorbereitung der produktiven Mehrinstanzabnahme:
+separater normaler Kandidat aus dem Commit, alle zwölf Suiten/Release-Build,
+private lesende Bestandsprüfung/Kopie, vorbereitete konkrete Format-2-Datei,
+Runbook und Bericht. Laufenden Prozess NICHT beenden, Kandidaten NICHT produktiv
+starten, reale Registry, bestehende Freigabe, Daten, Ressourcen, Backups,
+Autostart und installierte 2.7.0 unverändert lassen. Keine Remigration/Cleanup.
+R20 sichere Journal-Fortführung und R21 bedienbarer Wiederherstellungsassistent
+sind verpflichtende Phase-07-Release-Gates, jetzt nur dokumentiert. Keine
+vorgezogene Implementierung ohne gesonderte Freigabe. Kein Merge/Rebase/Push,
+kein Versionswechsel und keine Phase 03. Private Belege/Freigaben außerhalb Git.

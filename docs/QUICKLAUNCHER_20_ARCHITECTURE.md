@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
 
 Stand: 05.12.2026. Architekturvorschlag, noch nicht implementiert.
 Grundlage: [Bestandsaufnahme](QUICKLAUNCHER_20_CURRENT_STATE.md), [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md).
@@ -123,3 +123,20 @@ Layout wird in logischen Pixeln gerechnet, Hit-Tests genau einmal zurücktransfo
 ## 10. Offene Verifikation
 
 Die konkrete Converter-Implementierung, Registry-Fehler-/Durabilitätseigenschaften, Worker-Apartmentwahl, Performance-Budgets und Größenregeln sind durch Phase-01-Prototypen bzw. spätere Integrationsprüfungen nachzuweisen. Sie sind hier als Designvertrag formuliert, nicht als gemessene Eigenschaften. Produktentscheidungen D01–D12 stehen in der Anforderungsliste; kein neues externes Paket ist für diese Planung erforderlich.
+
+## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
+
+- **R20 – Sichere Journal-Fortführung:** Vor öffentlichem Release eine sichere
+  Kompaktierungs-, Archivierungs- oder Checkpoint-Fortführung implementieren und
+  prüfen. Die Grenze von 4096 Transaktionen darf im regulären Betrieb keine
+  dauerhaft unauflösbare Schreibsperre verursachen. Sicherheits-, Backup-,
+  Revisions- und Herkunftsverträge bleiben vollständig erhalten.
+- **R21 – Benutzerfreundliche Wiederherstellung:** Vor öffentlichem Release ein
+  verständlicher Diagnose-/Wiederherstellungsassistent für unaufgelöste
+  Transaktionen und vergleichbare Startsperren. Gewöhnliche Fälle müssen ohne
+  Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
+  behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
+
+Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
+in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.

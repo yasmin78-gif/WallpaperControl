@@ -16,6 +16,8 @@ internal sealed class LauncherWidgetForm : Form
     private readonly ContextMenuStrip menu=new();
     private readonly Action<List<LauncherEntry>> saveEntries;
     private readonly Action manage;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal Action? DuplicateWidget {get;set;}
     private CalendarViewport viewport;
     private readonly List<(RectangleF Bounds,LauncherEntry? Entry)> cells=[];
     private readonly Dictionary<string,Bitmap> icons=new(StringComparer.OrdinalIgnoreCase);
@@ -161,7 +163,8 @@ internal sealed class LauncherWidgetForm : Form
     { PopulateMenu(entry); menu.Show(Cursor.Position); }
     private void PopulateMenu(LauncherEntry? entry)
     {
-        foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose(); menu.Items.Clear(); string L(string key)=>Localization.Get(key,language);
+        foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose(); menu.Items.Clear();
+        if(DuplicateWidget!=null)menu.Items.Add(Localization.Get("LauncherDuplicate",language),null,(_,_)=>DuplicateWidget()); string L(string key)=>Localization.Get(key,language);
         if(entry!=null)
         {
             menu.Items.Add(L("LauncherOpen"),null,(_,_)=>Start(entry));

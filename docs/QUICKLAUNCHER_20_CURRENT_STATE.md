@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Bestandsaufnahme
 
-> Stand 05.12.2026: Phase 02A isoliert freigegeben und als `bfab584` gesichert. Phase 02B auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02C und produktiver Aktivierung. Siehe [Bericht 02B](QUICKLAUNCHER_20_PHASE_02B_REPORT.md).
+> Stand 05.12.2026: Phase 02B isoliert freigegeben und als `0c9463f` gesichert. Phase 02C auf `feature/quicklauncher-20-phase-02` umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Abnahmeplan nur vorbereitet, Halt vor produktiver Mehrinstanzabnahme und Phase 03. Siehe [Bericht 02C](QUICKLAUNCHER_20_PHASE_02C_REPORT.md).
 
 Stand: 05.12.2026; Quellcodebasis `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.
 Die folgenden Pfade sind relativ zum Repository. Methoden- und Typnamen dienen als überprüfbare Fundstellen.
@@ -82,3 +82,20 @@ Eintrags-Kontextmenü: Öffnen, Dateiort oder Adresse kopieren, Bearbeiten, Lös
 Ergänzende Regression: `SharedUiTests.cs`, `WidgetNavigationTests.cs`, `WidgetSnappingTests.cs`, `WidgetDisplayPositionTests.cs`, `SettingsTests.cs`, `WallpaperWidgetModeTests.cs`. Letztere sind Infrastrukturtests und kein Beleg für neue Launcher-Funktionen. Vorhandene Launcher-Anleitung: [launcher-widget.md](launcher-widget.md); Testhinweise: `WallpaperControl.RegressionTests/README.md`, `TESTING.md`. Neue Anforderungen besitzen noch keine Implementierungstests.
 
 Die Untersuchung betrifft den lokalen versionierten Quellcode, keine installierte Binärdatei oder produktiven Benutzerdaten. Ausgeführte Prüfungen und Grenzen stehen im [Phase-00-Bericht](QUICKLAUNCHER_20_PHASE_00_REPORT.md).
+
+## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
+
+- **R20 – Sichere Journal-Fortführung:** Vor öffentlichem Release eine sichere
+  Kompaktierungs-, Archivierungs- oder Checkpoint-Fortführung implementieren und
+  prüfen. Die Grenze von 4096 Transaktionen darf im regulären Betrieb keine
+  dauerhaft unauflösbare Schreibsperre verursachen. Sicherheits-, Backup-,
+  Revisions- und Herkunftsverträge bleiben vollständig erhalten.
+- **R21 – Benutzerfreundliche Wiederherstellung:** Vor öffentlichem Release ein
+  verständlicher Diagnose-/Wiederherstellungsassistent für unaufgelöste
+  Transaktionen und vergleichbare Startsperren. Gewöhnliche Fälle müssen ohne
+  Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
+  behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
+
+Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
+in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.

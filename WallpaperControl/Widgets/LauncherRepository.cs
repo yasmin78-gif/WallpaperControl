@@ -10,14 +10,15 @@ internal sealed class LauncherRepository : IDisposable
     private readonly LauncherManagedAssets assets;
     private readonly LauncherResourceProtection protection;
     private readonly Action<string>? checkpoint;
+    private readonly LauncherRecoveryJournal? recovery;
     private LauncherRepositoryState? confirmed;
     private IDisposable? confirmedLease, uncertainLease;
     private LauncherStoredValue? possibleOld, possibleNew;
     private bool blocked, busy, disposed;
     internal Action<LauncherRepositoryState>? Committed { get; set; }
     internal LauncherRepository(ILauncherDocumentStore store, ILauncherBackupStore backups, LauncherManagedAssets assets,
-        LauncherResourceProtection? protection = null, Action<string>? checkpoint = null)
-    { this.store = store; this.backups = backups; this.assets = assets; this.protection = protection ?? new(); this.checkpoint = checkpoint; }
+        LauncherResourceProtection? protection = null, Action<string>? checkpoint = null,LauncherRecoveryJournal? recovery = null)
+    { this.store = store; this.backups = backups; this.assets = assets; this.protection = protection ?? new(); this.checkpoint = checkpoint;this.recovery=recovery; }
     internal LauncherRepositoryState? Snapshot
     {
         get { lock (sync) return confirmed == null ? null : LauncherRepositoryState.Decode(confirmed.Stored); }
@@ -36,7 +37,7 @@ internal sealed class LauncherRepository : IDisposable
             {
                 using var gate = store.Acquire(); var state = LauncherRepositoryState.Decode(store.Read());
                 if (blocked) return state with { Status = LauncherLoadStatus.Indeterminate, Issues = [new("UnresolvedCommit", "$")] };
-                Publish(state); return state;
+                recovery?.Inspect(state);Publish(state); return state;
             }
             catch (Exception ex) { uncertainLease ??= protection.Hold(null, true); return new(LauncherLoadStatus.StorageError, null, [new(ex.GetType().Name, "$")]); }
         }
@@ -47,6 +48,7 @@ internal sealed class LauncherRepository : IDisposable
         {
             if (disposed || busy) return new(LauncherLoadStatus.StorageError, null, [new("RepositoryBusyOrDisposed", "$")]);
             if (!blocked) return Load();
+            if(recovery!=null)return new(LauncherLoadStatus.Indeterminate,null,[new("RecoveryRequiresExplicitReview","$")]);
             try
             {
                 using var gate = store.Acquire(); var actual = store.Read();
@@ -70,6 +72,7 @@ internal sealed class LauncherRepository : IDisposable
             if (disposed || blocked || busy) return new(LauncherCommitStatus.Blocked, ErrorCode: "RepositoryBlockedBusyOrDisposed");
             busy = true;
             LauncherCommitResult? completed = null;
+            LauncherRecoveryJournal.Intent? transaction=null;
             try
             {
                 using var gate = store.Acquire();
@@ -89,6 +92,7 @@ internal sealed class LauncherRepository : IDisposable
                 }
                 else if (current.Stored?.Hash != recoveryHash) return new(LauncherCommitStatus.Conflict, current, "RestoreSourceChanged");
 
+                if(recovery!=null)try {recovery.RequireWritable(current);}catch(LauncherRecoveryException error) {return new(LauncherCommitStatus.BackupFailed,current,error.MessageKey);}
                 LauncherDocument candidate; Guid? backupId = null;
                 try
                 {
@@ -138,17 +142,24 @@ internal sealed class LauncherRepository : IDisposable
                 using var inFlight = protection.Hold(frozen);
                 try
                 {
+                    recovery?.RequireWritable(current);
                     if (current.Stored != null && backupId == null) backupId = backups.Create(current.Stored);
                     checkpoint?.Invoke("BackupComplete");
                 }
                 catch (Exception ex) { return new(LauncherCommitStatus.BackupFailed, current, ex.GetType().Name); }
                 var requested = new LauncherStoredValue(serialized);
+                if(recovery!=null)
+                {
+                    try {transaction=recovery.Begin(current,requested,backupId??throw new IOException("Missing backup evidence"),restore!=null);checkpoint?.Invoke("RecoveryPrepared");}
+                    catch {blocked=true;uncertainLease??=protection.Hold(null,true);return new(LauncherCommitStatus.Indeterminate,ErrorCode:"LauncherRecoveryStorage",BackupId:backupId);}
+                }
                 try
                 {
                     checkpoint?.Invoke("BeforeWrite");
                     // A Mutex is recursive on one thread. A callback may have used a different repository.
                     // Check the source again after all candidate/backup callbacks before the write.
                     var latest = store.Read();
+                    if (!Same(latest, current.Stored)&&transaction!=null) {blocked=true;uncertainLease??=protection.Hold(null,true);return new(LauncherCommitStatus.Indeterminate,ErrorCode:"LauncherRecoveryForeign",BackupId:backupId);}
                     if (!Same(latest, current.Stored)) return new(LauncherCommitStatus.Conflict, LauncherRepositoryState.Decode(latest), "SourceChangedDuringPreparation", backupId);
                 }
                 catch (Exception ex) { return new(LauncherCommitStatus.ReadFailed, current, ex.GetType().Name, backupId); }
@@ -164,6 +175,7 @@ internal sealed class LauncherRepository : IDisposable
                         {
                             var verified = LauncherRepositoryState.Decode(observed);
                             if (verified.Status != LauncherLoadStatus.Valid || verified.Version!.Revision != frozen.Revision) break;
+                            if(transaction!=null) {recovery!.Complete(transaction,true,observed!);checkpoint?.Invoke("RecoveryNewConfirmed");}
                             Publish(verified);
                             bool notificationFailed = false;
                             try { checkpoint?.Invoke("CommitConfirmed"); Committed?.Invoke(LauncherRepositoryState.Decode(observed)); }
@@ -173,12 +185,17 @@ internal sealed class LauncherRepository : IDisposable
                     }
                     catch (Exception) { }
                 }
-                if (readSucceeded && Same(observed, current.Stored)) return new(LauncherCommitStatus.WriteFailed, current, "OldValueConfirmed", backupId);
+                if (readSucceeded && Same(observed, current.Stored))
+                {
+                    if(transaction!=null)try {recovery!.Complete(transaction,false,observed!);checkpoint?.Invoke("RecoveryOldConfirmed");}
+                    catch {blocked=true;uncertainLease??=protection.Hold(null,true);return new(LauncherCommitStatus.Indeterminate,ErrorCode:"LauncherRecoveryUnresolved",BackupId:backupId);}
+                    return new(LauncherCommitStatus.WriteFailed, current, "OldValueConfirmed", backupId);
+                }
                 possibleOld = current.Stored; possibleNew = requested; blocked = true;
                 uncertainLease ??= protection.Hold(null, true);
                 return new(LauncherCommitStatus.Indeterminate, ErrorCode: "WriteOutcomeUnknown", BackupId: backupId);
             }
-            catch (Exception ex) { return completed != null ? completed with { NotificationFailed = true } : new(LauncherCommitStatus.OperationFailed, ErrorCode: ex.GetType().Name); }
+            catch (Exception ex) {if(transaction!=null&&completed==null) {blocked=true;uncertainLease??=protection.Hold(null,true);return new(LauncherCommitStatus.Indeterminate,ErrorCode:"LauncherRecoveryUnresolved");} return completed != null ? completed with { NotificationFailed = true } : new(LauncherCommitStatus.OperationFailed, ErrorCode: ex.GetType().Name); }
             finally { busy = false; }
         }
     }

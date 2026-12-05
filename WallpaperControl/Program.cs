@@ -70,7 +70,7 @@ namespace WallpaperControl
             catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException)
             {
                 AppLogger.Info($"Launcher production activation refused: type={ex.GetType().Name}");
-                MessageBox.Show(Localization.Get("LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                MessageBox.Show(Localization.Get(ex is LauncherRecoveryException problem?problem.MessageKey:ex is IOException?"LauncherRecoveryStorage":"LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return; // Never fall back to a Legacy writer after an explicit failed V2 request.
             }
             using var launcherLifetime=launcher;

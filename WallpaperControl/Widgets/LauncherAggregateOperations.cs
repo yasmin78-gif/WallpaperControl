@@ -1,9 +1,10 @@
 namespace WallpaperControl;
 
-internal sealed record LauncherAssetTicket(Guid Id, string Target, string Name, string? CustomIcon, string? Favicon, string? FaviconFor, long Generation, LauncherVersion Version);
+internal sealed record LauncherAssetTicket(Guid Id, string Target, string Name, string? CustomIcon, string? Favicon, string? FaviconFor, long Generation, LauncherVersion Version, Guid WidgetId, string DefinitionHash, long WidgetGeneration, bool EnabledAtCapture);
 internal sealed partial class LauncherAggregateContext
 {
     private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, long> generations = new();
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid,long> widgetGenerations=new();
     private readonly object previewLock = new();
     private readonly Dictionary<Guid,PresentationDraft> previews = [];
     private long previewSerial;
@@ -232,17 +233,18 @@ internal sealed partial class LauncherAggregateContext
             return result;
         },Rejected);
     }
+    private static string TargetDefinitionHash(SingleLauncherItem item)=>LauncherBackupStore.Hash(System.Text.Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(item.LaunchTarget)));
     internal LauncherAssetTicket? Ticket(Guid id)
     {
         var snapshot = State; var found = Find(snapshot.GetDocument(), id); if (found == null || snapshot.Version == null) return null;
         var item = ToEntry(found.Value.Item);
-        return new(id, item.Target, item.Name, item.CustomIcon, item.Favicon, item.FaviconFor, generations.GetValueOrDefault(id), snapshot.Version);
+        return new(id, item.Target, item.Name, item.CustomIcon, item.Favicon, item.FaviconFor, generations.GetValueOrDefault(id), snapshot.Version,found.Value.Owner.Id,TargetDefinitionHash(found.Value.Item),widgetGenerations.GetValueOrDefault(found.Value.Owner.Id),found.Value.Owner.Enabled);
     }
     internal Task<LauncherCommitResult> ApplyAssetAsync(LauncherAssetTicket ticket, string? file, string? automaticName = null, bool nameAllowed = false)
         => Enqueue(() => Execute(ticket.Version, d =>
         {
             var found = Find(d, ticket.Id);
-            if (found == null || generations.GetValueOrDefault(ticket.Id) != ticket.Generation) return LauncherOperationDecision.Reject("SupersededAsset");
+            if (found == null || found.Value.Owner.Enabled!=ticket.EnabledAtCapture || widgetGenerations.GetValueOrDefault(ticket.WidgetId)!=ticket.WidgetGeneration || TargetDefinitionHash(found.Value.Item)!=ticket.DefinitionHash || generations.GetValueOrDefault(ticket.Id) != ticket.Generation) return LauncherOperationDecision.Reject("SupersededAsset");
             var item = found.Value.Item; var current = ToEntry(item);
             if (current.Target != ticket.Target || current.CustomIcon != ticket.CustomIcon || current.Favicon != ticket.Favicon || current.FaviconFor != ticket.FaviconFor) return LauncherOperationDecision.Reject("SupersededAsset");
             if (file != null && item.LaunchTarget.Kind == LauncherLaunchTargetKind.Website && item.CustomIcon == null)

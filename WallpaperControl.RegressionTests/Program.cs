@@ -6,6 +6,7 @@ using System.IO.Pipes;
 
 try
 {
+    if(args.Length==5&&args[0]=="--launcher-completion-child")return LauncherCompletionTests.Child(args[1],args[2],args[3],args[4]);
     if(args.Length==2&&args[0]=="--launcher-private-render-compare") { LauncherMigrationVerificationCommand.Render(args[1]); return 0; }
     if(args.Length==2&&args[0]=="--launcher-product-build-check") { LauncherMigrationVerificationCommand.Build(args[1]); return 0; }
     if(args.Length==2&&args[0]=="--launcher-migrated-profile-verify") { LauncherMigrationVerificationCommand.Verify(args[1]); return 0; }
@@ -152,6 +153,7 @@ try
     if(args.Length==1&&args[0]=="--widget-display-position-checks") { WidgetDisplayPositionTests.Run(Check); Console.WriteLine($"All {passed} widget display position checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-production-host-checks") { LauncherProductionHostTests.Run(Check); Console.WriteLine($"All {passed} production host checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--launcher-completion-checks") {LauncherCompletionTests.Run(Check);Console.WriteLine($"All {passed} launcher completion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-appearance-checks") { LauncherAppearanceTests.Run(Check); Console.WriteLine($"All {passed} launcher appearance checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-multi-widget-checks") { LauncherMultiWidgetTests.Run(Check); Console.WriteLine($"All {passed} multi-widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-integration-checks") { LauncherIntegrationTests.Run(Check); Console.WriteLine($"All {passed} launcher integration checks passed."); return 0; }
@@ -210,6 +212,7 @@ try
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
     LauncherMultiWidgetTests.Run(Check);
     LauncherAppearanceTests.Run(Check);
+    LauncherCompletionTests.Run(Check);
     LauncherProductionHostTests.Run(Check);
     LauncherIntegrationTests.Run(Check);
     LauncherDocumentTests.Run(Check);

@@ -16,6 +16,7 @@ internal sealed partial class WidgetSettingsEditor
     private bool launcherProjectionLoaded;
     private readonly ComboBox launcherWidgetChoice=new() { DropDownStyle=ComboBoxStyle.DropDownList,Width=550 };
     private readonly FlowLayoutPanel launcherMultiPanel=new() { AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false };
+    private readonly Button launcherDuplicate=new() {AutoSize=true};
     private readonly Button launcherCreate=new() { AutoSize=true },launcherRemove=new() { AutoSize=true },launcherToggle=new() { AutoSize=true };
     private Guid launcherSelection;
     internal Func<LauncherWidgetSettings,bool>? ConfirmLauncherRemovalForChecks;
@@ -28,6 +29,7 @@ internal sealed partial class WidgetSettingsEditor
         launcherList.Configure(context==null?read:()=>context.ProjectWidget(launcherSelection).Entries,save,context,context==null?null:launcherSelection);
         RefreshLauncherEntries();
     }
+    internal void SelectLauncherWidget(Guid id) {if(IsDisposed)return;launcherSelection=id;RefreshLauncherEntries();}
     internal void RefreshLauncherEntries()
     {
         if(initialWidgetSettings.LauncherContext is { } context)
@@ -45,6 +47,7 @@ internal sealed partial class WidgetSettingsEditor
                 launcherList.Configure(()=>context.ProjectWidget(launcherSelection).Entries,_=>{},context,launcherSelection);
                 bool valid=context.State.Status==LauncherLoadStatus.Valid&&!context.IsStopping&&!launcherManagementPending;
                 launcherCreate.Enabled=valid&&context.AllowsWidgetStructureChanges;
+                launcherDuplicate.Enabled=valid&&launcherSelection!=Guid.Empty&&context.AllowsWidgetStructureChanges;launcherDuplicate.Text=Localization.Get("LauncherDuplicate",previewLanguageCode);
                 launcherRemove.Enabled=valid&&launcherSelection!=Guid.Empty&&context.AllowsWidgetStructureChanges;
                 launcherToggle.Enabled=valid&&launcherSelection!=Guid.Empty;
                 launcherWidgetChoice.Enabled=!launcherManagementPending;
@@ -82,10 +85,12 @@ internal sealed partial class WidgetSettingsEditor
         {
             LauncherCommitResult result;
             if(action==0) {id=Guid.NewGuid();result=await context.CreateWidgetAsync(version,id,Screen.FromControl(this).WorkingArea);}
+            else if(action==3)result=await context.DuplicateWidgetAsync(id,version,Screen.FromControl(this).WorkingArea,DeviceDpi);
             else if(action==1)result=await context.RemoveWidgetAsync(id,version,fingerprint!);
             else {if(widget==null)return;result=await context.SetWidgetEnabledAsync(id,version,widget.Enabled,!widget.Enabled);}
             if(!context.UiHostAttached&&!result.Confirmed)context.Report(LauncherAggregateContext.ErrorKey(result),previewLanguageCode);
             if(result.Confirmed&&action==0)launcherSelection=id;
+            if(result.Confirmed&&action==3)launcherSelection=result.CreatedWidgetId!.Value;
         }
         finally {launcherManagementPending=false;if(!IsDisposed)RefreshLauncherEntries();}
     }
@@ -96,10 +101,10 @@ internal sealed partial class WidgetSettingsEditor
         if(initialWidgetSettings.LauncherContext!=null)
         {
             launcherSelection=initialWidgetSettings.Launcher.Binding?.WidgetId??Guid.Empty;
-            var row=new FlowLayoutPanel {AutoSize=true,WrapContents=false};row.Controls.AddRange([launcherCreate,launcherToggle,launcherRemove]);
+            var row=new FlowLayoutPanel {AutoSize=true,WrapContents=true,MaximumSize=new(550,0)};row.Controls.AddRange([launcherCreate,launcherDuplicate,launcherToggle,launcherRemove]);
             launcherMultiPanel.Controls.Add(launcherWidgetChoice);launcherMultiPanel.Controls.Add(row);
             var managementHint=new Label {AutoSize=true,MaximumSize=new(550,0),Text=Localization.Get("LauncherInstanceHint",previewLanguageCode)};launcherMultiPanel.Controls.Add(managementHint);layout.Controls.Add(launcherMultiPanel);
-            launcherCreate.Click+=async(_,_)=>await ManageLauncherAsync(0);launcherRemove.Click+=async(_,_)=>await ManageLauncherAsync(1);launcherToggle.Click+=async(_,_)=>await ManageLauncherAsync(2);
+            launcherDuplicate.Click+=async(_,_)=>await ManageLauncherAsync(3);launcherCreate.Click+=async(_,_)=>await ManageLauncherAsync(0);launcherRemove.Click+=async(_,_)=>await ManageLauncherAsync(1);launcherToggle.Click+=async(_,_)=>await ManageLauncherAsync(2);
             launcherWidgetChoice.SelectedIndexChanged+=(_,_)=>
             {
                 if(loadingControls||launcherWidgetChoice.SelectedItem is not Choice choice)return;

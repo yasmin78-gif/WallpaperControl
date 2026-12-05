@@ -123,8 +123,7 @@ internal sealed partial class LauncherAggregateContext
             {
                 try
                 {
-                    using var icons = CreateIconStore();
-                    var file = await icons.FetchAsync(ticket.Target, token).ConfigureAwait(false);
+                    var file = await SharedFaviconAsync(ticket.Target,token).ConfigureAwait(false);
                     if (file == null) return false;
                     Retain([file]); await ApplyAssetAsync(ticket, file).ConfigureAwait(false); return true;
                 }
@@ -133,9 +132,30 @@ internal sealed partial class LauncherAggregateContext
             }, StoppingToken);
         }
     }
+    private readonly Dictionary<string,Task<string?>> faviconRequests=new(StringComparer.Ordinal);
+    private readonly Dictionary<string,DateTimeOffset> faviconRequestedAt=new(StringComparer.Ordinal);
+    private Task<string?> SharedFaviconAsync(string target,CancellationToken token)
+    {
+        lock(faviconRequests)
+        {
+            if(faviconRequests.TryGetValue(target,out var existing))
+            {
+                if(!existing.IsCompleted)return existing;
+                if(existing.Status==TaskStatus.RanToCompletion)
+                {
+                    if(existing.Result==null&&DateTimeOffset.UtcNow-faviconRequestedAt[target]<TimeSpan.FromMinutes(5))return existing;
+                    using var cached=LauncherWebsiteIcons.Read(existing.Result);if(cached!=null)return existing;
+                }
+            }
+            if(faviconRequests.Count>=256)foreach(var old in faviconRequestedAt.OrderBy(pair=>pair.Value).Where(pair=>faviconRequests[pair.Key].IsCompleted).Take(faviconRequests.Count-255).Select(pair=>pair.Key).ToArray()) {faviconRequests.Remove(old);faviconRequestedAt.Remove(old);}
+            faviconRequestedAt[target]=DateTimeOffset.UtcNow;
+            async Task<string?> Fetch() {using var icons=CreateIconStore();var file=await icons.FetchAsync(target,token).ConfigureAwait(false);if(file!=null)Retain([file]);return file;}
+            return faviconRequests[target]=Fetch();
+        }
+    }
     private static IEnumerable<SingleLauncherItem> Singles(LauncherDocument document)
     {
-        foreach (var w in document.Widgets)
+        foreach (var w in document.Widgets.Where(w=>w.Enabled))
         {
             var stack = new Stack<LauncherContainer>(); stack.Push(w.Root);
             while (stack.TryPop(out var c)) foreach (var i in c.Items)

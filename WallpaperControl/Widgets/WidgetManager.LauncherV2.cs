@@ -12,6 +12,7 @@ internal sealed partial class WidgetManager
     private readonly Dictionary<Guid,LauncherWidgetForm> launcherWindows=[];
     private readonly Dictionary<Guid,string> launcherRendered=[];
     private Guid selectedLauncherId;
+    internal Action<Guid>? LauncherSelectionRequested {get;set;}
     internal Guid SelectedLauncherWidgetId => launcherContext?.Widgets.Any(w=>w.Id==selectedLauncherId)==true ? selectedLauncherId : launcherContext?.Widgets.FirstOrDefault()?.Id ?? Guid.Empty;
     internal LauncherSettings CurrentLauncherProjection => launcherContext?.ProjectWidget(SelectedLauncherWidgetId) ?? settings.Launcher.Clone();
     internal IReadOnlyDictionary<Guid,LauncherWidgetForm> LauncherWindowsForChecks => launcherWindows;
@@ -78,16 +79,31 @@ internal sealed partial class WidgetManager
                 {
                     var binding=context.ProjectWidget(id).Binding!;
                     context.ObserveUiOperation(context.PositionAsync(id,binding.Version,point),settings.ClockLanguageCode);
-                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id),async(size,was,wasLegacy)=>
+                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id),(size,was,wasLegacy)=>
                 {
                     var current=context.ProjectWidget(id);var confirmed=context.Widgets.FirstOrDefault(w=>w.Id==id);if(confirmed==null)return;
                     if(previewMode) {current.LegacyLayout=false;current.LogicalSize=size;context.Preview(current);ApplyV2Launcher(false);LauncherEntriesChanged?.Invoke();}
                     else
                     {
-                        var result=await context.ResizeWidgetAsync(id,current.Binding!.Version,was,wasLegacy,size);
-                        if(!launcherManagerDisposed) {launcherRendered.Remove(id);ApplyV2Launcher(false);if(!result.Confirmed)context.Report(LauncherAggregateContext.ErrorKey(result),settings.ClockLanguageCode);}
+                        async Task<LauncherCommitResult> Resize()
+                        {
+                            var result=await context.ResizeWidgetAsync(id,current.Binding!.Version,was,wasLegacy,size);
+                            if(!launcherManagerDisposed) {launcherRendered.Remove(id);ApplyV2Launcher(false);}
+                            return result;
+                        }
+                        context.ObserveUiOperation(Resize(),settings.ClockLanguageCode);
                     }
                 });
+                if(context.AllowsWidgetStructureChanges)window.DuplicateWidget=()=>
+                {
+                    async Task<LauncherCommitResult> Duplicate()
+                    {
+                        var result=await context.DuplicateWidgetAsync(id,context.State.Version,Screen.FromControl(window).WorkingArea,window.DeviceDpi);
+                        if(!launcherManagerDisposed&&result.Confirmed) {SelectLauncherWidget(result.CreatedWidgetId!.Value);LauncherSelectionRequested?.Invoke(result.CreatedWidgetId!.Value);LauncherEntriesChanged?.Invoke();}
+                        return result;
+                    }
+                    context.ObserveUiOperation(Duplicate(),settings.ClockLanguageCode);
+                };
                 launcherWindows[id]=window;window.Location=projected.Location;
                 window.SetActivitySuspended(activitySuspended);window.SetPowerSuspended(packagePowerSuspended);
                 if(context.DesktopHost is { } desktop)

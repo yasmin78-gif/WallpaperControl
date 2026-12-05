@@ -40,45 +40,50 @@ internal sealed class LauncherProductionApproval
         if(LegacyHash!=null&&(LegacyHash.Length!=64||!LegacyHash.All(Uri.IsHexDigit)))throw new InvalidOperationException("Invalid approved legacy hash.");
     }
     private static bool Same(string a,string b)=>Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)).Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)),StringComparison.OrdinalIgnoreCase);
+    internal string RecoveryBinding(string root)=>LauncherBackupStore.Hash(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new {TargetSid,Profile=Path.TrimEndingDirectorySeparator(Path.GetFullPath(ProfileDirectory)).ToUpperInvariant(),Root=Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)).ToUpperInvariant(),Store=new LauncherRegistryDocumentStore(RegistryPath).Identity,MigrationAnchor,MigrationContextHash,LegacyHash})));
     internal void VerifyState(LauncherRepositoryState state,LauncherStoredValue? legacy,LauncherManagedAssets assets,string language,string root,bool allowPreparedBackup=false)
     {
-        if(legacy?.Hash!=LegacyHash)throw new IOException("Approved Legacy source changed; an old writer may have run.");
+        if(legacy?.Hash!=LegacyHash)throw new LauncherRecoveryException("LauncherRecoveryForeign");
+        if(FormatVersion==1&&Directory.Exists(Path.Combine(root,"Recovery")))throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
         if(state.Status==LauncherLoadStatus.Valid)
         {
             if(FormatVersion==2)
             {
                 var lineage=state.GetDocument()!.Migration;
-                if(MigrationAnchor==null||MigrationAnchor==Guid.Empty||lineage==null||lineage.MigrationId!=MigrationAnchor||lineage.SourceHash!=LegacyHash||lineage.Status!="Completed"||lineage.PlanReference!=MigrationAnchor.Value.ToString("N")+"/plan.json")throw new IOException("Unapproved aggregate lineage.");
-                if(state.Version!.Revision<MinimumRevision)throw new IOException("Aggregate predates approved lineage checkpoint.");
+                if(MigrationAnchor==null||MigrationAnchor==Guid.Empty||lineage==null||lineage.MigrationId!=MigrationAnchor||lineage.SourceHash!=LegacyHash||lineage.Status!="Completed"||lineage.PlanReference!=MigrationAnchor.Value.ToString("N")+"/plan.json")throw new LauncherRecoveryException("LauncherRecoveryForeign");
+                if(state.Version!.Revision<MinimumRevision)throw new LauncherRecoveryException("LauncherRecoveryForeign");
                 string catalogRoot=Path.Combine(root,"Backups");
-                if(!Directory.Exists(catalogRoot))throw new IOException("Protected lineage archive missing.");
+                if(!Directory.Exists(catalogRoot))throw new LauncherRecoveryException("LauncherRecoveryMissing");
                 bool anchorVerified=false;
                 if(Directory.Exists(catalogRoot))
                 {
                     using var directory=new LauncherSafeDirectory(catalogRoot,false);
-                    if(directory.Files().Length!=0)throw new IOException("Unknown backup catalog blocks lineage verification.");
+                    if(directory.Files().Length!=0)throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
                     var catalog=new LauncherBackupStore(catalogRoot,assets);
-                    long latest=-1;
+                    long latest=-1;var equalBackups=new List<LauncherBackupPackage>();var normalBackups=new List<LauncherBackupPackage>();
+                    IReadOnlyList<LauncherRecoveryJournal.Evidence> evidence=Directory.Exists(Path.Combine(root,"Recovery"))?new LauncherRecoveryJournal(root,RecoveryBinding(root)).Inspect(state,allowPreparedBackup):[];
                     foreach(string child in directory.Directories())
                     {
-                        if(!Guid.TryParseExact(child,"N",out var id))throw new IOException("Unresolved backup catalog.");
-                        var package=catalog.Read(id);
+                        if(!Guid.TryParseExact(child,"N",out var id))throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
+                        LauncherBackupPackage package;try {package=catalog.Read(id);}catch(IOException) {throw new LauncherRecoveryException("LauncherRecoveryCorrupt");}
                         if(package.Manifest.FormatVersion==2&&package.Manifest.Protected&&package.Manifest.Id==MigrationAnchor&&package.Stored==legacy)
                         {
                             using var plan=JsonDocument.Parse(package.MigrationPlanJson!);
                             anchorVerified=plan.RootElement.GetProperty("ContextHash").GetString()==MigrationContextHash;
                         }
-                        if(package.Manifest.FormatVersion==1&&package.Manifest.Revision is long revision)latest=Math.Max(latest,revision);
+                        if(package.Manifest.FormatVersion==1&&package.Manifest.Revision is long revision) {normalBackups.Add(package);latest=Math.Max(latest,revision);if(revision==state.Version.Revision)equalBackups.Add(package);}
                     }
-                    if(state.Version.Revision<latest||(!allowPreparedBackup&&state.Version.Revision==latest))throw new IOException("Possible aggregate replacement or unresolved prepared commit.");
+                    if(evidence.Count>0&&!evidence.Any(e=>normalBackups.Any(b=>b.Manifest.Id==e.Intent.BackupId&&b.Stored.Hash==e.Intent.OldHash)&&(e.Completion?.ObservedHash==state.Stored!.Hash||allowPreparedBackup&&e.Completion==null&&(e.Intent.OldHash==state.Stored!.Hash||e.Intent.NewHash==state.Stored!.Hash))))throw new LauncherRecoveryException("LauncherRecoveryMissing");
+                    if(state.Version.Revision<latest)throw new LauncherRecoveryException("LauncherRecoveryForeign");
+                    if(!allowPreparedBackup&&equalBackups.Any(package=>package.Stored!=state.Stored||!LauncherRecoveryJournal.ConfirmsUnchanged(evidence,package.Manifest.Id,state.Stored!,state.Version.Revision)))throw new LauncherRecoveryException("LauncherRecoveryUnresolved");
                 }
-                if(!anchorVerified)throw new IOException("Protected migration context does not match approval.");
+                if(!anchorVerified)throw new LauncherRecoveryException("LauncherRecoveryMissing");
                 return;
             }
             if(!state.GetDocument()!.Widgets.Select(w=>w.Id).Order().SequenceEqual(WidgetIds.Order()))throw new IOException("Approved widget identities changed.");
             return;
         }
-        if(FormatVersion==2)throw new IOException("Missing or unreadable aggregate: automatic remigration is forbidden.");
+        if(FormatVersion==2)throw new LauncherRecoveryException(state.Status==LauncherLoadStatus.Unsupported?"LauncherRecoveryUnsupported":state.Status==LauncherLoadStatus.StorageError?"LauncherRecoveryStorage":"LauncherRecoveryCorrupt");
         if(state.Status!=LauncherLoadStatus.Missing)throw new IOException("Existing V2 is damaged, unsupported or unknown.");
         if(!MigrationApproved||string.IsNullOrEmpty(PreviewSignature))throw new IOException("Concrete migration preview has not been approved.");
         var preview=LauncherMigrationPreview.Analyze(legacy,state,assets,Localization.Get("LauncherTitle",language),root);

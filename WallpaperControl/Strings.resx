@@ -2028,7 +2028,7 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>Deaktivieren</value></data>
   <data name="LauncherInstanceRemove" xml:space="preserve"><value>Schnellstarter entfernen</value></data>
   <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>„{0}“ mit sämtlichen Einträgen entfernen? Die anderen Schnellstarter bleiben erhalten.</value></data>
-  <data name="LauncherInstanceHint" xml:space="preserve"><value>Neue und entfernte Schnellstarter werden sofort gespeichert. Die Darstellungsvorschau gilt jeweils für den ausgewählten Schnellstarter.</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>Erstellen, Duplizieren und Entfernen werden sofort gespeichert. Kopien übernehmen nur bestätigte Einstellungen; offene Entwürfe bleiben erhalten.</value></data>
   <data name="LauncherV2Hint" xml:space="preserve"><value>Einträge werden sofort gespeichert. Dateien, Programme, Dateisystemordner und HTTP-/HTTPS-Adressen können auch auf den jeweiligen Schnellstarter gezogen werden.</value></data>
   <data name="LauncherGeneral" xml:space="preserve"><value>Allgemein</value></data>
   <data name="LauncherWidgetTitle" xml:space="preserve"><value>Widget-Titel (1–160 Zeichen)</value></data>
@@ -2041,4 +2041,12 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherHeight" xml:space="preserve"><value>Höhe (logische Pixel)</value></data>
   <data name="LauncherLayoutHint" xml:space="preserve"><value>Breite und Höhe gelten unabhängig. Passen weniger Spalten, wird vertikal gescrollt. Im automatischen Layout gilt die maximale Höhe. Ziehen am Eckgriff ändert die Größe; bei geöffneten Einstellungen als Vorschau.</value></data>
   <data name="LauncherInvalidTitle" xml:space="preserve"><value>Bitte einen Titel mit 1–160 Zeichen ohne Steuerzeichen eingeben.</value></data>
+  <data name="LauncherCopyWord" xml:space="preserve"><value>Kopie</value></data>
+  <data name="LauncherDuplicate" xml:space="preserve"><value>Duplizieren</value></data>
+  <data name="LauncherRecoveryCorrupt" xml:space="preserve"><value>Schnellstarter: Daten oder Wiederanlaufbelege sind beschädigt. Der Bestand bleibt gesperrt. Bitte Diagnose und Sicherungen prüfen.</value></data>
+  <data name="LauncherRecoveryForeign" xml:space="preserve"><value>Schnellstarter: Bestand oder Wiederanlaufbeleg passt nicht zum freigegebenen Profil und Migrationsstand. Keine automatische Wiederherstellung.</value></data>
+  <data name="LauncherRecoveryMissing" xml:space="preserve"><value>Schnellstarter: Erforderliche geschützte Sicherungsbelege fehlen. Bitte den ursprünglichen Sicherungsbestand prüfen.</value></data>
+  <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>Schnellstarter: Ein Schreibausgang ist nicht eindeutig belegt. Start bleibt gesperrt; Daten und Sicherungen unverändert lassen und Diagnose prüfen.</value></data>
+  <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>Schnellstarter: Die Konfiguration oder das Belegformat wird nicht unterstützt. Bitte einen kompatiblen Entwicklungsstand verwenden.</value></data>
+  <data name="LauncherRecoveryStorage" xml:space="preserve"><value>Schnellstarter: Wiederanlaufbelege können nicht sicher gelesen oder gespeichert werden, oder ihr Schutzbudget ist erreicht. Bitte Speicherzugriff und Diagnose prüfen.</value></data>
 </root>

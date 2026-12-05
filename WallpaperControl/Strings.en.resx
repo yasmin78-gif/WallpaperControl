@@ -2028,7 +2028,7 @@ Would you like to open the release page?</value>
   <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>Deactivate</value></data>
   <data name="LauncherInstanceRemove" xml:space="preserve"><value>Remove launcher</value></data>
   <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>Remove “{0}” and all its entries? Other launchers are preserved.</value></data>
-  <data name="LauncherInstanceHint" xml:space="preserve"><value>New and removed launchers are saved immediately. Presentation preview applies to the selected launcher.</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>Create, duplicate and remove save immediately. Copies use confirmed settings only; pending previews are retained.</value></data>
   <data name="LauncherV2Hint" xml:space="preserve"><value>Entries are saved immediately. Files, programs, filesystem folders and HTTP/HTTPS addresses can also be dropped onto the corresponding launcher.</value></data>
   <data name="LauncherGeneral" xml:space="preserve"><value>General</value></data>
   <data name="LauncherWidgetTitle" xml:space="preserve"><value>Widget title (1–160 characters)</value></data>
@@ -2041,4 +2041,12 @@ Would you like to open the release page?</value>
   <data name="LauncherHeight" xml:space="preserve"><value>Height (logical pixels)</value></data>
   <data name="LauncherLayoutHint" xml:space="preserve"><value>Width and height are independent. If fewer columns fit, content scrolls vertically. Automatic layout uses maximum height. Drag the corner to resize; while settings are open this is a preview.</value></data>
   <data name="LauncherInvalidTitle" xml:space="preserve"><value>Enter a title with 1–160 characters and no control characters.</value></data>
+  <data name="LauncherCopyWord" xml:space="preserve"><value>Copy</value></data>
+  <data name="LauncherDuplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="LauncherRecoveryCorrupt" xml:space="preserve"><value>Launcher data or recovery evidence is damaged. The store remains blocked. Review diagnostics and backups.</value></data>
+  <data name="LauncherRecoveryForeign" xml:space="preserve"><value>Launcher data or recovery evidence does not match the approved profile and migration. No automatic restore.</value></data>
+  <data name="LauncherRecoveryMissing" xml:space="preserve"><value>Launcher: required protected backup evidence is missing. Review the original backup set.</value></data>
+  <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>Launcher: a write outcome is unresolved. Startup remains blocked; preserve data and backups and review diagnostics.</value></data>
+  <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>Launcher: configuration or evidence format is unsupported. Use a compatible development build.</value></data>
+  <data name="LauncherRecoveryStorage" xml:space="preserve"><value>Launcher: recovery evidence cannot be safely read or written, or its budget is exhausted. Check storage access and diagnostics.</value></data>
 </root>

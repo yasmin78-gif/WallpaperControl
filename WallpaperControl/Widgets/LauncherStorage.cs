@@ -88,7 +88,7 @@ internal enum LauncherCommitStatus
     BackupFailed, WriteFailed, Indeterminate, ReadFailed, RevisionOverflow, RestoreFailed
 }
 internal sealed record LauncherCommitResult(LauncherCommitStatus Status, LauncherRepositoryState? State = null,
-    string? ErrorCode = null, Guid? BackupId = null, bool NotificationFailed = false)
+    string? ErrorCode = null, Guid? BackupId = null, bool NotificationFailed = false, Guid? CreatedWidgetId = null)
 {
     internal bool Confirmed => Status is LauncherCommitStatus.Committed or LauncherCommitStatus.Unchanged;
 }

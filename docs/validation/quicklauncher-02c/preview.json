@@ -1,0 +1,45 @@
+{
+  "SyntheticOnly": true,
+  "RealWindowsShown": true,
+  "SourceId": "9cbb3a8a-7a8d-46cd-92ff-6869e13c80f8",
+  "Copies": [
+    {
+      "Id": "83199db4-5c28-4478-9373-8ff57f044248",
+      "Name": "Individuelle Kopie",
+      "Presentation": {
+        "Style": 2,
+        "ShowNames": false,
+        "ShowTitle": false,
+        "IconSize": 24,
+        "LegacyLayout": false,
+        "Columns": 3,
+        "MaximumHeight": 500
+      },
+      "Geometry": {
+        "X": 400,
+        "Y": 16,
+        "Width": 280,
+        "Height": 190
+      }
+    },
+    {
+      "Id": "2e9a8c55-197f-4a67-bbe9-15d8780dc462",
+      "Name": "Entwicklung (Kopie)",
+      "Presentation": {
+        "Style": 2,
+        "ShowNames": true,
+        "ShowTitle": true,
+        "IconSize": 48,
+        "LegacyLayout": false,
+        "Columns": 3,
+        "MaximumHeight": 500
+      },
+      "Geometry": {
+        "X": 688,
+        "Y": 16,
+        "Width": 360,
+        "Height": 300
+      }
+    }
+  ]
+}
