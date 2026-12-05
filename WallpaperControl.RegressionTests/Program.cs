@@ -144,6 +144,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-website-icon-checks") { LauncherWebsiteIconTests.Run(Check); Console.WriteLine($"All {passed} website icon checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--widget-display-position-checks") { WidgetDisplayPositionTests.Run(Check); Console.WriteLine($"All {passed} widget display position checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--launcher-document-checks") { LauncherDocumentTests.Run(Check); Console.WriteLine($"All {passed} launcher document checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-widget-checks") { LauncherWidgetTests.Run(Check); Console.WriteLine($"All {passed} launcher widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--clipboard-native-image-checks") { ClipboardNativeImageTests.Run(Check); Console.WriteLine($"All {passed} native clipboard image checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--clipboard-screenshot-checks") { ClipboardScreenshotTests.Run(Check); Console.WriteLine($"All {passed} clipboard screenshot checks passed."); return 0; }
@@ -194,6 +195,7 @@ try
     if (args.Contains("--packages")) { PackageTrackingTests.Run(Check); Console.WriteLine($"All {passed} package checks passed."); return 0; }
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
+    LauncherDocumentTests.Run(Check);
     PostRefreshTests.Run(Check);
     PackageRefreshTests.Run(Check);
     AmazonLogisticsTests.Run(Check);

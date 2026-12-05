@@ -85,3 +85,19 @@ Shared UI checks reference the built application with an assembly alias, alongsi
 These checks never start MainForm, show their test windows, invoke SaveAndClose, change the desktop wallpaper, move the real pointer, fetch calendars/weather, or persist application preferences. Settings initialization can read the existing language and Windows theme. Image fixtures use unique temporary paths and are deleted afterward. Actual widget appearance, manual interactions, and fullscreen/game behavior still require a desktop smoke test.
 
 Next-widget style checks cover all three styles, missing/invalid legacy values, cloned settings, live-preview callbacks, language changes, default reset, transparent corners, and hover rendering. Persistence uses a unique temporary registry key, passed explicitly to `WidgetSettings.Load/Save` and removed afterward; the production settings key is not written.
+
+## Quick launcher V2 model checks (Phase 01A)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-document-checks
+```
+
+These pure in-memory checks cover the isolated V2 model, versioned JSON, validation,
+deep copies and duplication, unknown raw data, resource references and protection
+budgets. They do not read user launcher configuration, touch the registry, migrate
+data, start applications or activate V2 persistence. The group also runs in the full
+regression runner. Keep the existing `--launcher-widget-checks` and
+`--launcher-website-icon-checks` suites for the unchanged production launcher.
+
+See [the Phase 01A report](../docs/QUICKLAUNCHER_20_PHASE_01A_REPORT.md) for the JSON
+contract, limits, results and approval boundary before Phase 01B.
