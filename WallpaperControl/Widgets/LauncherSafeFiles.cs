@@ -103,7 +103,7 @@ internal sealed class LauncherSafeDirectory : IDisposable
 internal enum LauncherBackupAssetState { Owned, Missing, External }
 internal sealed record LauncherBackupAsset(string OriginalPath, LauncherResourceKind Kind, LauncherBackupAssetState State,
     string? StoredName, string? Hash, long Length);
-internal sealed class LauncherManagedAssets
+internal sealed partial class LauncherManagedAssets
 {
     private readonly string shortcuts, icons;
     internal LauncherManagedAssets(string shortcuts, string icons)

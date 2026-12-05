@@ -1,9 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Freigabe vom 05.12.2026: Phase 00 einschließlich Architektur, Migration, Testkonzept, Phasenplan und D01–D12 vollständig freigegeben. Ausschließlich Phase 01A (Modell, Serialisierung, Validierung und isolierte Tests) ist beauftragt. Phase 01B bleibt gesperrt bis zur manuellen Abnahme. Frühere Freigabevorbehalte im folgenden Phase-00-Stand sind historisch. Visuelle Parameter und technische Schutzbudgets bleiben in den jeweiligen Phasen zu prüfen.
+> Freigaben vom 05.12.2026: Phase 00, 01A und 01B einschließlich D01–D12, Modellbudgets und Backup-/Retention-Parametern sind vollständig bestätigt. Ausschließlich 01C.1 ist aktuell beauftragt. 01C.2 und 01C.3 benötigen jeweils eine eigene manuelle Freigabe.
 
-Stand: 05.12.2026. Jede Phase endet mit prüfbarem Bericht; Phase 01 ist noch nicht freigegeben.
-Anforderungs-IDs: [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md). Testgruppen: [Testkonzept](QUICKLAUNCHER_20_TEST_CONCEPT.md).
+Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
 ## Phase 00 – Bestandsaufnahme und Architekturplanung
 
@@ -21,13 +20,47 @@ Anforderungs-IDs: [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md). Testgruppen
 - **Ziel:** Verlustfreier versionierter Datenbestand als sichere Grundlage (R02, R06, R17, R18).
 - **Komponenten:** `LauncherSettings`, `WidgetSettings`, neuer Repository-/Operations-/DTO-Code, Shortcut-/Icon-Referenzen, Test-Fixtures; zunächst Adapter zur bestehenden Einzelansicht.
 - **Arbeitspakete 01a:** Discriminator-Modell, Container, Ziel-/Auftragswerte, IDs, tiefe Kopien, Validator und Roundtrip; unbekannte Knoten/Versionen erhalten, Budgetfehler melden.
-- **Arbeitspakete 01b:** Ein zentraler Writer/Revision, Gesamtdokument-Commit, Backup/Restore und Fehler-Injektion; alle Launcher-Schreibwege anbinden, keine fremden Konfigurationen in Launcher-Commit schreiben.
-- **Arbeitspakete 01c:** Rohdatenmigration, stabiler Migrationsplan, LegacyLayout und Asset-Sicherung; unterbrochene Migration, Readback/unklaren Commit und Downgrade-Vertrag absichern. Bestehende UI über verlustfreien Adapter auf erste Legacy-Instanz; keine flache Projektion zurückspeichern.
+- **Arbeitspakete 01b (freigegeben):** Isolierter zentraler Writer/Revision, Gesamtdokument-Commit, Backup/Restore, Ressourcenhaltung und Fehler-Injektion; bestehende produktive Schreibwege noch nicht anbinden, keine fremden Konfigurationen in Launcher-Commit schreiben.
+- **Arbeitspakete 01c:** Drei separat abzunehmende Schritte 01C.1, 01C.2 und 01C.3 gemäß folgender Unterteilung; keine automatische Fortsetzung zwischen den Schritten.
 - **Abhängigkeiten:** Manuelle Freigabe Phase 00 sowie D01–D03; technischer Commit-/Backup-Prototyp vor UI-Erweiterung.
 - **Risiken:** Stille Parserkürzung, Ressourcenlöschung, unbekannte Daten, Crash-Lücke, doppelte Autorität durch alte Writer.
 - **Automatisiert:** MIG, SER, TREE, TX, REC, ICON und bestehende Launcher-Regression; alle Felder/Bytes und ID-Idempotenz vergleichen.
 - **Manuelle Abnahme:** Synthetischer Altbestand sieht unverändert aus und funktioniert; Neustart/Restore ohne verlorene Daten; keine echten Benutzerdaten im Test.
-- **Abschluss:** Roundtrip/Fehlermatrix grün, keine stillen Verluste, ein Writer, dokumentiertes Schema und Restore-Verfahren; 01a/b/c jeweils separat prüfbar.
+- **Abschluss:** Roundtrip/Fehlermatrix grün, keine stillen Verluste, ein Writer, dokumentiertes Schema und Restore-Verfahren; 01A, 01B, 01C.1, 01C.2 und 01C.3 jeweils separat geprüft und abgenommen.
+
+
+### Phase 01C.1 – Migrationsmechanismus, Rohdatenerhalt und Legacy-Sicherungen
+
+- **Ziel:** Unveränderte Legacy-Quelle verlustfrei analysieren und einen sicheren, deterministischen V2-Kandidaten erzeugen; ausschließlich isolierte Ausführung.
+- **Komponenten:** Neuer Raw-Leser, Plan-/Archivformat, read-only Quelladapter, Koordinator und Format-2-Erweiterung des vorhandenen Backup-Systems.
+- **Arbeitspakete:** Historie prüfen; bekannte flache Formate samt fehlenden/ungültigen Feldern analysieren; IDs stabil zuordnen/reparieren; jeden Datensatz importieren oder archivieren; unbekannte Eigenschaften, Layout und Ressourcenverweise erhalten; UTF-16-Codeeinheiten exakt sichern; geschützte Quelle/Plan/Asset-Kopien prüfen; Wiederanlauf und Downgrade-Vertrag testen.
+- **Abhängigkeiten:** Freigegebene 01A/01B einschließlich Fail-closed- und Retention-Vertrag.
+- **Risiken:** Legacy-Parser filtert/kürzt; unklare Eigentumsangaben; beschädigtes UTF-16; Wiederanlauf mit geänderter Quelle; unvollständiges Archiv. Keine realen Konfigurationen lesen/migrieren.
+- **Automatisiert:** Neue Migrationssuite mit synthetischen Rohdaten, Test-Registry, temporären Assets und Prozessabbrüchen; vier vorhandene Schnellstarter-Suiten und Release-Build.
+- **Manuelle Abnahme:** Bericht, vollständigen Beispielplan, Quarantäne, UTF-16-Archiv, historische Ressourcenregeln und Blocker prüfen. Keine produktive UI-/Writer-Änderung oder Initialisierung.
+- **Abschluss:** Plan/Original unabhängig erhalten, Quelle unverändert, deterministische IDs, nachgewiesene sichere Wiederanläufe bzw. nachvollziehbare Sperren; Änderungen uncommittet vorgelegt. Halt vor 01C.2.
+
+### Phase 01C.2 – Integration des V2-Repositorys in den bestehenden Schnellstarter
+
+- **Ziel:** Bestehende Einzelansicht und alle Launcher-Schreibwege an den freigegebenen Repository-Vertrag anbinden, ohne echte Profile ungefragt umzustellen.
+- **Komponenten:** WidgetSettings Load/Save/Clone/SaveLauncherEntries, WidgetManager inkl. Preview/CommitPreview/CancelPreview, Editor-/Form-Delegates, Shortcut-/Icon-Import und Ressourcen-Leases.
+- **Arbeitspakete:** Integrationsübersicht aus dem 01B-Bericht umsetzen; fachliche ID-/Revisionspatches statt alter Gesamtsnapshots; getrennte Darstellungsvorschau; asynchrone Icon-Ergebnisse zielgebunden committen; Legacy-Writer nach Umschaltung ausschließen; Oberfläche weiterhin ein vorhandenes Widget mit LegacyLayout. Realer Migrator-Aufruf bleibt bis 01C.3 deaktiviert.
+- **Abhängigkeiten:** Eigene manuelle Freigabe nach Abnahme 01C.1; verifizierte Quell-/Backup-/Plan-Verträge.
+- **Risiken:** Parallelwriter, Discard-Rollback, alte Favicon-Listen, Cleanup ohne globale Referenzen, UI-Blockaden. Andere Widget-Konfigurationen nicht in V2-Transaktionen aufnehmen.
+- **Automatisiert:** Isolierte Integrations-/Preview-/Neustarttests, alle Schnellstarter-Suiten und Release-Build; Fehler-/Konfliktergebnisse sichtbar und ohne Datenverlust.
+- **Manuelle Abnahme:** Bestehende UI/Design/DPI/Startfunktionen unverändert; Testprofil vollständig nutzbar; kein realer Benutzerbestand automatisch gelesen/umgestellt.
+- **Abschluss:** Sämtliche Launcher-Schreibwege erfasst, kein Legacy-/V2-Dual-Write, keine alten Datenstände zurückgeschrieben; Bericht und ausdrücklicher Halt vor 01C.3.
+
+### Phase 01C.3 – Kontrollierte produktive Migration und manuelle Abnahme
+
+- **Ziel:** Nach gesonderter Benutzerfreigabe genau den freigegebenen realen Bestand kontrolliert übernehmen.
+- **Komponenten:** Start-/Migrationsfreigabe, Koordinator, geschützte Sicherung, bestehendes Widget und Diagnose-/Fehlerrückmeldung.
+- **Arbeitspakete:** Zielprofil und Freigabe konkretisieren; Quellhash/Plan, freien Sicherungsplatz und Blocker prüfen; ursprüngliche Legacy-Sicherung verifizieren; V2 einmalig initialisieren; Neustart/Startziele/Icons/Layout/Position kontrollieren; Wiederherstellungsweg protokollieren. Archivierte/unklare Daten ausdrücklich berichten.
+- **Abhängigkeiten:** Eigene manuelle Freigabe nach abgeschlossener 01C.2; keine automatische Fortsetzung aus früheren Aufträgen.
+- **Risiken:** Geänderte Quelle, fehlende externe Dateien, Quota, unvollständige Pakete, unbekannte Einstellungen. Bei nicht ausreichend interpretierbarer Quelle keine Initialisierung.
+- **Automatisiert:** Freigegebene Migration-/Integrationsregressionen vor dem echten Lauf; nachher nur klar freigegebene Prüfungen ohne unbeabsichtigte Programmstarts.
+- **Manuelle Abnahme:** Namen/Ziele/Reihenfolge/Icons/Darstellung/Geometrie vor/nach vergleichen; originaler Legacy-Wert unverändert; geprüfte Sicherung und Downgrade-Dokumentation verfügbar.
+- **Abschluss:** Ergebnis manuell bestätigt, keine Duplikate oder stillen Verluste, Wiederanlauf nachvollziehbar; kein Merge/Push/Installationslauf/Versionswechsel ohne weiteren Auftrag.
 
 ## Phase 02 – Mehrere Widgets und individuelle Darstellung
 
@@ -101,6 +134,7 @@ Anforderungs-IDs: [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md). Testgruppen
 - **Arbeitspakete 07a:** Requirement→Test-Nachweis schließen, vollständige Regression und Release-Build, Migration aus allen synthetischen Altvarianten und Crash-/Restore-Matrix wiederholen.
 - **Arbeitspakete 07b:** Manuelle Desktop-/Mixed-DPI-/Design-/DE/EN-/Explorer-/Power-Abnahme, Langlauf/GDI/Performance; Downgrade in isoliertem Profil prüfen.
 - **Arbeitspakete 07c:** Dokumentation und bekannte technische Grenzen aktualisieren; reproduzierbare Release-Checkliste und offene Befunde bewerten. Veröffentlichung/Installation/Versionsanhebung nur durch separate spätere Freigabe.
+- **Arbeitspakete 07d (zusätzlich freigegebener Planungspunkt):** Benutzerfreundliche Backup-Verwaltung bzw. Diagnose planen und dann separat implementieren: belegter/freier Sicherungsplatz, Anzahl/Status/Alter, geschützte Legacy-Sicherung, fehlende/beschädigte/unklare Pakete und konkrete Schreibblocker verständlich in DE/EN darstellen. Keine solche Oberfläche in Phase 01C.1. Automatisierte Status-/Quota-/Korruptionsprüfungen und manuelle Abnahme mit für normale Benutzer nachvollziehbaren Handlungsoptionen; keine automatische Löschung geschützter/unklarer Daten.
 - **Abhängigkeiten:** Phasen 01–06 abgeschlossen, D01–D12 entschieden, Referenzhardware/Budgets festgelegt.
 - **Risiken:** Native Umgebungsunterschiede, nicht getestete Altbestände, unvollständiges Backup oder scheinbar erfolgreiche Shell-Starts.
 - **Automatisiert:** Alle Matrixgruppen, bestehender vollständiger Runner und Release-Build; keine entschärften oder still ausgelassenen Bestandsprüfungen.
@@ -109,15 +143,15 @@ Anforderungs-IDs: [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md). Testgruppen
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01a → 01b → 01c → 02a/b/c → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 00 und 01A vollständig freigegeben, einschließlich D01–D12 und technischer
-Modellschutzbudgets. Phase 01A als `827460c` gesichert. Phase 01B ist implementiert und wartet
-auf manuelle Freigabe; siehe QUICKLAUNCHER_20_PHASE_01B_REPORT.md.
-Phase 01C bleibt bis zur manuellen Abnahme gesperrt.
+Phase 00, 01A und 01B vollständig freigegeben. 01A ist als `827460c`, 01B samt
+Branch-Konvention als `59d0511` gesichert. Nur 01C.1 ist beauftragt und implementiert, die manuelle Freigabe steht aus.
+Umsetzung und Tests stehen im QUICKLAUNCHER_20_PHASE_01C1_REPORT.md. 01C.2 und 01C.3 bleiben
+jeweils bis zur gesonderten manuellen Freigabe gesperrt.
 
 Aktiver Entwicklungsbranch: `feature/quicklauncher-20-phase-01`.
 Dokumentationsbranch: `feature/quicklauncher-20-phase-00`.

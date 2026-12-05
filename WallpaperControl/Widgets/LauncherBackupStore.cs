@@ -17,10 +17,13 @@ internal sealed class LauncherBackupManifest
     [JsonRequired] public int? SchemaVersion { get; set; }
     [JsonRequired] public long? Revision { get; set; }
     [JsonRequired] public bool ResourcesComplete { get; set; }
+    public string RawEncoding { get; set; } = "utf8";
+    public string? MigrationPlanHash { get; set; }
+    public string? MigrationSourceHash { get; set; }
     [JsonRequired] public List<LauncherBackupAsset> Assets { get; set; } = [];
 }
 internal sealed record LauncherBackupPackage(LauncherBackupManifest Manifest, LauncherStoredValue Stored,
-    IReadOnlyDictionary<string, byte[]> Files);
+    IReadOnlyDictionary<string, byte[]> Files, string? MigrationPlanJson = null);
 internal sealed record LauncherBackupRetention(int MaximumCount = 20, long MaximumBytes = 256L * 1024 * 1024);
 
 internal interface ILauncherBackupStore
@@ -29,7 +32,7 @@ internal interface ILauncherBackupStore
     LauncherBackupPackage Read(Guid id);
     LauncherResourceProof InspectResources();
 }
-internal sealed class LauncherBackupStore : ILauncherBackupStore
+internal sealed partial class LauncherBackupStore : ILauncherBackupStore
 {
     private static readonly UTF8Encoding utf8 = new(false, true);
     private static readonly JsonSerializerOptions options = new() { Converters = { new JsonStringEnumConverter(allowIntegerValues: false) } };
@@ -45,25 +48,38 @@ internal sealed class LauncherBackupStore : ILauncherBackupStore
     internal static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
     private IDisposable Acquire() => LauncherStorageGate.Acquire("backup:" + root.ToUpperInvariant());
     public Guid Create(LauncherStoredValue value, bool protect = false, IReadOnlyList<LauncherResourceReference>? knownResources = null)
+        => CreateCore(value, protect, knownResources, null, null);
+    private Guid CreateCore(LauncherStoredValue value, bool protect, IReadOnlyList<LauncherResourceReference>? knownResources, string? migrationPlan, Guid? migrationId)
     {
         using var gate = Acquire(); using var directory = new LauncherSafeDirectory(root, true);
-        if (utf8.GetByteCount(value.Raw) > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Backup raw JSON budget exceeded.");
-        var state = LauncherRepositoryState.Decode(value); var doc = state.GetDocument();
+        if (migrationPlan == null && utf8.GetByteCount(value.Raw) > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Backup raw JSON budget exceeded.");
+        if (migrationPlan != null && value.Raw.Length > LauncherDocumentLimits.MaximumJsonBytes / 2) throw new IOException("Migration UTF16 source budget exceeded.");
+        var doc = migrationPlan == null ? LauncherRepositoryState.Decode(value).GetDocument() : null;
+        var rawBytes = migrationPlan == null ? utf8.GetBytes(value.Raw) : LauncherMigrationEncoding.Encode(value.Raw);
+        if (rawBytes.Length > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Backup raw budget exceeded.");
         var manifest = new LauncherBackupManifest
         {
-            Id = Guid.NewGuid(), CreatedUtc = DateTimeOffset.UtcNow, Protected = protect,
+            Id = migrationId ?? Guid.NewGuid(), CreatedUtc = DateTimeOffset.UtcNow, Protected = protect,
             NativeKind = value.NativeKind, IsJsonString = value.IsJsonString,
-            RawHash = Hash(utf8.GetBytes(value.Raw)), SchemaVersion = Header(value).Schema, Revision = Header(value).Revision,
-            ResourcesComplete = doc != null
+            RawHash = Hash(rawBytes), SchemaVersion = Header(value).Schema, Revision = Header(value).Revision,
+            ResourcesComplete = doc != null, FormatVersion = migrationPlan == null ? 1 : 2,
+            RawEncoding = migrationPlan == null ? "utf8" : "utf16le",
+            MigrationPlanHash = migrationPlan == null ? null : Hash(utf8.GetBytes(migrationPlan)),
+            MigrationSourceHash = migrationPlan == null ? null : value.Hash
         };
-        var files = new Dictionary<string, byte[]> { ["document.json"] = utf8.GetBytes(value.Raw) };
+        var files = new Dictionary<string, byte[]> { ["document.json"] = rawBytes };
         if (files["document.json"].Length > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Backup raw JSON budget exceeded.");
-        long capturedBytes = files["document.json"].LongLength;
+        if (migrationPlan != null)
+        {
+            files["plan.json"] = utf8.GetBytes(migrationPlan);
+            if (files["plan.json"].Length > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Migration plan budget exceeded.");
+        }
+        long capturedBytes = files.Values.Sum(b => b.LongLength);
         if (doc != null && knownResources != null) throw new ArgumentException("V2 references must be derived from its document.");
         var references = doc != null ? LauncherDocumentResources.Collect(doc) : knownResources ?? [];
         foreach (var reference in references.DistinctBy(r => (r.Path.ToUpperInvariant(), r.Kind)))
             {
-                var captured = assets.Capture(reference);
+                var captured = migrationPlan == null ? assets.Capture(reference) : assets.CaptureLegacy(reference);
                 capturedBytes = checked(capturedBytes + (captured.Bytes?.LongLength ?? 0));
                 if (capturedBytes > retention.MaximumBytes) throw new IOException("Backup package size budget exceeded.");
                 manifest.Assets.Add(captured.Asset);
@@ -108,29 +124,42 @@ internal sealed class LauncherBackupStore : ILauncherBackupStore
         // Reuse the duplicate-key detector without assuming a launcher document schema.
         RejectDuplicateKeys(manifestBytes);
         var manifest = JsonSerializer.Deserialize<LauncherBackupManifest>(manifestBytes, options) ?? throw new IOException("Missing manifest.");
-        if (manifest.FormatVersion != 1 || manifest.Id == Guid.Empty || manifest.Id != expectedId || manifest.CreatedUtc == default || manifest.Assets == null || manifest.Assets.Any(a => a == null) || string.IsNullOrEmpty(manifest.NativeKind))
+        if (manifest.FormatVersion is not (1 or 2) || manifest.Id == Guid.Empty || manifest.Id != expectedId || manifest.CreatedUtc == default || manifest.Assets == null || manifest.Assets.Any(a => a == null) || string.IsNullOrEmpty(manifest.NativeKind))
             throw new IOException("Invalid manifest metadata.");
         var raw = directory.Read("document.json", LauncherDocumentLimits.MaximumJsonBytes);
         if (Hash(raw) != manifest.RawHash) throw new IOException("Backup JSON hash mismatch.");
-        var value = new LauncherStoredValue(utf8.GetString(raw), manifest.IsJsonString, manifest.NativeKind);
-        var doc = LauncherRepositoryState.Decode(value).GetDocument();
+        if (manifest.FormatVersion == 1 && (manifest.RawEncoding != "utf8" || manifest.MigrationPlanHash != null || manifest.MigrationSourceHash != null)) throw new IOException("Invalid V1 encoding.");
+        if (manifest.FormatVersion == 2 && manifest.RawEncoding != "utf16le") throw new IOException("Invalid migration encoding.");
+        var value = new LauncherStoredValue(manifest.RawEncoding == "utf16le" ? LauncherMigrationEncoding.Decode(raw) : utf8.GetString(raw), manifest.IsJsonString, manifest.NativeKind);
+        var doc = manifest.FormatVersion == 1 ? LauncherRepositoryState.Decode(value).GetDocument() : null;
+        string? plan = null;
+        long planLength = 0;
+        if (manifest.FormatVersion == 2)
+        {
+            var bytes = directory.Read("plan.json", LauncherDocumentLimits.MaximumJsonBytes); planLength = bytes.LongLength;
+            if (Hash(bytes) != manifest.MigrationPlanHash || value.Hash != manifest.MigrationSourceHash) throw new IOException("Migration plan/source hash mismatch.");
+            plan = utf8.GetString(bytes);
+            using var parsedPlan = JsonDocument.Parse(plan);
+            if (parsedPlan.RootElement.GetProperty("MigrationId").GetGuid() != manifest.Id || parsedPlan.RootElement.GetProperty("SourceHash").GetString() != value.Hash) throw new IOException("Migration identity mismatch.");
+        }
         if (manifest.ResourcesComplete != (doc != null) || manifest.SchemaVersion != Header(value).Schema || manifest.Revision != Header(value).Revision)
             throw new IOException("Backup metadata/document mismatch.");
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "document.json", "manifest.json", "manifest.sha256" };
+        if (plan != null) allowed.Add("plan.json");
         var files = new Dictionary<string, byte[]>();
         // An explicitly supplied raw/legacy plan can archive known assets without claiming completeness.
         var expected = doc == null
             ? manifest.Assets.Select(a => new LauncherResourceReference(Guid.Empty, a.Kind, a.OriginalPath)).ToList()
             : LauncherDocumentResources.Collect(doc).DistinctBy(r => (r.Path.ToUpperInvariant(), r.Kind)).ToList();
         if (expected.Count != manifest.Assets.Count) throw new IOException("Incomplete resource manifest.");
-        long packageBytes = raw.LongLength + manifestBytes.LongLength + 64;
+        long packageBytes = raw.LongLength + manifestBytes.LongLength + planLength + 64;
         foreach (var asset in manifest.Assets)
         {
             if (asset == null || string.IsNullOrWhiteSpace(asset.OriginalPath) || asset.Length < 0 || !Enum.IsDefined(asset.Kind) || !Enum.IsDefined(asset.State) || !expected.Any(r => r.Path == asset.OriginalPath && r.Kind == asset.Kind))
                 throw new IOException("Unexpected resource reference.");
             expected.RemoveAll(r => r.Path == asset.OriginalPath && r.Kind == asset.Kind);
-            bool owned = assets.Owns(asset.OriginalPath, asset.Kind);
-            if ((asset.State == LauncherBackupAssetState.External) == owned || (asset.Kind == LauncherResourceKind.ManagedShortcut && !owned))
+            bool owned = manifest.FormatVersion == 2 ? assets.AllowsLegacy(asset.OriginalPath, asset.Kind) : assets.Owns(asset.OriginalPath, asset.Kind);
+            if ((asset.State == LauncherBackupAssetState.External) == owned || (manifest.FormatVersion == 1 && asset.Kind == LauncherResourceKind.ManagedShortcut && !owned))
                 throw new IOException("Resource ownership mismatch.");
             if (asset.State == LauncherBackupAssetState.Owned)
             {
@@ -149,7 +178,7 @@ internal sealed class LauncherBackupStore : ILauncherBackupStore
         if (manifest.Assets.Where(a => a.State == LauncherBackupAssetState.Owned).GroupBy(a => a.OriginalPath, StringComparer.OrdinalIgnoreCase).Any(g => g.Select(a => a.Hash).Distinct().Count() != 1))
             throw new IOException("Shared resource captured with inconsistent bytes.");
         if (expected.Count != 0 || directory.Files().Any(f => !allowed.Contains(f))) throw new IOException("Unexpected or missing backup file.");
-        return new(manifest, value, files);
+        return new(manifest, value, files, plan);
     }
     private static (int? Schema, long? Revision) Header(LauncherStoredValue value)
     {
@@ -163,7 +192,7 @@ internal sealed class LauncherBackupStore : ILauncherBackupStore
             long? revision = root.TryGetProperty("Revision", out var r) && r.ValueKind == JsonValueKind.Number && r.TryGetInt64(out long number) ? number : null;
             return (schema, revision);
         }
-        catch (JsonException) { return (null, null); }
+        catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException) { return (null, null); }
     }
     private static void RejectDuplicateKeys(byte[] bytes)
     {
@@ -237,7 +266,7 @@ internal sealed class LauncherBackupStore : ILauncherBackupStore
             {
                 var package = ReadDirectory(name, id); certain &= package.Manifest.ResourcesComplete;
                 foreach (var asset in package.Manifest.Assets) paths.Add(asset.OriginalPath);
-                var doc = LauncherRepositoryState.Decode(package.Stored).GetDocument();
+                var doc = package.Manifest.FormatVersion == 1 ? LauncherRepositoryState.Decode(package.Stored).GetDocument() : null;
                 if (doc != null) { var protection = new LauncherResourceProtection(); using var held = protection.Hold(doc); certain &= protection.Inspect().CanConsiderCleanup; }
             }
             catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException) { certain = false; }

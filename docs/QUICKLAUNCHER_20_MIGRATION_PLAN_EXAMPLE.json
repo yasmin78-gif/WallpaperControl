@@ -1,0 +1,74 @@
+{
+  "PlanVersion": 1,
+  "MigrationId": "af6b5b7d-c73b-29bf-dd93-cc0fbb147c19",
+  "SourceHash": "C37B8BCEDAD262111540530AC0709F54D69B79810DDBB6AC9C9E36D68C29DC61",
+  "ContextHash": "94DC4CA00DE1F1997CEFAEA14B4CF8DA91D54F422DDC93AD42C31CDB2FEE5817",
+  "SourceStructure": "LegacyFlatOriginalOrDefaults",
+  "SourceNativeKind": "String",
+  "NativePayloadEncoding": "LogicalUtf16Text",
+  "EntryCount": 3,
+  "ImportedCount": 2,
+  "RepairedCount": 1,
+  "ArchivedCount": 1,
+  "CandidateValidationStatus": "SerializedRoundtripValid",
+  "CanInitialize": true,
+  "CandidateJson": "{\"SchemaVersion\":2,\"Revision\":0,\"Widgets\":[{\"Id\":\"2a3e5977-9f7d-7e0c-66c3-e0d64d199e9f\",\"Name\":\"Schnellstarter\",\"Enabled\":true,\"Locked\":false,\"Presentation\":{\"Style\":\"Glow\",\"ShowNames\":true,\"ShowTitle\":true,\"IconSize\":32,\"LegacyLayout\":true,\"Columns\":4,\"MaximumHeight\":500},\"Geometry\":{\"X\":700,\"Y\":500,\"Width\":440,\"Height\":157},\"Root\":{\"Items\":[{\"Kind\":\"single\",\"LaunchTarget\":{\"Kind\":\"Program\",\"Target\":\"C:\\\\Example\\\\App.exe\",\"Arguments\":\"\",\"WorkingDirectory\":null,\"ManagedShortcut\":false,\"CustomIcon\":null,\"Favicon\":null,\"FaviconFor\":null},\"Id\":\"11111111-1111-1111-1111-111111111111\",\"Name\":\"Programm\",\"CustomIcon\":null},{\"Kind\":\"single\",\"LaunchTarget\":{\"Kind\":\"Website\",\"Target\":\"https://example.invalid/\",\"Arguments\":\"\",\"WorkingDirectory\":null,\"ManagedShortcut\":false,\"CustomIcon\":null,\"Favicon\":null,\"FaviconFor\":null},\"Id\":\"e3d049a5-10bb-ce85-81dd-d15a3b91b6d0\",\"Name\":\"https://example.invalid/\",\"CustomIcon\":null}]}}],\"Migration\":{\"MigrationId\":\"af6b5b7d-c73b-29bf-dd93-cc0fbb147c19\",\"SourceHash\":\"C37B8BCEDAD262111540530AC0709F54D69B79810DDBB6AC9C9E36D68C29DC61\",\"PlanReference\":\"af6b5b7dc73b29bfdd93cc0fbb147c19/plan.json\",\"Status\":\"LegacyMigrationPrepared\"}}",
+  "Blockers": [],
+  "Repairs": [
+    {
+      "Path": "$.Entries[1].Id",
+      "Code": "IdentityRepaired",
+      "OriginalUtf16Base64": "PABhAGIAcwBlAG4AdAA+AA==",
+      "Action": "Deterministic source-hash/index GUID"
+    },
+    {
+      "Path": "$.Entries[1].Name",
+      "Code": "NameDerivedFromTarget",
+      "OriginalUtf16Base64": "IgAiAA==",
+      "Action": "Use exact existing target as readable name"
+    }
+  ],
+  "Records": [
+    {
+      "Index": 0,
+      "RawUtf16Base64": "ewAiAEkAZAAiADoAIgAxADEAMQAxADEAMQAxADEALQAxADEAMQAxAC0AMQAxADEAMQAtADEAMQAxADEALQAxADEAMQAxADEAMQAxADEAMQAxADEAMQAiACwAIgBOAGEAbQBlACIAOgAiAFAAcgBvAGcAcgBhAG0AbQAiACwAIgBUAGEAcgBnAGUAdAAiADoAIgBDADoAXABcAEUAeABhAG0AcABsAGUAXABcAEEAcABwAC4AZQB4AGUAIgB9AA==",
+      "OriginalId": "\"11111111-1111-1111-1111-111111111111\"",
+      "AssignedId": "11111111-1111-1111-1111-111111111111",
+      "Disposition": "Imported",
+      "Reasons": []
+    },
+    {
+      "Index": 1,
+      "RawUtf16Base64": "ewAiAE4AYQBtAGUAIgA6ACIAIgAsACIAVABhAHIAZwBlAHQAIgA6ACIAaAB0AHQAcABzADoALwAvAGUAeABhAG0AcABsAGUALgBpAG4AdgBhAGwAaQBkAC8AIgB9AA==",
+      "OriginalId": null,
+      "AssignedId": "e3d049a5-10bb-ce85-81dd-d15a3b91b6d0",
+      "Disposition": "Imported",
+      "Reasons": [
+        "IdentityRepaired",
+        "NameDerivedFromTarget"
+      ]
+    },
+    {
+      "Index": 2,
+      "RawUtf16Base64": "ewAiAEkAZAAiADoAIgAzADMAMwAzADMAMwAzADMALQAzADMAMwAzAC0AMwAzADMAMwAtADMAMwAzADMALQAzADMAMwAzADMAMwAzADMAMwAzADMAMwAiACwAIgBOAGEAbQBlACIAOgAiAFIAZQBwAGEAcgBpAGUAcgBlAG4AIgB9AA==",
+      "OriginalId": "\"33333333-3333-3333-3333-333333333333\"",
+      "AssignedId": "33333333-3333-3333-3333-333333333333",
+      "Disposition": "Archive",
+      "Reasons": [
+        "MissingTarget"
+      ]
+    }
+  ],
+  "Resources": [],
+  "Uncertainties": [
+    "LegacyHeightIsContentDerivedAndScreenClampedAtRuntime"
+  ],
+  "RequiredSafeguards": [
+    "ProtectedExactUtf16AndNativeKind",
+    "VerifiedOwnedAssetCopies",
+    "VerifiedPlanAndRecordArchive",
+    "SourceHashRecheckBeforeInitialize",
+    "NoLegacyWriteOrCleanup"
+  ],
+  "Validation": []
+}

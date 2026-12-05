@@ -95,6 +95,7 @@ internal sealed class LauncherRepository : IDisposable
                     if (restore is Guid id)
                     {
                         var package = backups.Read(id);
+                        if (package.Manifest.FormatVersion != 1) throw new InvalidOperationException("Migration archives require explicit legacy recovery, not V2 restore.");
                         candidate = LauncherRepositoryState.Decode(package.Stored).GetDocument() ?? throw new InvalidOperationException("Unsupported restore point.");
                         // Archive even corrupt/unsupported current raw data before any resource preparation.
                         if (current.Stored != null) backupId = backups.Create(current.Stored);

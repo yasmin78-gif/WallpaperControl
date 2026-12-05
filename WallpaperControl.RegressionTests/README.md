@@ -121,3 +121,21 @@ The group is also included in the full runner. Run native/UI suites serially.
 
 See [the Phase 01B report](../docs/QUICKLAUNCHER_20_PHASE_01B_REPORT.md) for the store
 contract, backup limits, fault matrix and manual approval boundary before Phase 01C.
+
+## Quick launcher legacy migration checks (Phase 01C.1)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-migration-checks
+```
+
+Synthetic raw legacy data, deterministic ID repair, per-record quarantine,
+UTF-16 code-unit preservation and protected migration archives are tested with
+isolated `Software\WallpaperControl.LauncherMigration-<GUID>` keys and temporary
+asset roots. Five controlled subprocess kill/restart checkpoints cover safe resume
+and deliberate blocking of incomplete backups. Production configuration and the
+live launcher are never accessed or switched. The group also runs in the full
+runner. Existing model, persistence, widget and website-icon suites stay intact.
+
+`--launcher-migration-plan-example` prints a fixed synthetic plan using the same
+reader, without filesystem or registry access. See the [complete example](../docs/QUICKLAUNCHER_20_MIGRATION_PLAN_EXAMPLE.json)
+and [Phase 01C.1 report](../docs/QUICKLAUNCHER_20_PHASE_01C1_REPORT.md).
