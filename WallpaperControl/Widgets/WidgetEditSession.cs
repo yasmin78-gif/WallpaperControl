@@ -13,7 +13,7 @@ namespace WallpaperControl
         private WidgetSettings? baseline;
         internal bool Active => baseline != null;
         internal bool IsDirty => baseline != null &&
-            (!Equal(baseline, read(false)) || !Equal(baseline, manager.Settings));
+            (!Equal(baseline, read(false)) || !Equal(baseline, manager.Settings) || manager.LauncherContext?.HasPresentationChanges==true);
 
         internal WidgetEditSession(WidgetManager manager, Func<bool, WidgetSettings> read, Action<WidgetSettings> load)
         {
@@ -99,7 +99,7 @@ namespace WallpaperControl
             var comparable = right.Clone();
             comparable.PinnedNotes = left.PinnedNotes.ToList();
             comparable.Launcher.Entries = left.Launcher.Entries.ToList();
-            if(left.LauncherContext!=null)comparable.Launcher.Location=left.Launcher.Location;
+            if(left.LauncherContext!=null) { comparable.Launcher.Location=left.Launcher.Location; if(left.Launcher.Binding?.WidgetId!=right.Launcher.Binding?.WidgetId)comparable.Launcher=left.Launcher.Clone(); }
             comparable.Feed.Sources = left.Feed.Sources.ToList(); comparable.Feed.Selected = left.Feed.Selected; comparable.Feed.Display = left.Feed.Display; comparable.Feed.Period = left.Feed.Period;
             return JsonSerializer.Serialize(left) == JsonSerializer.Serialize(comparable);
         }

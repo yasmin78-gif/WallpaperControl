@@ -74,13 +74,13 @@ namespace WallpaperControl
 
         public WidgetSettings Settings
         {
-            get { var value = settings.Clone(); if (launcherContext != null) value.Launcher = launcherContext.Project(); return value; }
+            get { var value = settings.Clone(); if (launcherContext != null) value.Launcher = CurrentLauncherProjection; return value; }
         }
 
         internal void SetEditing(bool active)
         {
             previewMode = active;
-            if (active) launcherContext?.BeginPresentation(); else launcherContext?.CancelPresentation();
+            if (active) launcherContext?.BeginPresentation(SelectedLauncherWidgetId); else launcherContext?.CancelPresentation();
             priceWatchWidget?.Apply(settings.PriceWatch, settings.ClockLanguageCode, active);
         }
 
@@ -117,7 +117,7 @@ namespace WallpaperControl
             webPreview.CopyGeometry(settings.Web);
             settings.Web = webPreview;
             var emailLocation=settings.EmailWatcher.Location; settings.EmailWatcher=previewSettings.EmailWatcher.Clone(); settings.EmailWatcher.Location=emailLocation;
-            if (launcherContext != null) { launcherContext.Preview(previewSettings.Launcher); settings.Launcher = launcherContext.Project(); }
+            if (launcherContext != null) { launcherContext.Preview(previewSettings.Launcher); settings.Launcher = CurrentLauncherProjection; }
             else { var launcherLocation=settings.Launcher.Location; var launcherEntries=settings.Launcher.Entries; settings.Launcher=previewSettings.Launcher.Clone(); settings.Launcher.Location=launcherLocation; settings.Launcher.Entries=launcherEntries; }
             var clipboardLocation = settings.Clipboard.Location; settings.Clipboard = previewSettings.Clipboard.Clone(); settings.Clipboard.Location = clipboardLocation;
             var mediaLocation = settings.NowPlaying.Location; settings.NowPlaying = previewSettings.NowPlaying.Clone(); settings.NowPlaying.Location = mediaLocation;
@@ -219,7 +219,7 @@ namespace WallpaperControl
             Point weatherLocation = settings.WeatherLocation;
             Point calendarLocation = settings.CalendarLocation;
 
-            if (launcherContext != null) { committedSettings.LauncherContext = launcherContext; committedSettings.Launcher = launcherContext.Project(); }
+            if (launcherContext != null) { committedSettings.LauncherContext = launcherContext; committedSettings.Launcher = CurrentLauncherProjection; }
             committedSettings.EmailWatcher.Location=settings.EmailWatcher.Location;
             if (launcherContext == null) { committedSettings.Launcher.Location=settings.Launcher.Location; committedSettings.Launcher.Entries=settings.Launcher.Entries.ToList(); }
             committedSettings.PriceWatch.Location = settings.PriceWatch.Location;
@@ -256,7 +256,7 @@ namespace WallpaperControl
         public void CancelPreview(WidgetSettings originalSettings)
         {
             previewMode = false;
-            if (launcherContext != null) { launcherContext.CancelPresentation(); originalSettings.LauncherContext = launcherContext; originalSettings.Launcher = launcherContext.Project(); }
+            if (launcherContext != null) { launcherContext.CancelPresentation(); originalSettings.LauncherContext = launcherContext; originalSettings.Launcher = CurrentLauncherProjection; }
             else originalSettings.Launcher.Entries=settings.Launcher.Entries.ToList();
             PreserveFeedContents(originalSettings, preserveLocation: false);
             originalSettings = originalSettings.Clone();
@@ -750,9 +750,9 @@ namespace WallpaperControl
         /// <param name="widget">The widget to restore when it is currently available.</param>
         private void RestoreDesktopWidget(Form? widget)
         {
-            if(widget!=null&&!widget.IsDisposed&&ReferenceEquals(widget,launcherWidget)&&launcherContext?.DesktopHost is { } desktop)
+            if(widget!=null&&!widget.IsDisposed&&IsLauncherWindow(widget)&&launcherContext?.DesktopHost is { } desktop)
             {
-                if(!desktop.Keep(widget)) { desktop.Show(widget); if(!desktop.Attach(widget,settings.Launcher.Location))widget.Hide(); }
+                if(!desktop.Keep(widget)) { desktop.Show(widget); if(!desktop.Attach(widget,LauncherWindowLocation(widget)))widget.Hide(); }
                 return;
             }
             if (widget == null || widget.IsDisposed || !ModeAllowsWidget(widget) || !widget.IsHandleCreated || !widget.Visible)
@@ -782,7 +782,7 @@ namespace WallpaperControl
             manager.ShowDialog(owner);
         }
 
-        internal void RefreshWebTheme(bool dark) { emailWidget?.ApplyTheme(dark); webWidget?.ApplyTheme(dark); packageWidget?.ApplyTheme(dark); twitchWidget?.ApplyTheme(dark); feedWidget?.ApplyTheme(dark); priceWatchWidget?.ApplyTheme(dark); nowPlayingWidget?.ApplyTheme(dark); clipboardWidget?.ApplyTheme(dark); launcherWidget?.ApplyTheme(dark); }
+        internal void RefreshWebTheme(bool dark) { emailWidget?.ApplyTheme(dark); webWidget?.ApplyTheme(dark); packageWidget?.ApplyTheme(dark); twitchWidget?.ApplyTheme(dark); feedWidget?.ApplyTheme(dark); priceWatchWidget?.ApplyTheme(dark); nowPlayingWidget?.ApplyTheme(dark); clipboardWidget?.ApplyTheme(dark); ForEachLauncher(w=>w.ApplyTheme(dark)); }
 
         private void ApplyWebWidget(WidgetSettings target, bool restoreLocations)
         {
@@ -824,7 +824,7 @@ namespace WallpaperControl
             packageScheduler?.SetSuspended(suspended);
             packageNotifications?.SetSuspended(suspended || packagePowerSuspended);
             if (suspended) ClearPackageNotifications?.Invoke();
-            nowPlayingWidget?.SetActivitySuspended(suspended); clipboardWidget?.SetActivitySuspended(suspended); launcherWidget?.SetActivitySuspended(suspended);
+            nowPlayingWidget?.SetActivitySuspended(suspended); clipboardWidget?.SetActivitySuspended(suspended); ForEachLauncher(w=>w.SetActivitySuspended(suspended));
             priceWatchWidget?.SetSuspended(suspended || packagePowerSuspended);
             feedWidget?.SetActivitySuspended(suspended); feeds?.SetSuspended(suspended || packagePowerSuspended);
             twitchWidget?.SetActivitySuspended(suspended); twitchScheduler?.SetSuspended(suspended);

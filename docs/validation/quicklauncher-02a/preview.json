@@ -1,0 +1,42 @@
+{
+  "SyntheticOnly": true,
+  "RealWindowsShown": true,
+  "ProductionDesktopAttachment": false,
+  "Stages": [
+    3,
+    4,
+    3
+  ],
+  "Widgets": [
+    {
+      "Id": "dfb600e1-61ad-46f3-b767-a115ebfd9452",
+      "Name": "Schnellstarter",
+      "X": 40,
+      "Y": 40,
+      "Count": 2,
+      "Columns": 2,
+      "ShowNames": true,
+      "Style": "Glow"
+    },
+    {
+      "Id": "e43c2544-9a02-4b76-b8b4-1749457460ea",
+      "Name": "Schnellstarter 2",
+      "X": 430,
+      "Y": 60,
+      "Count": 3,
+      "Columns": 3,
+      "ShowNames": true,
+      "Style": "Clean"
+    },
+    {
+      "Id": "75b67ae5-dfb2-43ef-87d7-1e2351b11596",
+      "Name": "Schnellstarter 3",
+      "X": 820,
+      "Y": 80,
+      "Count": 4,
+      "Columns": 4,
+      "ShowNames": false,
+      "Style": "Minimal"
+    }
+  ]
+}

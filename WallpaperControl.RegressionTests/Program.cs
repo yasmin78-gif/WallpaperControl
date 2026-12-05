@@ -152,6 +152,7 @@ try
     if(args.Length==1&&args[0]=="--widget-display-position-checks") { WidgetDisplayPositionTests.Run(Check); Console.WriteLine($"All {passed} widget display position checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-production-host-checks") { LauncherProductionHostTests.Run(Check); Console.WriteLine($"All {passed} production host checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--launcher-multi-widget-checks") { LauncherMultiWidgetTests.Run(Check); Console.WriteLine($"All {passed} multi-widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-integration-checks") { LauncherIntegrationTests.Run(Check); Console.WriteLine($"All {passed} launcher integration checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-migration-checks") { LauncherMigrationTests.Run(Check); Console.WriteLine($"All {passed} launcher migration checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-persistence-checks") { LauncherPersistenceTests.Run(Check); Console.WriteLine($"All {passed} launcher persistence checks passed."); return 0; }
@@ -206,6 +207,7 @@ try
     if (args.Contains("--packages")) { PackageTrackingTests.Run(Check); Console.WriteLine($"All {passed} package checks passed."); return 0; }
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
+    LauncherMultiWidgetTests.Run(Check);
     LauncherProductionHostTests.Run(Check);
     LauncherIntegrationTests.Run(Check);
     LauncherDocumentTests.Run(Check);

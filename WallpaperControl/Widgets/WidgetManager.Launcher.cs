@@ -14,7 +14,7 @@ internal sealed partial class WidgetManager
     private LauncherShortcutStore LauncherShortcuts => launcherShortcuts ??= new(registryPath==WidgetSettings.RegistryPath?LauncherShortcutStore.DefaultDirectory:
         Path.Combine(Path.GetTempPath(),"WallpaperControl.LauncherTests",Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(registryPath)))));
     internal Action? LauncherEntriesChanged { get; set; }
-    internal List<LauncherEntry> LauncherEntries=>launcherContext?.Project().Entries ?? settings.Launcher.Entries.ToList();
+    internal List<LauncherEntry> LauncherEntries=>(launcherContext!=null?CurrentLauncherProjection:null)?.Entries ?? settings.Launcher.Entries.ToList();
     internal void SaveLauncherEntries(List<LauncherEntry> entries)
     {
         if (launcherContext != null) { launcherContext.Report("LauncherV2Conflict", settings.ClockLanguageCode); return; }
@@ -39,10 +39,11 @@ internal sealed partial class WidgetManager
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
         { WebsiteIcons.DeleteUnused(entries.SelectMany(e=>new[]{e.CustomIcon,e.Favicon}),settings.Launcher.Entries); AppLogger.Info($"Launcher shortcut import failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherShortcutFailed",settings.ClockLanguageCode),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
-    private void ShowLauncherManager()
+    private void ShowLauncherManager()=>ShowLauncherManagerFor(SelectedLauncherWidgetId);
+    private void ShowLauncherManagerFor(Guid id)
     {
         using var dialog=new Form { Text=Localization.Get("LauncherManage",settings.ClockLanguageCode),ClientSize=new(620,330),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,MinimizeBox=false };
-        using var list=new LauncherEntryList(()=>LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode(),launcherContext) { Dock=DockStyle.Fill };
+        using var list=new LauncherEntryList(()=>launcherContext?.ProjectWidget(id).Entries??LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode(),launcherContext,launcherContext==null?null:id) { Dock=DockStyle.Fill };
         var close=new Button { Text=Localization.Get("ClipboardClose",settings.ClockLanguageCode),Dock=DockStyle.Bottom,Height=36,DialogResult=DialogResult.OK };
         dialog.Controls.Add(list); dialog.Controls.Add(close); dialog.CancelButton=close; NotesDialogStyle.Apply(dialog,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()); dialog.ShowDialog();
     }
@@ -76,7 +77,7 @@ internal sealed partial class WidgetManager
         else { launcherWidget.Apply(target.Launcher,target.ClockLanguageCode); if(restoreLocations)launcherWidget.Location=WidgetSettings.EnsureVisible(target.Launcher.Location,launcherWidget.Size); DesktopWidgetNative.KeepOnDesktop(launcherWidget); }
         if(previewMode)DesktopWidgetNative.EnableInteraction(launcherWidget);
     }
-    private void DisposeLauncher() { launcherWidget?.Close(); launcherWidget?.Dispose(); launcherWidget=null; }
+    private void DisposeLauncher() { foreach(var id in launcherWindows.Keys.ToArray())CloseLauncherWindow(id); launcherWidget?.Close(); launcherWidget?.Dispose(); launcherWidget=null; }
     private void QueueLauncherFavicons()
     {
         if (launcherContext != null) { launcherContext.QueueMissingFavicons(); return; }

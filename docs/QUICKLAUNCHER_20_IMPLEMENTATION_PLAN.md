@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Freigabe 05.12.2026: Die gesamte Phase 01 einschließlich aller neun persönlichen Prüfungen ist vollständig abgenommen. Der laufende produktive V2-Testbetrieb bleibt unverändert. Phase 02A ist ausschließlich isoliert auf eigenem Branch beauftragt; keine produktive Aktivierung, keine Phase 02B. Siehe [Abschluss Phase 01](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
+> Stand 05.12.2026: Phase 01 vollständig persönlich abgenommen und mit `953d5b7` abgeschlossen. Phase 02A auf `feature/quicklauncher-20-phase-02` isoliert umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02B und produktiver Aktivierung. Siehe [Bericht 02A](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -148,12 +148,13 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-00 bis 01C.2 sowie die 01C.3-Vorbereitung vollständig freigegeben. Vorbereitung
-als `6bbcb6b` gesichert. Konkrete Migration am 05.12.2026 ausgeführt; V2 Revision 0,
-11 Einträge und geschütztes Original/Plan/acht Ressourcen unabhängig verifiziert.
-Der separate normale V2-Stand läuft zur persönlichen Abnahme. Gezielte Korrekturen
-und [Migrationsbericht](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md) liegen
-uncommittet/unstaged vor. Aktiver Branch: `feature/quicklauncher-20-phase-01`.
-**Halt vor Abschluss 01C.3: persönliche Sicht-/Funktionsabnahme ausstehend.**
-Keine weitere automatische produktive Bedienung; kein dauerhafter Autostart,
-Installationsaustausch, Cleanup, Versionswechsel, Merge/Rebase/Push oder Phase 02.
+Phase 01 einschließlich aller neun persönlichen Prüfungen vollständig abgenommen.
+Abschlusscommit `953d5b75f270552150a36fe0c478d8f38691fd10`; neuer Branch
+`feature/quicklauncher-20-phase-02` direkt daraus. Phase 02A implementiert:
+ID-basierte Fensterverwaltung, unabhängige Zustände und Entwürfe, Verwaltung der
+Sammlung, zentraler Writer und isoliert geprüfter Aktivierungsvertrag Format 2.
+[Bericht und Nachweise](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
+Die Änderungen bleiben uncommittet/unstaged. **Manuelle Freigabe ausstehend; Halt vor 02B.**
+Der freigegebene separate V2-Testbetrieb läuft unverändert mit Revision 2 und
+bisheriger Format-1-Freigabe. Keine Installation, Aktivierung, Remigration,
+Autostartumstellung, Ressourcenbereinigung, Versionsanhebung oder Merge/Rebase/Push.

@@ -5,9 +5,9 @@ internal sealed partial class LauncherAggregateContext
 {
     private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, long> generations = new();
     private readonly object previewLock = new();
-    private PresentationDraft? preview;
+    private readonly Dictionary<Guid,PresentationDraft> previews = [];
     private long previewSerial;
-    private IDisposable? previewLease;
+    private readonly Dictionary<Guid,IDisposable> previewLeases = [];
     private sealed record Values(bool Enabled, bool Locked, SystemWidgetStyle Style, bool Names, int Columns, int Height)
     {
         internal static Values Read(LauncherSettings s) => new(s.Enabled, s.Locked, s.Style, s.ShowNames, s.Columns, s.MaximumHeight);
@@ -35,10 +35,16 @@ internal sealed partial class LauncherAggregateContext
         for (int attempt = 0; attempt < 2; attempt++)
         {
             var current = repository.Load();
-            if (expected == null || current.Status != LauncherLoadStatus.Valid || (requireFlat && !CanPresent(current)))
+            if (expected == null || current.Status != LauncherLoadStatus.Valid)
             { result = new(LauncherCommitStatus.Blocked, current, "ViewOrStoreNotEditable"); break; }
             // Every retry invokes the domain guard again on a fresh tree. Never retry a whole legacy list.
-            result = repository.Commit(current.Version!, operation);
+            result = repository.Commit(current.Version!, candidate=>
+            {
+                string anchor=System.Text.Json.JsonSerializer.Serialize(candidate.Migration);
+                var decision=operation(candidate);
+                if(System.Text.Json.JsonSerializer.Serialize(candidate.Migration)!=anchor)return LauncherOperationDecision.Reject("ImmutableAggregateLineage");
+                return decision;
+            });
             if (result.Confirmed && current.Version != expected) result = result with { ErrorCode = "RebasedById" };
             if (result.Status != LauncherCommitStatus.Conflict) break;
         }
@@ -74,7 +80,7 @@ internal sealed partial class LauncherAggregateContext
                 return Execute(version, d =>
                 {
                     var owner = d.Widgets.FirstOrDefault(w => w.Id == widgetId);
-                    if (owner == null || Find(d, prepared.Id) != null) return LauncherOperationDecision.Reject("MissingOwnerOrDuplicateId");
+                    if (owner == null || !CanPresentWidget(owner) || Find(d, prepared.Id) != null) return LauncherOperationDecision.Reject("MissingOwnerOrDuplicateId");
                     owner.Root.Items.Add(new SingleLauncherItem { Id = prepared.Id, Name = prepared.Name, CustomIcon = prepared.CustomIcon, LaunchTarget = Target(prepared) });
                     return LauncherOperationDecision.Applied;
                 });
@@ -83,7 +89,7 @@ internal sealed partial class LauncherAggregateContext
         }, Rejected, HoldPaths(Paths(entry)));
     }
     private static bool SameUserFields(LauncherEntry a, LauncherEntry b) => a.Id == b.Id && a.Name == b.Name && a.Target == b.Target && a.Arguments == b.Arguments && a.CustomIcon == b.CustomIcon;
-    internal Task<LauncherCommitResult> EditAsync(LauncherVersion? version, LauncherEntry original, LauncherEntry updated, bool iconIntent = false)
+    internal Task<LauncherCommitResult> EditAsync(LauncherVersion? version, LauncherEntry original, LauncherEntry updated, bool iconIntent = false, Guid? expectedWidgetId = null)
     {
         Advance(original.Id);
         return Enqueue(() =>
@@ -93,7 +99,7 @@ internal sealed partial class LauncherAggregateContext
                 var next = updated.Target == original.Target ? updated : Prepare(updated);
                 return Execute(version, d =>
                 {
-                    var found = Find(d, original.Id); if (found == null) return LauncherOperationDecision.Reject("MissingItem");
+                    var found = Find(d, original.Id); if (found == null || !CanPresentWidget(found.Value.Owner) || (expectedWidgetId!=null&&found.Value.Owner.Id!=expectedWidgetId)) return LauncherOperationDecision.Reject("MissingItem");
                     var item = found.Value.Item; var current = ToEntry(item);
                     bool name = next.Name != original.Name, target = next.Target != original.Target, args = next.Arguments != original.Arguments, custom = iconIntent || next.CustomIcon != original.CustomIcon;
                     if ((name && current.Name != original.Name) || (target && current.Target != original.Target) || (args && current.Arguments != original.Arguments) || (custom && current.CustomIcon != original.CustomIcon)) return LauncherOperationDecision.Reject("UserFieldsChanged");
@@ -124,20 +130,21 @@ internal sealed partial class LauncherAggregateContext
             catch (Exception ex) { var failed = new LauncherCommitResult(LauncherCommitStatus.OperationFailed, ErrorCode: ex.GetType().Name); Publish(repository.Load(), failed); return failed; }
         }, Rejected, HoldPaths(Paths(updated)));
     }
-    internal Task<LauncherCommitResult> RemoveAsync(LauncherVersion? version, LauncherEntry original)
+    internal Task<LauncherCommitResult> RemoveAsync(LauncherVersion? version, LauncherEntry original, Guid? expectedWidgetId = null)
     {
         Advance(original.Id);
         return Enqueue(() => Execute(version, d =>
         {
             var found = Find(d, original.Id);
-            if (found == null || !SameUserFields(ToEntry(found.Value.Item), original)) return LauncherOperationDecision.Reject("MissingOrChangedItem");
+            if (found == null || !CanPresentWidget(found.Value.Owner) || (expectedWidgetId!=null&&found.Value.Owner.Id!=expectedWidgetId) || !SameUserFields(ToEntry(found.Value.Item), original)) return LauncherOperationDecision.Reject("MissingOrChangedItem");
             found.Value.Container.Items.Remove(found.Value.Item); return LauncherOperationDecision.Applied;
         }), Rejected);
     }
     internal Task<LauncherCommitResult> MoveAsync(LauncherVersion? version, Guid widgetId, Guid itemId, Guid neighborId, int direction)
         => Enqueue(() => Execute(version, d =>
         {
-            var root = d.Widgets.FirstOrDefault(w => w.Id == widgetId)?.Root;
+            var owner=d.Widgets.FirstOrDefault(w=>w.Id==widgetId);
+            var root=owner!=null&&CanPresentWidget(owner)?owner.Root:null;
             if (root == null || direction is not (-1 or 1)) return LauncherOperationDecision.Reject("MissingOwner");
             int index = root.Items.FindIndex(i => i.Id == itemId), next = index + direction;
             if (index < 0 || next < 0 || next >= root.Items.Count || root.Items[next].Id != neighborId) return LauncherOperationDecision.Reject("NeighborsChanged");
@@ -146,64 +153,72 @@ internal sealed partial class LauncherAggregateContext
     internal Task<LauncherCommitResult> PositionAsync(Guid widgetId, LauncherVersion? version, Point point)
         => Enqueue(() => Execute(version, d =>
         {
-            var w = d.Widgets.FirstOrDefault(w => w.Id == widgetId); if (w == null) return LauncherOperationDecision.Reject("MissingOwner");
+            var w = d.Widgets.FirstOrDefault(w => w.Id == widgetId); if (w == null || !CanPresentWidget(w)) return LauncherOperationDecision.Reject("MissingOwner");
             w.Geometry.X = point.X; w.Geometry.Y = point.Y; return LauncherOperationDecision.Applied;
         }), Rejected);
-    internal void BeginPresentation()
+    internal bool HasPresentationChanges { get { lock(previewLock)return previews.Values.Any(p=>p.Baseline!=p.Desired); } }
+    internal void BeginPresentation(Guid? widgetId=null)
     {
-        var projected = Project(); if (projected.Binding?.Editable != true) return;
-        lock (previewLock)
+        var projected=widgetId is Guid id?ProjectWidget(id):Project(); if(projected.Binding?.Editable!=true)return;
+        lock(previewLock)
         {
-            if (preview != null) return;
-            var values = Values.Read(projected);
-            preview = new(projected.Binding.WidgetId, projected.Binding.Version!, values, values, ++previewSerial);
-            previewLease = protection.Hold(State.GetDocument());
+            var key=projected.Binding.WidgetId;if(previews.ContainsKey(key))return;
+            var values=Values.Read(projected);previews[key]=new(key,projected.Binding.Version!,values,values,++previewSerial);
+            previewLeases[key]=protection.Hold(State.GetDocument());
         }
     }
     internal void Preview(LauncherSettings requested)
     {
-        BeginPresentation();
-        lock (previewLock) if (preview != null && preview.Desired != Values.Read(requested))
-            preview = preview with { Desired = Values.Read(requested), Serial = ++previewSerial };
-    }
-    private void ApplyOverlay(Guid widgetId, LauncherSettings settings)
-    {
-        lock (previewLock)
+        Guid? id=requested.Binding?.WidgetId;BeginPresentation(id);
+        lock(previewLock)
         {
-            if (preview?.WidgetId != widgetId) return;
-            var b = preview.Baseline; var v = preview.Desired;
-            if (v.Enabled != b.Enabled) settings.Enabled = v.Enabled; if (v.Locked != b.Locked) settings.Locked = v.Locked;
-            if (v.Style != b.Style) settings.Style = v.Style; if (v.Names != b.Names) settings.ShowNames = v.Names;
-            if (v.Columns != b.Columns) settings.Columns = v.Columns; if (v.Height != b.Height) settings.MaximumHeight = v.Height;
+            if(id==null)id=previews.Count==1?previews.Keys.Single():null;
+            if(id is Guid key&&previews.TryGetValue(key,out var draft)&&draft.Desired!=Values.Read(requested))
+                previews[key]=draft with { Desired=Values.Read(requested),Serial=++previewSerial };
         }
     }
-    internal void CancelPresentation()
+    private void ApplyOverlay(Guid widgetId,LauncherSettings settings)
     {
-        lock (previewLock) { preview = null; previewSerial++; previewLease?.Dispose(); previewLease = null; }
-    }
-    internal Task<LauncherCommitResult> CommitPresentationAsync()
-    {
-        PresentationDraft? captured; lock (previewLock) captured = preview;
-        if (captured == null || captured.Baseline == captured.Desired) { CancelPresentation(); return Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Unchanged, State)); }
-        return Enqueue(() =>
+        lock(previewLock)
         {
-            var result = Execute(captured.Version, d =>
+            if(!previews.TryGetValue(widgetId,out var p))return;
+            var b=p.Baseline;var v=p.Desired;
+            if(v.Enabled!=b.Enabled)settings.Enabled=v.Enabled;if(v.Locked!=b.Locked)settings.Locked=v.Locked;
+            if(v.Style!=b.Style)settings.Style=v.Style;if(v.Names!=b.Names)settings.ShowNames=v.Names;
+            if(v.Columns!=b.Columns)settings.Columns=v.Columns;if(v.Height!=b.Height)settings.MaximumHeight=v.Height;
+        }
+    }
+    internal void CancelPresentation(Guid? widgetId=null)
+    {
+        lock(previewLock)foreach(var id in previews.Keys.Where(id=>widgetId==null||id==widgetId).ToArray())
+        { previews.Remove(id);if(previewLeases.Remove(id,out var lease))lease.Dispose();previewSerial++; }
+    }
+    internal Task<LauncherCommitResult> CommitPresentationAsync(Guid? widgetId=null)
+    {
+        PresentationDraft[] captured;lock(previewLock)captured=previews.Values.Where(p=>widgetId==null||p.WidgetId==widgetId).ToArray();
+        if(captured.All(p=>p.Baseline==p.Desired)) {CancelPresentation(widgetId);return Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Unchanged,State));}
+        return Enqueue(()=>
+        {
+            var result=Execute(captured[0].Version,d=>
             {
-                lock (previewLock) if (preview?.Serial != captured.Serial) return LauncherOperationDecision.Reject("PreviewCanceled");
-                var w = d.Widgets.FirstOrDefault(w => w.Id == captured.WidgetId); if (w == null) return LauncherOperationDecision.Reject("MissingOwner");
-                var current = new Values(w.Enabled, w.Locked, w.Presentation.Style, w.Presentation.ShowNames, w.Presentation.Columns, (int)w.Presentation.MaximumHeight);
-                var b = captured.Baseline; var v = captured.Desired;
-                bool Conflict<T>(T was, T desired, T now) => !Equals(was, desired) && !Equals(now, was) && !Equals(now, desired);
-                if (Conflict(b.Enabled, v.Enabled, current.Enabled) || Conflict(b.Locked, v.Locked, current.Locked) || Conflict(b.Style, v.Style, current.Style)
-                    || Conflict(b.Names, v.Names, current.Names) || Conflict(b.Columns, v.Columns, current.Columns) || Conflict(b.Height, v.Height, current.Height)) return LauncherOperationDecision.Reject("PresentationFieldChanged");
-                if (v.Enabled != b.Enabled) w.Enabled = v.Enabled; if (v.Locked != b.Locked) w.Locked = v.Locked;
-                if (v.Style != b.Style) w.Presentation.Style = v.Style; if (v.Names != b.Names) w.Presentation.ShowNames = v.Names;
-                if (v.Columns != b.Columns) w.Presentation.Columns = v.Columns; if (v.Height != b.Height) w.Presentation.MaximumHeight = v.Height;
+                foreach(var p in captured)
+                {
+                    lock(previewLock)if(!previews.TryGetValue(p.WidgetId,out var active)||active.Serial!=p.Serial)return LauncherOperationDecision.Reject("PreviewCanceled");
+                    var w=d.Widgets.FirstOrDefault(w=>w.Id==p.WidgetId);if(w==null||!CanPresentWidget(w))return LauncherOperationDecision.Reject("MissingOwner");
+                    var c=new Values(w.Enabled,w.Locked,w.Presentation.Style,w.Presentation.ShowNames,w.Presentation.Columns,(int)w.Presentation.MaximumHeight);
+                    var b=p.Baseline;var v=p.Desired;
+                    bool Conflict<T>(T was,T desired,T now)=>!Equals(was,desired)&&!Equals(now,was)&&!Equals(now,desired);
+                    if(Conflict(b.Enabled,v.Enabled,c.Enabled)||Conflict(b.Locked,v.Locked,c.Locked)||Conflict(b.Style,v.Style,c.Style)||Conflict(b.Names,v.Names,c.Names)||Conflict(b.Columns,v.Columns,c.Columns)||Conflict(b.Height,v.Height,c.Height))return LauncherOperationDecision.Reject("PresentationFieldChanged");
+                    if(v.Enabled!=b.Enabled)w.Enabled=v.Enabled;if(v.Locked!=b.Locked)w.Locked=v.Locked;
+                    if(v.Style!=b.Style)w.Presentation.Style=v.Style;if(v.Names!=b.Names)w.Presentation.ShowNames=v.Names;
+                    if(v.Columns!=b.Columns)w.Presentation.Columns=v.Columns;if(v.Height!=b.Height)w.Presentation.MaximumHeight=v.Height;
+                }
                 return LauncherOperationDecision.Applied;
             });
-            if (result.Confirmed) { lock (previewLock) if (preview?.Serial == captured.Serial) { preview = null; previewLease?.Dispose(); previewLease = null; } }
+            if(result.Confirmed)lock(previewLock)foreach(var p in captured)
+                if(previews.TryGetValue(p.WidgetId,out var active)&&active.Serial==p.Serial)CancelPresentation(p.WidgetId);
             return result;
-        }, Rejected);
+        },Rejected);
     }
     internal LauncherAssetTicket? Ticket(Guid id)
     {

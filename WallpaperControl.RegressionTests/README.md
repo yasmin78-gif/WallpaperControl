@@ -212,3 +212,21 @@ The production-host suite additionally protects existing notes-store routing:
 ProductionV2 uses the existing normal store, IsolatedV2 uses only its temporary
 root. Its independent feed-save check verifies no Legacy launcher write during
 V2 preview. No productive entries are mutated by these regression checks.
+
+## Independent launcher widgets (Phase 02A)
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-multi-widget-checks
+```
+
+This isolated STA suite covers collection operations, owner-bound entry actions,
+independent presentation drafts, shared leases, lifecycle/scroll, settings UI,
+and the format-2 production approval policy against synthetic migrated fixtures.
+It opens three synthetic launcher windows briefly, exercises create/remove through
+the actual settings handler, and closes all fixture windows. It writes the three
+rendered preview composites and synthetic measurements into
+`docs/validation/quicklauncher-02a/`; these are rendered controls, not desktop
+screenshots. No productive activation file or profile is changed. The new suite
+also participates in the full runner. The existing nine focused suites remain
+unchanged. See [the Phase 02A report](../docs/QUICKLAUNCHER_20_PHASE_02A_REPORT.md)
+for results, approval limits, and the required manual stop before Phase 02B.

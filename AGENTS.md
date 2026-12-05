@@ -10,7 +10,8 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 - `docs/` für Dokumentationsänderungen.
 - `release/` für Release-Vorbereitungen.
 
-Aktive Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
+Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-02`.
+Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
 `feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
 Produkt- und Marketing-Builds strikt trennen. Keine Historienbereinigung ohne Auftrag.
@@ -24,9 +25,10 @@ Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
 Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
 geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
 Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Als Nächstes nur 02A: isolierte Mehrinstanzarchitektur/-verwaltung und sichere
-Weiterentwicklung des Aktivierungsvertrags. Eigener Branch
-feature/quicklauncher-20-phase-02 erst nach Abschlusscommit von Phase 01.
+Phase 01 ist mit 953d5b7 abgeschlossen. Phase 02A ist auf
+feature/quicklauncher-20-phase-02 isoliert umgesetzt und wartet auf manuelle
+Freigabe; Bericht: docs/QUICKLAUNCHER_20_PHASE_02A_REPORT.md.
+Kein eigenständiger Beginn von 02B und keine produktive Übernahme.
 Keine produktive Aktivierung/Installation von 02A, kein Cleanup, Versionswechsel,
 Merge/Rebase/Push oder Beginn 02B. Änderungen 02A unstaged/uncommittet vorlegen.
 Private Daten/Pläne/Freigaben/Bilder außerhalb Git.

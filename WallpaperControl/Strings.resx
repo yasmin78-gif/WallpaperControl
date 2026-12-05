@@ -2022,4 +2022,12 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Die isolierte Migration ist gesperrt oder fehlgeschlagen. Die Originaldaten bleiben erhalten; Änderungen sind deaktiviert.</value></data>
   <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>Der Schnellstarter konnte nicht an den Desktop angebunden werden. Die gespeicherten Daten bleiben erhalten.</value></data>
   <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>Die V2-Aktivierung wurde gesperrt. Bitte Zielprofil, Freigabe und unveränderte Migrationsvorschau prüfen. Es wurde kein Legacy-Ersatzbetrieb gestartet.</value></data>
+  <data name="LauncherInstanceInactive" xml:space="preserve"><value>inaktiv</value></data>
+  <data name="LauncherInstanceCreate" xml:space="preserve"><value>Neuer Schnellstarter</value></data>
+  <data name="LauncherInstanceActivate" xml:space="preserve"><value>Aktivieren</value></data>
+  <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>Deaktivieren</value></data>
+  <data name="LauncherInstanceRemove" xml:space="preserve"><value>Schnellstarter entfernen</value></data>
+  <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>„{0}“ mit sämtlichen Einträgen entfernen? Die anderen Schnellstarter bleiben erhalten.</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>Neue und entfernte Schnellstarter werden sofort gespeichert. Die Darstellungsvorschau gilt jeweils für den ausgewählten Schnellstarter.</value></data>
+  <data name="LauncherV2Hint" xml:space="preserve"><value>Einträge werden sofort gespeichert. Dateien, Programme, Dateisystemordner und HTTP-/HTTPS-Adressen können auch auf den jeweiligen Schnellstarter gezogen werden.</value></data>
 </root>

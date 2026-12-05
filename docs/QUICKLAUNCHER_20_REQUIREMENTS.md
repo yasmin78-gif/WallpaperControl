@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Freigabe 05.12.2026: Die gesamte Phase 01 einschließlich aller neun persönlichen Prüfungen ist vollständig abgenommen. Der laufende produktive V2-Testbetrieb bleibt unverändert. Phase 02A ist ausschließlich isoliert auf eigenem Branch beauftragt; keine produktive Aktivierung, keine Phase 02B. Siehe [Abschluss Phase 01](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
+> Stand 05.12.2026: Phase 01 vollständig persönlich abgenommen und mit `953d5b7` abgeschlossen. Phase 02A auf `feature/quicklauncher-20-phase-02` isoliert umgesetzt, uncommittet/unstaged zur manuellen Freigabe. Produktiver V2-Testbetrieb unverändert; Halt vor 02B und produktiver Aktivierung. Siehe [Bericht 02A](QUICKLAUNCHER_20_PHASE_02A_REPORT.md).
 
 **D01–D12: jeweils freigegeben.** Die bisherigen Empfehlungen gelten als verbindliche Produktentscheidungen; die aufgeführten Zeitpunkte bezeichnen die Implementierungsabhängigkeiten.
 

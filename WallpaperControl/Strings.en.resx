@@ -2022,4 +2022,12 @@ Would you like to open the release page?</value>
   <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>Isolated migration is blocked or failed. Original data is preserved; changes are disabled.</value></data>
   <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>The launcher could not attach to the desktop. Stored data is preserved.</value></data>
   <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>V2 activation was blocked. Review the target profile, approval and unchanged migration preview. A replacement Legacy writer was not started.</value></data>
+  <data name="LauncherInstanceInactive" xml:space="preserve"><value>inactive</value></data>
+  <data name="LauncherInstanceCreate" xml:space="preserve"><value>New launcher</value></data>
+  <data name="LauncherInstanceActivate" xml:space="preserve"><value>Activate</value></data>
+  <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="LauncherInstanceRemove" xml:space="preserve"><value>Remove launcher</value></data>
+  <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>Remove “{0}” and all its entries? Other launchers are preserved.</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>New and removed launchers are saved immediately. Presentation preview applies to the selected launcher.</value></data>
+  <data name="LauncherV2Hint" xml:space="preserve"><value>Entries are saved immediately. Files, programs, filesystem folders and HTTP/HTTPS addresses can also be dropped onto the corresponding launcher.</value></data>
 </root>

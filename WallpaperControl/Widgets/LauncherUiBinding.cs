@@ -4,8 +4,8 @@ namespace WallpaperControl;
 internal sealed record LauncherUiBinding(LauncherAggregateContext Context, Guid WidgetId, LauncherVersion? Version, bool Editable)
 {
     internal Task<LauncherCommitResult> AddAsync(LauncherEntry entry) => Editable ? Context.AddAsync(WidgetId, Version, entry) : Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Blocked));
-    internal Task<LauncherCommitResult> EditAsync(LauncherEntry before, LauncherEntry after, bool iconIntent = false) => Editable ? Context.EditAsync(Version, before, after, iconIntent) : Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Blocked));
-    internal Task<LauncherCommitResult> RemoveAsync(LauncherEntry entry) => Editable ? Context.RemoveAsync(Version, entry) : Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Blocked));
+    internal Task<LauncherCommitResult> EditAsync(LauncherEntry before, LauncherEntry after, bool iconIntent = false) => Editable ? Context.EditAsync(Version, before, after, iconIntent, WidgetId) : Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Blocked));
+    internal Task<LauncherCommitResult> RemoveAsync(LauncherEntry entry) => Editable ? Context.RemoveAsync(Version, entry, WidgetId) : Task.FromResult(new LauncherCommitResult(LauncherCommitStatus.Blocked));
     internal Task<LauncherCommitResult> MoveAsync(IReadOnlyList<LauncherEntry> entries, int index, int direction)
     {
         int next = index + direction;

@@ -42,6 +42,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     internal LauncherCommitResult? LastResult { get; private set; }
     internal event Action<LauncherContextNotice>? Changed;
     internal LauncherRepositoryState State => Volatile.Read(ref state);
+    internal bool AllowsWidgetStructureChanges => Mode!=LauncherOperatingMode.ProductionV2 || productionApproval?.FormatVersion==2;
     internal bool IsStopping { get { lock (lifecycle) return stopping; } }
     internal static LauncherAggregateContext CreateIsolated(string registryPath, string root, ILauncherDocumentStore? store = null,
         ILauncherLegacySource? legacy = null, Func<HttpMessageHandler>? httpFactory = null,
@@ -119,14 +120,16 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     private void Publish(LauncherRepositoryState snapshot, LauncherCommitResult? result, bool initializing = false)
     {
         Volatile.Write(ref state, snapshot); LastResult = result;
+        if(snapshot.Status==LauncherLoadStatus.Valid)lock(previewLock)foreach(var id in previews.Keys.ToArray())
+            if(!snapshot.GetDocument()!.Widgets.Any(w=>w.Id==id))CancelPresentation(id);
         string? key = result != null && !result.Confirmed && result.ErrorCode is not ("SupersededAsset" or "PreviewCanceled") ? ErrorKey(result) : null;
         if (!initializing && snapshot.Status != LauncherLoadStatus.Valid) key ??= "LauncherV2Blocked";
-        if (!initializing && snapshot.Status == LauncherLoadStatus.Valid && !CanPresent(snapshot)) key ??= "LauncherV2UnsupportedView";
+        if (!initializing && snapshot.Status == LauncherLoadStatus.Valid && snapshot.GetDocument()!.Widgets.Any(w=>!CanPresentWidget(w))) key ??= "LauncherV2UnsupportedView";
         if (initializing)
         {
             if (snapshot.Status != LauncherLoadStatus.Valid) key = MigrationResult?.Outcome is LauncherMigrationOutcome.SourceArchivedAndBlocked or LauncherMigrationOutcome.SourceConflict or LauncherMigrationOutcome.SourceReadFailed or LauncherMigrationOutcome.BackupFailed or LauncherMigrationOutcome.InitializationFailed or LauncherMigrationOutcome.Indeterminate
                 ? "LauncherV2MigrationBlocked" : snapshot.Status == LauncherLoadStatus.Missing ? "LauncherV2Missing" : "LauncherV2Blocked";
-            else if (!CanPresent(snapshot)) key = "LauncherV2UnsupportedView";
+            else if (snapshot.GetDocument()!.Widgets.Any(w=>!CanPresentWidget(w))) key = "LauncherV2UnsupportedView";
             else if (MigrationResult?.Plan is { } plan && (plan.RepairedCount > 0 || plan.ArchivedCount > 0)) key = "LauncherV2MigrationInfo";
         }
         var notice = new LauncherContextNotice(Interlocked.Increment(ref sequence), result, key);
@@ -148,16 +151,21 @@ internal sealed partial class LauncherAggregateContext : IDisposable
             && w.Presentation.Columns is >= 2 and <= 6 && w.Presentation.MaximumHeight is >= 300 and <= 1400
             && w.Root.Items.All(i => i is SingleLauncherItem);
     }
-    internal LauncherSettings Project()
+    internal static bool CanPresentWidget(LauncherWidgetSettings w) => w.Presentation.LegacyLayout && w.Presentation.ShowTitle && w.Presentation.IconSize == 32
+        && w.Presentation.Columns is >= 2 and <= 6 && w.Presentation.MaximumHeight is >= 300 and <= 1400 && w.Root.Items.All(i=>i is SingleLauncherItem);
+    internal IReadOnlyList<LauncherWidgetSettings> Widgets => State.GetDocument()?.Widgets ?? [];
+    // Compatibility facade: old single-view callers never flatten a multi-widget document.
+    internal LauncherSettings Project() => CanPresent(State) ? ProjectWidget(State.GetDocument()!.Widgets[0].Id) : BlockedProjection(Guid.Empty);
+    private LauncherSettings BlockedProjection(Guid id) => new() { Binding=new(this,id,State.Version,false) };
+    internal LauncherSettings ProjectWidget(Guid id)
     {
-        var snapshot = State;
-        if (!CanPresent(snapshot)) return new() { Binding = new(this, Guid.Empty, snapshot.Version, false) };
-        var w = snapshot.GetDocument()!.Widgets[0];
-        var settings = new LauncherSettings { Enabled = w.Enabled, Locked = w.Locked, Style = w.Presentation.Style,
-            ShowNames = w.Presentation.ShowNames, Columns = w.Presentation.Columns, MaximumHeight = (int)w.Presentation.MaximumHeight,
-            Location = new((int)w.Geometry.X, (int)w.Geometry.Y), Entries = w.Root.Items.Cast<SingleLauncherItem>().Select(ToEntry).ToList(),
-            Binding = new(this, w.Id, snapshot.Version, !IsStopping) };
-        ApplyOverlay(w.Id, settings); return settings;
+        var snapshot=State; var w=snapshot.GetDocument()?.Widgets.FirstOrDefault(w=>w.Id==id);
+        if(w==null||!CanPresentWidget(w))return BlockedProjection(id);
+        var settings = new LauncherSettings { DisplayTitle=w.Name, Enabled=w.Enabled,Locked=w.Locked,Style=w.Presentation.Style,
+            ShowNames=w.Presentation.ShowNames,Columns=w.Presentation.Columns,MaximumHeight=(int)w.Presentation.MaximumHeight,
+            Location=new((int)w.Geometry.X,(int)w.Geometry.Y),Entries=w.Root.Items.Cast<SingleLauncherItem>().Select(ToEntry).ToList(),
+            Binding=new(this,w.Id,snapshot.Version,!IsStopping) };
+        ApplyOverlay(w.Id,settings);return settings;
     }
     internal static LauncherEntry ToEntry(SingleLauncherItem item) => new(item.Id, item.Name, item.LaunchTarget.Target, item.LaunchTarget.Arguments,
         item.LaunchTarget.ManagedShortcut, item.CustomIcon ?? item.LaunchTarget.CustomIcon, item.LaunchTarget.Favicon, item.LaunchTarget.FaviconFor);

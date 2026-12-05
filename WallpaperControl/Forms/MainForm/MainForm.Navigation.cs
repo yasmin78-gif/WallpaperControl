@@ -56,7 +56,7 @@
             widgetEditor = new WidgetSettingsEditor(widgetManager.Settings, darkMode, Localization.CurrentLanguage,
                 value => widgetEditSession?.Preview(value)) { Dock = DockStyle.Fill };
             widgetEditor.EmailStatusSource=()=>widgetManager.EmailStatus;
-            widgetEditor.ConfigureLauncher(()=>widgetManager.LauncherEntries,widgetManager.SaveLauncherEntries,widgetManager.LauncherContext);
+            widgetEditor.ConfigureLauncher(()=>widgetManager.LauncherEntries,widgetManager.SaveLauncherEntries,widgetManager.LauncherContext,widgetManager.SelectLauncherWidget);
             widgetManager.LauncherEntriesChanged=widgetEditor.RefreshLauncherEntries;
             widgetEditor.ConfigureFeeds(() => widgetManager.ShowFeeds(this, Localization.CurrentLanguage));
             widgetEditor.ConfigureNotesManager(widgetManager.ShowNotesManager);
