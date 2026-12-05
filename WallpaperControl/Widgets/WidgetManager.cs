@@ -56,7 +56,7 @@ namespace WallpaperControl
             this.next = next;
             this.wallpaperInfoSource = wallpaperInfoSource;
             this.registryPath = registryPath;
-            this.notesStore = notesStore ?? (launcherContext == null ? new NotesStore() : new NotesStore(Path.Combine(launcherContext.Root, "notes.json")));
+            this.notesStore = notesStore ?? CreateLauncherNotesStore(launcherContext?.Mode ?? LauncherOperatingMode.Legacy, launcherContext?.Root);
             packages = packageTrackingService;
             packageCredentialStore = packageCredentials ?? new TrackingCredentialStore();
             settings = WidgetSettings.LoadWithLauncherContext(registryPath, launcherContext);
@@ -66,6 +66,11 @@ namespace WallpaperControl
             desktopShowMonitor = new DesktopShowMonitor(RestoreDesktopWidgetBand);
             ConnectLauncherContext();
         }
+
+        internal static NotesStore CreateLauncherNotesStore(LauncherOperatingMode mode, string? isolatedRoot, string? existingNotesPath = null)
+            => mode == LauncherOperatingMode.IsolatedV2
+                ? new NotesStore(Path.Combine(isolatedRoot ?? throw new ArgumentNullException(nameof(isolatedRoot)), "notes.json"))
+                : new NotesStore(existingNotesPath);
 
         public WidgetSettings Settings
         {

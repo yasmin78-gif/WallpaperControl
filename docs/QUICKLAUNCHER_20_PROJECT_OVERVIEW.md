@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Projektübersicht
 
-> Freigabestand 05.12.2026: 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben; 01C.2 ist als `bba9246` gesichert. Aktuell ausschließlich Vorbereitung 01C.3: produktiver Host, isolierte Tests und lesende konkrete Migrationsvorschau. Standard bleibt Legacy. Echte Migration, Aktivierung und Änderungen am produktiven Betrieb sind bis zur gesonderten Freigabe untersagt. Siehe [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md). Ursprüngliche Planungsbefunde darunter bleiben als Ausgangslage erkennbar.
+> Freigabe 05.12.2026: Die gesamte Phase 01 einschließlich aller neun persönlichen Prüfungen ist vollständig abgenommen. Der laufende produktive V2-Testbetrieb bleibt unverändert. Phase 02A ist ausschließlich isoliert auf eigenem Branch beauftragt; keine produktive Aktivierung, keine Phase 02B. Siehe [Abschluss Phase 01](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
 
 Stand: 05.12.2026. Phase 00, Planungsstand zur manuellen Freigabe.
 Untersuchte Basis: `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.
@@ -21,6 +21,8 @@ Phase 00 untersucht ausschließlich den vorhandenen Quellcode und erstellt Archi
 | [Migration](QUICKLAUNCHER_20_MIGRATION_CONCEPT.md) | Verlustfreie Übernahme, Sicherung, Wiederanlauf und Downgrade |
 | [Testkonzept](QUICKLAUNCHER_20_TEST_CONCEPT.md) | Prüffälle, Fehlerpunkte, Regression und manuelle Abnahme |
 | [Umsetzungsplan](QUICKLAUNCHER_20_IMPLEMENTATION_PLAN.md) | Phasen, Arbeitspakete, Risiken und Abschlussbedingungen |
+| [01C.3-Migration](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md) | Ausgeführte Migration, produktiver Start, Korrekturen und offener Abnahmehalt |
+| [01C.3-Abnahme](QUICKLAUNCHER_20_PHASE_01C3_MANUAL_ACCEPTANCE.md) | Kompakte persönliche Prüfliste |
 | [01C.3-Vorbereitung](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md) | Aktueller Host-/Prüfstand und bereinigte reale Migrationsvorschau |
 | [01C.2-Integration](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) | Aktueller Implementierungs-/Prüfstand im isolierten Betrieb |
 | [01C.3-Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md) | Vorbereiteter produktiver Ablauf mit Abbruch und Rückkehr |

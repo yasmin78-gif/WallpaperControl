@@ -190,3 +190,25 @@ normal/full runner. It requires existing process/SID/profile evidence in a local
 It reads actual launcher configuration/resources and must not be used without
 explicit permission. No registry/resource directories, backups or V2 values are
 created. Do not copy its outputs into the repository.
+
+## Explicit migration verification helpers
+
+The following opt-in commands support the approved controlled migration; they
+are never called by the normal/full test runner:
+
+- `--launcher-product-build-check ABSOLUTE_DLL`: reads PE metadata only; requires
+  productive host components and refuses marketing surface/assembly metadata.
+- `--launcher-migrated-profile-verify PRIVATE_AUDIT_DIRECTORY`: reads the actual
+  approved profile, strictly verifies the initial revision-0 candidate, protected
+  backup and original resources, and writes only a private verification result.
+  This is an initial-migration proof, not a general health check after intentional
+  later user edits. Requires explicit permission to read the actual profile.
+- `--launcher-private-render-compare PRIVATE_AUDIT_DIRECTORY`: reads actual Legacy/
+  V2 data and cached/shell icons and renders a private paired comparison without
+  showing windows or invoking entry actions. It writes no productive data and is
+  not a live desktop screenshot. Do not copy its private PNG into Git.
+
+The production-host suite additionally protects existing notes-store routing:
+ProductionV2 uses the existing normal store, IsolatedV2 uses only its temporary
+root. Its independent feed-save check verifies no Legacy launcher write during
+V2 preview. No productive entries are mutated by these regression checks.

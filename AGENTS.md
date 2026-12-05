@@ -12,22 +12,21 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 
 Aktive Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
-`feature/marketing-widget-export`. Dessen Änderungen dürfen nicht ungeprüft in
-`master` übernommen werden. Keine Historienbereinigung ohne Auftrag.
+`feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
+Produkt- und Marketing-Builds strikt trennen. Keine Historienbereinigung ohne Auftrag.
 Historische Abschlussberichte behalten ihre damaligen Branch-Bezeichnungen.
 
 ## Schnellstarter 2.0
 
-Phase 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben, einschließlich
-D01–D12, Schutzbudgets und dokumentierter Einschränkungen. 01C.1: `9b83519`;
-01C.2: `bba9246` (39 Dateien). Aktuell nur Vorbereitung von 01C.3 beauftragt:
-produktive Fabrik/Host-Anbindung implementieren und isoliert prüfen, tatsächliches
-Zielprofil anhand Prozess/SID/Profil/Autostart identifizieren und ausschließlich
-lesende konkrete Migrationsvorschau erstellen. Private Rohdaten/Pläne/Audits nur
-außerhalb des Repositorys. Normaler Start bleibt Legacy; keine aktive produktive
-Freigabedatei erzeugen. Produktive Migration/Initialisierung/Sicherung/Aktivierung,
-Prozessende, Autostartänderung, Installation, Austausch, Restore, Bereinigung,
-Versionserhöhung und Phase 02 sind bis zur gesonderten Freigabe der konkreten
-Vorschau untersagt. Neue Änderungen uncommittet/unstaged vorlegen.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md.
-Backup-Diagnose bleibt Phase 07. Kein Merge, Rebase oder Push.
+Die gesamte Phase 01 einschließlich produktiver Migration und aller neun
+persönlichen Sicht-/Funktionsprüfungen ist am 05.12.2026 vollständig abgenommen.
+Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
+Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
+geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
+Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
+Als Nächstes nur 02A: isolierte Mehrinstanzarchitektur/-verwaltung und sichere
+Weiterentwicklung des Aktivierungsvertrags. Eigener Branch
+feature/quicklauncher-20-phase-02 erst nach Abschlusscommit von Phase 01.
+Keine produktive Aktivierung/Installation von 02A, kein Cleanup, Versionswechsel,
+Merge/Rebase/Push oder Beginn 02B. Änderungen 02A unstaged/uncommittet vorlegen.
+Private Daten/Pläne/Freigaben/Bilder außerhalb Git.

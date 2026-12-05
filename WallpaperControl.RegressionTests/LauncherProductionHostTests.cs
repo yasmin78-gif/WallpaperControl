@@ -98,6 +98,17 @@ internal static class LauncherProductionHostTests
         Host(check); StartupFailures(check);
         using(var f=new Fixture())
         {
+            string normal=Path.Combine(f.Root,"existing-normal-notes.json");
+            var note=new App.NoteEntry { Title="Existing synthetic note" };
+            var original=new App.NotesStore(normal); if(!original.SaveEntry(note))throw new IOException("Synthetic note fixture failed");
+            var production=App.WidgetManager.CreateLauncherNotesStore(App.LauncherOperatingMode.ProductionV2,f.Root,normal);
+            var legacy=App.WidgetManager.CreateLauncherNotesStore(App.LauncherOperatingMode.Legacy,f.Root,normal);
+            var isolated=App.WidgetManager.CreateLauncherNotesStore(App.LauncherOperatingMode.IsolatedV2,f.Root,normal);
+            check(production.Entries.Single().Id==note.Id&&legacy.Entries.Single().Id==note.Id,"Productive V2 retains existing non-launcher notes store exactly as Legacy");
+            check(isolated.Entries.Count==0&&Field<string>(isolated,"path")==Path.Combine(f.Root,"notes.json"),"Only isolated V2 redirects notes into its synthetic fixture root");
+        }
+        using(var f=new Fixture())
+        {
             var before=f.Preview();
             var backups=new App.LauncherBackupStore(Path.Combine(f.Root,"Backups"),f.Assets);
             backups.PrepareMigration(f.Legacy.Read()!,before.Plan!.ToJson(),before.Plan.BackupReferences(),before.Plan.MigrationId);
@@ -121,6 +132,11 @@ internal static class LauncherProductionHostTests
         check(context.Mode==App.LauncherOperatingMode.IsolatedV2&&context.UsesProductionHost,"Production host seam retains strict isolated store capabilities");
         check(context.State.Status==App.LauncherLoadStatus.Valid&&f.Legacy.Read()==source&&context.MigrationResult!.Outcome==App.LauncherMigrationOutcome.Migrated,"Host initializes through approved coordinator without Legacy writes");
         var form=manager.LauncherFormForChecks!;
+        manager.SetEditing(true);
+        typeof(App.WidgetManager).GetField("feeds",Private)!.SetValue(manager,new App.FeedService(startTimer:false,notificationHistoryPath:Path.Combine(f.Root,"feed-history.json")));
+        typeof(App.WidgetManager).GetMethod("SaveFeedContents",Private)!.Invoke(manager,[new App.FeedWidgetSettings()]);
+        check(f.Legacy.Read()==source,"Independent feed save during V2 preview cannot invoke a Legacy launcher writer");
+        manager.CancelPreview(manager.Settings);
         check(f.Desktop.Shows>0&&f.Desktop.Attachments>0&&Field<HashSet<Form>>(manager,"desktopWidgets").Contains(form),"Host registers existing launcher for desktop lifecycle and attaches through adapter");
         typeof(App.WidgetManager).GetMethod("RestoreDesktopWidgetBand",Private)!.Invoke(manager,null);
         check(f.Desktop.Keeps>0,"Explorer/Show-Desktop repair reuses registered launcher host adapter");

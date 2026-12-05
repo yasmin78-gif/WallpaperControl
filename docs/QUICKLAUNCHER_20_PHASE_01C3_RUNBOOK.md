@@ -1,10 +1,18 @@
 # Schnellstarter 2.0 – vorbereiteter Ablauf Phase 01C.3
 
-Stand: 05.12.2026. **Produktiver Ablauf nicht ausgeführt.** 01C.2 ist abgenommen.
-Die beauftragte Vorbereitung 01C.3 samt lesender Vorschau steht im
-[Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md).
-Für reale Migration/Aktivierung ist weiterhin eine gesonderte Freigabe nötig. Kein Installationslauf, Versionswechsel,
-Merge, Rebase oder Push ist durch diesen Ablauf freigegeben.
+Stand: 05.12.2026. Vorbereitung und konkrete Vorschau sind freigegeben; die
+Migration und der produktive Start sind ausgeführt. Persönliche Sicht-/
+Funktionsabnahme bleibt offen. Der folgende Ablauf dient als Referenz und darf
+nicht automatisch erneut ausgeführt werden. Kein Installationslauf,
+Versionswechsel, Merge, Rebase oder Push.
+
+## Ausführungsstand
+
+Die konkret genehmigten Schritte wurden am 05.12.2026 ausgeführt; siehe
+[Migrationsbericht](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
+Dieses Runbook ist keine Aufforderung zur Wiederholung. Der V2-Stand läuft,
+Legacy-Autostart bleibt deaktiviert und persönliche Abnahme steht aus.
+Keine weitere Migration, automatische Rückkehr oder Wiederherstellung.
 
 ## 1. Ziel und Voraussetzungen konkret freigeben
 

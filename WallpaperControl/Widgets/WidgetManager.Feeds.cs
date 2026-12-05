@@ -43,7 +43,7 @@ internal sealed partial class WidgetManager
         // Feed management, like notes and shipments, commits separately from visual widget preferences.
         if (previewMode)
         {
-            var saved = WidgetSettings.Load(registryPath); saved.Feed.Sources = value.Sources.ToList(); saved.Feed.Selected = value.Selected; saved.Feed.Display = value.Display; saved.Feed.Period = value.Period; saved.Save(registryPath);
+            var saved = WidgetSettings.LoadWithLauncherContext(registryPath, launcherContext); saved.Feed.Sources = value.Sources.ToList(); saved.Feed.Selected = value.Selected; saved.Feed.Display = value.Display; saved.Feed.Period = value.Period; saved.Save(registryPath);
         }
         else settings.Save(registryPath);
         Feeds.Configure(settings.Feed); feedWidget?.Apply(settings.Feed, settings.ClockLanguageCode); _ = Feeds.RefreshAsync();

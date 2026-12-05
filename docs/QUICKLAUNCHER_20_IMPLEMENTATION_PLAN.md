@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Freigabestand 05.12.2026: 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben; 01C.2 ist als `bba9246` gesichert. Aktuell ausschließlich Vorbereitung 01C.3: produktiver Host, isolierte Tests und lesende konkrete Migrationsvorschau. Standard bleibt Legacy. Echte Migration, Aktivierung und Änderungen am produktiven Betrieb sind bis zur gesonderten Freigabe untersagt. Siehe [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md). Ursprüngliche Planungsbefunde darunter bleiben als Ausgangslage erkennbar.
+> Freigabe 05.12.2026: Die gesamte Phase 01 einschließlich aller neun persönlichen Prüfungen ist vollständig abgenommen. Der laufende produktive V2-Testbetrieb bleibt unverändert. Phase 02A ist ausschließlich isoliert auf eigenem Branch beauftragt; keine produktive Aktivierung, keine Phase 02B. Siehe [Abschluss Phase 01](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -148,10 +148,12 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-00 bis 01C.2 vollständig freigegeben. 01A: `827460c`, 01B: `59d0511`,
-01C.1: `9b83519`, 01C.2: `bba9246`. Aktiver Branch:
-`feature/quicklauncher-20-phase-01`. Die aktuelle 01C.3-Vorbereitung einschließlich
-Marketing-Review und konkreter lesender Vorschau liegt im
-[Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md).
-**Manueller Halt vor jeder produktiven Migration/Aktivierung.**
-Private Details außerhalb des Repositorys; neue Änderungen uncommittet/unstaged.
+00 bis 01C.2 sowie die 01C.3-Vorbereitung vollständig freigegeben. Vorbereitung
+als `6bbcb6b` gesichert. Konkrete Migration am 05.12.2026 ausgeführt; V2 Revision 0,
+11 Einträge und geschütztes Original/Plan/acht Ressourcen unabhängig verifiziert.
+Der separate normale V2-Stand läuft zur persönlichen Abnahme. Gezielte Korrekturen
+und [Migrationsbericht](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md) liegen
+uncommittet/unstaged vor. Aktiver Branch: `feature/quicklauncher-20-phase-01`.
+**Halt vor Abschluss 01C.3: persönliche Sicht-/Funktionsabnahme ausstehend.**
+Keine weitere automatische produktive Bedienung; kein dauerhafter Autostart,
+Installationsaustausch, Cleanup, Versionswechsel, Merge/Rebase/Push oder Phase 02.

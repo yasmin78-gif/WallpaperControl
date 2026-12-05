@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Freigabestand 05.12.2026: 00, 01A, 01B, 01C.1 und 01C.2 sind vollständig freigegeben; 01C.2 ist als `bba9246` gesichert. Aktuell ausschließlich Vorbereitung 01C.3: produktiver Host, isolierte Tests und lesende konkrete Migrationsvorschau. Standard bleibt Legacy. Echte Migration, Aktivierung und Änderungen am produktiven Betrieb sind bis zur gesonderten Freigabe untersagt. Siehe [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md). Ursprüngliche Planungsbefunde darunter bleiben als Ausgangslage erkennbar.
+> Freigabe 05.12.2026: Die gesamte Phase 01 einschließlich aller neun persönlichen Prüfungen ist vollständig abgenommen. Der laufende produktive V2-Testbetrieb bleibt unverändert. Phase 02A ist ausschließlich isoliert auf eigenem Branch beauftragt; keine produktive Aktivierung, keine Phase 02B. Siehe [Abschluss Phase 01](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md).
 
 **D01–D12: jeweils freigegeben.** Die bisherigen Empfehlungen gelten als verbindliche Produktentscheidungen; die aufgeführten Zeitpunkte bezeichnen die Implementierungsabhängigkeiten.
 

@@ -6,6 +6,9 @@ using System.IO.Pipes;
 
 try
 {
+    if(args.Length==2&&args[0]=="--launcher-private-render-compare") { LauncherMigrationVerificationCommand.Render(args[1]); return 0; }
+    if(args.Length==2&&args[0]=="--launcher-product-build-check") { LauncherMigrationVerificationCommand.Build(args[1]); return 0; }
+    if(args.Length==2&&args[0]=="--launcher-migrated-profile-verify") { LauncherMigrationVerificationCommand.Verify(args[1]); return 0; }
     if(args.Length==2&&args[0]=="--launcher-production-preview") { LauncherProductionPreviewCommand.Run(args[1]); return 0; }
     if(args.Length==3&&args[0]=="--visitor-handoff-kill-child") return VisitorHandoffTests.KillChild(args[1], args[2]);
     if(args.Length==1&&args[0]=="--launcher-migration-plan-example") { Console.WriteLine(LauncherMigrationTests.ExamplePlan()); return 0; }
