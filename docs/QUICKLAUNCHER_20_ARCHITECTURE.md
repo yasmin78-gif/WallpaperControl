@@ -1,0 +1,125 @@
+# Schnellstarter 2.0 – Zielarchitektur
+
+> Freigabe vom 05.12.2026: Phase 00 einschließlich Architektur, Migration, Testkonzept, Phasenplan und D01–D12 vollständig freigegeben. Ausschließlich Phase 01A (Modell, Serialisierung, Validierung und isolierte Tests) ist beauftragt. Phase 01B bleibt gesperrt bis zur manuellen Abnahme. Frühere Freigabevorbehalte im folgenden Phase-00-Stand sind historisch. Visuelle Parameter und technische Schutzbudgets bleiben in den jeweiligen Phasen zu prüfen.
+
+Stand: 05.12.2026. Architekturvorschlag, noch nicht implementiert.
+Grundlage: [Bestandsaufnahme](QUICKLAUNCHER_20_CURRENT_STATE.md), [Anforderungen](QUICKLAUNCHER_20_REQUIREMENTS.md).
+
+## 1. Leitentscheidung und Zuständigkeiten
+
+Die Erweiterung bleibt Teil des bestehenden WinForms-/WidgetManager-Systems. Kein neues allgemeines Widget-Framework, kein zweiter Theme-, Lokalisierungs- oder Desktop-Host. Nur der Launcher erhält ein zusammenhängendes versioniertes Aggregat mit validierten Operationen.
+
+```mermaid
+flowchart TD
+  Editor[Widget-Verwaltung und Dialoge] --> Operations[LauncherOperations]
+  View[LauncherWidgetForm je Instanz] --> Operations
+  Operations --> Validation[Validierung und Revision]
+  Validation --> Store[LauncherRepository: Gesamtdokument]
+  Store --> Manager[WidgetManager: Fenster nach Widget-ID abgleichen]
+  Manager --> View
+  View --> Runner[LauncherExecutionService]
+  Runner --> Targets[LauncherTargets und Windows Shell]
+  Store --> Assets[Globale Ressourcenreferenzen]
+```
+
+Die neuen Namen sind Arbeitsnamen. `LauncherRepository` kapselt Lesen, Versionen, Backup und Commit. `LauncherOperations` bietet Create/Edit/Delete/Move/Reorder/Duplicate/Convert und gibt Erfolg oder strukturierten Fehler zurück. `LauncherExecutionService` startet Aufträge unabhängig vom Fenster. `WidgetManager` verwaltet Fenster, Desktop-Anbindung und bestehende Betriebsmodi. Formulare ändern keine gemeinsam genutzten Listen direkt.
+
+## 2. Datenmodell
+
+| Vorgeschlagener Typ | Persistente Felder / Bedeutung |
+|---|---|
+| `LauncherDocument` | `SchemaVersion=2`, `Revision`, `Migration`-Metadaten, geordnete `Widgets` |
+| `LauncherWidgetSettings` | `Id`, `Name`, `Enabled`, `Locked`, `Style`, `ShowNames`, `ShowTitle`, `IconSize`, Geometrie, `Root: LauncherContainer` |
+| `LauncherContainer` | Geordnete `Items`; identische Struktur für Root und Ordnerinhalt |
+| `LauncherItem` | `Kind`, `Id`, `Name`, optional `CustomIcon`; gemeinsame Basiseigenschaften |
+| `SingleLauncherItem` | `Kind=single`, `LaunchTarget` |
+| `FolderLauncherItem` | `Kind=folder`, `Content: LauncherContainer`, optional Herkunfts-/Darstellungsmetadaten |
+| `MultiLauncherItem` | `Kind=multi`, geordnete `Jobs`, `ErrorPolicy` |
+| `LaunchJob` | Eigene `Id`, optional Anzeigename, `LaunchTarget`, `DelayAfterMs`, `SkipIfRunning` |
+| `LaunchTarget` | Zieltyp Program/Folder/File/Website/ShellShortcut, Zielstring, Argumente, optional Arbeitsverzeichnis, Besitz-/Icon-/Favicon-Metadaten |
+
+Einzelstarter und Multistart-Auftrag verwenden denselben Startziel-Werttyp. Favicon und `FaviconFor` bleiben zielgebunden; CustomIcon hat Vorrang. Startaufträge sind vollständige Kopien ihrer Konfiguration, keine Fremdschlüssel auf Einzelstarter. Löschen eines Einzelstarters verändert keinen Multistarter.
+
+Widget-, Element- und Auftrag-IDs sind nichtleere GUIDs und im Gesamtdokument eindeutig. Ein Ordner erhält seine Identität durch das Element; ein Root durch die Widget-ID. Ein Container benötigt keine zusätzliche persistente ID. Containeradressen sind `(WidgetId, FolderId?)`; Parent/Index werden aus einem transienten Index abgeleitet. Keine serialisierten Parent-Verweise, geteilten Kindobjekte oder `ReferenceHandler.Preserve`-Graphen.
+
+Listenposition ist die Reihenfolge; kein zusätzliches widersprüchliches Sortierfeld. Tiefe Kopien erzeugen beim Duplizieren neue IDs für Widget, alle Nachfahren und Aufträge. Moves behalten Identitäten und Reihenfolge. Derselbe Zielpfad darf mehrfach vorkommen, dieselbe Element-ID nicht.
+
+## 3. Serialisierung und Validierung
+
+Explizite kleine Discriminator-Allowlist (`single`, `folder`, `multi`), vorzugsweise ein gekapselter `System.Text.Json`-Converter, der unbekannte Knoten als Roh-JSON erhalten kann. Keine CLR-Typnamen im Format. Eine DTO-Schicht trennt Dateiformat und UI-Runtime. Unbekannte Typen/Versionen werden nicht als leere Konfiguration interpretiert: Rohdaten erhalten, verständlich melden, Schreibzugriff sperren oder kontrollierte Wiederherstellung anbieten. Ein unbekannter Knoten wird nicht gestartet.
+
+Vor Annahme eines Dokuments: Schema, GUIDs, Eindeutigkeit, Ein-Eltern-Invariante, Zieltypen, vollständige Werte und gültige Reihenfolge prüfen. Auch im Speicher Objektzyklen erkennen. Sicherheitsbudgets für JSON-Bytes, Tiefe, Knotenzahl, Delay-Überlauf und Bildgrößen gelten als Eingabeschutz, nicht als stilles `Take` oder künstliche Widgetgrenze. Konkrete Budgets mit Lasttests festlegen; Überschreitung erhält Original und meldet Fehler. Bestehende fehlende Startdateien bleiben konfiguriert und reparierbar.
+
+Renderer und Indexaufbau sollen große Bäume iterativ traversieren. Konverter-/JSON-Tiefengrenze ausdrücklich konfigurieren und testen. Keine behauptete Unterstützung unendlicher Verschachtelung. Für Geometrie explizite numerische DTOs verwenden; Roundtrip alter `Point`-Werte über Fixtures absichern.
+
+## 4. Persistenz und Transaktionen
+
+Empfehlung: neuer Wert `LauncherWidgetConfigurationV2` unter dem vorhandenen Registry-Schlüssel, alle Widgets in einem JSON-Dokument. `LauncherWidgetConfiguration` bleibt als unveränderter Legacy-Stand erhalten. Keine verteilten Werte pro Widget, weil ein Move sonst Quelle und Ziel getrennt schreiben müsste. Andere Widgetarten bleiben in ihrem bestehenden Speicher.
+
+Ein zentraler Writer serialisiert alle Launcher-Änderungen. Jede Operation enthält erwartete Revision und IDs statt alter Objektlisten. Unter einem Commit-Gate wird der aktuelle Stand geprüft, eine tiefe Kandidatenkopie bearbeitet, global validiert und vollständig serialisiert. Erst nach erfolgreichem persistentem Commit werden Runtime-Snapshot, Revision und UI aktualisiert. Ein veralteter Auftrag wird neu gegen die aktuelle Revision geprüft oder mit Konflikt abgewiesen. Icon-Ergebnisse führen nur einen zielgebundenen Patch aus; sie überschreiben keinen gesamten alten Snapshot.
+
+Commit-Protokoll:
+
+1. Ressourcenimporte in eindeutig benannten eigenen Entwurfsdateien vorbereiten; alte Ressourcen behalten.
+2. Kandidat im Speicher vollständig validieren und serialisieren.
+3. Vorherigen bestätigten Zustand einschließlich referenzierter verwalteter Ressourcen sichern; Fehler beim erforderlichen Backup verhindert Commit.
+4. Gesamtes JSON in einem V2-Wert schreiben. Fehler: Runtime unverändert, neue unreferenzierte Entwurfsdateien aufräumen.
+5. Bei unklarem Schreibausgang Wert erneut lesen und anhand Revision/Hash auf alten oder neuen vollständigen Stand auflösen; niemals Ressourcen im unklaren Zustand löschen.
+6. Bestätigten Snapshot veröffentlichen; Fenster nach IDs abgleichen. UI-Fehler rollen einen bereits bestätigten Commit nicht durch einen unkontrollierten Gegenschreibvorgang zurück. Fenster aus dem bestätigten Dokument erneut aufbauen und Fehler melden.
+7. Ressourcen erst danach und nur mit globalem Referenznachweis bereinigen; von Backups/Entwürfen gehaltene Ressourcen bleiben geschützt.
+
+Ein Registry-Wert vermeidet anwendungsseitige halbe Quellen-/Zielstände. Das ersetzt keine nachgewiesene Stromausfall-Durabilität: Fehler-/Kill-Tests und Wiederherstellung aus unabhängiger Sicherung sind Release-Bedingung. Keine angenommene Transaktion über Registry und Dateisystem. Backup-Dateien zunächst temporär im selben Verzeichnis fertigstellen, validieren und anschließend veröffentlichen; Manifest zuletzt. Details im Migrationskonzept.
+
+`WidgetSettings.Save`, `SaveLauncherEntries`, `Clone`, Load und Preview müssen auf denselben Repository-Vertrag umgestellt werden; kein verbleibender Legacy-Writer darf V2 überschreiben. Der bisherige EmailWatcher-Schreibzugriff gehört nicht in neue Launcher-Transaktionen. Änderungen an fremden Funktionen auf diese notwendige Entkopplung begrenzen.
+
+## 5. Verschieben, Konvertieren und Duplizieren
+
+| Operation | Kandidatenänderung und Bedingungen |
+|---|---|
+| Move/Reorder | Quelle einmal finden, aus altem Parent entfernen und an gültigem Zielindex einsetzen; bei gleicher Liste Index nach Entfernung korrigieren; No-op erkennen |
+| Ordner erzeugen | Nur zwei verschiedene Einzelstarter; beide in neuer geordneter Kindliste, neuer Ordner-ID; Ausgangsposition/Reihenfolge deterministisch definieren |
+| Ordner auslagern | Quellordner entfernen, neue Widget-ID/Root mit seinen vollständigen Kindern; Name übernehmen, Kind-/Auftrag-IDs und Ressourcen erhalten; nur leere Ordnerhülle entfällt |
+| Widget einlagern | Anderes vorhandenes Ziel, neuer Ordner mit Quelltitel und allen Root-Kindern; Quelle in derselben Kandidatenänderung entfernen |
+| Duplizieren | Tiefe Kopie mit frischen IDs; Ressourcen dürfen unverändert geteilt werden, solange globale Lebensdauer und Unveränderlichkeit gesichert sind |
+
+Jede Operation ist ein Commit über das gesamte Dokument. Keine Quelle vor Zielvalidierung oder vor erfolgreichem Speichern verändern. Ein Ordner darf weder in sich selbst noch in einen Nachfahren verschoben werden. Beim Einlagern dürfen Quelle und Ziel nicht identisch sein; kein Ziel deaktiviert den Menüpunkt. Eine deaktivierte, aber existierende Zielinstanz ist konzeptionell zulässig und in der UI deutlich zu benennen.
+
+## 6. Fenster, Vorschau und Navigation
+
+`Dictionary<Guid, LauncherWidgetForm>` folgt dem vorhandenen PinnedNote-Muster. Erstellen, Schließen, Dispose, Theme, Power/Activity, Desktop-Reparatur, Snapping und Preview werden über alle Instanzen geführt. Ein deaktiviertes Widget behält Inhalt und Identität. Callbacks tragen Widget-ID, nicht eingefangene alte Settings. Keine künstliche Instanzkapazität übernehmen.
+
+Persistente Inhalte/Struktur und verwerfbare Darstellungsentwürfe pro Widget bleiben getrennt. Preview ist ein Overlay auf dem aktuellen bestätigten Dokument; Discard entfernt nur das Overlay. Entfernte Widgets dürfen durch alte Vorschau-Baselines nicht auferstehen. Positionen folgen dem aktuellen Live-Zustand, nicht veralteten Editorständen. Neu/Duplizieren/Entfernen benötigen explizit gekennzeichnete sofortige Aktionen (D12).
+
+Navigation ist pro Fenster flüchtig: Pfad aus Folder-IDs, Scrollposition pro besuchtem Container. Wird ein Ordner verschoben/gelöscht, Pfad auf letzten gültigen Vorfahren zurücksetzen. Root-Titel nutzt Instanzname; Ordnerkopf nutzt Zurück/Ordnername, auch bei ausgeblendetem Root-Titel (D05). Header-Zonen dürfen nicht versehentlich Elemente starten oder Fenster ziehen.
+
+## 7. Interaktion und Drag & Drop
+
+Einzelklick erst nach Auflösung „Klick oder Drag“ ausführen; der bisherige unmittelbare Start auf MouseDown ist dafür anzupassen. Interne Payload enthält Sitzungskennung, Quell-Widget, Element-ID, Quellcontainer und Ausgangsrevision. Payload ist keine autoritative Elementkopie; fremde Prozesse/abgelaufene Sitzungen werden abgewiesen.
+
+Randzone = Einfügemarke, Ordnerfläche = Hineinverschieben, Mitte eines Einzelstarters nach Verweildauer = Ordner-Vorschau. Escape, DragLeave, ungültiges Ziel, verlorenes Fenster oder Revisionkonflikt beseitigen nur Vorschau. Erst Drop ruft eine validierte Move-Operation auf. Herausziehen über Zurück-Zone/Elternziel und Auto-Scroll sind explizite Abnahmeszenarien. Ein akzeptierter interner Move wird genau einmal bestätigt; doppelte OLE-Callbacks müssen anhand Operationskennung wirkungslos bleiben.
+
+Externe Explorer-Imports bleiben Copy/Link mit Bestätigung und vorhandener Materialisierung/Dispatch; niemals Dateien außerhalb des Launchers verschieben. Interne und externe Datenformate zuerst unterscheiden. Unterschiedliche Prozessintegrität kann Explorer-Drops verhindern; manuelle Desktop-Abnahme bleibt erforderlich.
+
+## 8. Multistart und Prozessidentifikation
+
+Ein Klick nimmt einen unveränderlichen Auftragssnapshot. Ein ID-basierter Running-Guard wird vor dem ersten Await gesetzt und im Finally entfernt; ein zweiter Klick zeigt „wird gestartet“. Sequenzielle Dispatches laufen außerhalb blockierender UI-Arbeit, mit `Task.Delay` für Wartezeiten und Cancellation. Reihenfolge bedeutet Reihenfolge der Startaufrufe, keine Garantie der Betriebsbereitschaft gestarteter Programme. Kein automatischer Start durch Laden, Editieren, Drop oder Migration.
+
+`LauncherTargets` bleibt Adapter für Windows-Shell-Start, erweitert um explizites WorkingDirectory bei unterstützten direkten Programmzielen. URL/Ordner und `.lnk` bewahren bestehende Shell-Semantik; Parameter-/Arbeitsverzeichnis-Overrides für `.lnk` nicht still anwenden. Shell-/COM-Schritte verwenden bei Bedarf dedizierten STA-Worker; nicht pauschal jede COM-Operation in einen beliebigen ThreadPool-Thread verschieben. Windows-Dialoge/UAC können trotz asynchroner Dispatches vom Betriebssystem erscheinen.
+
+Already-running ist dreistufig: `Running`, `NotRunning`, `Unknown`. Nur nachgewiesen passender normalisierter EXE-Pfad darf überspringen, nicht bloß Prozessname. Zugriff verweigert, Prozessexit während Prüfung, geschützte Prozesse, AppsFolder, `.lnk`, Browser/Launcher-Weiterleitung und Shell-Aktivierung ergeben ggf. Unknown und starten normal. Auch ein EXE-Pfad unterscheidet keine Profile/Argumente; diese Grenze muss im Dialog sichtbar sein. Keine zuverlässige universelle Prozessidentität behaupten.
+
+Fehler je Auftrag erfassen, je Policy fortsetzen/abbrechen, Ergebnis als gestartete/übersprungene/fehlgeschlagene/nicht ausgeführte Aufträge darstellen. Shell-Annahme ist kein Beweis für späteren Anwendungserfolg. Cancellation beendet nur noch ausstehende Aufträge, keine bereits gestarteten Prozesse. Laufzustand wird nicht als automatisch wiederaufzunehmender Auftrag persistiert.
+
+## 9. Icons, Ressourcen und Leistung
+
+Vorhandene Shell-Extraktion, Website-Downloadlimits, Decoder, manuelle Imports, HTTP-Schutz und Disposal weiterverwenden. Erweiterung des CustomIcon auf alle Elementtypen. Vorschau für Ordner aus wenigen direkten Kindern, begrenzt und ohne rekursives Rendering des ganzen Baums; Multistarter erhält eigenes erkennbares Symbol.
+
+Ein globaler Ressourcenindex traversiert alle Einzelstarter, Ordnericons und Multistart-Aufträge, außerdem aktive Entwürfe und gültige Backups. `.lnk`-/Icon-Dateien bleiben unveränderliche Assets; Löschen nur innerhalb bestehender Eigentums-/Reparse-Schutzregeln und erst ohne Referenz. Backups dürfen keine Pfadlisten auf Dateien sein, die die normale Bereinigung später entfernt. Kein vollständiger Dateisystem-Sweep.
+
+Ein gemeinsamer begrenzter Icon-Cache mit expliziten Leases/Disposal vermeidet N-fache Bitmaps bei vielen Widgets; LRU darf keine gerade verwendete Bitmap freigeben. Schlüssel berücksichtigt Quelle, Icon-Revision und Rendergröße/DPI. Downloads deduplizieren, begrenzte Worker verwenden, verspätete Ergebnisse gegen Element-/Zielrevision prüfen. Nur sichtbaren Container rendern und bevorzugt sichtbare Icons laden. Transienter ID-/Parent-Index vermeidet vollständige Baumsuche pro MouseMove.
+
+Layout wird in logischen Pixeln gerechnet, Hit-Tests genau einmal zurücktransformiert. Bestehende Auto-Geometrie zunächst als LegacyLayout erhalten; eine Migration darf nicht implizit Pixelpositionen durch DPI dividieren. Neue freie Größen/Icon-Größen getrennt von temporärer Bildschirmbegrenzung speichern. Sichtbare Auslagerungsposition anhand WorkingArea und bevorzugter Quellposition ermitteln; bei Monitorwechsel Wunschposition erhalten.
+
+## 10. Offene Verifikation
+
+Die konkrete Converter-Implementierung, Registry-Fehler-/Durabilitätseigenschaften, Worker-Apartmentwahl, Performance-Budgets und Größenregeln sind durch Phase-01-Prototypen bzw. spätere Integrationsprüfungen nachzuweisen. Sie sind hier als Designvertrag formuliert, nicht als gemessene Eigenschaften. Produktentscheidungen D01–D12 stehen in der Anforderungsliste; kein neues externes Paket ist für diese Planung erforderlich.

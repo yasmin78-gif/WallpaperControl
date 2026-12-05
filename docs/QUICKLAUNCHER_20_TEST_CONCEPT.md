@@ -1,0 +1,66 @@
+# Schnellstarter 2.0 – Testkonzept
+
+> Freigabe vom 05.12.2026: Phase 00 einschließlich Architektur, Migration, Testkonzept, Phasenplan und D01–D12 vollständig freigegeben. Ausschließlich Phase 01A (Modell, Serialisierung, Validierung und isolierte Tests) ist beauftragt. Phase 01B bleibt gesperrt bis zur manuellen Abnahme. Frühere Freigabevorbehalte im folgenden Phase-00-Stand sind historisch. Visuelle Parameter und technische Schutzbudgets bleiben in den jeweiligen Phasen zu prüfen.
+
+Stand: 05.12.2026. Geplante Tests sind von bereits ausgeführten Bestandsprüfungen zu unterscheiden; Ergebnisse stehen im Phase-00-Bericht.
+
+## Testaufbau und Invarianten
+
+Den bestehenden ausführbaren Regressionstest-Runner erweitern. Reine Modell-/Operationsprüfungen benötigen keine Desktop-Fenster. Persistenztests erhalten explizit einen eindeutigen Test-Registrypfad; Assets, Backups und Entwürfe liegen in eindeutigen temporären Verzeichnissen. UI-Prüfungen laufen auf STA, native Fenster-/GDI-Tests seriell. Keine echten Launcher-Konfigurationen, installierten Programme, produktiven Cache-Verzeichnisse oder realen URLs als Fixtures verändern. Prozessstarts verwenden ausschließlich einen kontrollierten Test-Kindprozess; Shell-/Download-/Prozessadapter sind für Fehlerfälle injizierbar.
+
+Nach jeder erfolgreichen Operation: alle IDs eindeutig/nichtleer, jeder Knoten genau einem Parent zugeordnet, keine Zyklen, unveränderte nicht betroffene Teilbäume, Reihenfolge korrekt, jeder benötigte eigene Assetpfad vorhanden oder ausdrücklich als fehlend gemeldet. Nach jedem abgelehnten/abgebrochenen Commit: semantisch und bytebezogen (persistenter Rohstand) unveränderter Ausgangszustand; zusätzlich keine verlorenen Assets. Erfolgreicher Neustart entspricht dem zuletzt bestätigten Stand, nicht einer Vorschau.
+
+## Automatisierte Testmatrix
+
+| Gruppe | Szenarien und Orakel | Phase |
+|---|---|---|
+| MIG | Legacy-Fixtures mit jedem Feld, leer/deaktiviert, 100 und mehr Roh-Einträgen, Unicode, negativen Koordinaten, allen Stilen; exakter Vergleich von Namen/Zielen/Argumenten/Sortierung/Assets und Darstellungswerten | 01 |
+| MIG | Fehlende Dateien, `.lnk` mit eingebetteten Parametern/WorkingDirectory, eigene/externe Icons; keine Neuauflösung oder Löschung; Asset-Bytes identisch | 01 |
+| MIG | Wiederholter Import und Neustart nach jeder Grenze; genau eine Instanz, stabile IDs; kein Reimport nach absichtlich leerem V2 | 01 |
+| MIG/REC | Beschädigtes JSON, unbekannte Felder/Typen/Versionen, Nulls, doppelte/leere IDs, mehr als 100 Einträge; Original sichern, nichts still kürzen, kein Defaults-Overwrite | 01 |
+| SER | Roundtrip jedes Element-/Auftragstyps, tiefe Bäume, leere Container, alle Optionen, unbekannte Knoten; kontrollierter Fehler bei Budgetüberschreitung | 01 |
+| TREE | Selbstmove, Vorfahr in Nachfahr, mehrfach referenzierte Kindobjekte, echte Objektzyklen, fehlende IDs, ungültige Einfügeindizes; abweisen ohne Mutation | 01/03 |
+| TX | Fehler vor/nach Assetimport, Backup, Serialisierung, Registry-Write, Readback, Veröffentlichung und Cleanup; altes oder neues vollständiges Dokument, niemals halber Move | 01/05 |
+| TX/REC | Kontrollierter Prozessabbruch an Commit-Grenzen, defektes Backup-Manifest/Hash, Speicherplatz-/Zugriffsfehler; Wiederanlauf ohne stilles Zurücksetzen | 01/07 |
+| INST | 0/1/viele Widgets; getrennte Inhalte, Titel, Lock, Stil, Größe/Icon-Größe und Position; disable/re-enable; Lifecycle/Dispose und Neustart nach ID | 02 |
+| ID | Widget duplizieren mit Unterordnern und Multistartern: alle Identitäten neu, Werte/Reihenfolge gleich; Original und Kopie unabhängig editierbar, Assets bis letzter Referenz erhalten | 02 |
+| UI | Create/Edit/Delete und Preview/Save/Discard während paralleler Strukturänderungen; entfernte Instanz kehrt nicht wieder, gespeicherte Inhalte bleiben | 02/03 |
+| TREE/UI | Navigation 0 bis viele Ebenen, Zurück, Titel-Ausblendung, Scrollzustand pro Container; Navigation nach Move/Delete zurücksetzen | 03 |
+| DND | Einfügen vor/nach, Move an Anfang/Ende, gleiche Liste mit Indexkorrektur, Hinein/Heraus, Folder-Create nur zwei Singles; genaue IDs/Positionen prüfen | 03 |
+| DND | Rand/Mitte/Verweilzeit mit Fake-Uhr und DPI-Hit-Tests; Escape/DragLeave/Window-close/ungültiges Ziel/stale Revision: keine Datenänderung und kein Start | 03/06 |
+| MULTI | Fake-Starter und Fake-Delay: Reihenfolge, leere/viele Jobs, Delay auch bei Skip/Fehler gemäß D07, Continue/Abort, Cancellation, verständlicher Ergebnisbericht | 04 |
+| MULTI | Doppelklick während Lauf startet genau eine Sequenz; unabhängige Multistarter können laufen; Fehler entfernt Guard im Finally; Bearbeitung betrifft erst nächsten Lauf | 04 |
+| START | Programme, Ordner, Dateien, URLs und `.lnk`; Parameter/Arbeitsverzeichnis separat, kein Shell-Kommando aus Text; fehlendes Ziel/UAC-Abbruch/Zugriff verweigert korrekt berichten | 04 |
+| START | Running/NotRunning/Unknown: gleicher EXE-Pfad, gleicher Name anderer Pfad, gesperrter Prozess, Exit-Race, Browser/App/Shell; nur sicherer Treffer überspringt | 04 |
+| MULTI/ICON | Einzelstarter löschen nach Auftragserstellung; Auftrag und benötigte Icons/Shortcuts bleiben funktionstüchtig und unabhängig | 04 |
+| CONVERT | Ordner auslagern einschließlich leerem/tiefem Ordner, allen Typen, Icons/Sortierung; genau neue Widget-ID, Kinder behalten IDs; Quellordner erst nach Commit weg | 05 |
+| CONVERT | Widget einlagern, Quelltitel als Name, alle Kinder erhalten; Quelle verschwindet nach Erfolg; Selbstziel/kein Ziel/gleichzeitig entferntes Ziel abweisen | 05 |
+| DND | Zwischen Widgets und fremden Unterordnern, volle Reihenfolge, einmaliger Move, doppelte Drop-Zustellung und Konflikte; keine Duplikate/Verluste | 06 |
+| ICON | Globale Referenzen über Ordner, Widgets, Jobs, aktive Dialoge und Backups; letzte Referenz freigeben, Junction-/Eigentumsschutz, GDI-Zähler stabil | 01/06 |
+| ICON | Verspätete Downloads nach URL-Wechsel, Move/Delete/Duplicate/Shutdown; nur passende ID/Zielrevision aktualisieren; keine alten Snapshots speichern | 02/06 |
+| DPI | 96/120/144/192 DPI, Mixed-DPI, Icon-Größen, alle Stile/ShowNames/Titelzustände; logische/physische Bounds, Hit-Tests und Scrollbar stimmen | 02–07 |
+| L10N | Neue Schlüssel vollständig DE/EN, keine Rohschlüssel, Platzhalterzahl gleich; lange Texte/Unicode und Fallback anderer unterstützter Sprachen | alle |
+| REG | Bestehende Launcher-/Website-/Settings-/Navigation-/Snapping-/SharedUI-/WallpaperMode-Suiten weiterführen; bewusst ersetzte 100er-Parsererwartung durch verlustfreien V2-Test ergänzen | alle |
+| PERF | Vorschlag: 1/10/100 Widgets, 100/1.000/10.000 Elemente, Tiefen 1/10/100 bis deklariertes Budget; Zeit, UI-Reaktion, Speicher, GDI, Worker/Downloadzahl erfassen | 06/07 |
+
+Zusätzlich zufällig generierte gültige Bäume und Operationsfolgen gegen ein einfaches Referenzmodell prüfen: Move erhält Multimenge der IDs, Duplicate erzeugt disjunkte IDs, fehlgeschlagene Operationen sind identisch zum Ausgangszustand. Seeds für Fehler reproduzierbar ausgeben. Performancewerte sind Testgrößen, keine zugesagten Kapazitätsgrenzen; konkrete Grenzwerte vor Abnahme auf Referenzhardware festlegen.
+
+## Manuelle Abnahme
+
+1. Altbestand nur in isoliertem Profil aus synthetischem Backup übernehmen; Bildvergleich vorher/nachher, Neustart und Restore. Kein automatischer Start und kein leeres Zurücksetzen bei kaputter Datei.
+2. Mehrere Widgets über Verwaltung erstellen, umbenennen, unabhängig einstellen, duplizieren, deaktivieren und nach Neustart wiederfinden; Titel aus/ein und alle Icon-Größen prüfen.
+3. Drei Ordner-Ebenen, leere Ordner, Zurück und Kontextmenüs; Fenster bleibt dasselbe. Drag-Feedback für Sortierung und Ordnererstellung klar unterscheidbar, unbeabsichtigter Start ausgeschlossen.
+4. Explorer-Datei, Verknüpfung, AppsFolder und URL importieren, jeweils bestätigen/abbrechen; Lock und Suspension sowie unterschiedliche Windows-Integritätsstufen prüfen.
+5. Multistarter mit kontrollierten Testprogrammen, Ordner und URL: Reihenfolge, Wartezeit, Already-running, Fehler Continue/Abort, Mehrfachklick, Tooltip und Schließen während Lauf.
+6. Ordner auslagern, Widget einlagern und widgetübergreifend in/aus Unterordnern verschieben; Quelle/Ziel und Reihenfolge nach Neustart prüfen. Fehler beim Speichern simulieren, keine Daten verlieren.
+7. Alle Stile in Hell/Dunkel, DE/EN, 100/125/150/200 %, Monitorwechsel/Disconnect und negative Koordinaten; Glow, Rahmen, Transparenz und Programmicons mit Bestand vergleichen.
+8. Win+D, Explorer-Neustart, Vollbild-/Power-Suspension, Snapping und App-Beenden: alle Instanzen korrekt wiederhergestellt bzw. freigegeben.
+
+## Bestehende Prüfbefehle
+
+```powershell
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-widget-checks
+dotnet run --project WallpaperControl.RegressionTests -c Release -- --launcher-website-icon-checks
+```
+
+Neue Gruppen in diesem Dokument sind geplante Suite-Zuordnungen, noch keine vorhandenen CLI-Schalter. In Phase 07 vollständigen bestehenden Regressionstest-Runner sowie Release-Build ausführen; diese Dokumentationsphase benötigt keinen kompletten Produkt-Testlauf. Native Desktop-/UAC-/Explorer- und echte Mixed-DPI-Szenarien werden nicht durch Modelltests ersetzt.

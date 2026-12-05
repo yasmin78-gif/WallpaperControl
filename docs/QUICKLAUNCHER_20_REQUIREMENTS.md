@@ -1,0 +1,54 @@
+# Schnellstarter 2.0 – Anforderungen und Entscheidungen
+
+> Freigabe vom 05.12.2026: Phase 00 einschließlich Architektur, Migration, Testkonzept, Phasenplan und D01–D12 vollständig freigegeben. Ausschließlich Phase 01A (Modell, Serialisierung, Validierung und isolierte Tests) ist beauftragt. Phase 01B bleibt gesperrt bis zur manuellen Abnahme. Frühere Freigabevorbehalte im folgenden Phase-00-Stand sind historisch. Visuelle Parameter und technische Schutzbudgets bleiben in den jeweiligen Phasen zu prüfen.
+
+**D01–D12: jeweils freigegeben.** Die bisherigen Empfehlungen gelten als verbindliche Produktentscheidungen; die aufgeführten Zeitpunkte bezeichnen die Implementierungsabhängigkeiten.
+
+Stand: 05.12.2026. Verbindlicher Funktionsumfang aus dem Phase-00-Auftrag; konkrete Architektur bleibt Freigabevorschlag.
+
+| ID | Anforderung / überprüfbares Ergebnis | Phase | Testgruppe |
+|---|---|---|---|
+| R01 | `+ Neu` bietet Einzelstarter, Ordner und Multistarter; bestehende Bedienwege bleiben zugänglich | 03/04 | UI |
+| R02 | Einzelstarter starten Programme, Dateisystemordner, HTTP/HTTPS; bestehende Dateien und `.lnk` bleiben nutzbar; Name/Icon, optionale Parameter und Arbeitsverzeichnis | 01/04 | START, REG |
+| R03 | Benannte Ordner enthalten alle drei Typen einschließlich Unterordner; automatische Vorschau oder eigenes Icon | 03 | TREE, ICON |
+| R04 | Ordnernavigation im vorhandenen Widget mit Zurück und Ordnername im Titel; keine Navigationsfenster | 03 | UI, DPI |
+| R05 | Internes Drag & Drop: hinein, heraus und umsortieren; gezieltes Ablegen eines Einzelstarters auf einen anderen erzeugt Ordner; klare Unterscheidung zum Umsortieren | 03 | DND |
+| R06 | Zyklen, Selbstziele und ungültige Strukturen werden vor jeder Änderung abgewehrt; Kontextmenüs verwalten alle Typen | 01/03 | TREE, TX |
+| R07 | Multistarter: Name/Icon, beliebig viele eigenständig gespeicherte Startaufträge, Programme/Ordner/URLs, individuelle Argumente/Arbeitsverzeichnisse | 04 | MULTI |
+| R08 | Ein Klick startet geordnet; optionale Wartezeit, zuverlässige Already-running-Prüfung, Fehlerstrategie, verständliche Fehlschläge und Tooltip-Übersicht | 04 | MULTI, START |
+| R09 | Asynchron ohne UI-Blockade, Schutz vor parallelem unbeabsichtigtem Wiederholungsstart; eigener Konfigurationsdialog im vorhandenen Design | 04 | MULTI, UI |
+| R10 | Keine künstliche Instanzgrenze; stabile Widget-ID, eigener Name, Inhalte/Reihenfolge, Position/Größe, Darstellung, Icon-Größe, optional unsichtbarer Titel | 02 | INST, DPI |
+| R11 | Erstellung über Widget-Verwaltung und vollständige Duplizierung mit neuen IDs | 02 | INST, ID |
+| R12 | „Als eigenständiges Widget auslagern“ verschiebt Ordnerinhalte vollständig, entfernt Quellordner und übernimmt Namen; sichtbare Position, ausfallsicher | 05 | CONVERT, TX |
+| R13 | „Als Ordner in anderes Widget verschieben …“ übernimmt Quelltitel/Inhalte und entfernt Quelle erst nach Erfolg; Selbstziel ausgeschlossen, ohne Ziel deaktiviert | 05 | CONVERT, TX |
+| R14 | Widgetübergreifende Moves für alle Typen, in/für Ordner, aus Ordnern; Abbruch unverändert, keine versehentlichen Duplikate, visuelles Feedback | 06 | DND, TX |
+| R15 | Farben, Rahmen, Transparenz, Glow und Programmicons bleiben; Ordner/Multistarter unterscheidbar; Menüs/Dialoge passen zum Bestand | 02–07 | UI, REG |
+| R16 | DE/EN vollständig; bestehende Skalierung, Positionierung, Darstellung und DPI erhalten; Name „Schnellstarter“ bleibt allgemeine Widget-Bezeichnung | alle | L10N, DPI |
+| R17 | Automatische idempotente Migration bewahrt sämtliche Einträge, Namen, Icons, Ziele, Reihenfolge, Position, Geometrie und Einstellungen; Backup/Restore | 01 | MIG |
+| R18 | Kein Datenverlust bei ungültigen Konfigurationen, Save-/Ressourcenfehlern oder gescheiterten Moves; Neustart stellt bestätigten Zustand her | 01–07 | SER, TX, REC |
+| R19 | Phase 00 ausschließlich Dokumentation, eigener Branch, keine Benutzer-/Produktivänderung, kein Push/Merge/Versionswechsel; Halt vor Phase 01 | 00 | DOC |
+
+## Begriffe und Kompatibilitätsvertrag
+
+Ein **Dateisystemordner als Startziel** öffnet Explorer. Ein **Launcher-Ordner** organisiert Elemente im Widget. Ein **Startauftrag** enthält seine Konfiguration selbst und referenziert keinen Einzelstarter. Gleiche Zielpfade in zwei absichtlich angelegten Elementen sind zulässig; doppelte Identitäten sind es nicht. „Beliebig viele“ bedeutet keine Produkt-Kapazitätsgrenze, bei endlichen Rechnerressourcen und kontrolliert gemeldeten Ressourcen-/Dateigrößenproblemen.
+
+Erhalten werden alle bisher unterstützten Funktionen und alle im Altformat vorhandenen Informationen. Ein Update kann keine früher vom alten Parser bereits verworfenen und überschriebenen Daten rekonstruieren. Ein alter Programmstand kann neue Elementtypen nicht vollständig lesen; verlustfreies Downgrade erfordert Sicherungswiederherstellung statt Projektion neuer Daten in eine flache Liste.
+
+## Offene Benutzerentscheidungen mit Empfehlung
+
+| ID | Entscheidung | Empfehlung / spätester Zeitpunkt |
+|---|---|---|
+| D01 | Formatwechsel und Downgrade | Neuer Registry-Wert für das V2-Gesamtdokument, Altwert unangetastet, expliziter Restore für Downgrade. Vor 01 freigeben |
+| D02 | Beschädigte Altbestände, doppelte/leere IDs | Rohdaten sichern; IDs anhand persistiertem Migrationsplan reparieren, nicht darstellbare Datensätze erhalten/quarantänisieren und melden; keine stille Kürzung. Vor 01 |
+| D03 | Bestehende 100er-Eintragsgrenze | Für V2 entfernen; nur dokumentierte Schutzbudgets gegen beschädigte/übermäßig große Eingaben, keine Abschneidung. Vor 01 |
+| D04 | Größe und Icon-Skalierung | Layout in logischen Pixeln; unabhängige Breite/Höhe mit Scrollen, Altmodus für geometrisch identische Migration; zulässige Icon-Werte anhand Designprobe festlegen. Vor 02 |
+| D05 | Titel ausgeblendet und Ordnernavigation | Root-Titel darf fehlen; innerhalb eines Ordners bleiben Zurück und Ordnername sichtbar. Vor 03 |
+| D06 | Ordnererstellungsgeste | Mittelzone mit Verweildauer/markiertem Ordner-Preview, Randzonen für Einfügen; konkrete Zeiten/Flächen im Prototyp abnehmen. Vor 03 |
+| D07 | Multistart-Fehler und Wartezeit | Standard bei Fehler fortsetzen und am Ende berichten; Alternative abbrechen; Delay nach jedem abgearbeiteten Nicht-Endauftrag, auch bei Skip/Fehler mit Fortsetzen. Vor 04 |
+| D08 | Laufende Aufträge bei Widget-Löschung/App-Ende | Neue Aufträge abbrechen, gestartete Prozesse nicht beenden; Änderung während Lauf betrifft erst nächsten Lauf. Vor 04 |
+| D09 | Startparameter für Shell-Ziele | Separate Parameter/WorkingDirectory für direkt identifizierbare Programme; `.lnk` standardmäßig eingebettet belassen, URLs/Ordner ohne wirkungslose Felder. Andere URI-Schemata nicht ungefragt ergänzen. Vor 04 |
+| D10 | Fehlerbericht und Already-running-Unklarheit | Unbekannt bedeutet starten; zusammengefasster Bericht mit Auftrag/Fehlergrund, keine vertraulichen Argumente im Log. Vor 04 |
+| D11 | Darstellung bei Konvertierung | Ausgelagerter Ordner erbt Quellstil/Icon-Größe, Name wird Titel; beim Einlagern Inhalte bewahren, Quell-Widgetdarstellung als Metadaten für spätere Auslagerung erhalten. Vor 05 |
+| D12 | Änderungen während geöffneter Einstellungen | Inhalte/Struktur sofort speichern; Präsentation per Instanz verwerfbar. Neu/Entfernen/Duplizieren als explizite sofortige Strukturaktion kennzeichnen. Vor 02 |
+
+Die Empfehlungen sind zur Planung ausreichend, ersetzen aber keine Freigabe. Technische Empfehlungen mit Auswirkungen auf die geforderte vollständige Abwärtskompatibilität sind vor Implementierung zu bestätigen.
