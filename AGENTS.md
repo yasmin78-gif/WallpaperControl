@@ -25,19 +25,20 @@ Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
 Der laufende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
 geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
 Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Phase 02C einschließlich Planung R20/R21 ist als 63e9319 freigegeben und
-committet. Nicht invasive konkrete Vorbereitung der produktiven Mehrinstanz-
-abnahme abgeschlossen; Bericht und Checkliste:
-docs/QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md,
-docs/QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md.
-Separater normaler Kandidat, private Bytekopie und private konkrete Format-2-Datei
-sind nur vorbereitet. Ohne neue ausdrückliche Wechsel-Freigabe laufenden Prozess
-NICHT beenden, Kandidaten NICHT produktiv starten. Reale Registry, bestehende
-Freigabe, Daten, Ressourcen, Backups, Autostart und installierte 2.7.0 unverändert
-lassen. Keine Remigration/Cleanup, kein Merge/Rebase/Push und keine Phase 03.
-Vor einem künftig freigegebenen Wechsel konkrete private Quell-/Paket-/Freigabe-
-Hashes erneut prüfen und nach regulärem Stop einen frischen ruhenden Bestand
-vollständig sichern. R20 Journal-Fortführung und R21 Wiederherstellungsassistent
-sind verpflichtende Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
-Private Belege/Freigaben außerhalb Git. Vorbereitungsergebnisse nicht mit der
-bereits abgeschlossenen 02C-Implementierung vermischen.
+Phase-02-Code 63e9319 und Vorbereitungsdokumentation 6bf6d73 sind freigegeben.
+Der ausdrückliche produktive Wechsel ist ausgeführt: nach regulärem Tray-Beenden
+und vollständig verifizierter ruhender privater Sicherung läuft der separate
+normale Phase-02-Kandidat mit der konkret genehmigten Format-2-Datei.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md.
+Persönliche Abnahme anhand docs/QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md
+am 06.12.2026 durch den Benutzer für alle 14 Prüfpunkte bestätigt. Nicht vorhandene
+Monitor-/DPI-Konfigurationen nicht als persönlich geprüft darstellen. Phase 02D
+nur isoliert implementieren/testen; Änderungen uncommittet und unstaged lassen.
+Keine produktive Aktivierung. Kandidaten laufen lassen und dem Benutzer überlassen; keine eigenen
+produktiven CRUD-/Duplizierungs-/Resize-/Crash-/Fehlertests. Kein eigenständiger
+Restart/Rollback, keine Remigration, Installation, Versionsanhebung,
+Autostartänderung oder Ressourcenbereinigung. Kein Merge/Rebase/Push, keine
+Phase 03. Alten separaten Stand und installierte 2.7.0 erhalten.
+R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindliche
+Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
+Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.

@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Projektübersicht
 
-> Stand 05.12.2026: Phase 02C und Phase-07-Release-Gates R20/R21 als `63e9319` gesichert. Konkrete produktive Mehrinstanzabnahme nur vorbereitet: separater normaler Kandidat, zwölf grüne Prüfgruppen und private Bestands-/Format-2-Prüfung. Prozess nicht beendet, kein produktiver Wechsel. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md); Halt vor Aktivierung und Phase 03.
+> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+
+> Stand 05.12.2026: Freigegebener Phase-02-Kandidat `63e9319` kontrolliert mit genehmigter Format-2-Datei gestartet. Vorbereitung als `6bf6d73` gesichert; ursprüngliche elf Einträge/Revision 2 unverändert. [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md). Kandidat läuft zur persönlichen Abnahme; Halt vor Phase 03. R20/R21 weiterhin ausschließlich Phase-07-Planung.
 
 Stand: 05.12.2026. Phase 00, Planungsstand zur manuellen Freigabe.
 Untersuchte Basis: `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.

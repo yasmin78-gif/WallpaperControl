@@ -1,5 +1,7 @@
 # Schnellstarter 2.0 – Ablaufplan produktive Mehrinstanzabnahme
 
+> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+
 Stand: 05.12.2026. **Nur vorbereitet, nicht ausgeführt.**
 Voraussetzung ist eine separate ausdrückliche Freigabe von Bericht/Stand 02C und
 anschließend des konkreten produktiven Wechsels. Weder dieser Ablaufplan noch
@@ -205,3 +207,15 @@ offene Transaktionen verbieten einen Ausweichstart. Kein automatischer Rollback.
 Vor öffentlichem Release sind R20 sichere Journal-Fortführung und R21 bedienbarer
 Wiederherstellungsassistent zwingend in Phase 07 umzusetzen und abnehmen zu lassen;
 hier wurden beide ausschließlich dokumentiert.
+
+## Autorisierter Wechsel ausgeführt
+
+Nach gesonderter ausdrücklicher Benutzerfreigabe wurde der kontrollierte Wechsel
+auf den vorbereiteten Kandidaten `63e9319` mit genau der genehmigten Format-2-
+Datei ausgeführt. Alte Instanz regulär beendet, frische ruhende Sicherung
+vollständig verifiziert, technischer Start erfolgreich. Ausgangsbestand mit
+elf Einträgen und Revision 2 unverändert. [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
+
+Die vorstehenden Vorbereitungs-Haltepunkte beschreiben den damaligen Ablauf.
+Aktuell läuft der Kandidat; persönliche Abnahme bleibt offen. Keine selbständigen
+weiteren produktiven Tests, Restarts oder Rücksetzungen und keine Phase 03.

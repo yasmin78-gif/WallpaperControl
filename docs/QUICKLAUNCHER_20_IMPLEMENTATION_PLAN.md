@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Stand 05.12.2026: Phase 02C und Phase-07-Release-Gates R20/R21 als `63e9319` gesichert. Konkrete produktive Mehrinstanzabnahme nur vorbereitet: separater normaler Kandidat, zwölf grüne Prüfgruppen und private Bestands-/Format-2-Prüfung. Prozess nicht beendet, kein produktiver Wechsel. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md); Halt vor Aktivierung und Phase 03.
+> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+
+> Stand 05.12.2026: Freigegebener Phase-02-Kandidat `63e9319` kontrolliert mit genehmigter Format-2-Datei gestartet. Vorbereitung als `6bf6d73` gesichert; ursprüngliche elf Einträge/Revision 2 unverändert. [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md). Kandidat läuft zur persönlichen Abnahme; Halt vor Phase 03. R20/R21 weiterhin ausschließlich Phase-07-Planung.
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -149,15 +151,15 @@ Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor 
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
 
-Phase 02C ist isoliert freigegeben und einschließlich R20/R21 als `63e93192dfd8b4e9b06106b77200bb1f6aa3607d`
-auf `feature/quicklauncher-20-phase-02` gesichert. Ein separater normaler
-Release-Kandidat wurde ausschließlich aus einem Export dieses Commits gebaut.
-Alle zwölf Gruppen (2.259 Prüfungen) und vollständiger Release-Build erfolgreich.
-Private bytegenaue Bestandskopie, Layoutvergleich und Format-2-Vorbereitung sind
-abgeschlossen. [Konkreter Bericht](QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_PREPARATION_REPORT.md).
-**Manuelle Wechsel-Freigabe ausstehend:** alten Prozess nicht beenden, Kandidaten
-nicht produktiv starten; keine produktive Registry-/Freigabe-/Daten-/Autostart-
-Änderung. Phase 03 nicht begonnen. R20/R21 weiterhin ausschließlich geplant.
+Code `63e9319` vollständig freigegeben, Vorbereitung als `6bf6d73` gesichert.
+Nach ausdrücklicher Wechsel-Freigabe alte Instanz regulär beendet, ruhenden
+Bestand vollständig privat gesichert/verifiziert und ausschließlich den
+separaten Phase-02-Kandidaten mit genehmigter Format-2-Datei gestartet.
+Technischer Start erfolgreich, ein Widget/elf Einträge, Revision 2 bytegleich.
+[Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
+Kandidat bleibt laufen. **Persönliche Funktionsabnahme offen, keine Phase 03.**
+Kein eigenständiger weiterer produktiver Test/Restart/CRUD, keine Installation,
+Version-/Autostartänderung, Remigration, Ressourcenbereinigung oder Merge/Push.
 
 ## Verbindliche Release-Gates für Phase 07 (Freigabe 02C)
 
