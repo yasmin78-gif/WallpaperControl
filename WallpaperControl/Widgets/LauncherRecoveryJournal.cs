@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace WallpaperControl;
 internal sealed class LauncherRecoveryException(string key):IOException(key) {internal string MessageKey=>Message;}
 // Append-only metadata, never raw targets/resources. No replay or automatic restore.
-internal sealed class LauncherRecoveryJournal(string root,string binding,int maximumTransactions=LauncherRecoveryJournal.MaximumTransactions)
+internal sealed class LauncherRecoveryJournal(string root,string binding,int maximumTransactions=LauncherRecoveryJournal.MaximumTransactions,bool allowNativeLineage=false)
 {
     internal const int MaximumTransactions=4096;
     private int Budget {get;}=maximumTransactions is >=1 and <=MaximumTransactions?maximumTransactions:throw new ArgumentOutOfRangeException(nameof(maximumTransactions));
@@ -85,7 +85,7 @@ internal sealed class LauncherRecoveryJournal(string root,string binding,int max
     internal Intent Begin(LauncherRepositoryState old,LauncherStoredValue next,Guid backupId,bool restore)
     {
         var newer=LauncherRepositoryState.Decode(next);
-        if(old.Status!=LauncherLoadStatus.Valid||newer.Status!=LauncherLoadStatus.Valid||old.Version!.Revision+1!=newer.Version!.Revision||old.GetDocument()!.Migration==null||JsonSerializer.Serialize(old.GetDocument()!.Migration)!=JsonSerializer.Serialize(newer.GetDocument()!.Migration))throw Error("LauncherRecoveryForeign");
+        if(old.Status!=LauncherLoadStatus.Valid||newer.Status!=LauncherLoadStatus.Valid||old.Version!.Revision+1!=newer.Version!.Revision||old.GetDocument()!.Migration==null&&!allowNativeLineage||JsonSerializer.Serialize(old.GetDocument()!.Migration)!=JsonSerializer.Serialize(newer.GetDocument()!.Migration))throw Error("LauncherRecoveryForeign");
         var intent=new Intent(1,Guid.NewGuid(),binding,old.Version.Revision,old.Stored!.Hash,newer.Version.Revision,next.Hash,backupId,restore?"Restore":"Commit");
         using var directory=new LauncherSafeDirectory(DirectoryPath,true);var bytes=Encode(intent);string name=intent.TransactionId.ToString("N")+".intent.json";directory.WriteNew(name,bytes);if(!directory.Read(name,16*1024).SequenceEqual(bytes))throw Error();return intent;
     }

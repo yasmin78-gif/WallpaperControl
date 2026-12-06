@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell: Phase 04 durch den Benutzer vollständig produktiv abgenommen, einschließlich externer Datei-/Startmenü-Drops im Multistarter und tatsächlicher Programmstarts. Phase 05.0 zur regulären Startintegration beauftragt; eigentliche Phase 05 (Ordner-/Widget-Umwandlungen) und Phase 06 weiterhin gesperrt. Statistikbefund separat offen, R20/R21 verpflichtende Phase-07-Release-Gates.
+> Aktuell: Phase 04 produktiv abgeschlossen und als `afed9f5` gesichert. Phase 05.0 auf `feature/quicklauncher-20-phase-05` umgesetzt: regulärer V2-Start ohne private Aktivierungsdatei, isoliert geprüfte Debug-/Release-Startlogik und Erhalt der bisherigen Recovery-Bindung. Phase 05.0 persönlich mit 7/7 Punkten abgenommen. Phase 05A/B/C (Umwandlungen) jetzt beauftragt, Phase 06 weiterhin gesperrt; Statistikbefund offen, R20/R21 verbindlich.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -162,7 +162,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → persönliche Abnahme (8/8, Phase 03 abgeschlossen) → eigener Gesamtauftrag Phase 04 → 04A/B/C gemeinsam → manuelle Freigabe → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → persönliche Abnahme (8/8, Phase 03 abgeschlossen) → eigener Gesamtauftrag Phase 04 → 04A/B/C samt Editor-Drops → persönliche produktive Abnahme (abgeschlossen) → 05.0 reguläre Startintegration → persönliche F5-Abnahme → gesonderte Freigabe → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -220,9 +220,14 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - 04A: Multi-Typ, Vorschau, Editor/Jobeditor, Strukturaktionen und Dialogservice.
 - 04B: asynchroner snapshotbasierter Runner, D07/D08, Ressourcenleases, Fortschritt und Fehlerzusammenfassung.
 - 04C: Running/NotRunning/Unknown anhand tatsächlicher EXE-Pfade, kein Name-only-Skip und keine Unterdrückung bei Unknown.
-- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat nach ausdrücklicher Freigabe mit frischer unabhängig verifizierter ruhender Sicherung kontrolliert gestartet; technische Launcher-Startprüfung erfolgreich, persönliche Funktionsabnahme offen. Keine Phase 05/06.
+- Gemeinsam umgesetzt und produktiv persönlich abgenommen, einschließlich zusätzlicher Datei-/Startmenü-Drops und tatsächlicher Programmstarts. Phase-04-Abschlusscommit afed9f5, danach sauberer Branch feature/quicklauncher-20-phase-05 für ausschließlich Phase 05.0. Eigentliche Umwandlungsphase 05 und Phase 06 bleiben gesperrt.
 
 
 ## Abschluss Phase 04 und Auftrag Phase 05.0
 
 Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Keine Umwandlungsfunktionen aus Phase 05 und keine Phase 06 vor gesonderter Freigabe.
+
+
+## Phase 05.0 – umgesetzte reguläre Startintegration
+
+Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Persönlicher realer F5-Start ausstehend; Umwandlungsphase 05 und Phase 06 noch nicht beauftragt.

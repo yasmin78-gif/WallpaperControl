@@ -2096,4 +2096,6 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell-Verknüpfung</value></data>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Programme, Dateien oder Verknüpfungen in die Auftragsliste ziehen.</value></data>
+  <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Schnellstarter 2.0 übernehmen</value></data>
+  <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>Die bisherige Schnellstarter-Konfiguration einmalig in Version 2 übernehmen? {0} Einträge werden übernommen, {1} repariert und {2} archiviert. Das unveränderte Original und vorhandene Ressourcen werden geschützt gesichert. Ohne Zustimmung bleibt die Anwendung beendet; es erfolgt kein Legacy-Ersatzbetrieb.</value></data>
 </root>

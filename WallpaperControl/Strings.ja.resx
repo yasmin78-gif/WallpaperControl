@@ -2068,4 +2068,6 @@
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>ウェブサイト</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>シェルショートカット</value></data>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>プログラム、ファイル、ショートカットをタスク一覧にドラッグしてください。</value></data>
+  <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>クイックランチャー 2.0 に移行</value></data>
+  <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>既存のランチャー設定を一度だけ V2 に移行しますか？{0} 件を取り込み、{1} 件を修復し、{2} 件をアーカイブします。未変更の元データと既存のリソースはバックアップで保護されます。同意しない場合はアプリを終了し、Legacy モードには切り替えません。</value></data>
 </root>

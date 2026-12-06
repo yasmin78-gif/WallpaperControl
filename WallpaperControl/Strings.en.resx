@@ -2096,4 +2096,6 @@ Would you like to open the release page?</value>
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell shortcut</value></data>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Drag programs, files or shortcuts into the job list.</value></data>
+  <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Upgrade to Quick Launcher 2.0</value></data>
+  <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>Upgrade the existing launcher configuration to V2 once? {0} entries will be imported, {1} repaired and {2} archived. The unchanged original and existing resources will be protected in a backup. Without consent the application stays closed; no Legacy fallback is started.</value></data>
 </root>

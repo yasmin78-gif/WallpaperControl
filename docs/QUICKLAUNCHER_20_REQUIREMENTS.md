@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell: Phase 04 durch den Benutzer vollständig produktiv abgenommen, einschließlich externer Datei-/Startmenü-Drops im Multistarter und tatsächlicher Programmstarts. Phase 05.0 zur regulären Startintegration beauftragt; eigentliche Phase 05 (Ordner-/Widget-Umwandlungen) und Phase 06 weiterhin gesperrt. Statistikbefund separat offen, R20/R21 verpflichtende Phase-07-Release-Gates.
+> Aktuell: Phase 04 produktiv abgeschlossen und als `afed9f5` gesichert. Phase 05.0 auf `feature/quicklauncher-20-phase-05` umgesetzt: regulärer V2-Start ohne private Aktivierungsdatei, isoliert geprüfte Debug-/Release-Startlogik und Erhalt der bisherigen Recovery-Bindung. Phase 05.0 persönlich mit 7/7 Punkten abgenommen. Phase 05A/B/C (Umwandlungen) jetzt beauftragt, Phase 06 weiterhin gesperrt; Statistikbefund offen, R20/R21 verbindlich.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -106,9 +106,14 @@ Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufe
 
 ## Phase 04A/B/C – aktueller Nachweisstand
 
-R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Isolierte Umsetzung freigegeben; ausdrücklich freigegebener Wechsel und technische Launcher-Startprüfung ausgeführt, persönliche Funktionsabnahme offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.
+R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Isolierte Umsetzung freigegeben; ausdrücklich freigegebener Wechsel, technische Launcher-Startprüfung und persönliche produktive Gesamtfreigabe abgeschlossen. Externe Datei- und Shell-/Startmenü-Drops in der Multistarter-Auftragsliste einschließlich Speichern/Abbrechen und tatsächlicher Programmstarts sind zusätzlich bestätigt. R20/R21 bleiben Release-Gates; nur Startintegration 05.0 ist beauftragt, Umwandlungsphase 05 und Phase 06 bleiben gesperrt.
 
 
 ## Abschluss Phase 04 und Auftrag Phase 05.0
 
 Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Keine Umwandlungsfunktionen aus Phase 05 und keine Phase 06 vor gesonderter Freigabe.
+
+
+## Phase 05.0 – umgesetzte reguläre Startintegration
+
+Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Persönlicher realer F5-Start ausstehend; Umwandlungsphase 05 und Phase 06 noch nicht beauftragt.

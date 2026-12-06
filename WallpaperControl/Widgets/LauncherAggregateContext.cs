@@ -21,6 +21,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     private readonly SemaphoreSlim assetSlots = new(2);
     private readonly List<IDisposable> retained = [];
     private readonly LauncherRepository repository;
+    private readonly LauncherNativeProfile? nativeProfile;
     private readonly LauncherMigrationCoordinator migration;
     private readonly LauncherResourceProtection protection = new();
     private readonly ILauncherDocumentStore store;
@@ -42,7 +43,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     internal LauncherCommitResult? LastResult { get; private set; }
     internal event Action<LauncherContextNotice>? Changed;
     internal LauncherRepositoryState State => Volatile.Read(ref state);
-    internal bool AllowsWidgetStructureChanges => Mode!=LauncherOperatingMode.ProductionV2 || productionApproval?.FormatVersion==2;
+    internal bool AllowsWidgetStructureChanges => Mode!=LauncherOperatingMode.ProductionV2 || productionApproval?.FormatVersion==2 || nativeProfile!=null;
     internal bool IsStopping { get { lock (lifecycle) return stopping; } }
     internal static LauncherAggregateContext CreateIsolated(string registryPath, string root, ILauncherDocumentStore? store = null,
         ILauncherLegacySource? legacy = null, Func<HttpMessageHandler>? httpFactory = null,
@@ -71,17 +72,17 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     }
     private LauncherAggregateContext(string registryPath, string root, ILauncherDocumentStore store, ILauncherLegacySource legacy,
         Func<HttpMessageHandler>? factory, Action<System.Diagnostics.ProcessStartInfo>? start, string language, bool showWindows,
-        LauncherOperatingMode mode=LauncherOperatingMode.IsolatedV2, LauncherProductionApproval? approval=null)
+        LauncherOperatingMode mode=LauncherOperatingMode.IsolatedV2, LauncherProductionApproval? approval=null, LauncherNativeProfile? nativeProfile=null)
     {
         stoppingToken = lifetime.Token;
         Mode=mode; UsesProductionHost=mode==LauncherOperatingMode.ProductionV2;
         DesktopHost=UsesProductionHost ? new WindowsLauncherDesktopHost() : null;
-        productionApproval=approval; productionLegacy=approval==null?null:legacy;
+        productionApproval=approval; this.nativeProfile=nativeProfile; productionLegacy=approval==null&&nativeProfile==null?null:legacy;
         RegistryPath = registryPath; Root = Path.GetFullPath(root); this.store = store; this.start = start; Language = language; ShowWindows = showWindows;
         using (var safe = new LauncherSafeDirectory(Root, true)) { }
         httpFactory = factory ?? (() => new OfflineHandler());
         Assets = new(ShortcutDirectory, IconDirectory); Backups = new(Path.Combine(Root, "Backups"), Assets);
-        repository = new(store, Backups, Assets, protection,recovery:approval?.FormatVersion==2?new LauncherRecoveryJournal(Root,approval.RecoveryBinding(Root)):null);
+        repository = new(store, Backups, Assets, protection,recovery:approval?.FormatVersion==2?new LauncherRecoveryJournal(Root,approval.RecoveryBinding(Root)):nativeProfile!=null?new LauncherRecoveryJournal(Root,nativeProfile.RecoveryBinding,allowNativeLineage:true):null);
         migration = new(legacy, store, Backups, Assets, Localization.Get("LauncherTitle", language), repository: repository);
         InitializeMultiRunner();
         worker = Task.Factory.StartNew(() => { foreach (var action in queue.GetConsumingEnumerable()) action(); }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
@@ -112,6 +113,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
                 catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidOperationException)
                 { Publish(new(LauncherLoadStatus.StorageError,loaded.Stored,[new("ProductionApprovalMismatch","$")]),new(LauncherCommitStatus.Blocked,ErrorCode:ex.GetType().Name),true); return State; }
             }
+            if(nativeProfile!=null)nativeProfile.Verify(loaded,productionLegacy!.Read(),Assets,Root);
             if (loaded.Status == LauncherLoadStatus.Missing) MigrationResult = migration.Run(productionApproval?.LegacyHash);
             Publish(repository.Load(), null, true); return State;
         }, State);

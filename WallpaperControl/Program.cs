@@ -64,17 +64,19 @@ namespace WallpaperControl
             LauncherAggregateContext? launcher = null;
             try
             {
-                string? approvalPath=LauncherActivationArguments.ExplicitApproval(Environment.GetCommandLineArgs().Skip(1));
-                if(approvalPath!=null)launcher=LauncherAggregateContext.CreateProduction(LauncherProductionApproval.Read(approvalPath),instance,Localization.CurrentLanguage);
+                launcher=LauncherRegularStartup.Select(Environment.GetCommandLineArgs().Skip(1),
+                    ()=>LauncherAggregateContext.CreateRegular(instance,Localization.CurrentLanguage,ConfirmRegularMigration),
+                    path=>LauncherAggregateContext.CreateProduction(LauncherProductionApproval.Read(path),instance,Localization.CurrentLanguage));
             }
-            catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException)
+            catch(OperationCanceledException){return;}
+            catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException or TimeoutException or System.Security.SecurityException)
             {
                 AppLogger.Info($"Launcher production activation refused: type={ex.GetType().Name}");
                 MessageBox.Show(Localization.Get(ex is LauncherRecoveryException problem?problem.MessageKey:ex is IOException?"LauncherRecoveryStorage":"LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return; // Never fall back to a Legacy writer after an explicit failed V2 request.
             }
             using var launcherLifetime=launcher;
-            MainForm form = launcher==null ? new MainForm() : new MainForm(launcher);
+            MainForm form = new MainForm(launcher!);
             using RemoteCommandServer remoteServer =
                 new RemoteCommandServer(form.ExecuteRemoteCommand);
 
@@ -106,6 +108,9 @@ namespace WallpaperControl
 
             Application.Run(form);
         }
+
+        private static bool ConfirmRegularMigration(LauncherMigrationPreview preview)
+            =>LauncherDialogs.Message(null,string.Format(Localization.Get("LauncherRegularMigrationConfirm"),preview.Plan!.ImportedCount,preview.Plan.RepairedCount,preview.Plan.ArchivedCount),Localization.Get("LauncherRegularMigrationTitle"),MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
 
         /// <summary>
         /// Recognizes the supported command-line action for the primary application instance.

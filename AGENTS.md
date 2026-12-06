@@ -10,7 +10,7 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 - `docs/` für Dokumentationsänderungen.
 - `release/` für Release-Vorbereitungen.
 
-Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-04`.
+Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-05`.
 Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
 `feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
@@ -54,8 +54,9 @@ Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behau
 Der neue Skip-Standard wurde isoliert geprüft; sein persönlicher produktiver
 Einzeltest wird durch die Gesamtfreigabe nicht rückwirkend behauptet.
 
-Nach Abschlusscommit sauber von feature/quicklauncher-20-phase-04 auf neuen
-Branch feature/quicklauncher-20-phase-05 wechseln. Ausschließlich Phase 05.0:
+Phase 04 als afed9f5 auf feature/quicklauncher-20-phase-04 abgeschlossen;
+sauberer Status vor Erstellung von feature/quicklauncher-20-phase-05 bestätigt.
+Ausschließlich Phase 05.0:
 V2 dauerhaft in regulären Start integrieren, F5/Strg+F5/Debug-/Release-EXE ohne
 private Freigabedateien oder Kandidatenverzeichnisse. Bestand, Herkunft,
 Backups/Recovery und alleinigen Writer erhalten; beschädigten/unklaren V2-Stand
@@ -75,3 +76,32 @@ Statistikbefund separat offen; R20/R21 weiterhin Phase-07-Release-Gates.
 Keine Statistikreparatur, Installation, Versionsanhebung, Autostartänderung,
 Ressourcenbereinigung, automatischer Rollback, Merge/Rebase/Push. Alte Kandidaten,
 private Freigaben, Backups, Legacy-Original und installierte 2.7.0 erhalten.
+
+## Phase 05.0 – regulärer Entwicklungsstart
+
+Implementiert: Program.Main wählt ohne Kompatibilitätsparameter immer den
+regulären V2-Start, auch bei F5/Strg+F5/Debug/Release/--tray. Migrierte Profile
+werden aus geschütztem Originalplan und bestehenden Recovery-Belegen validiert,
+mit unveränderter Format-2-Recovery-Bindung; keine privaten Freigabedateien nötig.
+Neue Profile verwenden eigene native V2-Ursprungs-/Abschlussbelege. Legacy wird
+nur nach exakter Vorschau und Bestätigung in der Anwendung einmalig übernommen.
+Unbekannte/beschädigte Bestände und unklare Bootstrap-/Recovery-Ausgänge sperren,
+kein Reset/Remigration/Fallback. Tests inklusive Diagnoselog vollständig isoliert.
+Persönlicher erster realer F5-Start durch den Benutzer; Agent startet oder beendet
+keine produktive Instanz für eigene Funktionsprüfungen. Vorher neue ruhende
+vollständige private Sicherung unabhängig verifizieren und Belege erhalten.
+Phase-05.0-Code/Dokumentation uncommittet/unstaged zur Abnahme vorlegen.
+Eigentliche Phase 05 und Phase 06 bleiben gesperrt, R20/R21 verpflichtend.
+
+## Aktueller Auftrag Phase 05A/B/C
+
+Phase 05.0 persönlich vollständig abgenommen: alle sieben Punkte erfolgreich,
+regulärer F5-Start funktioniert. Phase-05.0-Änderungen jetzt vollständig sichern.
+Anschließend auf feature/quicklauncher-20-phase-05 weiterarbeiten; beide
+Ordner-/Widget-Umwandlungen gemeinsam implementieren, D11 und zentrale atomare
+Strukturtransaktion, Ressourcenschutz, IDs, Snapshot-Runner und Dialoghierarchie
+erhalten. Nur isolierte Tests. Vor persönlicher F5-Abnahme realen aktuellen
+Bestand lesend prüfen und neue vollständige ruhende Sicherung unabhängig prüfen.
+Keine Kandidaten oder manuellen Aktivierungsparameter; keine produktiven CRUD-
+Tests. Phase-05-Änderungen uncommittet/unstaged vorlegen und anhalten.
+Phase 06 gesperrt; Statistikbefund offen, R20/R21 unverändert verpflichtend.

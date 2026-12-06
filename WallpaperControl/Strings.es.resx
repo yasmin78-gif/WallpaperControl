@@ -2096,4 +2096,6 @@ Versión instalada: {0}
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>Sitio web</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Acceso directo del sistema</value></data>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Arrastre programas, archivos o accesos directos a la lista de tareas.</value></data>
+  <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Actualizar al lanzador rápido 2.0</value></data>
+  <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>¿Transferir la configuración actual del lanzador a V2 una sola vez? Se importarán {0} entradas, se repararán {1} y se archivarán {2}. El original sin cambios y los recursos existentes se protegerán en una copia de seguridad. Sin consentimiento, la aplicación permanece cerrada; no se inicia un modo Legacy alternativo.</value></data>
 </root>

@@ -8,9 +8,24 @@ namespace WallpaperControl
     {
         private const long MaxLogFileBytes = 2 * 1024 * 1024;
         private static readonly object SyncRoot = new();
+        private static string? isolatedDirectory;
+
+        // Test harness only; no environment variable, command-line switch or production default change.
+        internal static void UseIsolatedDirectory(string directory)
+        {
+            string path=Path.GetFullPath(directory),name=Path.GetFileName(path);
+            const string prefix="WallpaperControl.RegressionLogs-";
+            if(!path.StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!name.StartsWith(prefix,StringComparison.Ordinal)||!Guid.TryParseExact(name[prefix.Length..],"N",out _))throw new ArgumentException("Explicit temporary regression log root required");
+            lock(SyncRoot)
+            {
+                if(isolatedDirectory!=null)throw new InvalidOperationException("Log scope already active");
+                // Keep redirection for the whole test process, including late shutdown diagnostics.
+                isolatedDirectory=path;
+            }
+        }
 
         private static string LogDirectory =>
-            Path.Combine(
+            isolatedDirectory ?? Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 "WallpaperControl",
                 "Logs");

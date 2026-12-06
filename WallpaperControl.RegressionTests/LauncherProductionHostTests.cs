@@ -52,7 +52,7 @@ internal static class LauncherProductionHostTests
         SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
         check(typeof(App.MainForm).Assembly.GetType("WallpaperControl.MarketingRenderSurface")==null
             &&!typeof(App.MainForm).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Any(a=>a.Key=="MarketingExport"),"Normal Release assembly excludes marketing render surface and export marker");
-        check(App.LauncherActivationArguments.ExplicitApproval([])==null&&App.LauncherActivationArguments.ExplicitApproval(["--tray"])==null,"Normal/tray startup selects Legacy without implicit approval lookup");
+        check(App.LauncherActivationArguments.ExplicitApproval([])==null&&App.LauncherActivationArguments.ExplicitApproval(["--tray"])==null,"Normal/tray startup supplies no explicit compatibility approval override");
         check(Reject(()=>App.LauncherActivationArguments.ExplicitApproval(["--launcher-v2"]))&&Reject(()=>App.LauncherActivationArguments.ExplicitApproval(["--launcher-v2-approval=relative.json"])) ,"Malformed or relative activation request rejected");
         string explicitFile=Path.Combine(Path.GetTempPath(),"synthetic-approval.json");
         check(App.LauncherActivationArguments.ExplicitApproval(["--launcher-v2-approval="+explicitFile])==explicitFile,"Only explicit absolute approval path selects production request");
