@@ -53,18 +53,20 @@ deren Einzelzuordnung fehlt, Gesamtfreigabe bleibt offen. Statistikbefund aus
 docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md nicht als gelöst behandeln
 oder ungefragt produktiv korrigieren. Keine aktuelle Prozess-ID unterstellen.
 
-03D ausschließlich isoliert autorisiert und umgesetzt: temporärer Mini statt
-Root-Inline-Navigation, atomare gezielte 2-auf-1-Ordnerauflösung, Unterbaumkopie
-und wiederholbare Drag-Sitzungen. D12, Schema 2, Ressourcenhaltung und strikte
-Revisionsprüfung unverändert. Keine produktive Aktivierung/Datenänderung,
-keine eigenmächtige Beendigung oder Neustarts. Keine Migration, Installation,
-Versionsanhebung, Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push.
-03D uncommittet und unstaged vorlegen; Halt zur gemeinsamen manuellen Freigabe.
-Phase 04 bleibt gesperrt. Bericht: docs/QUICKLAUNCHER_20_PHASE_03D_REPORT.md.
+03D ist nach ausdrücklicher Freigabe als be3b8a0 gesichert und am 06.12.2026
+kontrolliert produktiv gestartet. Separater normaler Kandidat, bestehende gültige
+Format-2-Datei, vollständig verifizierte frische ruhende private Sicherung.
+Keine primäre Instanz vor Wechsel; danach genau eine korrekte Instanz. Launcher-
+Rohdokument (Revision 29), alle 286 Launcher-Dateien und 133 native Werte sowie
+Installation/Autostart unverändert. Keine automatische Auflösung beim Laden.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_03D_ACTIVATION_REPORT.md.
+Persönliche Checkliste: docs/QUICKLAUNCHER_20_PHASE_03D_MANUAL_ACCEPTANCE.md.
 
-Neueste Freigabe: Phase 03D ist zur Sicherung im Commit, Vorbereitung und zum
-kontrollierten produktiven Wechsel ohne weiteren Zwischenhalt autorisiert, sofern
-alle Sicherheits- und Bestandsprüfungen bestehen. Frische vollständige private
-ruhende Sicherung, bestehende gültige Format-2-Datei, separater normaler Kandidat.
-Danach persönliche Funktionsabnahme abwarten. Statistikbefund bleibt offen;
-keine eigene produktive CRUD-Prüfung, keine Phase 04 und keine Autostartänderung.
+Statistikdiskontinuität erneut beobachtet: neun Datensätze vor Start, einer danach,
+neue Tracking-Startzeitpunkte. Befund separat offen, keine uneingeschränkte
+technische Gesamtfreigabe; keine eigenmächtige Korrektur oder Rücksetzung. Die
+Fixture-Absicherung ist keine produktive Statistikfehlerbehebung. Kandidat laufen
+lassen und persönliche Funktionsabnahme abwarten. Keine eigenen produktiven
+CRUD-/Fehlertests, weiteren Designänderungen, Neustarts/Rollbacks, Migration,
+Installation, Versionsanhebung, Autostartänderung, Ressourcenbereinigung,
+Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag. Private Belege außerhalb Git.

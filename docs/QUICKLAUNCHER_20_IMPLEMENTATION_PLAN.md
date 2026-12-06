@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 03A/B/C produktiv zur persönlichen Prüfung bereitgestellt; der Benutzer bestätigt acht von elf Punkten, ohne Einzelzuordnung. Gesamtfreigabe bleibt offen. Phase 03D ist ausschließlich isoliert umgesetzt und wartet auf manuelle Freigabe. Keine produktive 03D-Aktivierung und keine Phase 04. Der Statistikbefund aus dem Aktivierungsbericht bleibt ungeklärt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03D freigegeben und als `be3b8a0` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument und 286 Launcher-Dateien sowie alle 133 nativen Werte, Installation und Autostart unverändert. Persönliche 03D-Funktionsabnahme offen. Statistikdiskontinuität erneut beobachtet (neun Datensätze vor Start, einer danach); Befund bleibt separat offen, keine Korrektur oder automatische Rücksetzung. Keine uneingeschränkte technische Gesamtfreigabe, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
 >
-> [03D-Bericht](QUICKLAUNCHER_20_PHASE_03D_REPORT.md) · [historischer Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+> [03D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03D_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03D_MANUAL_ACCEPTANCE.md). Acht von elf früheren Punkten vom Benutzer bestätigt, Einzelzuordnung fehlt; Gesamtfreigabe offen.
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -193,4 +193,4 @@ Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
 
 ## Phase 03D - Mini-Schnellstarter und Korrekturen
 
-Abhängigkeit: 03A/B/C und persönliche Teilrückmeldung acht von elf Punkten, keine Gesamtfreigabe. Temporaeres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Uncommittet/unstaged vorlegen; produktiver Wechsel benötigt gesonderten Auftrag. Phase 04 bleibt gesperrt.
+Abhängigkeit: 03A/B/C und persönliche Teilrückmeldung acht von elf Punkten, keine Gesamtfreigabe. Temporaeres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Implementierung als be3b8a0 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme offen. Phase 04 bleibt gesperrt.

@@ -1,7 +1,8 @@
 # Schnellstarter 2.0 – persönliche Kurzcheckliste Phase 03
 
-> Aktuell Phase 03D, 06.12.2026: Benutzer bestätigt acht von elf Phase-03-Punkten ohne Einzelzuordnung. Keine individuellen Häkchen ergänzen; Gesamtfreigabe offen. Produktiver Wechsel d0ad147 erfolgte bereits, Statistikbefund bleibt ungeklärt. 03D ausschließlich isoliert, keine produktive Aktivierung oder Phase 04. Folgende Punkte erst nach gesonderter Wechsel-Freigabe produktiv prüfen.
-
+> Aktuell, 06.12.2026: Phase 03D freigegeben und als `be3b8a0` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument und 286 Launcher-Dateien sowie alle 133 nativen Werte, Installation und Autostart unverändert. Persönliche 03D-Funktionsabnahme offen. Statistikdiskontinuität erneut beobachtet (neun Datensätze vor Start, einer danach); Befund bleibt separat offen, keine Korrektur oder automatische Rücksetzung. Keine uneingeschränkte technische Gesamtfreigabe, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
+>
+> [03D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03D_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03D_MANUAL_ACCEPTANCE.md). Acht von elf früheren Punkten vom Benutzer bestätigt, Einzelzuordnung fehlt; Gesamtfreigabe offen.
 
 ## Persönliche Prüfpunkte
 
