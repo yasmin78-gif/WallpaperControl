@@ -1,6 +1,12 @@
 # Schnellstarter 2.0 – Ablaufplan produktive Mehrinstanzabnahme
 
-> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
+
+## Historischer Ablaufplan des ursprünglichen Phase-02-Wechsels
+
+Der folgende Stand vom 05.12.2026 beschreibt die damalige Vorbereitung (damals Format 1). Der ursprüngliche Wechsel und alle 14 persönlichen Prüfpunkte sind inzwischen abgeschlossen. Der Phase-02D-Wechsel verwendet die unveränderte konkret genehmigte Format-2-Datei; Ablauf, Ergebnis und neue Kurzabnahme siehe aktuellen Aktivierungsbericht oben. Die Sicherheitsverträge bleiben verbindlich; alte Sollzahlen und damalige Freigabehalte gelten nicht als heutiger Bestand.
 
 Stand: 05.12.2026. **Nur vorbereitet, nicht ausgeführt.**
 Voraussetzung ist eine separate ausdrückliche Freigabe von Bericht/Stand 02C und

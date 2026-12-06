@@ -1,5 +1,7 @@
 # Schnellstarter 2.0 – kontrollierter produktiver Phase-02-Wechsel
 
+> Historischer Bericht des ursprünglichen Phase-02-Wechsels. Phase 02 ist seit 06.12.2026 mit allen 14 persönlichen Punkten abgenommen. Der damalige offene Abnahmehalt im folgenden Ablauftext ist abgeschlossen. Phase 02D ist inzwischen kontrolliert gestartet: [aktueller Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md). Phase 03 bleibt gesperrt.
+
 Stand: 05.12.2026. **Technischer Wechsel erfolgreich; persönliche Funktionsabnahme offen.**
 Der freigegebene Kandidat läuft weiter. Keine Phase 03, Installation oder
 Versionsanhebung. Private Einzelbelege, Sicherungen und Startargumente außerhalb Git.

@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 02D einschließlich kompakter Radiobutton-Abstände ist freigegeben; kontrollierter Wechsel unter unveränderten Sicherheitsverträgen beauftragt. Persönliche Kurzabnahme folgt erst nach erfolgreichem Start. Phase 03 bleibt gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Phase-02D-Bericht](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) · [Aktivierungsbericht Phase 02](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
+> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 

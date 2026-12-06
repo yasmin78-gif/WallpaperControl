@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Projektübersicht
 
-> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 02D einschließlich kompakter Radiobutton-Abstände ist freigegeben; kontrollierter Wechsel unter unveränderten Sicherheitsverträgen beauftragt. Persönliche Kurzabnahme folgt erst nach erfolgreichem Start. Phase 03 bleibt gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Phase-02D-Bericht](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) · [Aktivierungsbericht Phase 02](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
+> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -27,11 +27,14 @@ Phase 00 untersucht ausschließlich den vorhandenen Quellcode und erstellt Archi
 | [Migration](QUICKLAUNCHER_20_MIGRATION_CONCEPT.md) | Verlustfreie Übernahme, Sicherung, Wiederanlauf und Downgrade |
 | [Testkonzept](QUICKLAUNCHER_20_TEST_CONCEPT.md) | Prüffälle, Fehlerpunkte, Regression und manuelle Abnahme |
 | [Umsetzungsplan](QUICKLAUNCHER_20_IMPLEMENTATION_PLAN.md) | Phasen, Arbeitspakete, Risiken und Abschlussbedingungen |
-| [01C.3-Migration](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md) | Ausgeführte Migration, produktiver Start, Korrekturen und offener Abnahmehalt |
+| [01C.3-Migration](QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md) | Historischer Bericht: Migration, produktiver Start, Korrekturen; Phase 01 vollständig abgenommen |
 | [01C.3-Abnahme](QUICKLAUNCHER_20_PHASE_01C3_MANUAL_ACCEPTANCE.md) | Kompakte persönliche Prüfliste |
-| [01C.3-Vorbereitung](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md) | Aktueller Host-/Prüfstand und bereinigte reale Migrationsvorschau |
-| [01C.2-Integration](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) | Aktueller Implementierungs-/Prüfstand im isolierten Betrieb |
+| [01C.3-Vorbereitung](QUICKLAUNCHER_20_PHASE_01C3_PREPARATION_REPORT.md) | Historischer Vorbereitungsstand und damalige Migrationsvorschau |
+| [01C.2-Integration](QUICKLAUNCHER_20_PHASE_01C2_REPORT.md) | Historischer Implementierungs-/Prüfstand im isolierten Betrieb |
 | [01C.3-Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md) | Vorbereiteter produktiver Ablauf mit Abbruch und Rückkehr |
+| [Phase-02-Abnahme](QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md) | Alle 14 persönlichen Prüfpunkte abgeschlossen |
+| [Phase-02D](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) | Drei freigegebene Bedienungsverbesserungen, 2371 Prüfungen |
+| [Phase-02D-Aktivierung](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md) | Kontrollierter Wechsel, Bestandsprüfung, persönliche Kurzabnahme offen |
 | [Phase-00-Bericht](QUICKLAUNCHER_20_PHASE_00_REPORT.md) | Befund, Prüfstatus und Freigabegrenze |
 
 ## Architekturentscheidung als Empfehlung
