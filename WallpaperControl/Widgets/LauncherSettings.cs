@@ -6,6 +6,7 @@ internal enum LauncherTargetKind { Program, Folder, File, Website }
 internal sealed record LauncherEntry(Guid Id, string Name, string Target, string Arguments = "", bool ManagedShortcut = false,
     string? CustomIcon = null, string? Favicon = null, string? FaviconFor = null)
 {
+    internal FolderLauncherItem? Folder {get;init;}
     internal string? WebsiteIcon => LauncherTargets.IsWebsite(Target) ? CustomIcon ?? (FaviconFor==Target?Favicon:null) : null;
 }
 internal sealed class LauncherSettings

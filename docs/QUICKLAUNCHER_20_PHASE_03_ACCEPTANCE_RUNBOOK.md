@@ -1,0 +1,56 @@
+# Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
+
+Stand: 06.12.2026. Ein gemeinsamer Abnahmehalt nach 03A, 03B und 03C; keine Zwischenfreigaben. Phase 02 einschließlich 02D ist bereits vollständig persönlich abgenommen. Phase 04 bleibt gesperrt.
+
+## Rahmen
+
+Zunächst gemeinsamen Bericht, 14 synthetische Vorschauen und animierte Zustandsfolge prüfen. Die interaktiven Schritte sind für einen ausdrücklich isolierten synthetischen Prüfstand beziehungsweise erst nach gesondert autorisiertem kontrolliertem Wechsel vorgesehen. Dieser Entwicklungsauftrag ist **keine produktive Startfreigabe**. Keine normale Release-EXE ungefragt gegen das reale Profil starten, keine neue Aktivierungsdatei erzeugen, kein realer Testbestand und keine produktiven Crash-/Fehlerinjektionen.
+
+Vor interaktiver Abnahme das konkrete Testprofil und den Kandidaten eindeutig festhalten. Keine neue vollständige Phase-02-Abnahme nötig; deren bestehende Funktionen werden gezielt als Regression mitbeobachtet. Es gibt keinen automatischen Rollback oder Legacy-Fallback. Beobachtete Fehler mit Handlungsschritten dokumentieren, keine Registry-/Journalmanipulation.
+
+## 03A – Ordner und Navigation
+
+- [ ] „+ Neu“ und Hinzufügen: Einzelstarter, Ordner und sichtbar deaktivierter Multistarter; Dateisystemordner bleiben Einzelstarterziele.
+- [ ] Leerordner und gefüllten Ordner anlegen; speichern/abbrechen; Namen mit Unicode; eigenes Icon wählen und entfernen, automatische Vorschau wiederherstellen.
+- [ ] Bis zu vier direkte Einträge in der Ordnervorschau; Unterordner nur als einfache Ordnersymbole; leere und individuell bebilderte Ordner erkennbar.
+- [ ] Einfacher Klick öffnet im selben Widget; Unterordner, Zurück jeweils genau eine Ebene; Root-Titel ausblenden und inneren Kopf/Pfeil weiterhin bedienen.
+- [ ] Zwei Widgets unabhängig navigieren; Scrollstände je Container; feste Widgetgröße beim Navigieren unverändert, automatisches Layout sinnvoll.
+- [ ] Einträge im aktuellen Ordner hinzufügen/bearbeiten/löschen; externe Datei-/Website-/Shell-Drops landen im geöffneten Ordner.
+- [ ] Ordner bearbeiten; Löschen nennt Namen und vollständige Unterbaumanzahl; Nein/Abbrechen erhält alles. Andere Widgets und gemeinsame Icons/Shortcuts bleiben erhalten.
+- [ ] Geöffneten Ordner über Verwaltung entfernen: nächste gültige übergeordnete Ebene, kein leerer/ungültiger Navigationsrest.
+- [ ] Hierarchische Verwaltung: aktuelle Ebene erkennbar, öffnen/zurück, Einzelstarter/Ordner, Hoch/Runter; Widget-Menü beginnt im offenen Container, Hauptverwaltung auf Root.
+- [ ] Widget mit Unterordnern duplizieren: vollständige unabhängige Struktur, Original unverändert; neue Laufzeit beginnt auf Root.
+
+## 03B – Internes Drag & Drop
+
+- [ ] Normaler Klick startet einmal beziehungsweise öffnet Ordner. Kleine Bewegung unter 6 logischen Pixeln bleibt Klick; beim Drag kein Programmstart.
+- [ ] Linke/rechte sowie obere/untere Zellränder: eindeutige Einfügelinie, Reihenfolge erst nach Loslassen; ein- und mehrzeilig, alle Icongrößen, Namen an/aus.
+- [ ] Einzelstarter und Ordner auf vorhandene Ordner ziehen; Ziel hervorgehoben, Knoten/IDs/Icons erhalten; Selbst-/Nachfahren-Moves nicht möglich.
+- [ ] Inhalt auf Zurück-Pfeil ziehen: unmittelbarer Parent, Eintrag am Ende. Bei bloßem Hover keine Navigation oder Speicherung.
+- [ ] Escape und Loslassen außerhalb gültiger Geometrie: Feedback verschwindet, Struktur unverändert; keine ungewollte Kopie.
+- [ ] Vorhandene externe Drops unterscheiden sich eindeutig vom internen Drag. Keine widgetübergreifende interne Übertragung.
+
+## 03C – Zusammenziehen und Scrollen
+
+- [ ] Einzelstarter auf Einzelstarter: Mitte zunächst gepunktete Warteanzeige, nach 550 ms klares Ordner-/Plus-Feedback; Rand bleibt Umsortieren.
+- [ ] Mitte verlassen und zurückkehren: Verweildauer beginnt erneut; keine versehentliche Ordnererstellung.
+- [ ] Loslassen öffnet Ordnerdialog mit lokalisiertem Vorschlag; Abbrechen erhält vollständigen Ausgangsbestand.
+- [ ] Bestätigen: Ordner an alter Zielposition, Ziel zuerst und Quelle danach, Originaleinträge unverändert; keine sichtbaren Teilzustände.
+- [ ] Ordner auf Einzelstarter erzeugt keinen neuen Ordner; auf Ordner wird verschoben; Zurück-Pfeil bleibt Parent-Ziel.
+- [ ] Langen Container am oberen/unteren Rand halten: begrenztes flüssiges Auto-Scrollen, Zielmarkierung folgt neuem Raster. Rand verlassen/abbrechen/drop beendet Scrollen sofort.
+
+## Gemeinsame Regression und Gestaltung
+
+- [ ] Bestätigte strukturelle Änderungen sofort vorhanden; reine Navigation/Hover/Scrollen erzeugt keine Speicheränderung. Darstellungsentwürfe weiterhin unabhängig übernehmen/verwerfen.
+- [ ] Bestehende flache Schnellstarter, Dateisystemordner-/Datei-/Website-/Shell-Starts, Icons/Favicons, individuelle Darstellung und Duplizieren plausibel unverändert.
+- [ ] Aktivierungscheckbox, Widget-Kontextmenü-Löschen mit namensbezogener Abfrage und kompakte ShowNames-Radiobuttons weiterhin korrekt.
+- [ ] Deutsch/Englisch, hell/dunkel, vorhandene Stile, Icongrößen sowie Tastatur (Dialog Enter/Escape, Verwaltung Enter/Backspace, Widget Zurück Backspace/Alt+Links).
+- [ ] Nur tatsächlich verfügbare Monitor-/DPI-Konfigurationen persönlich beurteilen; nicht vorhandene Konfigurationen ausdrücklich nicht geprüft lassen. Synthetische Bitmap-Matrix ist kein persönlicher Nachweis.
+
+## Schlussentscheidung
+
+Datum / verwendeter isolierter Kandidat / tatsächliche Monitor-Skalierung: ____________________
+
+Beobachtete Abweichungen: ____________________
+
+Gemeinsame Phase-03-Abnahme: offen. Erst nach ausdrücklicher Gesamtfreigabe und eigenem Folgeauftrag weiterarbeiten. Kein automatischer produktiver Wechsel und keine Phase 04.

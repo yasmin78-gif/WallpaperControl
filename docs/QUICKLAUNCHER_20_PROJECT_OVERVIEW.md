@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Projektübersicht
 
-> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 02 einschließlich 02D ist persönlich vollständig abgenommen (14 ursprüngliche und vier Kurzabnahmepunkte), Abschlussunterlagen `b6e0134`. Phase 03A/B/C wurde gemeinsam ohne Zwischenhalte isoliert umgesetzt und zur gemeinsamen manuellen Abnahme vorgelegt. Produktionsstand bleibt der separate Phase-02D-Kandidat `a38034f`. Kein produktiver Phase-03-Start; Phase 04 gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
+> [Gemeinsamer Phase-03-Bericht](QUICKLAUNCHER_20_PHASE_03_REPORT.md) · [Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -34,7 +34,9 @@ Phase 00 untersucht ausschließlich den vorhandenen Quellcode und erstellt Archi
 | [01C.3-Ablauf](QUICKLAUNCHER_20_PHASE_01C3_RUNBOOK.md) | Vorbereiteter produktiver Ablauf mit Abbruch und Rückkehr |
 | [Phase-02-Abnahme](QUICKLAUNCHER_20_PHASE_02_MANUAL_ACCEPTANCE.md) | Alle 14 persönlichen Prüfpunkte abgeschlossen |
 | [Phase-02D](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) | Drei freigegebene Bedienungsverbesserungen, 2371 Prüfungen |
-| [Phase-02D-Aktivierung](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md) | Kontrollierter Wechsel, Bestandsprüfung, persönliche Kurzabnahme offen |
+| [Phase-03-Bericht](QUICKLAUNCHER_20_PHASE_03_REPORT.md) | Gemeinsame isolierte Umsetzung 03A/B/C und Prüfungen |
+| [Phase-03-Abnahme](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md) | Gemeinsamer persönlicher Abnahmeplan, keine produktive Startfreigabe |
+| [Phase-02D-Aktivierung](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md) | Kontrollierter Wechsel und alle vier persönlichen Kurzabnahmepunkte abgeschlossen |
 | [Phase-00-Bericht](QUICKLAUNCHER_20_PHASE_00_REPORT.md) | Befund, Prüfstatus und Freigabegrenze |
 
 ## Architekturentscheidung als Empfehlung

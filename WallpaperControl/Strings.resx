@@ -2052,4 +2052,10 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherInstanceEnabled" xml:space="preserve"><value>Schnellstarter aktiviert</value></data>
   <data name="LauncherNamesVisible" xml:space="preserve"><value>Symbol + Name</value></data>
   <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Nur Symbole</value></data>
+  <data name="LauncherSingleType" xml:space="preserve"><value>Einzelstarter</value></data>
+  <data name="LauncherOrganizationalFolder" xml:space="preserve"><value>Ordner</value></data>
+  <data name="LauncherMultiType" xml:space="preserve"><value>Multistarter (ab Phase 04)</value></data>
+  <data name="LauncherNewFolder" xml:space="preserve"><value>Neuer Ordner</value></data>
+  <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Automatische Vorschau / eigenes Icon entfernen</value></data>
+  <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Ordner „{0}“ mit {1} enthaltenen Einträgen (einschließlich Unterordnern) löschen?</value></data>
 </root>

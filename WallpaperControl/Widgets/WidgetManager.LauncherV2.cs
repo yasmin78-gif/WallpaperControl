@@ -73,14 +73,14 @@ internal sealed partial class WidgetManager
         foreach(var projected in visible)
         {
             Guid id=projected.Binding!.WidgetId;
-            string fingerprint=System.Text.Json.JsonSerializer.Serialize(new { projected.Enabled,projected.Locked,projected.Style,projected.ShowNames,projected.Columns,projected.MaximumHeight,projected.Location,projected.DisplayTitle,projected.ShowTitle,projected.IconSize,projected.LegacyLayout,projected.LogicalSize,projected.Entries,Language=settings.ClockLanguageCode });
+            string fingerprint=System.Text.Json.JsonSerializer.Serialize(new { projected.Enabled,projected.Locked,projected.Style,projected.ShowNames,projected.Columns,projected.MaximumHeight,projected.Location,projected.DisplayTitle,projected.ShowTitle,projected.IconSize,projected.LegacyLayout,projected.LogicalSize,projected.Entries,Tree=widgets.First(w=>w.Id==id).Root,Language=settings.ClockLanguageCode });
             if(!launcherWindows.TryGetValue(id,out var window)||window.IsDisposed)
             {
                 window=new(projected,settings.ClockLanguageCode,point=>
                 {
                     var binding=context.ProjectWidget(id).Binding!;
                     context.ObserveUiOperation(context.PositionAsync(id,binding.Version,point),settings.ClockLanguageCode);
-                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id),(size,was,wasLegacy)=>
+                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id,launcherWindows.GetValueOrDefault(id)?.CurrentContainerId),(size,was,wasLegacy)=>
                 {
                     var current=context.ProjectWidget(id);var confirmed=context.Widgets.FirstOrDefault(w=>w.Id==id);if(confirmed==null)return;
                     if(previewMode) {current.LegacyLayout=false;current.LogicalSize=size;context.Preview(current);ApplyV2Launcher(false);LauncherEntriesChanged?.Invoke();}

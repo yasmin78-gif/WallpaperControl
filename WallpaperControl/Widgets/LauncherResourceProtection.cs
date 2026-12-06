@@ -42,7 +42,7 @@ internal sealed class LauncherResourceProtection
     }
 }
 
-internal static class LauncherOperations
+internal static partial class LauncherOperations
 {
     // Resolve only within the exclusive candidate supplied by LauncherRepository.Commit.
     internal static LauncherWidgetSettings? Widget(LauncherDocument candidate, Guid id) => candidate.Widgets.SingleOrDefault(w => w.Id == id);

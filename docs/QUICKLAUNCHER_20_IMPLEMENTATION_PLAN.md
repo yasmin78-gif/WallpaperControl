@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 02 einschließlich 02D ist persönlich vollständig abgenommen (14 ursprüngliche und vier Kurzabnahmepunkte), Abschlussunterlagen `b6e0134`. Phase 03A/B/C wurde gemeinsam ohne Zwischenhalte isoliert umgesetzt und zur gemeinsamen manuellen Abnahme vorgelegt. Produktionsstand bleibt der separate Phase-02D-Kandidat `a38034f`. Kein produktiver Phase-03-Start; Phase 04 gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
+> [Gemeinsamer Phase-03-Bericht](QUICKLAUNCHER_20_PHASE_03_REPORT.md) · [Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -85,10 +85,12 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 - **Abhängigkeit:** Phase 02a/b/c und abgeschlossene persönliche 14-Punkte-Abnahme.
 - **Umfang:** Kontextmenü-Löschen mit namensbezogener Bestätigung über zentrale Operation; Aktivierungscheckbox mit bestätigtem Zustand; kompakte ShowNames-Radiogruppe. D12, Schema und Migration unverändert; DE/EN, hell/dunkel, UI-Thread-Race behoben.
-- **Freigabe:** Umsetzung und 2371 Prüfungen akzeptiert. Kontrollierter separater Release-Wechsel mit gültiger Format-2-Freigabe, vollständiger verifizierter ruhender Sicherung und Bestandsvergleich beauftragt. Keine produktiven Agenten-CRUD-Tests.
-- **Haltepunkt:** Persönliche Kurzabnahme der drei Änderungen und Erhalt des Benutzerbestands. Phase 03 benötigt danach einen eigenen Auftrag.
+- **Freigabe:** Umsetzung und 2371 Prüfungen akzeptiert. Kontrollierter separater Release-Wechsel mit gültiger Format-2-Freigabe, vollständiger verifizierter ruhender Sicherung und Bestandsvergleich erfolgreich ausgeführt. Keine produktiven Agenten-CRUD-Tests.
+- **Abschluss:** Alle vier persönlichen Kurzabnahmepunkte bestätigt; Phase 02 einschließlich 02D abgeschlossen. Phase 03 gemeinsam separat beauftragt.
 
 ## Phase 03 – Ordner, Navigation und internes Drag & Drop
+
+**Gemeinsam beauftragt und isoliert umgesetzt:** 03A → 03B → 03C, keine manuellen Zwischenhalte. Vorhandenes Schema 2 unverändert. Gesamte Implementierung uncommittet/unstaged auf `feature/quicklauncher-20-phase-03`; gemeinsamer Haltepunkt vor produktiver Aktivierung und Phase 04. Aktuelle Details und Prüfergebnisse siehe gemeinsamen Bericht.
 
 - **Ziel:** Verschachtelte Container im bestehenden Fenster sicher organisieren (R01, R03–R06).
 - **Komponenten:** Container-Operationen, `LauncherWidgetForm`, Kontextmenüs, Header/Hit-Tests, Icon-Vorschau, Verwaltungsliste und Ressourcenindex.
@@ -157,7 +159,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme → eigene Freigabe → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)

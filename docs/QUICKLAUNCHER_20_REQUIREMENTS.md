@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Phase 02D ist als zusätzliche Bedienungsverbesserung freigegeben und aus `a38034f` kontrolliert produktiv gestartet. Technische Startprüfung und Erhalt des unmittelbar zuvor bestätigten Benutzerbestands erfolgreich; persönliche Kurzabnahme aller vier Punkte durch den Benutzer bestätigt. Keine vollständige Wiederholung der 14 Punkte erforderlich. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 03 bleibt gesperrt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 02 einschließlich 02D ist persönlich vollständig abgenommen (14 ursprüngliche und vier Kurzabnahmepunkte), Abschlussunterlagen `b6e0134`. Phase 03A/B/C wurde gemeinsam ohne Zwischenhalte isoliert umgesetzt und zur gemeinsamen manuellen Abnahme vorgelegt. Produktionsstand bleibt der separate Phase-02D-Kandidat `a38034f`. Kein produktiver Phase-03-Start; Phase 04 gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Phase-02D-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md).
+> [Gemeinsamer Phase-03-Bericht](QUICKLAUNCHER_20_PHASE_03_REPORT.md) · [Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 

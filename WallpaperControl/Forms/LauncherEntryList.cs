@@ -1,5 +1,5 @@
 namespace WallpaperControl;
-internal sealed class LauncherEntryList : UserControl
+internal sealed partial class LauncherEntryList : UserControl
 {
     private LauncherAggregateContext? launcherContext;
     private Guid? selectedWidgetId;
@@ -18,25 +18,26 @@ internal sealed class LauncherEntryList : UserControl
     {
         this.launcherContext=launcherContext;selectedWidgetId=widgetId;
         this.read=read; this.save=save; this.language=language; this.style=style; this.dark=dark;
-        Size=new(550,245); Controls.Add(list); Controls.Add(buttons);
+        Size=new(550,245); Controls.Add(list); Controls.Add(buttons);InitializeHierarchy();
         string[] keys=["LauncherAdd","LauncherEdit","LauncherDelete","LauncherUp","LauncherDown"];
         for(int i=0;i<keys.Length;i++) { int action=i; var button=new Button { AutoSize=true,Tag=keys[i] }; button.Click+=(_,_)=>Act(action); actions.Add(button); buttons.Controls.Add(button); }
-        list.SelectedIndexChanged+=(_,_)=>UpdateButtons(); list.DoubleClick+=(_,_)=>Act(1); RefreshEntries(); ApplyPresentation(language,style,dark);
+        list.SelectedIndexChanged+=(_,_)=>UpdateButtons(); list.DoubleClick+=(_,_)=>{if(list.SelectedItem is LauncherEntry {Folder:not null} selected){listNavigation?.Open(selected.Id);RefreshEntries();}else Act(1);}; RefreshEntries(); ApplyPresentation(language,style,dark);
     }
-    internal void Configure(Func<List<LauncherEntry>> getter,Action<List<LauncherEntry>> setter,LauncherAggregateContext? context=null,Guid? widgetId=null) { launcherContext=context??launcherContext; selectedWidgetId=widgetId; read=getter; save=setter; RefreshEntries(); }
+    internal void Configure(Func<List<LauncherEntry>> getter,Action<List<LauncherEntry>> setter,LauncherAggregateContext? context=null,Guid? widgetId=null) { launcherContext=context??launcherContext; if(selectedWidgetId!=widgetId)listNavigation=null;selectedWidgetId=widgetId; read=getter; save=setter; RefreshEntries(); }
     internal void ApplyPresentation(string lang,SystemWidgetStyle value,bool darkMode)
     { language=lang; style=value; dark=darkMode; list.BackColor=AppTheme.InputBackground(dark); list.ForeColor=AppTheme.TextPrimary(dark); foreach(var button in actions)button.Text=Localization.Get((string)button.Tag!,language); UpdateButtons(); }
     internal void RefreshEntries(int selected=-1)
-    { list.BeginUpdate(); try { list.Items.Clear(); foreach(var entry in read())list.Items.Add(entry); list.SelectedIndex=list.Items.Count==0?-1:Math.Clamp(selected,0,list.Items.Count-1); } finally { list.EndUpdate(); } UpdateButtons(); }
+    { list.BeginUpdate(); try { list.Items.Clear(); foreach(var entry in HierarchyEntries())list.Items.Add(entry); list.SelectedIndex=list.Items.Count==0?-1:Math.Clamp(selected,0,list.Items.Count-1); } finally { list.EndUpdate(); } UpdateButtons(); }
     private void UpdateButtons()
     { if(launcherContext!=null&&(pendingAction||Projection.Binding?.Editable!=true)) { foreach(var b in actions)b.Enabled=false; return; } int index=list.SelectedIndex; actions[0].Enabled=list.Items.Count<(launcherContext==null?LauncherSettings.MaximumEntries:int.MaxValue); actions[1].Enabled=actions[2].Enabled=index>=0; actions[3].Enabled=index>0; actions[4].Enabled=index>=0&&index<list.Items.Count-1; }
     private async void Act(int action)
     {
         if(launcherContext==null) { ActLegacy(action); return; }
+        if(listNavigation!=null&&(action==0||list.SelectedItem is LauncherEntry {Folder:not null})){ActHierarchy(action);return;}
         if(pendingAction)return; pendingAction=true; UpdateButtons();
         try
         {
-            var projection=Projection; var binding=projection.Binding!;
+            var projection=Projection; var binding=projection.Binding! with {ContainerId=listNavigation?.CurrentId};
             if(!binding.Editable)return;
             // Bind actions to the IDs actually displayed, even if a newer snapshot arrived.
             int index=list.SelectedIndex; var entries=list.Items.Cast<LauncherEntry>().ToList();
@@ -53,16 +54,16 @@ internal sealed class LauncherEntryList : UserControl
             else
             {
                 if(index<0||index>=entries.Count)return;
-                result=action==2?await binding.RemoveAsync(entries[index]):await binding.MoveAsync(entries,index,action==3?-1:1);
+                result=action==2?await binding.RemoveAsync(entries[index]):listNavigation!=null?await launcherContext.MoveTreeAsync(binding.WidgetId,binding.Version,listNavigation.CurrentId,entries[index].Id,listNavigation.CurrentId,index+(action==3?-1:2)):await binding.MoveAsync(entries,index,action==3?-1:1);
             }
-            if(!IsDisposed) { binding.Report(result,language); RefreshEntries(index); }
+            OnHierarchyUi(()=> {binding.Report(result,language);RefreshEntries(index);});
         }
         catch(OperationCanceledException) { }
         catch(ObjectDisposedException) { }
-        finally { activeDialog=null; pendingAction=false; if(!IsDisposed)UpdateButtons(); }
+        finally {activeDialog=null;OnHierarchyUi(()=>{pendingAction=false;UpdateButtons();});}
     }
     protected override void Dispose(bool disposing)
-    { if(disposing)activeDialog?.Close(); base.Dispose(disposing); }
+    { if(disposing){activeDialog?.Close();hierarchyTypes?.Dispose();} base.Dispose(disposing); }
     private void ActLegacy(int action)
     {
         var entries=read().ToList(); int index=list.SelectedIndex;

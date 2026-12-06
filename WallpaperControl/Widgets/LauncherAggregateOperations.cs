@@ -70,7 +70,7 @@ internal sealed partial class LauncherAggregateContext
         Favicon = entry.Favicon, FaviconFor = entry.FaviconFor
     };
     private static IEnumerable<string?> Paths(LauncherEntry e) => new[] { e.ManagedShortcut || e.Target.EndsWith(".lnk",StringComparison.OrdinalIgnoreCase) ? e.Target : null, e.CustomIcon, e.Favicon };
-    internal Task<LauncherCommitResult> AddAsync(Guid widgetId, LauncherVersion? version, LauncherEntry entry)
+    internal Task<LauncherCommitResult> AddAsync(Guid widgetId, LauncherVersion? version, LauncherEntry entry, Guid? containerId=null)
     {
         Advance(entry.Id);
         return Enqueue(() =>
@@ -81,8 +81,9 @@ internal sealed partial class LauncherAggregateContext
                 return Execute(version, d =>
                 {
                     var owner = d.Widgets.FirstOrDefault(w => w.Id == widgetId);
-                    if (owner == null || !CanPresentWidget(owner) || Find(d, prepared.Id) != null) return LauncherOperationDecision.Reject("MissingOwnerOrDuplicateId");
-                    owner.Root.Items.Add(new SingleLauncherItem { Id = prepared.Id, Name = prepared.Name, CustomIcon = prepared.CustomIcon, LaunchTarget = Target(prepared) });
+                    if (owner == null || !CanPresentWidget(owner) || containerId==null&&owner.Root.Items.Any(i=>i is not SingleLauncherItem) || Find(d, prepared.Id) != null) return LauncherOperationDecision.Reject("MissingOwnerOrDuplicateId");
+                    var container=LauncherOperations.Container(owner,containerId??widgetId);if(container==null)return LauncherOperationDecision.Reject("MissingContainer");
+                    container.Items.Add(new SingleLauncherItem { Id = prepared.Id, Name = prepared.Name, CustomIcon = prepared.CustomIcon, LaunchTarget = Target(prepared) });
                     return LauncherOperationDecision.Applied;
                 });
             }

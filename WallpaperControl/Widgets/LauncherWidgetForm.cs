@@ -1,7 +1,7 @@
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 namespace WallpaperControl;
-internal sealed class LauncherWidgetForm : Form
+internal sealed partial class LauncherWidgetForm : Form
 {
     private LauncherSettings settings;
     private readonly List<LauncherEntryForm> activeEditors=[];
@@ -28,7 +28,7 @@ internal sealed class LauncherWidgetForm : Form
     private readonly System.Windows.Forms.Timer iconTimer=new() { Interval=100 };
     private readonly System.Collections.Concurrent.ConcurrentQueue<(string Target,Bitmap? Icon,int Pixels)> completed=new();
     private readonly HashSet<string> failedIcons=new(StringComparer.OrdinalIgnoreCase);
-    private static string? IconKey(LauncherEntry entry)=>entry.CustomIcon??(LauncherTargets.IsWebsite(entry.Target)?entry.WebsiteIcon:entry.Target);
+    private static string? IconKey(LauncherEntry entry)=>entry.Folder!=null?entry.CustomIcon:entry.CustomIcon??(LauncherTargets.IsWebsite(entry.Target)?entry.WebsiteIcon:entry.Target);
     private string? hover;
     private float thumbGrab;
     private readonly Action<Size,Size,bool>? resized;
@@ -42,7 +42,8 @@ internal sealed class LauncherWidgetForm : Form
     {
         this.resized=resized; this.settings=settings.Clone(); this.language=language; this.saveEntries=saveEntries; this.manage=manage; viewport=new(LogicalWidth);
         FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false; StartPosition=FormStartPosition.Manual; AutoScaleMode=AutoScaleMode.None; ClientSize=new(LogicalWidth,160); AllowDrop=true;
-        drag=new(this,()=>this.settings.Locked,Render,moved);
+        navigation=settings.Binding is {} binding?new(binding.Context,binding.WidgetId):null;
+        drag=new(this,()=>this.settings.Locked||itemPointer!=null,Render,moved);
         iconTimer.Tick+=(_,_)=>DrainIcons();
         DragEnter+=(_,e)=> { LogDrop("Enter",e); e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data)); AppLogger.Info($"Launcher drag decision: effect={e.Effect}"); };
         DragOver+=(_,e)=>e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data));
@@ -56,7 +57,7 @@ internal sealed class LauncherWidgetForm : Form
     protected override bool ShowWithoutActivation=>true;
     protected override CreateParams CreateParams { get { var cp=base.CreateParams; cp.ExStyle|=0x80000|0x80|0x08000000; return cp; } }
     internal void Apply(LauncherSettings value,string lang)
-    { settings=value.Clone(); language=lang; AllowDrop=!suspended&&!powerSuspended; PruneIcons(); Render(); }
+    { settings=value.Clone(); language=lang; RefreshTree(); AllowDrop=!suspended&&!powerSuspended; PruneIcons(); Render(); }
     internal void ApplyTheme(bool value) { dark=value; Render(); }
     internal void SetActivitySuspended(bool value) { suspended=value; UpdateSuspension(); }
     internal void SetPowerSuspended(bool value) { powerSuspended=value; UpdateSuspension(); }
@@ -72,9 +73,11 @@ internal sealed class LauncherWidgetForm : Form
     }
     internal Bitmap RenderBitmap(int workHeight=2000,int dpi=96,int workWidth=10000)
     {
-        int width=Math.Min(LogicalWidth,Math.Max(180,(int)(Math.Min(4096,workWidth)/(Math.Clamp(dpi,48,768)/96f)))),columns=LauncherAppearance.EffectiveColumns(settings,width); renderWidth=width; int count=settings.Entries.Count+1; int iconSize=settings.IconSize,header=LauncherAppearance.HeaderHeight(settings);
+        RefreshTree();
+        int width=Math.Min(LogicalWidth,Math.Max(180,(int)(Math.Min(4096,workWidth)/(Math.Clamp(dpi,48,768)/96f)))),columns=LauncherAppearance.EffectiveColumns(settings,width); renderWidth=width; int count=settings.Entries.Count+1; int iconSize=settings.IconSize,header=HeaderHeight;
         int pixels=(int)Math.Ceiling(iconSize*Math.Clamp(dpi,48,768)/96f);if(requestedIconPixels!=pixels) {requestedIconPixels=pixels;failedIcons.Clear();}
         viewport.Update(((count+columns-1)/columns)*CellHeight,settings.MaximumHeight,workHeight,dpi,width,header,settings.LegacyLayout?null:LauncherAppearance.NormalizeSize(settings.LogicalSize).Height);
+        if(navigationRestoreOffset is float offset){viewport.SetOffset(offset);navigationRestoreOffset=null;}
         Bitmap bitmap=new((int)Math.Ceiling(width*viewport.Scale),viewport.PhysicalHeight,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         using var g=Graphics.FromImage(bitmap); g.Clear(Color.Transparent); g.ScaleTransform(viewport.Scale,viewport.Scale); g.SmoothingMode=SmoothingMode.AntiAlias;
         var palette=WidgetDrawing.GetPalette(settings.Style);
@@ -83,13 +86,17 @@ internal sealed class LauncherWidgetForm : Form
         using var text=new SolidBrush(dark?palette.text:AppTheme.TextPrimary(false)); using var accent=new SolidBrush(dark?palette.accent:Color.FromArgb(29,105,184));
         using var border=new Pen(accent.Color,settings.Style==SystemWidgetStyle.Glow?2:1); using var font=new Font("Segoe UI",12,FontStyle.Regular,GraphicsUnit.Pixel); using var bold=new Font("Segoe UI",13,FontStyle.Bold,GraphicsUnit.Pixel);
         using var format=new StringFormat { Alignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap };
-        g.FillPath(panel,path); g.DrawPath(border,path); if(settings.ShowTitle)WidgetHeader.Draw(g,settings.DisplayTitle??Localization.Get("LauncherTitle",language),language,settings.Style,width,48,text.Color,accent.Color,fontFamily:settings.DisplayTitle?.Any(char.IsSurrogate)==true?"Segoe UI Emoji":"Segoe UI Semibold"); g.DrawString("⋮",bold,accent,width-30,settings.ShowTitle?14:3);
+        g.FillPath(panel,path); g.DrawPath(border,path);
+        if(navigation?.IsRoot==false){g.DrawString("←",bold,accent,12,14);g.DrawString(navigation.Title,bold,text,new RectangleF(42,14,width-82,26),format);}
+        else if(settings.ShowTitle)WidgetHeader.Draw(g,settings.DisplayTitle??Localization.Get("LauncherTitle",language),language,settings.Style,width,48,text.Color,accent.Color,fontFamily:settings.DisplayTitle?.Any(char.IsSurrogate)==true?"Segoe UI Emoji":"Segoe UI Semibold");
+        g.DrawString("⋮",bold,accent,width-30,settings.ShowTitle||navigation?.IsRoot==false?14:3);
         var state=g.Save(); g.SetClip(viewport.ContentBounds); cells.Clear();
         for(int i=0;i<count;i++)
         {
             var entry=i<settings.Entries.Count?settings.Entries[i]:null;
             var bounds=new RectangleF(12+(i%columns)*CellWidth,header+(i/columns)*CellHeight-viewport.ScrollOffset,CellWidth,CellHeight); cells.Add((bounds,entry)); if(!bounds.IntersectsWith(viewport.ContentBounds))continue;
-            if(entry!=null&&IconKey(entry) is string key&&icons.TryGetValue(key,out var websiteIcon))g.DrawImage(websiteIcon,new RectangleF(bounds.X+(CellWidth-iconSize)/2f,bounds.Y+5,iconSize,iconSize));
+            if(entry?.Folder is {} folder)DrawFolder(g,folder,bounds,iconSize,accent.Color);
+            else if(entry!=null&&IconKey(entry) is string key&&icons.TryGetValue(key,out var websiteIcon))g.DrawImage(websiteIcon,new RectangleF(bounds.X+(CellWidth-iconSize)/2f,bounds.Y+5,iconSize,iconSize));
             else if(entry!=null&&LauncherTargets.IsWebsite(entry.Target))
             {
                 using var globe=new Pen(accent.Color,1.5f); var circle=new RectangleF(bounds.X+(CellWidth-(iconSize-2))/2f,bounds.Y+7,iconSize-2,iconSize-2); g.DrawEllipse(globe,circle); g.DrawEllipse(globe,circle.X+(float)Math.Round((iconSize-2)*.27f),circle.Y,(float)Math.Round((iconSize-2)*.46f),iconSize-2); g.DrawLine(globe,circle.Left,circle.Y+(iconSize-2)/2f,circle.Right,circle.Y+(iconSize-2)/2f);
@@ -110,12 +117,12 @@ internal sealed class LauncherWidgetForm : Form
             }
             if(settings.ShowNames)g.DrawString(entry?.Name??Localization.Get("LauncherNew",language),font,text,new RectangleF(bounds.X+2,bounds.Y+iconSize+10,CellWidth-4,24),format);
         }
-        g.Restore(state); WidgetScrollbar.Draw(g,viewport,dark); if(resized!=null&&!settings.Locked&&(!settings.LegacyLayout||resizeHover)) { using var grip=new Pen(accent.Color,1);g.DrawLine(grip,width-18,viewport.LogicalHeight-7,width-7,viewport.LogicalHeight-18);g.DrawLine(grip,width-12,viewport.LogicalHeight-7,width-7,viewport.LogicalHeight-12); } return bitmap;
+        g.Restore(state); DrawInternalFeedback(g,accent.Color); WidgetScrollbar.Draw(g,viewport,dark); if(resized!=null&&!settings.Locked&&(!settings.LegacyLayout||resizeHover)) { using var grip=new Pen(accent.Color,1);g.DrawLine(grip,width-18,viewport.LogicalHeight-7,width-7,viewport.LogicalHeight-18);g.DrawLine(grip,width-12,viewport.LogicalHeight-7,width-7,viewport.LogicalHeight-12); } return bitmap;
     }
     private void RequestIcons()
     {
         int resolution=requestedIconPixels;
-        var entries=settings.Entries.Where(e=>IconKey(e) is string key&&(!icons.ContainsKey(key)||iconResolutions.TryGetValue(key,out int cached)&&cached<requestedIconPixels)&&!failedIcons.Contains(key)&&pending.Add(key)).ToArray(); if(entries.Length==0)return;
+        var entries=IconEntries().Where(e=>IconKey(e) is string key&&(!icons.ContainsKey(key)||iconResolutions.TryGetValue(key,out int cached)&&cached<requestedIconPixels)&&!failedIcons.Contains(key)&&pending.Add(key)).ToArray(); if(entries.Length==0)return;
         iconTimer.Start(); _=Task.Run(()=>
         {
             foreach(var entry in entries)
@@ -129,32 +136,34 @@ internal sealed class LauncherWidgetForm : Form
     private void DrainIcons()
     {
         bool changed=false;
-        while(completed.TryDequeue(out var value)) { pending.Remove(value.Target); if(!disposed&&value.Pixels==requestedIconPixels&&settings.Entries.Any(e=>string.Equals(IconKey(e),value.Target,StringComparison.OrdinalIgnoreCase))) { if(value.Icon==null)failedIcons.Add(value.Target); else { if(icons.Remove(value.Target,out var old))old.Dispose(); icons[value.Target]=value.Icon;iconResolutions[value.Target]=value.Pixels; } changed=true; } else {value.Icon?.Dispose();changed=true;} }
+        while(completed.TryDequeue(out var value)) { pending.Remove(value.Target); if(!disposed&&value.Pixels==requestedIconPixels&&IconEntries().Any(e=>string.Equals(IconKey(e),value.Target,StringComparison.OrdinalIgnoreCase))) { if(value.Icon==null)failedIcons.Add(value.Target); else { if(icons.Remove(value.Target,out var old))old.Dispose(); icons[value.Target]=value.Icon;iconResolutions[value.Target]=value.Pixels; } changed=true; } else {value.Icon?.Dispose();changed=true;} }
         if(pending.Count==0)iconTimer.Stop(); if(changed)Render();
     }
-    private void PruneIcons() { failedIcons.Clear(); foreach(var key in icons.Keys.Where(key=>!settings.Entries.Any(e=>string.Equals(IconKey(e),key,StringComparison.OrdinalIgnoreCase))).ToArray()) { icons[key].Dispose(); icons.Remove(key);iconResolutions.Remove(key); } }
+    private void PruneIcons() { failedIcons.Clear(); foreach(var key in icons.Keys.Where(key=>!IconEntries().Any(e=>string.Equals(IconKey(e),key,StringComparison.OrdinalIgnoreCase))).ToArray()) { icons[key].Dispose(); icons.Remove(key);iconResolutions.Remove(key); } }
     protected override void OnMouseDown(MouseEventArgs e)
     {
-        if(suspended||powerSuspended)return; var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
+        if(suspended||powerSuspended)return; RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
         if(e.Button==MouseButtons.Left&&resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24) {resizeBaseline=settings.LogicalSize;resizeWasLegacy=settings.LegacyLayout;resizing=true;resizeOrigin=Cursor.Position;resizeStart=new(renderWidth,(int)viewport.LogicalHeight);Capture=true;return;}
-        if(p.Y<LauncherAppearance.HeaderHeight(settings)&&p.X>=renderWidth-40) { ShowMenu(null); return; }
+        if(e.Button==MouseButtons.Left&&navigation?.IsRoot==false&&p.Y<54&&p.X<42) {NavigateBack();return;}
+        if(p.Y<HeaderHeight&&p.X>=renderWidth-40) { ShowMenu(null); return; }
         var cell=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)):default;
         if(e.Button==MouseButtons.Right) { ShowMenu(cell.Entry); return; }
         if(e.Button!=MouseButtons.Left)return;
         var track=viewport.Track; track.Inflate(7,0);
         if(viewport.CanScroll&&track.Contains(p)) { if(viewport.Thumb.Contains(p)) { thumbDragging=true; thumbGrab=p.Y-viewport.Thumb.Top; Capture=true; } else { viewport.SetOffset(viewport.ScrollOffset+(p.Y<viewport.Thumb.Top?-1:1)*viewport.ViewportHeight); Render(); } return; }
-        if(cell.Bounds!=RectangleF.Empty) { if(cell.Entry==null)Add(null); else Start(cell.Entry); return; } base.OnMouseDown(e);
+        if(cell.Bounds!=RectangleF.Empty) { if(cell.Entry==null)ShowNewTypes(); else if(settings.Binding!=null)BeginInternalPointer(cell.Entry,p); else Start(cell.Entry); return; } base.OnMouseDown(e);
     }
     protected override void OnMouseMove(MouseEventArgs e)
     {
+        if(itemPointer!=null){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));return;}
         if(resizing) {var delta=new Size(Cursor.Position.X-resizeOrigin.X,Cursor.Position.Y-resizeOrigin.Y);settings.LegacyLayout=false;settings.LogicalSize=LauncherAppearance.NormalizeSize(new(resizeStart.Width+(int)(delta.Width/viewport.Scale),resizeStart.Height+(int)(delta.Height/viewport.Scale)));Render();return;}
         if(thumbDragging) { viewport.DragThumb(e.Y/viewport.Scale,thumbGrab); Render(); return; }
         var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);bool near=resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24;if(near!=resizeHover) {resizeHover=near;Cursor=near?Cursors.SizeNWSE:Cursors.Default;Render();} var entry=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)).Entry:null;
-        string? next=entry?.Name??(settings.ShowTitle&&p.Y<54?settings.DisplayTitle:null); if(next!=hover) { hover=next; tooltip.SetToolTip(this,next); } base.OnMouseMove(e);
+        string? next=entry?.Name??(navigation?.IsRoot==false&&p.Y<54?navigation.Title:settings.ShowTitle&&p.Y<54?settings.DisplayTitle:null); if(next!=hover) { hover=next; tooltip.SetToolTip(this,next); } base.OnMouseMove(e);
     }
-    protected override void OnMouseUp(MouseEventArgs e) { if(resizing) {resizing=false;Capture=false;resized?.Invoke(settings.LogicalSize,resizeBaseline,resizeWasLegacy);return;} if(thumbDragging) { StopDrag(); return; } base.OnMouseUp(e); }
-    protected override void OnMouseCaptureChanged(EventArgs e) { if(!Capture) {thumbDragging=false;if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;Render();}} base.OnMouseCaptureChanged(e); }
-    private void StopDrag() { thumbDragging=false; if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;} if(Capture)Capture=false; }
+    protected override void OnMouseUp(MouseEventArgs e) { if(itemPointer!=null&&e.Button==MouseButtons.Left){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));EndInternalPointer();return;} if(resizing) {resizing=false;Capture=false;resized?.Invoke(settings.LogicalSize,resizeBaseline,resizeWasLegacy);return;} if(thumbDragging) { StopDrag(); return; } base.OnMouseUp(e); }
+    protected override void OnMouseCaptureChanged(EventArgs e) { if(!Capture) {CancelInternalPointer();thumbDragging=false;if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;Render();}} base.OnMouseCaptureChanged(e); }
+    private void StopDrag() { CancelInternalPointer();thumbDragging=false; if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;} if(Capture)Capture=false; }
     private void Start(LauncherEntry entry,bool parent=false)
     {
         try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent); }
@@ -167,7 +176,11 @@ internal sealed class LauncherWidgetForm : Form
     {
         foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose(); menu.Items.Clear();
         if(DuplicateWidget!=null)menu.Items.Add(Localization.Get("LauncherDuplicate",language),null,(_,_)=>DuplicateWidget()); string L(string key)=>Localization.Get(key,language);
-        if(entry!=null)
+        if(entry?.Folder is {} folder)
+        {
+            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));menu.Items.Add(new ToolStripSeparator());
+        }
+        else if(entry!=null)
         {
             menu.Items.Add(L("LauncherOpen"),null,(_,_)=>Start(entry));
             if(LauncherTargets.IsWebsite(entry.Target))menu.Items.Add(L("LauncherCopyAddress"),null,(_,_)=> { try { Clipboard.SetText(entry.Target); } catch(ExternalException) { MessageBox.Show(L("ClipboardBusy")); } });
@@ -181,7 +194,7 @@ internal sealed class LauncherWidgetForm : Form
             });
             menu.Items.Add(new ToolStripSeparator());
         }
-        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>Add(null)); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
+        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
     }
     private async void Edit(LauncherEntry entry)
     {
@@ -207,7 +220,8 @@ internal sealed class LauncherWidgetForm : Form
             var resolved=paths.ToArray();
             if(settings.Binding is { } binding)
             {
-                deferred=LauncherDropDispatch.TryPostAsync(this,async ()=> { foreach(var path in resolved) { if(disposed)break; await AddV2Async(path); } },()=>CleanupDropStaging(staging),out var completion);
+                var targetBinding=ScopedBinding;
+                deferred=LauncherDropDispatch.TryPostAsync(this,async ()=> { foreach(var path in resolved) { if(disposed)break; await AddV2Async(path,targetBinding); } },()=>CleanupDropStaging(staging),out var completion);
                 binding.Context.TrackUiWork(completion);
             }
             else deferred=LauncherDropDispatch.TryPost(this,()=>AddDroppedTargets(resolved),()=>CleanupDropStaging(staging));
@@ -262,10 +276,10 @@ internal sealed class LauncherWidgetForm : Form
     }
     internal static string[] DropTargets(IDataObject? data,int maximum=LauncherSettings.MaximumEntries)
     { if(data?.GetData(DataFormats.FileDrop) is string[] paths)return paths.Take(maximum).ToArray(); if(data?.GetData(DataFormats.UnicodeText) is string text&&LauncherTargets.IsWebsite(text.Trim()))return [text.Trim()]; return []; }
-    private async Task AddV2Async(string? target)
+    private async Task AddV2Async(string? target,LauncherUiBinding? targetBinding=null)
     {
         if(entryActionPending||settings.Binding?.Editable!=true)return; entryActionPending=true;
-        var binding=settings.Binding; var cached=settings.Entries.ToArray();
+        var binding=(targetBinding??ScopedBinding)!; var cached=settings.Entries.ToArray();
         try
         {
             if(EntryEditorForChecks!=null)
@@ -298,7 +312,7 @@ internal sealed class LauncherWidgetForm : Form
     protected override void Dispose(bool disposing)
     {
         if(disposing)foreach(var editor in activeEditors.ToArray())if(!editor.IsDisposed)editor.Close();
-        if(disposing&&!disposed) { lock(completed)disposed=true; iconTimer.Dispose(); drag.Dispose(); tooltip.Dispose(); menu.Dispose(); foreach(var icon in icons.Values)icon.Dispose(); icons.Clear(); while(completed.TryDequeue(out var value))value.Icon?.Dispose(); cells.Clear(); }
+        if(disposing&&!disposed) { internalTimer.Dispose();newTypes?.Dispose(); lock(completed)disposed=true; iconTimer.Dispose(); drag.Dispose(); tooltip.Dispose(); menu.Dispose(); foreach(var icon in icons.Values)icon.Dispose(); icons.Clear(); while(completed.TryDequeue(out var value))value.Icon?.Dispose(); cells.Clear(); }
         base.Dispose(disposing);
     }
 }

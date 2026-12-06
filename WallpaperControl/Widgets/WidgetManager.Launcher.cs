@@ -40,10 +40,11 @@ internal sealed partial class WidgetManager
         { WebsiteIcons.DeleteUnused(entries.SelectMany(e=>new[]{e.CustomIcon,e.Favicon}),settings.Launcher.Entries); AppLogger.Info($"Launcher shortcut import failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherShortcutFailed",settings.ClockLanguageCode),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
     private void ShowLauncherManager()=>ShowLauncherManagerFor(SelectedLauncherWidgetId);
-    private void ShowLauncherManagerFor(Guid id)
+    private void ShowLauncherManagerFor(Guid id,Guid? container=null)
     {
         using var dialog=new Form { Text=Localization.Get("LauncherManage",settings.ClockLanguageCode),ClientSize=new(620,330),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,MinimizeBox=false };
         using var list=new LauncherEntryList(()=>launcherContext?.ProjectWidget(id).Entries??LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode(),launcherContext,launcherContext==null?null:id) { Dock=DockStyle.Fill };
+        if(container is Guid current)list.SelectContainer(current);
         var close=new Button { Text=Localization.Get("ClipboardClose",settings.ClockLanguageCode),Dock=DockStyle.Bottom,Height=36,DialogResult=DialogResult.OK };
         dialog.Controls.Add(list); dialog.Controls.Add(close); dialog.CancelButton=close; NotesDialogStyle.Apply(dialog,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()); dialog.ShowDialog();
     }
