@@ -48,8 +48,8 @@ Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
 03A/B/C wurden als d0ad147 gesichert, nach gesonderter Freigabe kontrolliert
 produktiv gestartet und dem Benutzer überlassen. Historische Berichte bleiben
-unverändert. Acht von elf persönlichen Punkten sind laut Benutzer bestätigt;
-deren Einzelzuordnung fehlt, Gesamtfreigabe bleibt offen. Statistikbefund aus
+unverändert. Phase 03D ist persönlich vollständig abgenommen: alle elf von elf Punkten vom
+Benutzer am 06.12.2026 bestätigt. Statistikbefund aus
 docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md nicht als gelöst behandeln
 oder ungefragt produktiv korrigieren. Keine aktuelle Prozess-ID unterstellen.
 
@@ -66,7 +66,14 @@ Statistikdiskontinuität erneut beobachtet: neun Datensätze vor Start, einer da
 neue Tracking-Startzeitpunkte. Befund separat offen, keine uneingeschränkte
 technische Gesamtfreigabe; keine eigenmächtige Korrektur oder Rücksetzung. Die
 Fixture-Absicherung ist keine produktive Statistikfehlerbehebung. Kandidat laufen
-lassen und persönliche Funktionsabnahme abwarten. Keine eigenen produktiven
+lassen; persönliche 03D-Funktionsabnahme vollständig bestätigt. Keine eigenen produktiven
 CRUD-/Fehlertests, weiteren Designänderungen, Neustarts/Rollbacks, Migration,
 Installation, Versionsanhebung, Autostartänderung, Ressourcenbereinigung,
 Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag. Private Belege außerhalb Git.
+
+Persönliche Phase-03D-Abnahme vollständig (11/11), dokumentiert unter
+ docs/QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md. Statistikbefund bleibt offen.
+Phase 03E ist ausschließlich isoliert beauftragt: Leerflächenklick, temporäre
+Fensterkaskaden und sichere Ordnerentfernung. Keine produktive Aktivierung,
+Daten-/Statistikänderung, eigenmächtige Beendigung/Neustarts oder Phase 04.
+03E vollständig uncommittet/unstaged vorlegen und zur manuellen Freigabe halten.
