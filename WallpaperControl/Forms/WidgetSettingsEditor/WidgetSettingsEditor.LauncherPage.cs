@@ -79,9 +79,9 @@ internal sealed partial class WidgetSettingsEditor
     private async Task ManageLauncherAsync(int action)
     {
         var context=initialWidgetSettings.LauncherContext;if(context==null||launcherManagementPending)return;
-        Guid id=launcherSelection;var widget=context.Widgets.FirstOrDefault(w=>w.Id==id);var version=context.State.Version;
+        Guid id=launcherSelection;LauncherDialogs.Remember(this,context.ProjectWidget(id).Binding);var widget=context.Widgets.FirstOrDefault(w=>w.Id==id);var version=context.State.Version;
         string? fingerprint=widget==null?null:LauncherAggregateContext.WidgetFingerprint(widget);
-        if(action==1&&(widget==null||(context.Mode==LauncherOperatingMode.IsolatedV2&&ConfirmLauncherRemovalForChecks!=null ? !ConfirmLauncherRemovalForChecks(widget) : MessageBox.Show(FindForm(),string.Format(Localization.Get("LauncherInstanceRemoveConfirm",previewLanguageCode),widget.Name),Localization.Get("LauncherTitle",previewLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)))return;
+        if(action==1&&(widget==null||(context.Mode==LauncherOperatingMode.IsolatedV2&&ConfirmLauncherRemovalForChecks!=null ? !ConfirmLauncherRemovalForChecks(widget) : LauncherDialogs.Message(FindForm(),string.Format(Localization.Get("LauncherInstanceRemoveConfirm",previewLanguageCode),widget.Name),Localization.Get("LauncherTitle",previewLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2,binding:context.ProjectWidget(id).Binding)!=DialogResult.Yes)))return;
         launcherManagementPending=true;RefreshLauncherEntries();
         LauncherCommitResult? result=null;
         try

@@ -71,6 +71,11 @@ internal sealed partial class LauncherWidgetForm
     internal LauncherWidgetForm? MiniForChecks=>mini;
     internal Guid? ManagerContainerId=>requestedManagerContainer??CurrentContainerId;
     internal IEnumerable<LauncherWidgetForm> FamilySurfaces { get {for(LauncherWidgetForm? f=FamilyRoot;f!=null;f=f.mini)yield return f;} }
+    internal bool MatchesDialogBinding(LauncherUiBinding binding)=>settings.Binding is {} own&&ReferenceEquals(own.Context,binding.Context)&&own.WidgetId==binding.WidgetId;
+    internal void DialogCompleted()
+    {
+        var root=FamilySurfaces.First();root.foregroundAtOpen=Foreground();root.pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;root.escapeWasDown=(GetAsyncKeyState(0x1B)&0x8000)!=0;
+    }
     private void ConnectPopupLifetime()
     {
         if(!IsMini&&settings.Binding is {} binding)binding.Context.Changed+=FamilyChanged;
@@ -94,7 +99,7 @@ internal sealed partial class LauncherWidgetForm
     private void OpenMini(Guid id)
     {
         var root=FamilyRoot;
-        if(navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||root.structuralPending||ScopedBinding is not {} binding)return;
+        if(LauncherDialogs.IsActive(root)||navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||root.structuralPending||ScopedBinding is not {} binding)return;
         if(mini?.miniAnchor==id){CloseMini();return;}CloseMini();
         if(AreaForChild(id).IsEmpty){tooltip.Show(Localization.Get("LauncherMiniNoSpace",language),this,10,10,4000);return;}
         var popup=new LauncherWidgetForm(binding.Context.ProjectWidget(binding.WidgetId),language,_=>{},_=>throw new InvalidOperationException("Popup uses central container operations"),()=>{if(mini==null)return;root.requestedManagerContainer=mini.CurrentContainerId;root.structuralPending=true;try{root.manage();}finally{root.structuralPending=false;root.requestedManagerContainer=null;}},popupOwner:this,popupFolder:id);
@@ -127,7 +132,7 @@ internal sealed partial class LauncherWidgetForm
     {
         if(mini==null)return;bool click=down&&!pointerWasDown,escapePressed=escape&&!escapeWasDown;pointerWasDown=down;escapeWasDown=escape;
         var surfaces=FamilySurfaces.ToArray();
-        if(structuralPending||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
+        if(LauncherDialogs.IsActive(this)||structuralPending||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
         if(escapePressed){CloseDeepestMini();return;}
         if(click&&SurfaceAt(screen)==null||foreground!=foregroundAtOpen&&!surfaces.Any(f=>f.Handle==foreground))CloseMini();
     }

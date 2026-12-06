@@ -145,7 +145,7 @@ internal sealed partial class LauncherWidgetForm : Form
     private void PruneIcons() { failedIcons.Clear(); foreach(var key in icons.Keys.Where(key=>!IconEntries().Any(e=>string.Equals(IconKey(e),key,StringComparison.OrdinalIgnoreCase))).ToArray()) { icons[key].Dispose(); icons.Remove(key);iconResolutions.Remove(key); } }
     protected override void OnMouseDown(MouseEventArgs e)
     {
-        if(suspended||powerSuspended)return; RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
+        if(suspended||powerSuspended)return; LauncherDialogs.Remember(this,settings.Binding); RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
         if(e.Button==MouseButtons.Left&&resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24) {resizeBaseline=settings.LogicalSize;resizeWasLegacy=settings.LegacyLayout;resizing=true;resizeOrigin=Cursor.Position;resizeStart=new(renderWidth,(int)viewport.LogicalHeight);Capture=true;return;}
         if(IsMini&&e.Button==MouseButtons.Left&&p.Y<54&&p.X>=renderWidth-32){CloseBranch();return;}
         if(e.Button==MouseButtons.Left&&CanNavigateBack&&p.Y<54&&p.X<42) {NavigateBack();return;}
@@ -173,7 +173,7 @@ internal sealed partial class LauncherWidgetForm : Form
     {
         try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent);if(IsMini&&!parent)FamilyRoot.CloseMini(); }
         catch(Exception ex) when(ex is IOException or ArgumentException or System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException or System.Security.SecurityException)
-        { AppLogger.Info($"Launcher start failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherStartFailed",language),entry.Name,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
+        { AppLogger.Info($"Launcher start failed: type={ex.GetType().Name}"); LauncherDialogs.Message(this,Localization.Get("LauncherStartFailed",language),entry.Name,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
     private void ShowMenu(LauncherEntry? entry)
     { PopulateMenu(entry); menu.Show(Cursor.Position); }
@@ -188,7 +188,7 @@ internal sealed partial class LauncherWidgetForm : Form
         else if(entry!=null)
         {
             menu.Items.Add(L("LauncherOpen"),null,(_,_)=>Start(entry));
-            if(LauncherTargets.IsWebsite(entry.Target))menu.Items.Add(L("LauncherCopyAddress"),null,(_,_)=> { try { Clipboard.SetText(entry.Target); } catch(ExternalException) { MessageBox.Show(L("ClipboardBusy")); } });
+            if(LauncherTargets.IsWebsite(entry.Target))menu.Items.Add(L("LauncherCopyAddress"),null,(_,_)=> { try { Clipboard.SetText(entry.Target); } catch(ExternalException) { LauncherDialogs.Message(this,L("ClipboardBusy")); } });
             else if(LauncherTargets.Kind(entry.Target)!=LauncherTargetKind.Folder)menu.Items.Add(L("LauncherOpenFolder"),null,(_,_)=>Start(entry,true));
             if(IsMini)menu.Items.Add(L("LauncherDuplicate"),null,(_,_)=>{if(ScopedBinding is {} current)current.Context.ObserveUiOperation(current.Context.DuplicateSingleAsync(current.WidgetId,current.Version,entry),language);});
             menu.Items.Add(L("LauncherEdit"),null,(_,_)=>Edit(entry));
@@ -205,11 +205,11 @@ internal sealed partial class LauncherWidgetForm : Form
     private async void Edit(LauncherEntry entry)
     {
         if(settings.Binding!=null) { await EditV2Async(entry); return; }
-        using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.Select(e=>e.Id==entry.Id?dialog.Result:e).ToList(); saveEntries(entries); }
+        using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries); if(LauncherDialogs.Show(dialog,this,settings.Binding)!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.Select(e=>e.Id==entry.Id?dialog.Result:e).ToList(); saveEntries(entries); }
     private async void Add(string? target)
     {
         if(settings.Binding!=null) { await AddV2Async(target); return; }
-        if(settings.Entries.Count>=LauncherSettings.MaximumEntries)return; using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:settings.Entries); if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.ToList(); entries.Add(dialog.Result); saveEntries(entries); }
+        if(settings.Entries.Count>=LauncherSettings.MaximumEntries)return; using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:settings.Entries); if(LauncherDialogs.Show(dialog,this,settings.Binding)!=DialogResult.OK||dialog.Result==null)return; var entries=settings.Entries.ToList(); entries.Add(dialog.Result); saveEntries(entries); }
     internal bool CanDrop(IDataObject? data)=>!suspended&&!powerSuspended&&data!=null&&settings.Entries.Count<settings.EntryLimit&&(settings.Binding==null||settings.Binding.Editable)&&(DropTargets(data,settings.EntryLimit).Any()||LauncherShellDrop.Offered(data));
     private void HandleDrop(DragEventArgs e)
     {
@@ -234,7 +234,7 @@ internal sealed partial class LauncherWidgetForm : Form
             AppLogger.Info($"Launcher drop dialogs queued: accepted={deferred}; targets={resolved.Length}");
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or COMException or NotSupportedException)
-        { AppLogger.Info($"Launcher shell drop failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherShortcutFailed",language)); }
+        { AppLogger.Info($"Launcher shell drop failed: type={ex.GetType().Name}"); LauncherDialogs.Message(this,Localization.Get("LauncherShortcutFailed",language)); }
         finally { if(!deferred)CleanupDropStaging(staging); }
     }
     private void AddDroppedTargets(string[] paths)
@@ -248,7 +248,7 @@ internal sealed partial class LauncherWidgetForm : Form
             }
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or COMException or NotSupportedException)
-        { AppLogger.Info($"Launcher deferred drop failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherShortcutFailed",language)); }
+        { AppLogger.Info($"Launcher deferred drop failed: type={ex.GetType().Name}"); LauncherDialogs.Message(this,Localization.Get("LauncherShortcutFailed",language)); }
         finally { AppLogger.Info("Launcher deferred drop dialogs complete"); }
     }
     private static void CleanupDropStaging(string staging)
@@ -294,7 +294,7 @@ internal sealed partial class LauncherWidgetForm : Form
             }
             using var dialog=new LauncherEntryForm(null,language,settings.Style,dark,target,cachedEntries:cached,draftSession:binding.Context.CreateDraft());
             activeEditors.Add(dialog);
-            if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return;
+            if(LauncherDialogs.Show(dialog,this,settings.Binding)!=DialogResult.OK||dialog.Result==null)return;
             var committed=await binding.AddAsync(dialog.Result); if(!disposed)binding.Report(committed,language);
         }
         catch(OperationCanceledException) { }
@@ -308,7 +308,7 @@ internal sealed partial class LauncherWidgetForm : Form
         {
             using var dialog=new LauncherEntryForm(entry,language,settings.Style,dark,cachedEntries:settings.Entries,draftSession:binding.Context.CreateDraft());
             activeEditors.Add(dialog);
-            if(dialog.ShowDialog()!=DialogResult.OK||dialog.Result==null)return;
+            if(LauncherDialogs.Show(dialog,this,settings.Binding)!=DialogResult.OK||dialog.Result==null)return;
             var committed=await binding.EditAsync(entry,dialog.Result,dialog.IconIntent); if(!disposed)binding.Report(committed,language);
         }
         catch(OperationCanceledException) { }

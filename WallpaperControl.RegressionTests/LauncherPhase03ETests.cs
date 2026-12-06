@@ -15,7 +15,7 @@ internal static class LauncherPhase03ETests
         var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());Domain(check);Placement(check);Lifecycle(check);BlankClicks(check);Drags(check);RemovalDialogs(check);ExtraFamilyChecks(check);Visual(check);}catch(Exception ex){error=ex;}}){IsBackground=true};
         thread.SetApartmentState(ApartmentState.STA);thread.Start();if(!thread.Join(180000))throw new TimeoutException("Phase 03E isolated UI suite");if(error!=null)throw new Exception("Phase 03E",error);
     }
-    static Fixture Nested(string language="de")
+    internal static Fixture Nested(string language="de")
     {
         var f=Seed(language);
         f.External(d=>
@@ -27,13 +27,13 @@ internal static class LauncherPhase03ETests
         });return f;
     }
     static App.FolderLauncherItem FirstFolder(IEnumerable<App.LauncherItem> items)=>items.OfType<App.FolderLauncherItem>().First();
-    static App.LauncherWidgetForm[] Cascade(Fixture f,App.LauncherWidgetForm root,int depth=3)
+    internal static App.LauncherWidgetForm[] Cascade(Fixture f,App.LauncherWidgetForm root,int depth=3)
     {
         var result=new List<App.LauncherWidgetForm>{root};IEnumerable<App.LauncherItem> items=f.Context.Widgets[0].Root.Items;
         for(int i=0;i<depth;i++){var folder=FirstFolder(items);Click(result[^1],folder.Id);result.Add(result[^1].MiniForChecks??throw new Exception("Missing cascade level "+i));items=folder.Content.Items;}
         return result.ToArray();
     }
-    static App.FolderLauncherItem Folder(Fixture f,App.LauncherWidgetForm form)=>(App.FolderLauncherItem)App.LauncherOperations.Locate(f.Context.Widgets[0],form.CurrentContainerId!.Value)!.Value.Item;
+    internal static App.FolderLauncherItem Folder(Fixture f,App.LauncherWidgetForm form)=>(App.FolderLauncherItem)App.LauncherOperations.Locate(f.Context.Widgets[0],form.CurrentContainerId!.Value)!.Value.Item;
     static void Domain(Action<bool,string> check)
     {
         foreach(int count in new[]{0,1,3})foreach(bool keep in new[]{false,true})using(var f=Nested())

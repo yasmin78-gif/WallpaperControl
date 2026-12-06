@@ -14,15 +14,8 @@ internal sealed partial class LauncherWidgetForm
         root.structuralPending=true;
         try
         {
-            LauncherFolderRemoval choice;
-            if(binding.Context.Mode==LauncherOperatingMode.IsolatedV2&&MiniRemovalForChecks!=null)choice=MiniRemovalForChecks(folder);
-            else
-            {
-                using var dialog=new LauncherFolderRemovalForm(folder.Name,folder.Content.Items.Count,language,settings.Style,dark);
-                choice=dialog.ShowDialog(this)==DialogResult.OK?dialog.Choice:LauncherFolderRemoval.Cancel;
-            }
-            if(choice==LauncherFolderRemoval.Cancel)return;
-            var result=await binding.Context.RemoveFolderAsync(binding.WidgetId,binding.Version,folder,choice==LauncherFolderRemoval.MoveEntries);
+            var result=await LauncherFolderUi.RemoveAsync(binding,folder,language,this,choose:MiniRemovalForChecks,style:settings.Style,dark:dark);
+            if(result==null)return;
             if(!root.disposed)binding.Report(result,language);
         }
         catch(OperationCanceledException) { }

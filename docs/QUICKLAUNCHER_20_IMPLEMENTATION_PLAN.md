@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig durch den Benutzer bestätigt (12/12). [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md). Phase 03F ausschließlich isoliert beauftragt: Dialoghierarchie und einheitliche Ordnerentfernung. Keine produktive Aktivierung, Schemaänderung oder Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig bestätigt (12/12), separat als `0f80e35` dokumentiert. Phase 03F isoliert umgesetzt: zentrale temporäre Dialoghierarchie und einheitliche Ordnerentfernung. Uncommittet/unstaged zur manuellen Freigabe, keine produktive Aktivierung oder Phase 04. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+>
+> [03F-Bericht](QUICKLAUNCHER_20_PHASE_03F_REPORT.md) · [03E-Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -157,7 +159,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -199,4 +201,12 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - Zusammenhängende temporäre Fensterkaskaden, Leerflächenklick mit sicherer Gestenabgrenzung, Drag über alle offenen Ebenen und Mini-Ordnerlöschung mit atomarer Übernahme der Kinder.
 - Bestehendes Schema 2, D12, Versionsschutz, Ressourcenschutz und Phase-06-Grenze unverändert.
 - Ausschließlich isolierte Implementierung, automatisiert bediente WinForms-Prüfungen, sechs tatsächliche synthetische Renderings und GIF; alte relevante Gruppen und Release-Build.
-- 03E als dfc03cd gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme offen. Keine weiteren produktiven Eingriffe oder Phase 04 ohne neuen Auftrag.
+- 03E als dfc03cd gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme inzwischen vollständig bestätigt (12/12). Keine weiteren produktiven Eingriffe oder Phase 04 ohne neuen Auftrag.
+
+## Phase 03F – Dialoghierarchie und einheitliches Löschen
+
+- Voraussetzung: vollständige persönliche 03E-Abnahme (12/12), separat als `0f80e35` dokumentiert.
+- Zentraler Dialogscope für Owner, temporäres Familien-TopMost und Fokus, einschließlich nativer geschachtelter Auswahl/Bestätigung und Fehlerhinweisen.
+- Ein zentraler Ordnerentfernungsdialog für Mini, Root-/Parent-Ordnersymbole und beide Verwaltungen; bestehender atomarer Writer unverändert.
+- Echte isolierte Owner-/Z-Order-/Fokus- und Löschpfadprüfungen, fünf synthetische Screenshots, bestehende Gruppen und Release-Build.
+- 03F uncommittet/unstaged zur manuellen Freigabe; keine produktive Aktivierung, Schema-/Statistikänderung oder Phase 04.

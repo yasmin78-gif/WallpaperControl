@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig durch den Benutzer bestätigt (12/12). [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md). Phase 03F ausschließlich isoliert beauftragt: Dialoghierarchie und einheitliche Ordnerentfernung. Keine produktive Aktivierung, Schemaänderung oder Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig bestätigt (12/12), separat als `0f80e35` dokumentiert. Phase 03F isoliert umgesetzt: zentrale temporäre Dialoghierarchie und einheitliche Ordnerentfernung. Uncommittet/unstaged zur manuellen Freigabe, keine produktive Aktivierung oder Phase 04. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+>
+> [03F-Bericht](QUICKLAUNCHER_20_PHASE_03F_REPORT.md) · [03E-Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -94,3 +96,10 @@ Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufe
 - Unterordner öffnen weitere Minis, Eltern bleiben sichtbar; Zweigwechsel und Schließen nur im betroffenen Unterzweig, Escape tiefste Ebene, Start/Außenklick ganze Familie. Keine künstliche Zwei-Ebenen-Grenze, keine verwaisten Fenster/Timer/Abonnements.
 - Interne Moves zwischen sämtlichen offenen Ebenen und auf geschlossene Ordner; Zyklen und unabhängige Familien ausgeschlossen. Zentraler Writer, gezielte atomare 2→1-Auflösung und strikte Versionsprüfung unverändert.
 - Mini-Löschen betrifft ausschließlich den angezeigten Ordner: Leerbestätigung oder bei Inhalt drei Optionen mit Name und direkter Anzahl. Einträge verschieben als sichere bevorzugte Aktion erhält Reihenfolge, IDs, Ziele, Icons und Unterbäume am alten Parent-Slot. Löschen samt Inhalt entfernt nur Launcher-Knoten. Abbruch/Persistenzfehler erhalten Daten und Fenster, keine Ressourcenbereinigung.
+
+## Verbindliche Ergänzung Phase 03F
+
+- Alle Launcher-Dialoge einschließlich Add/Edit, Ordner/Combine, Symbol-/Datei-/Ordnerwahl, Verwaltung, Bestätigungen und Hinweise liegen vor ihrer gesamten Familie; explizite Owner auch bei Schachtelung.
+- Nur temporäre Änderungen am TopMost-Band der betreffenden Familie; ursprüngliche Hierarchie und Fokus nach Save/Cancel/Fehler wiederherstellen, keine unbeabsichtigte Mini-Schließung oder Beeinträchtigung unabhängiger Fenster.
+- Einheitliche Ordnerentfernung über alle fünf Zugriffswege. Leer abbrechbare Bestätigung; gefüllt Übernahme/Löschen/Abbrechen mit Übernahme als sicherem Standard. Atomare Übernahme am bisherigen Slot mit unveränderten IDs/Reihenfolgen/Unterbäumen/Ressourcen. Keine echten Zieldateien löschen.
+- Schema 2, D12 und R20/R21 unverändert. Isolierte native Owner-/Z-Order-/Fokusprüfungen und tatsächliche synthetische Renderings; keine produktive Aktivierung.

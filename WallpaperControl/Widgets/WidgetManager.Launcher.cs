@@ -37,7 +37,7 @@ internal sealed partial class WidgetManager
             QueueLauncherFavicons();
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
-        { WebsiteIcons.DeleteUnused(entries.SelectMany(e=>new[]{e.CustomIcon,e.Favicon}),settings.Launcher.Entries); AppLogger.Info($"Launcher shortcut import failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherShortcutFailed",settings.ClockLanguageCode),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.OK,MessageBoxIcon.Warning); }
+        { WebsiteIcons.DeleteUnused(entries.SelectMany(e=>new[]{e.CustomIcon,e.Favicon}),settings.Launcher.Entries); AppLogger.Info($"Launcher shortcut import failed: type={ex.GetType().Name}"); LauncherDialogs.Message(launcherWidget,Localization.Get("LauncherShortcutFailed",settings.ClockLanguageCode),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
     private void ShowLauncherManager()=>ShowLauncherManagerFor(SelectedLauncherWidgetId);
     private void ShowLauncherManagerFor(Guid id,Guid? container=null)
@@ -46,7 +46,7 @@ internal sealed partial class WidgetManager
         using var list=new LauncherEntryList(()=>launcherContext?.ProjectWidget(id).Entries??LauncherEntries,SaveLauncherEntries,settings.ClockLanguageCode,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode(),launcherContext,launcherContext==null?null:id) { Dock=DockStyle.Fill };
         if(container is Guid current)list.SelectContainer(current);
         var close=new Button { Text=Localization.Get("ClipboardClose",settings.ClockLanguageCode),Dock=DockStyle.Bottom,Height=36,DialogResult=DialogResult.OK };
-        dialog.Controls.Add(list); dialog.Controls.Add(close); dialog.CancelButton=close; NotesDialogStyle.Apply(dialog,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()); dialog.ShowDialog();
+        dialog.Controls.Add(list); dialog.Controls.Add(close); dialog.CancelButton=close; NotesDialogStyle.Apply(dialog,settings.Launcher.Style,NotesDialogStyle.ResolveDarkMode()); LauncherDialogs.Show(dialog,launcherWindows.GetValueOrDefault(id)??launcherWidget,launcherContext?.ProjectWidget(id).Binding);
     }
     private void ApplyLauncherWidget(WidgetSettings target,bool restoreLocations)
     {

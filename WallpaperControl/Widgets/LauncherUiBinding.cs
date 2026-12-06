@@ -76,7 +76,7 @@ internal sealed partial class LauncherAggregateContext
         string message = Localization.Get(key, language);
         if (key == "LauncherV2MigrationInfo" && MigrationResult?.Plan is { } plan) message = string.Format(message, plan.RepairedCount, plan.ArchivedCount);
         if (Feedback != null) Feedback(message);
-        else MessageBox.Show(message, Localization.Get("LauncherTitle", language), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        else LauncherDialogs.Message(LauncherDialogs.OwnerFor(this,LauncherDialogs.ActiveDialog),message, Localization.Get("LauncherTitle", language), MessageBoxButtons.OK, MessageBoxIcon.Warning,binding:LauncherDialogs.BindingFor(this)??Project().Binding);
     }
     internal Task<T> AssetWorkAsync<T>(Func<CancellationToken, Task<T>> work, CancellationToken token)
     {

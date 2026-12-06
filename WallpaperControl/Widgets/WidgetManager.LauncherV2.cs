@@ -41,7 +41,7 @@ internal sealed partial class WidgetManager
     {
         if (launcherManagerDisposed) return;
         if (LauncherMessageSink != null) LauncherMessageSink(message);
-        else MessageBox.Show(message, Localization.Get("LauncherTitle", settings.ClockLanguageCode), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        else LauncherDialogs.Message(LauncherDialogs.OwnerFor(launcherContext,LauncherFormForChecks),message, Localization.Get("LauncherTitle", settings.ClockLanguageCode), MessageBoxButtons.OK, MessageBoxIcon.Warning,binding:LauncherDialogs.BindingFor(launcherContext));
     }
     private void LauncherContextChanged(LauncherContextNotice notice)
     {
@@ -111,7 +111,7 @@ internal sealed partial class WidgetManager
                     var version=context.State.Version;var expected=LauncherAggregateContext.WidgetFingerprint(widget);
                     bool confirmed=context.Mode==LauncherOperatingMode.IsolatedV2&&ConfirmLauncherRemovalForChecks!=null
                         ? ConfirmLauncherRemovalForChecks(widget)
-                        : MessageBox.Show(window,string.Format(Localization.Get("LauncherInstanceRemoveConfirm",settings.ClockLanguageCode),widget.Name),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
+                        : LauncherDialogs.Message(window,string.Format(Localization.Get("LauncherInstanceRemoveConfirm",settings.ClockLanguageCode),widget.Name),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
                     if(confirmed)context.ObserveUiOperation(context.RemoveWidgetAsync(id,version,expected),settings.ClockLanguageCode);
                 };
                 launcherWindows[id]=window;window.Location=projected.Location;

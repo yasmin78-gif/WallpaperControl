@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig durch den Benutzer bestätigt (12/12). [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md). Phase 03F ausschließlich isoliert beauftragt: Dialoghierarchie und einheitliche Ordnerentfernung. Keine produktive Aktivierung, Schemaänderung oder Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig bestätigt (12/12), separat als `0f80e35` dokumentiert. Phase 03F isoliert umgesetzt: zentrale temporäre Dialoghierarchie und einheitliche Ordnerentfernung. Uncommittet/unstaged zur manuellen Freigabe, keine produktive Aktivierung oder Phase 04. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+>
+> [03F-Bericht](QUICKLAUNCHER_20_PHASE_03F_REPORT.md) · [03E-Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md).
 
 ## Rahmen
 
@@ -64,7 +66,7 @@ Gemeinsame Phase-03-Abnahme: offen. Erst nach ausdrücklicher Gesamtfreigabe und
 - [ ] Mehrere Ordnererstellungen und Moves unmittelbar nacheinander, Dialog bestätigen/abbrechen, ohne Neustart.
 - [ ] Neustart erst nach gesonderter Freigabe: gespeicherte Ordnerstruktur erhalten, Mini nicht persistiert.
 
-## Phase 03E – isolierte manuelle Freigabe (offen)
+## Historische Phase-03E-Prüfreferenz (Abnahme 12/12 bestätigt)
 
 - [ ] Leerflächenklick im Hauptwidget schließt seine ganze Kaskade; Move, Resize, Drag, Scrollbar und Eintrags-/Menüklick tun dies nicht.
 - [ ] Mindestens drei Ordnerebenen gleichzeitig geöffnet; Eltern und Root sichtbar, rechts/links/Monitorgrenzen, automatische Größe/Scrollen und Darstellung sinnvoll. Tatsächlich verfügbare Monitor-/DPI-Konfiguration festhalten.
@@ -74,3 +76,14 @@ Gemeinsame Phase-03-Abnahme: offen. Erst nach ausdrücklicher Gesamtfreigabe und
 - [ ] Übernahme am alten Slot mit exakter Reihenfolge/IDs/Unterbäumen; Abbruch/isolierter Speicherfehler ohne Teilzustände oder vorschnell geschlossene Fenster; andere Familien/Ressourcen erhalten.
 
 Nur synthetisch isoliert prüfen. Kein produktiver 03E-Start oder realer Testbestand ohne gesonderten Auftrag. Persönliche 03D-Abnahme (11/11) bleibt abgeschlossen; Statistikbefund bleibt separat offen.
+
+## Phase 03F – isolierte manuelle Freigabe (offen)
+
+- [ ] Dialoge aus Root, Mini und tiefster Ebene bei mehreren geöffneten Minis: Inhalt/Schaltflächen liegen vollständig vor der ganzen Familie.
+- [ ] Einzelstarter Add/Edit, Ordner Create/Edit/Combine, Symbol-/Datei-/Ordnerauswahl, Hinweise/Fehler und Verwaltung prüfen; verschachtelte Dialoge gehören zum Editor.
+- [ ] Speichern/Abbrechen/Fehler erhält bzw. stellt Owner-/TopMost-Hierarchie und Fokus wieder her; Minis schließen während des Dialogs nicht versehentlich. Unabhängige Fenster bleiben unbeeinflusst.
+- [ ] Alle fünf Ordner-Löschzugriffe: Mini-Menü, Root-Ordnersymbol, Parent-Mini-Ordnersymbol, Einträge verwalten und Eintragsverwaltung der Einstellungen. Leer Bestätigung, gefüllt dieselben drei Optionen mit sicherem Standard.
+- [ ] Übernahme erhält exakte Reihenfolge, IDs, Ziele, Icons und Unterbäume am alten Slot; Löschen entfernt nur Launcher-Knoten, Abbruch/isolierter Speicherfehler unverändert; offene Zweige korrekt aktualisiert.
+- [ ] Hell/dunkel, Tastatur und tatsächlich vorhandene DPI-/Monitor-Konfigurationen prüfen und benennen; keine nicht vorhandenen Konfigurationen als persönlich geprüft darstellen.
+
+Ausschließlich synthetisch isoliert prüfen. Persönliche 03E-Abnahme (12/12) bleibt abgeschlossen. Statistikbefund offen, keine produktive Aktivierung oder Phase 04.

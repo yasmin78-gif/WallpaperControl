@@ -40,8 +40,8 @@ internal sealed class LauncherEntryForm : Form
             new Label { Text=L("LauncherTarget"),Location=new(18,78),AutoSize=true },target,
             argumentsLabel,arguments]);
         var browse=new Button { Text=L("LauncherBrowse"),Location=new(458,100),Width=110 };
-        var menu=new ContextMenuStrip(); menu.Items.Add(L("LauncherFile"),null,(_,_)=> { using var picker=new OpenFileDialog { Filter=L("LauncherAllFiles")+"|*.*",CheckFileExists=true }; if(picker.ShowDialog(this)==DialogResult.OK)target.Text=picker.FileName; });
-        menu.Items.Add(L("LauncherFolder"),null,(_,_)=> { using var picker=new FolderBrowserDialog(); if(picker.ShowDialog(this)==DialogResult.OK)target.Text=picker.SelectedPath; });
+        var menu=new ContextMenuStrip(); menu.Items.Add(L("LauncherFile"),null,(_,_)=> { using var picker=new OpenFileDialog { Filter=L("LauncherAllFiles")+"|*.*",CheckFileExists=true }; if(LauncherDialogs.Pick(picker,this)==DialogResult.OK)target.Text=picker.FileName; });
+        menu.Items.Add(L("LauncherFolder"),null,(_,_)=> { using var picker=new FolderBrowserDialog(); if(LauncherDialogs.Pick(picker,this)==DialogResult.OK)target.Text=picker.SelectedPath; });
         ContextMenuTheme.Apply(menu,dark); browse.Click+=(_,_)=>menu.Show(browse,new Point(0,browse.Height)); Controls.Add(browse);
         var save=new Button { Text=L("LauncherSave"),Location=new(335,235),Width=110 }; var cancel=new Button { Text=L("LauncherCancel"),Location=new(458,235),Width=110,DialogResult=DialogResult.Cancel };
         var choose=new Button { Text=L("LauncherChooseIcon"),Location=new(100,165),Size=new(260,32) };
@@ -60,21 +60,21 @@ internal sealed class LauncherEntryForm : Form
         choose.Click+=async (_,_)=>
         {
             using var picker=new OpenFileDialog { Filter=L("LauncherImageFilter"),CheckFileExists=true };
-            if(picker.ShowDialog(this)!=DialogResult.OK)return;
+            if(LauncherDialogs.Pick(picker,this)!=DialogResult.OK)return;
             choose.Enabled=reset.Enabled=save.Enabled=false;
             try
             {
                 await SelectCustomIconAsync(picker.FileName);
             }
             catch(OperationCanceledException) { }
-            catch(Exception) { if(!IsDisposed&&!iconPreviewClosed)MessageBox.Show(this,L("LauncherInvalidIcon"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
+            catch(Exception) { if(!IsDisposed&&!iconPreviewClosed)LauncherDialogs.Message(this,L("LauncherInvalidIcon"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
             finally { if(!IsDisposed&&!iconPreviewClosed)choose.Enabled=reset.Enabled=save.Enabled=true; }
         };
         reset.Click+=(_,_)=> { if(draftSession!=null)draftSession.IconIntent=true; customIcon=null; RefreshIconPreview(); };
         save.Click+=(_,_)=> { try { var created=LauncherTargets.Create(name.Text,target.Text,LauncherTargets.IsWebsite(target.Text.Trim())?"":arguments.Text,entry?.Id);
                 Result=created with { CustomIcon=LauncherTargets.IsWebsite(created.Target)?customIcon:null,Favicon=automaticIcons.GetValueOrDefault(created.Target)??entry?.Favicon,FaviconFor=automaticIcons.ContainsKey(created.Target)?created.Target:entry?.FaviconFor }; DialogResult=DialogResult.OK; }
             catch(Exception ex) when(ex is ArgumentException or IOException or NotSupportedException or System.Security.SecurityException)
-            { MessageBox.Show(this,L(ex is ArgumentException&&ex.Message=="LauncherArgumentsOnly"?"LauncherArgumentsOnly":"LauncherInvalidTarget"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); } };
+            { LauncherDialogs.Message(this,L(ex is ArgumentException&&ex.Message=="LauncherArgumentsOnly"?"LauncherArgumentsOnly":"LauncherInvalidTarget"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); } };
         Controls.AddRange([save,cancel]); AcceptButton=save; CancelButton=cancel; NotesDialogStyle.Apply(this,style,dark);
         WebsiteControls();
         Shown+=(_,_)=>RefreshIconPreview();

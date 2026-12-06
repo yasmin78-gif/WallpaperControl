@@ -98,3 +98,17 @@ Phase 03F ausschließlich isoliert beauftragt: zentrale Dialoghierarchie und
 vereinheitlichte Ordnerentfernung. Keine produktive Aktivierung, Schema-,
 Statistik- oder Konfigurationsänderung, keine Phase 04. 03F uncommittet/unstaged
 zur manuellen Freigabe vorlegen. R20/R21 und alle bisherigen Schutzverträge gelten.
+
+03F isoliert umgesetzt: LauncherDialogs als zentraler Owner-/Modal-/Fokus-Scope,
+keine dauerhaften TopMost-Änderungen. LauncherFolderUi.RemoveAsync vereinheitlicht
+alle Ordner-Löschzugriffe vor dem bestehenden zentralen Writer.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_03F_REPORT.md. 03F bleibt uncommittet/unstaged;
+manuelle Freigabe offen, keine produktive Aktivierung oder Phase 04.
+
+Neueste Freigabe: Phase 03F vollständig akzeptiert; Commit, Vorbereitung und
+anschließender kontrollierter produktiver Wechsel ohne weiteren Zwischenhalt
+autorisiert, sofern sämtliche Sicherheits-/Bestandsprüfungen bestehen. Frische
+vollständige private ruhende Sicherung verifizieren; separaten normalen Kandidaten
+mit bestehender gültiger Format-2-Datei starten. Danach persönliche Abnahme
+auf Dialoghierarchie und einheitliches Löschen konzentrieren. Statistikbefund
+bleibt separat offen; R20/R21 unverändert, keine Phase 04.

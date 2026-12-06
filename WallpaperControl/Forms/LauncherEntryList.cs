@@ -33,6 +33,7 @@ internal sealed partial class LauncherEntryList : UserControl
     private async void Act(int action)
     {
         if(launcherContext==null) { ActLegacy(action); return; }
+        LauncherDialogs.Remember(this,Projection.Binding);
         if(listNavigation!=null&&(action==0||list.SelectedItem is LauncherEntry {Folder:not null})){ActHierarchy(action);return;}
         if(pendingAction)return; pendingAction=true; UpdateButtons();
         try
@@ -48,7 +49,7 @@ internal sealed partial class LauncherEntryList : UserControl
                 var before=action==1?entries[index]:null;
                 using var dialog=new LauncherEntryForm(before,language,style,dark,cachedEntries:entries,draftSession:launcherContext.CreateDraft());
                 activeDialog=dialog;
-                if(dialog.ShowDialog(FindForm())!=DialogResult.OK||dialog.Result==null)return;
+                if(LauncherDialogs.Show(dialog,FindForm(),Projection.Binding)!=DialogResult.OK||dialog.Result==null)return;
                 result=before==null?await binding.AddAsync(dialog.Result):await binding.EditAsync(before,dialog.Result,dialog.IconIntent);
             }
             else
@@ -71,7 +72,7 @@ internal sealed partial class LauncherEntryList : UserControl
         {
             if(action==1&&(index<0||index>=entries.Count)||action==0&&entries.Count>=LauncherSettings.MaximumEntries)return;
             using var dialog=new LauncherEntryForm(action==0?null:entries[index],language,style,dark,cachedEntries:entries);
-            if(dialog.ShowDialog(FindForm())!=DialogResult.OK||dialog.Result==null)return;
+            if(LauncherDialogs.Show(dialog,FindForm())!=DialogResult.OK||dialog.Result==null)return;
             if(action==0) { entries.Add(dialog.Result); index=entries.Count-1; } else entries[index]=dialog.Result;
         }
         else if(index>=0&&index<entries.Count) { if(action==2)entries.RemoveAt(index); else { int direction=action==3?-1:1; LauncherTargets.Move(entries,index,direction); index=Math.Clamp(index+direction,0,Math.Max(0,entries.Count-1)); } }
