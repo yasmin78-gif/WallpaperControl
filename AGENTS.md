@@ -73,20 +73,21 @@ Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag. Private Belege außerhalb Gi
 
 Persönliche Phase-03D-Abnahme vollständig (11/11), dokumentiert unter
  docs/QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md. Statistikbefund bleibt offen.
-Phase 03E ist ausschließlich isoliert beauftragt: Leerflächenklick, temporäre
-Fensterkaskaden und sichere Ordnerentfernung. Keine produktive Aktivierung,
-Daten-/Statistikänderung, eigenmächtige Beendigung/Neustarts oder Phase 04.
-03E vollständig uncommittet/unstaged vorlegen und zur manuellen Freigabe halten.
+Phase 03E ist nach ausdrücklicher Freigabe als dfc03cd gesichert und am 06.12.2026
+um 13:48 Uhr kontrolliert produktiv gestartet. Separater normaler Kandidat mit
+bestehender gültiger Format-2-Datei, vollständig verifizierte frische ruhende
+private Sicherung. Vor Wechsel keine primäre Instanz, danach genau eine korrekte
+Instanz. Rohdokument Revision 42, alle 311 Launcher-Dateien und 133 native Werte
+sowie Installation/Autostart unverändert; verschachtelte Struktur einschließlich
+Leer-/Ein-Kind-Ordnern erhalten, keine automatische Auflösung beim Laden.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACTIVATION_REPORT.md.
+Checkliste: docs/QUICKLAUNCHER_20_PHASE_03E_MANUAL_ACCEPTANCE.md.
 
-Phase 03E isoliert umgesetzt und mit 260 neuen Prüfungen vorgelegt; Bericht:
-docs/QUICKLAUNCHER_20_PHASE_03E_REPORT.md. Temporäre zusammenhängende Kaskaden,
-Leerflächenklick und sichere Mini-Ordnerentfernung über zentralen Writer.
-Implementierung vollständig uncommittet/unstaged, manuelle Freigabe offen.
-Keinen produktiven 03E-Kandidaten starten oder realen Testbestand verändern.
-
-Neueste Freigabe: Phase 03E vollständig freigegeben. Commit, separaten normalen
-Kandidaten, lesende Bestands-/Format-2-/Recovery-Prüfung und anschließend
-kontrollierten produktiven Wechsel ohne weiteren Zwischenhalt durchführen,
-sofern alle Sicherheitsprüfungen bestehen. Frische vollständige private ruhende
-Sicherung verifizieren; danach persönliche Funktionsabnahme abwarten.
-Statistikbefund bleibt separat offen, keine Korrektur/Rücksetzung. Keine Phase 04.
+Persönliche 03E-Funktionsabnahme offen. Kandidat laufen lassen und dem Benutzer
+überlassen; keine eigenen produktiven CRUD-/Fehlertests. Statistikdiskontinuität
+erneut beobachtet (vier Datensätze vor Start, einer danach; neue Tracking-Zeiten).
+Befund separat offen, keine uneingeschränkte technische Gesamtfreigabe oder
+Statistikfehlerbehebung behaupten, keine Korrektur/Rücksetzung. Keine weiteren
+Designänderungen, Neustarts/Rollbacks, Migration, Installation, Versionsanhebung,
+Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push oder Phase 04 ohne
+neuen Auftrag. Private Belege außerhalb Git; R20/R21 bleiben Phase-07-Gates.

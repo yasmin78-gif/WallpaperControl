@@ -1,11 +1,8 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
-> Aktuell, 06.12.2026: Phase 03D persönlich vollständig abgenommen (11/11), dokumentiert im [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Phase 03E ausschließlich isoliert umgesetzt: temporäre Fensterkaskaden, Leerflächenklick und sichere Mini-Ordnerentfernung. Implementierung uncommittet/unstaged zur manuellen Freigabe. Keine produktive 03E-Aktivierung und keine Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03E freigegeben und als `dfc03cd` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument (Revision 42), alle 311 Launcher-Dateien und 133 native Werte sowie Installation/Autostart unverändert. Persönliche 03E-Funktionsabnahme offen, 03D-Abnahme (11/11) abgeschlossen. Statistikdiskontinuität erneut beobachtet (vier Datensätze vor Start, einer danach); Befund separat offen, keine Korrektur/Rücksetzung und keine uneingeschränkte technische Gesamtfreigabe. Keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [03E-Bericht](QUICKLAUNCHER_20_PHASE_03E_REPORT.md).
-
-
-Die ursprünglichen Prüflisten unterhalb sind historische Referenzvorlagen des abgeschlossenen Phase-03D-Stands; ihre unveränderten Kästchen weisen keine aktuelle offene 03D-Abnahme aus. Maßgeblich ist die vollständige Benutzerbestätigung (11/11). Nur der abschließende Phase-03E-Abschnitt ist neu und offen.
+> [03E-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03E_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03E_MANUAL_ACCEPTANCE.md).
 
 ## Rahmen
 
