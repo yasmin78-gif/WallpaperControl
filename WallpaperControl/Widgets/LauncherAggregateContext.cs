@@ -83,6 +83,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         Assets = new(ShortcutDirectory, IconDirectory); Backups = new(Path.Combine(Root, "Backups"), Assets);
         repository = new(store, Backups, Assets, protection,recovery:approval?.FormatVersion==2?new LauncherRecoveryJournal(Root,approval.RecoveryBinding(Root)):null);
         migration = new(legacy, store, Backups, Assets, Localization.Get("LauncherTitle", language), repository: repository);
+        InitializeMultiRunner();
         worker = Task.Factory.StartNew(() => { foreach (var action in queue.GetConsumingEnumerable()) action(); }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
     private Task<T> Enqueue<T>(Func<T> operation, T rejected, IDisposable? lease = null)
@@ -122,6 +123,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         foreach(var previous in state.GetDocument()?.Widgets??[])
             if(snapshot.GetDocument()?.Widgets.FirstOrDefault(w=>w.Id==previous.Id) is not { } current||current.Enabled!=previous.Enabled)widgetGenerations.AddOrUpdate(previous.Id,1,(_,old)=>checked(old+1));
         Volatile.Write(ref state, snapshot); LastResult = result;
+        MultiRunner.CancelMissingWidgets(snapshot.GetDocument()?.Widgets.Select(w=>w.Id)??[]);
         if(snapshot.Status==LauncherLoadStatus.Valid)lock(previewLock)foreach(var id in previews.Keys.ToArray())
             if(!snapshot.GetDocument()!.Widgets.Any(w=>w.Id==id))CancelPresentation(id);
         string? key = result != null && !result.Confirmed && result.ErrorCode is not ("SupersededAsset" or "PreviewCanceled") ? ErrorKey(result) : null;
@@ -155,7 +157,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     }
     internal static bool CanPresentWidget(LauncherWidgetSettings w) => (w.Presentation.LegacyLayout || w.Geometry.Width is >=180 and <=2400 && w.Geometry.Height is >=120 and <=1400) && w.Presentation.IconSize is 24 or 32 or 48 or 64
         && w.Presentation.Columns is >= 2 and <= 6 && w.Presentation.MaximumHeight is >= 300 and <= 1400 && SupportedContainer(w.Root);
-    private static bool SupportedContainer(LauncherContainer c)=>c.Items.All(i=>i is SingleLauncherItem||i is FolderLauncherItem f&&SupportedContainer(f.Content));
+    private static bool SupportedContainer(LauncherContainer c)=>c.Items.All(i=>i is SingleLauncherItem||i is MultiLauncherItem||i is FolderLauncherItem f&&SupportedContainer(f.Content));
     internal IReadOnlyList<LauncherWidgetSettings> Widgets => State.GetDocument()?.Widgets ?? [];
     // Compatibility facade: old single-view callers never flatten a multi-widget document.
     internal LauncherSettings Project() => CanPresent(State) ? ProjectWidget(State.GetDocument()!.Widgets[0].Id) : BlockedProjection(Guid.Empty);
@@ -201,6 +203,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
     }
     private async Task FinishAsync()
     {
+        await MultiRunner.StopAsync().ConfigureAwait(false);
         Task[] pending; lock (jobs) pending = jobs.ToArray();
         try { await Task.WhenAll(pending).ConfigureAwait(false); } catch { }
         queue.CompleteAdding(); await worker.ConfigureAwait(false);

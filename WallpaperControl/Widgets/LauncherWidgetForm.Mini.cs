@@ -78,7 +78,7 @@ internal sealed partial class LauncherWidgetForm
     }
     private void ConnectPopupLifetime()
     {
-        if(!IsMini&&settings.Binding is {} binding)binding.Context.Changed+=FamilyChanged;
+        if(!IsMini&&settings.Binding is {} binding){binding.Context.Changed+=FamilyChanged;binding.Context.MultiRunner.Changed+=MultiChanged;}
         miniGuard.Tick+=(_,_)=>CheckMiniDismissal(Cursor.Position,(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0,(GetAsyncKeyState(0x1B)&0x8000)!=0,Foreground());
     }
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
@@ -103,7 +103,7 @@ internal sealed partial class LauncherWidgetForm
         if(mini?.miniAnchor==id){CloseMini();return;}CloseMini();
         if(AreaForChild(id).IsEmpty){tooltip.Show(Localization.Get("LauncherMiniNoSpace",language),this,10,10,4000);return;}
         var popup=new LauncherWidgetForm(binding.Context.ProjectWidget(binding.WidgetId),language,_=>{},_=>throw new InvalidOperationException("Popup uses central container operations"),()=>{if(mini==null)return;root.requestedManagerContainer=mini.CurrentContainerId;root.structuralPending=true;try{root.manage();}finally{root.structuralPending=false;root.requestedManagerContainer=null;}},popupOwner:this,popupFolder:id);
-        popup.FolderEditorForChecks=FolderEditorForChecks;popup.FolderRemovalForChecks=FolderRemovalForChecks;popup.EntryEditorForChecks=EntryEditorForChecks;popup.MiniRemovalForChecks=MiniRemovalForChecks;
+        popup.FolderEditorForChecks=FolderEditorForChecks;popup.FolderRemovalForChecks=FolderRemovalForChecks;popup.EntryEditorForChecks=EntryEditorForChecks;popup.MiniRemovalForChecks=MiniRemovalForChecks;popup.MultiEditorForChecks=MultiEditorForChecks;popup.MultiRemovalForChecks=MultiRemovalForChecks;
         mini=popup;popup.TopMost=true;popup.ApplyTheme(dark);popup.Show();popup.PositionMini();
         root.foregroundAtOpen=Foreground();root.pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;root.escapeWasDown=(GetAsyncKeyState(0x1B)&0x8000)!=0;root.miniGuard.Start();
     }
@@ -153,7 +153,7 @@ internal sealed partial class LauncherWidgetForm
     }
     private void DisposePopupLifetime()
     {
-        if(!IsMini&&settings.Binding is {} binding)binding.Context.Changed-=FamilyChanged;
+        if(!IsMini&&settings.Binding is {} binding){binding.Context.Changed-=FamilyChanged;binding.Context.MultiRunner.Changed-=MultiChanged;}
         CloseMini();
         if(IsMini&&ReferenceEquals(popupOwner!.mini,this))popupOwner.mini=null;
         if(FamilyRoot.mini==null)FamilyRoot.miniGuard.Stop();miniGuard.Dispose();

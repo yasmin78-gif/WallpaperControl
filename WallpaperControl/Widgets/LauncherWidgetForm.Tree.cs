@@ -21,7 +21,7 @@ internal sealed partial class LauncherWidgetForm
     private void RefreshTree(){if(navigation==null)return;var before=navigation.CurrentId;navigation.Repair();if(before!=navigation.CurrentId)navigationRestoreOffset=navigation.Offset;settings.Entries=navigation.Entries;}
     private void NavigateFolder(Guid id){if(navigation==null)return;OpenMini(id);}
     private void NavigateBack(){if(navigation==null||!CanNavigateBack)return;if(IsMini){CloseBranch();return;}navigation.SaveOffset(viewport.ScrollOffset);if(navigation.Back()){navigationRestoreOffset=navigation.Offset;RefreshTree();Render();}}
-    private void ShowNewTypes(){if(ScopedBinding==null){Add(null);return;}newTypes?.Dispose();newTypes=LauncherFolderUi.Types(language,dark,()=>Add(null),async()=>await EditFolderAsync(null));newTypes.Show(Cursor.Position);}
+    private void ShowNewTypes(){if(ScopedBinding==null){Add(null);return;}newTypes?.Dispose();newTypes=LauncherFolderUi.Types(language,dark,()=>Add(null),async()=>await EditFolderAsync(null),async()=>await EditMultiAsync(null));newTypes.Show(Cursor.Position);}
     private async Task EditFolderAsync(FolderLauncherItem? folder){var binding=ScopedBinding;if(binding?.Editable!=true||entryActionPending)return;entryActionPending=true;try{var result=await LauncherFolderUi.EditAsync(binding,folder,language,settings.Style,dark,this,FolderEditorForChecks);if(result!=null)CompleteTreeOperation(binding,result);}catch(OperationCanceledException){}catch(ObjectDisposedException){}finally{entryActionPending=false;}}
     private async Task DuplicateFolderAsync(FolderLauncherItem folder){var binding=ScopedBinding;if(binding?.Editable!=true||FamilyRoot.structuralPending)return;FamilyRoot.structuralPending=true;try{var result=await binding.Context.DuplicateFolderAsync(binding.WidgetId,binding.Version,folder);CompleteTreeOperation(binding,result);}finally{FamilyRoot.structuralPending=false;}}
     private async Task RemoveFolderAsync(FolderLauncherItem folder){var binding=ScopedBinding;if(binding?.Editable!=true||entryActionPending)return;entryActionPending=true;try{var result=await LauncherFolderUi.RemoveAsync(binding,folder,language,this,FolderRemovalForChecks,MiniRemovalForChecks,settings.Style,dark);if(result!=null)CompleteTreeOperation(binding,result);}catch(OperationCanceledException){}catch(ObjectDisposedException){}finally{entryActionPending=false;}}
@@ -30,13 +30,21 @@ internal sealed partial class LauncherWidgetForm
         void Complete(){if(disposed)return;binding.Report(result,language);RefreshTree();Render();}
         if(disposed)return;if(InvokeRequired){try{BeginInvoke((Action)Complete);}catch(InvalidOperationException){}}else Complete();
     }
-    private IEnumerable<LauncherEntry> IconEntries()=>settings.Entries.Concat(settings.Entries.Where(e=>e.Folder!=null).SelectMany(e=>e.Folder!.Content.Items.Take(4).OfType<SingleLauncherItem>().Select(LauncherAggregateContext.ToEntry)));
+    private IEnumerable<LauncherEntry> IconEntries()
+    {
+        IEnumerable<LauncherEntry> Jobs(MultiLauncherItem multi)=>multi.Jobs.Take(4).Select(j=>new LauncherEntry(j.Id,j.Name??"",j.LaunchTarget.Target,CustomIcon:j.LaunchTarget.CustomIcon,Favicon:j.LaunchTarget.Favicon,FaviconFor:j.LaunchTarget.FaviconFor));
+        foreach(var entry in settings.Entries)
+        {
+            yield return entry;if(entry.Multi is {} multi)foreach(var job in Jobs(multi))yield return job;
+            if(entry.Folder is {} folder)foreach(var child in folder.Content.Items.Take(4)){if(child is SingleLauncherItem single)yield return LauncherAggregateContext.ToEntry(single);else if(child is MultiLauncherItem nested){if(nested.CustomIcon!=null)yield return new(nested.Id,nested.Name,"",CustomIcon:nested.CustomIcon);foreach(var job in Jobs(nested))yield return job;}}
+        }
+    }
     private void DrawFolder(Graphics g,FolderLauncherItem folder,RectangleF bounds,int size,Color accent)
     {
         float x=bounds.X+(CellWidth-size)/2f,y=bounds.Y+6;using var gold=new SolidBrush(Color.FromArgb(240,207,158,51));using var rim=new Pen(accent,1);
         g.FillRectangle(gold,x,y+size*.22f,size,size*.72f);g.FillRectangle(gold,x,y,size*.45f,size*.3f);g.DrawRectangle(rim,x,y+size*.22f,size,size*.72f);
         if(folder.CustomIcon is {} own&&icons.TryGetValue(own,out var image))g.DrawImage(image,x+size*.15f,y+size*.25f,size*.72f,size*.65f);
-        else {int n=0;foreach(var child in folder.Content.Items.Take(4)){float tx=x+size*.12f+(n%2)*size*.4f,ty=y+size*.28f+(n/2)*size*.3f;float small=size*.28f;if(child is SingleLauncherItem single&&IconKey(LauncherAggregateContext.ToEntry(single)) is {} key&&icons.TryGetValue(key,out var icon))g.DrawImage(icon,tx,ty,small,small);else {using var brush=new SolidBrush(child is FolderLauncherItem?Color.Khaki:accent);g.FillRectangle(brush,tx,ty,small,small);}n++;}}
+        else {int n=0;foreach(var child in folder.Content.Items.Take(4)){float tx=x+size*.12f+(n%2)*size*.4f,ty=y+size*.28f+(n/2)*size*.3f;float small=size*.28f;if(child is MultiLauncherItem multi)LauncherMultiIcons.Draw(g,multi,new(tx,ty,small,small),CachedIcon);else if(child is SingleLauncherItem single&&IconKey(LauncherAggregateContext.ToEntry(single)) is {} key&&icons.TryGetValue(key,out var icon))g.DrawImage(icon,tx,ty,small,small);else {using var brush=new SolidBrush(child is FolderLauncherItem?Color.Khaki:accent);g.FillRectangle(brush,tx,ty,small,small);}n++;}}
     }
     private void BeginInternalPointer(LauncherEntry entry,PointF p)
     {

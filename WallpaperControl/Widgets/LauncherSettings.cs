@@ -7,6 +7,7 @@ internal sealed record LauncherEntry(Guid Id, string Name, string Target, string
     string? CustomIcon = null, string? Favicon = null, string? FaviconFor = null)
 {
     internal FolderLauncherItem? Folder {get;init;}
+    internal MultiLauncherItem? Multi {get;init;}
     internal string? WebsiteIcon => LauncherTargets.IsWebsite(Target) ? CustomIcon ?? (FaviconFor==Target?Favicon:null) : null;
 }
 internal sealed class LauncherSettings

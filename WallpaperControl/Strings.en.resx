@@ -2054,7 +2054,7 @@ Would you like to open the release page?</value>
   <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Icons only</value></data>
   <data name="LauncherSingleType" xml:space="preserve"><value>Single launcher</value></data>
   <data name="LauncherOrganizationalFolder" xml:space="preserve"><value>Folder</value></data>
-  <data name="LauncherMultiType" xml:space="preserve"><value>Multi-launcher (from phase 04)</value></data>
+  <data name="LauncherMultiType" xml:space="preserve"><value>Multi launcher</value></data>
   <data name="LauncherNewFolder" xml:space="preserve"><value>New folder</value></data>
   <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Automatic preview / remove custom icon</value></data>
   <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Delete folder “{0}” with {1} contained entries (including nested folders)?</value></data>
@@ -2063,4 +2063,36 @@ Would you like to open the release page?</value>
   <data name="LauncherMiniRemoveEmpty" xml:space="preserve"><value>Delete empty folder “{0}”?</value></data>
   <data name="LauncherMiniMoveEntries" xml:space="preserve"><value>Move entries</value></data>
   <data name="LauncherMiniDeleteContents" xml:space="preserve"><value>Delete folder and contents</value></data>
+  <data name="LauncherMultiNew" xml:space="preserve"><value>New multi launcher</value></data>
+  <data name="LauncherMultiJob" xml:space="preserve"><value>Launch job</value></data>
+  <data name="LauncherMultiTargetEdit" xml:space="preserve"><value>Choose / edit target…</value></data>
+  <data name="LauncherWorkingDirectory" xml:space="preserve"><value>Working directory (direct programs only)</value></data>
+  <data name="LauncherMultiDelay" xml:space="preserve"><value>Delay after this job (milliseconds; no delay after final job)</value></data>
+  <data name="LauncherMultiSkip" xml:space="preserve"><value>Skip program if already running</value></data>
+  <data name="LauncherMultiSkipShort" xml:space="preserve"><value>Skip running</value></data>
+  <data name="LauncherMultiProbeHint" xml:space="preserve"><value>Checks compare executable paths, not profiles or arguments. Unknown state starts normally. Shell shortcuts keep their embedded settings.</value></data>
+  <data name="LauncherMultiChooseTarget" xml:space="preserve"><value>No launch target selected yet.</value></data>
+  <data name="LauncherMultiInvalidJob" xml:space="preserve"><value>Choose a valid launch target and, if used, an existing absolute working directory.</value></data>
+  <data name="LauncherMultiInvalid" xml:space="preserve"><value>Enter a valid name and at least one launch job.</value></data>
+  <data name="LauncherMultiErrorPolicy" xml:space="preserve"><value>When a launch fails</value></data>
+  <data name="LauncherMultiContinue" xml:space="preserve"><value>Continue with remaining jobs (default)</value></data>
+  <data name="LauncherMultiAbort" xml:space="preserve"><value>Abort remaining jobs</value></data>
+  <data name="LauncherMultiRemoveConfirm" xml:space="preserve"><value>Remove multi launcher “{0}” with {1} launch jobs? Linked programs and files are preserved.</value></data>
+  <data name="LauncherMultiProgress" xml:space="preserve"><value>Launching: {0} of {1} jobs processed.</value></data>
+  <data name="LauncherMultiFinishedSummary" xml:space="preserve"><value>Finished: {0} started, {1} skipped, {2} failed, {3} not run.</value></data>
+  <data name="LauncherMultiCanceledSummary" xml:space="preserve"><value>Canceled: {0} started, {1} skipped, {2} failed, {3} not run.</value></data>
+  <data name="LauncherMultiAlreadyRunning" xml:space="preserve"><value>This multi launcher is already running.</value></data>
+  <data name="LauncherMultiShowResult" xml:space="preserve"><value>Show launch results</value></data>
+  <data name="LauncherMultiOutcomeStarted" xml:space="preserve"><value>Started</value></data>
+  <data name="LauncherMultiOutcomeSkipped" xml:space="preserve"><value>Already running – skipped</value></data>
+  <data name="LauncherMultiOutcomeFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="LauncherMultiOutcomeNotRun" xml:space="preserve"><value>Not run</value></data>
+  <data name="LauncherMultiErrorAccessDenied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="LauncherMultiErrorMissingTarget" xml:space="preserve"><value>Target not found</value></data>
+  <data name="LauncherMultiErrorStartFailed" xml:space="preserve"><value>Target could not be started</value></data>
+  <data name="LauncherTargetProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="LauncherTargetFile" xml:space="preserve"><value>File</value></data>
+  <data name="LauncherTargetFolder" xml:space="preserve"><value>File system folder</value></data>
+  <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
+  <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell shortcut</value></data>
 </root>

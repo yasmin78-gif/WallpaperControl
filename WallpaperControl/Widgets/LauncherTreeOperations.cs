@@ -48,8 +48,8 @@ internal static partial class LauncherOperations
 }
 internal sealed partial class LauncherAggregateContext
 {
-    internal Task<LauncherCommitResult> TreeAsync(Guid widgetId,LauncherVersion? version,Func<LauncherWidgetSettings,LauncherOperationDecision> patch)
-        =>Enqueue(()=>{var result=version==null||!AllowsWidgetStructureChanges?Rejected:repository.Commit(version,d=>{var w=LauncherOperations.Widget(d,widgetId);return w==null||!CanPresentWidget(w)?LauncherOperationDecision.Reject("MissingOwner"):patch(w);});Publish(repository.Load(),result);return result;},Rejected);
+    internal Task<LauncherCommitResult> TreeAsync(Guid widgetId,LauncherVersion? version,Func<LauncherWidgetSettings,LauncherOperationDecision> patch,Action? prepare=null,IDisposable? lease=null)
+        =>Enqueue(()=>{LauncherCommitResult result;try{prepare?.Invoke();result=version==null||!AllowsWidgetStructureChanges?Rejected:repository.Commit(version,d=>{var w=LauncherOperations.Widget(d,widgetId);return w==null||!CanPresentWidget(w)?LauncherOperationDecision.Reject("MissingOwner"):patch(w);});}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or System.Security.SecurityException){result=new(LauncherCommitStatus.OperationFailed,ErrorCode:ex.GetType().Name);}Publish(repository.Load(),result);return result;},Rejected,lease);
     internal Task<LauncherCommitResult> AddFolderAsync(Guid widget,Guid container,LauncherVersion? version,FolderLauncherItem folder)
         =>TreeAsync(widget,version,w=>{var c=LauncherOperations.Container(w,container);if(c==null||!LauncherAppearance.ValidTitle(folder.Name)||folder.Content.Items.Count!=0)return LauncherOperationDecision.Reject("InvalidFolder");c.Items.Add(new FolderLauncherItem{Id=folder.Id,Name=folder.Name,CustomIcon=folder.CustomIcon});return LauncherOperationDecision.Applied;});
     internal Task<LauncherCommitResult> EditFolderAsync(Guid widget,LauncherVersion? version,FolderLauncherItem original,string name,string? icon)

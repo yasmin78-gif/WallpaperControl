@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und vom Benutzer freigegeben, persönliche Phase-03F-Abnahme acht von acht Punkten. [Abschlussbericht](QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md). Phase 04A/B/C gemeinsam ausschließlich isoliert beauftragt. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates. Keine produktive Phase-04-Aktivierung, keine Phase 05/06.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung freigegeben; Sicherung und Vorbereitung der produktiven Abnahme beauftragt. Gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+>
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -88,7 +90,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Phase 03 – Ordner, Navigation und internes Drag & Drop
 
-**Gemeinsam beauftragt und isoliert umgesetzt:** 03A → 03B → 03C, keine manuellen Zwischenhalte. Vorhandenes Schema 2 unverändert. Gesamte Implementierung zur Abnahmevorbereitung freigegeben und als `d0ad147` auf `feature/quicklauncher-20-phase-03` gesichert; Vorbereitungsprüfungen und gesondert freigegebener Wechsel ausgeführt. Acht von elf persönlichen Punkten bestätigt; Gesamtfreigabe offen. 03D ergänzt das Bedienkonzept, Phase 04 bleibt gesperrt.
+**Gemeinsam beauftragt und isoliert umgesetzt:** 03A → 03B → 03C, keine manuellen Zwischenhalte. Vorhandenes Schema 2 unverändert. Gesamte Implementierung zur Abnahmevorbereitung freigegeben und als `d0ad147` auf `feature/quicklauncher-20-phase-03` gesichert; Vorbereitungsprüfungen und gesondert freigegebener Wechsel ausgeführt. Historischer Zwischenstand: acht von elf persönlichen Punkten bestätigt. Die anschließenden Ergänzungen 03D/E/F sind inzwischen vollständig persönlich abgenommen; Phase 03 ist abgeschlossen. Phase 04 ist separat beauftragt.
 
 - **Ziel:** Verschachtelte Container im bestehenden Fenster sicher organisieren (R01, R03–R06).
 - **Komponenten:** Container-Operationen, `LauncherWidgetForm`, Kontextmenüs, Header/Hit-Tests, Icon-Vorschau, Verwaltungsliste und Ressourcenindex.
@@ -157,7 +159,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → persönliche Abnahme (8/8, Phase 03 abgeschlossen) → eigener Gesamtauftrag Phase 04 → 04A/B/C gemeinsam → manuelle Freigabe → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -191,7 +193,7 @@ Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
 
 ## Phase 03D - Mini-Schnellstarter und Korrekturen
 
-Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8/11). Temporäres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Implementierung als be3b8a0 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme inzwischen vollständig bestätigt (11/11). Phase 04 bleibt gesperrt.
+Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8/11). Temporäres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Implementierung als be3b8a0 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme inzwischen vollständig bestätigt (11/11). Die damalige Sperre für Phase 04 ist durch den neuen Gesamtauftrag aufgehoben.
 
 ## Phase 03E – erweiterte Mini-Bedienung
 
@@ -207,4 +209,12 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - Zentraler Dialogscope für Owner, temporäres Familien-TopMost und Fokus, einschließlich nativer geschachtelter Auswahl/Bestätigung und Fehlerhinweisen.
 - Ein zentraler Ordnerentfernungsdialog für Mini, Root-/Parent-Ordnersymbole und beide Verwaltungen; bestehender atomarer Writer unverändert.
 - Echte isolierte Owner-/Z-Order-/Fokus- und Löschpfadprüfungen, fünf synthetische Screenshots, bestehende Gruppen und Release-Build.
-- 03F als fd5d099 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Abnahme offen. Keine weiteren produktiven Eingriffe oder Phase 04 ohne neuen Auftrag.
+- 03F als fd5d099 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Abnahme vollständig bestätigt (8/8); Phase 03 abgeschlossen. Phase 04 ist inzwischen separat isoliert beauftragt; keine weiteren produktiven Eingriffe.
+
+## Phase 04 – gemeinsame Umsetzung 04A/B/C
+
+- Startbasis: abgeschlossener Phase-03-Branch mit Abschlusscommit `23f1ae4`; sauberer Status vor Erstellung von `feature/quicklauncher-20-phase-04`. Kein Merge/Rebase/Push.
+- 04A: Multi-Typ, Vorschau, Editor/Jobeditor, Strukturaktionen und Dialogservice.
+- 04B: asynchroner snapshotbasierter Runner, D07/D08, Ressourcenleases, Fortschritt und Fehlerzusammenfassung.
+- 04C: Running/NotRunning/Unknown anhand tatsächlicher EXE-Pfade, kein Name-only-Skip und keine Unterdrückung bei Unknown.
+- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat und Wechselunterlagen vorbereiten, keine produktive Aktivierung. Keine Phase 05/06.

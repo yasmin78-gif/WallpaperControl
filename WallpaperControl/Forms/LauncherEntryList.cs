@@ -34,7 +34,7 @@ internal sealed partial class LauncherEntryList : UserControl
     {
         if(launcherContext==null) { ActLegacy(action); return; }
         LauncherDialogs.Remember(this,Projection.Binding);
-        if(listNavigation!=null&&(action==0||list.SelectedItem is LauncherEntry {Folder:not null})){ActHierarchy(action);return;}
+        if(listNavigation!=null&&(action==0||list.SelectedItem is LauncherEntry {Folder:not null}||list.SelectedItem is LauncherEntry {Multi:not null})){ActHierarchy(action);return;}
         if(pendingAction)return; pendingAction=true; UpdateButtons();
         try
         {

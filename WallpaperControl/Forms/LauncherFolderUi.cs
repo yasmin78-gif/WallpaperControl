@@ -1,9 +1,9 @@
 namespace WallpaperControl;
 internal static class LauncherFolderUi
 {
-    internal static ContextMenuStrip Types(string language,bool dark,Action single,Action folder)
+    internal static ContextMenuStrip Types(string language,bool dark,Action single,Action folder,Action? multi=null)
     {
-        var menu=new ContextMenuStrip();menu.Items.Add(Localization.Get("LauncherSingleType",language),null,(_,_)=>single());menu.Items.Add(Localization.Get("LauncherOrganizationalFolder",language),null,(_,_)=>folder());menu.Items.Add(Localization.Get("LauncherMultiType",language)).Enabled=false;ContextMenuTheme.Apply(menu,dark);return menu;
+        var menu=new ContextMenuStrip();menu.Items.Add(Localization.Get("LauncherSingleType",language),null,(_,_)=>single());menu.Items.Add(Localization.Get("LauncherOrganizationalFolder",language),null,(_,_)=>folder());var item=menu.Items.Add(Localization.Get("LauncherMultiType",language),null,(_,_)=>multi?.Invoke());item.Enabled=multi!=null;ContextMenuTheme.Apply(menu,dark);return menu;
     }
     internal static async Task<LauncherCommitResult?> EditAsync(LauncherUiBinding binding,FolderLauncherItem? original,string language,SystemWidgetStyle style,bool dark,IWin32Window owner,Func<FolderLauncherItem?,FolderLauncherItem?>? editor=null)
     {

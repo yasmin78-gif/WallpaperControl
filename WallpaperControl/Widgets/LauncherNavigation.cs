@@ -16,5 +16,5 @@ internal sealed class LauncherNavigation(LauncherAggregateContext context,Guid w
     internal bool Select(Guid id){if(Widget is not {} w)return false;var next=LauncherOperations.PathTo(w,id);if(next.Length==0)return false;path=next;return true;}
     internal void SaveOffset(float value)=>offsets[CurrentId]=value;
     internal float Offset=>offsets.GetValueOrDefault(CurrentId);
-    internal List<LauncherEntry> Entries=>Current?.Items.Select(i=>i is SingleLauncherItem s?LauncherAggregateContext.ToEntry(s):new LauncherEntry(i.Id,i.Name,"folder:"+i.Id,CustomIcon:i.CustomIcon){Folder=i as FolderLauncherItem}).ToList()??[];
+    internal List<LauncherEntry> Entries=>Current?.Items.Select(i=>i is SingleLauncherItem s?LauncherAggregateContext.ToEntry(s):new LauncherEntry(i.Id,i.Name,"folder:"+i.Id,CustomIcon:i.CustomIcon){Folder=i as FolderLauncherItem,Multi=i as MultiLauncherItem}).ToList()??[];
 }

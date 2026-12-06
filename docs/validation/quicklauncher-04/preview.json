@@ -1,0 +1,8 @@
+{
+  "SyntheticOnly": true,
+  "SchemaVersion": 2,
+  "NoProductionFactory": true,
+  "NoRealProgramsStarted": true,
+  "ControlledClock": true,
+  "ActualWinFormsRendering": true
+}

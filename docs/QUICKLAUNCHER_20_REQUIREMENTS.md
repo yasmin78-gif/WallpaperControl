@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und vom Benutzer freigegeben, persönliche Phase-03F-Abnahme acht von acht Punkten. [Abschlussbericht](QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md). Phase 04A/B/C gemeinsam ausschließlich isoliert beauftragt. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates. Keine produktive Phase-04-Aktivierung, keine Phase 05/06.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung freigegeben; Sicherung und Vorbereitung der produktiven Abnahme beauftragt. Gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+>
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -101,3 +103,7 @@ Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufe
 - Nur temporäre Änderungen am TopMost-Band der betreffenden Familie; ursprüngliche Hierarchie und Fokus nach Save/Cancel/Fehler wiederherstellen, keine unbeabsichtigte Mini-Schließung oder Beeinträchtigung unabhängiger Fenster.
 - Einheitliche Ordnerentfernung über alle fünf Zugriffswege. Leer abbrechbare Bestätigung; gefüllt Übernahme/Löschen/Abbrechen mit Übernahme als sicherem Standard. Atomare Übernahme am bisherigen Slot mit unveränderten IDs/Reihenfolgen/Unterbäumen/Ressourcen. Keine echten Zieldateien löschen.
 - Schema 2, D12 und R20/R21 unverändert. Isolierte native Owner-/Z-Order-/Fokusprüfungen und tatsächliche synthetische Renderings; keine produktive Aktivierung.
+
+## Phase 04A/B/C – aktueller Nachweisstand
+
+R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Persönliche Freigabe offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.

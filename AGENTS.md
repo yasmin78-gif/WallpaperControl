@@ -10,7 +10,7 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 - `docs/` für Dokumentationsänderungen.
 - `release/` für Release-Vorbereitungen.
 
-Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-03`.
+Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-04`.
 Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
 `feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
@@ -44,82 +44,24 @@ R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindlich
 Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
 Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
-## Aktueller Phase-03-Stand (ersetzt alte Vorbereitungsgrenzen)
+## Abgeschlossene Phase 03 und aktueller Phase-04-Auftrag
 
-03A/B/C wurden als d0ad147 gesichert, nach gesonderter Freigabe kontrolliert
-produktiv gestartet und dem Benutzer überlassen. Historische Berichte bleiben
-unverändert. Phase 03D ist persönlich vollständig abgenommen: alle elf von elf Punkten vom
-Benutzer am 06.12.2026 bestätigt. Statistikbefund aus
-docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md nicht als gelöst behandeln
-oder ungefragt produktiv korrigieren. Keine aktuelle Prozess-ID unterstellen.
+Phase 03 vollständig persönlich freigegeben: 03D 11/11, 03E 12/12, 03F 8/8.
+Vollständigkeit der Implementierungscommits d0ad147, be3b8a0, dfc03cd, fd5d099
+und ihrer Dokumentation geprüft; Abschlusscommit 23f1ae4 auf
+feature/quicklauncher-20-phase-03. Abschlussbericht:
+docs/QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md.
 
-03D ist nach ausdrücklicher Freigabe als be3b8a0 gesichert und am 06.12.2026
-kontrolliert produktiv gestartet. Separater normaler Kandidat, bestehende gültige
-Format-2-Datei, vollständig verifizierte frische ruhende private Sicherung.
-Keine primäre Instanz vor Wechsel; danach genau eine korrekte Instanz. Launcher-
-Rohdokument (Revision 29), alle 286 Launcher-Dateien und 133 native Werte sowie
-Installation/Autostart unverändert. Keine automatische Auflösung beim Laden.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_03D_ACTIVATION_REPORT.md.
-Persönliche Checkliste: docs/QUICKLAUNCHER_20_PHASE_03D_MANUAL_ACCEPTANCE.md.
-
-Statistikdiskontinuität erneut beobachtet: neun Datensätze vor Start, einer danach,
-neue Tracking-Startzeitpunkte. Befund separat offen, keine uneingeschränkte
-technische Gesamtfreigabe; keine eigenmächtige Korrektur oder Rücksetzung. Die
-Fixture-Absicherung ist keine produktive Statistikfehlerbehebung. Kandidat laufen
-lassen; persönliche 03D-Funktionsabnahme vollständig bestätigt. Keine eigenen produktiven
-CRUD-/Fehlertests, weiteren Designänderungen, Neustarts/Rollbacks, Migration,
-Installation, Versionsanhebung, Autostartänderung, Ressourcenbereinigung,
-Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag. Private Belege außerhalb Git.
-
-Persönliche Phase-03D-Abnahme vollständig (11/11), dokumentiert unter
- docs/QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md. Statistikbefund bleibt offen.
-Phase 03E ist nach ausdrücklicher Freigabe als dfc03cd gesichert und am 06.12.2026
-um 13:48 Uhr kontrolliert produktiv gestartet. Separater normaler Kandidat mit
-bestehender gültiger Format-2-Datei, vollständig verifizierte frische ruhende
-private Sicherung. Vor Wechsel keine primäre Instanz, danach genau eine korrekte
-Instanz. Rohdokument Revision 42, alle 311 Launcher-Dateien und 133 native Werte
-sowie Installation/Autostart unverändert; verschachtelte Struktur einschließlich
-Leer-/Ein-Kind-Ordnern erhalten, keine automatische Auflösung beim Laden.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACTIVATION_REPORT.md.
-Checkliste: docs/QUICKLAUNCHER_20_PHASE_03E_MANUAL_ACCEPTANCE.md.
-
-Persönliche 03E-Funktionsabnahme vollständig bestätigt (12/12). Kandidat laufen lassen und dem Benutzer
-überlassen; keine eigenen produktiven CRUD-/Fehlertests. Statistikdiskontinuität
-erneut beobachtet (vier Datensätze vor Start, einer danach; neue Tracking-Zeiten).
-Befund separat offen, keine uneingeschränkte technische Gesamtfreigabe oder
-Statistikfehlerbehebung behaupten, keine Korrektur/Rücksetzung. Keine weiteren
-Designänderungen, Neustarts/Rollbacks, Migration, Installation, Versionsanhebung,
-Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push oder Phase 04 ohne
-neuen Auftrag. Private Belege außerhalb Git; R20/R21 bleiben Phase-07-Gates.
-
-Persönliche Phase-03E-Abnahme am 06.12.2026 vollständig bestätigt (12/12).
-Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md.
-Phase 03F ist nach ausdrücklicher Freigabe als fd5d099 gesichert und am 06.12.2026
-um 14:24 Uhr kontrolliert produktiv gestartet. Separater normaler Kandidat mit
-bestehender gültiger Format-2-Datei, vollständig verifizierte frische ruhende
-private Sicherung. Vor Wechsel keine primäre Instanz, danach genau eine korrekte
-Instanz. Rohdokument Revision 46, alle 319 Launcher-Dateien und 133 native Werte
-sowie Installation/Autostart unverändert; tatsächlicher aktueller Bestand erhalten,
-keine automatische Auflösung beim Laden oder erneute Migration.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_03F_ACTIVATION_REPORT.md.
-Checkliste: docs/QUICKLAUNCHER_20_PHASE_03F_MANUAL_ACCEPTANCE.md.
-
-Persönliche 03F-Abnahme zu Dialoghierarchie und einheitlicher Ordnerentfernung
-offen. Kandidat laufen lassen und dem Benutzer überlassen; keine eigenen
-produktiven CRUD-/Fehlertests. Statistikdiskontinuität erneut beobachtet (drei
-Datensätze vor Start, zwei danach; neue Tracking-Zeiten). Befund separat offen,
-keine uneingeschränkte technische Gesamtfreigabe oder Statistikfehlerbehebung
-behaupten, keine Korrektur/Rücksetzung. Keine weiteren Designänderungen,
-Neustarts/Rollbacks, Migration, Installation, Versionsanhebung, Autostartänderung,
-Ressourcenbereinigung, Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag.
-Private Belege außerhalb Git; R20/R21 bleiben verpflichtende Phase-07-Gates.
-
-Neuester Auftrag: Phase 03 vollständig abgeschlossen; persönliche Phase-03F-Abnahme
-8/8 bestätigt. Bericht: docs/QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md.
-Phase 04A/B/C gemeinsam isoliert autorisiert auf neuem Branch
-feature/quicklauncher-20-phase-04, erstellt aus abgeschlossenem Phase-03-Stand.
-Vorhandenes Schema 2/Writer/Ressourcenschutz/Dialogservice wiederverwenden.
-Keine produktive Aktivierung, reale Konfigurations-/Statistikänderung, Migration,
-Bereinigung, Installation, Version/Autostartänderung oder Phase 05/06. Kein
-Merge/Rebase/Push. Phase 04 uncommittet/unstaged zur manuellen Freigabe vorlegen.
-Statistikbefund separat offen und R20/R21 unverändert erhalten.
+Phase 04A/B/C ist gemeinsam ausschließlich isoliert umgesetzt auf
+feature/quicklauncher-20-phase-04. Bestehendes Schema 2, zentraler Writer,
+Ressourcen-/Backup-/Recovery-Verträge, Dialogservice und Containeroperationen
+wiederverwendet. Bericht: docs/QUICKLAUNCHER_20_PHASE_04_REPORT.md.
+Abnahmeplan: docs/QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md.
+Die isolierte Phase-04-Implementierung ist freigegeben; zugehörige Änderungen committen und einen separaten normalen Kandidaten zur produktiven Abnahme vorbereiten. Keine Aktivierung ohne gesonderte Wechsel-Freigabe; laufende produktive Instanz nicht beenden.
+Keine produktive Aktivierung oder Änderungen realer Konfiguration/Statistik,
+keine eigenmächtigen Stopps/Neustarts des produktiven Standes, Migration,
+Bereinigung, Installation, Versionsanhebung oder Autostartänderung. Keine
+Phase 05/06, kein Merge/Rebase/Push. R20/R21 bleiben verpflichtende Phase-07-Gates.
+Der frühere produktive Statistikbefund bleibt separat offen; nicht als behoben
+behandeln und keine eigenmächtige Korrektur/Rücksetzung. Produktiven 03F-Stand,
+alte Kandidaten, Backups, private Freigaben und installierte 2.7.0 erhalten.

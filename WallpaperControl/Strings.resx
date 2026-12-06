@@ -2054,7 +2054,7 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Nur Symbole</value></data>
   <data name="LauncherSingleType" xml:space="preserve"><value>Einzelstarter</value></data>
   <data name="LauncherOrganizationalFolder" xml:space="preserve"><value>Ordner</value></data>
-  <data name="LauncherMultiType" xml:space="preserve"><value>Multistarter (ab Phase 04)</value></data>
+  <data name="LauncherMultiType" xml:space="preserve"><value>Multistarter</value></data>
   <data name="LauncherNewFolder" xml:space="preserve"><value>Neuer Ordner</value></data>
   <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Automatische Vorschau / eigenes Icon entfernen</value></data>
   <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Ordner „{0}“ mit {1} enthaltenen Einträgen (einschließlich Unterordnern) löschen?</value></data>
@@ -2063,4 +2063,36 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherMiniRemoveEmpty" xml:space="preserve"><value>Leeren Ordner „{0}“ löschen?</value></data>
   <data name="LauncherMiniMoveEntries" xml:space="preserve"><value>Einträge verschieben</value></data>
   <data name="LauncherMiniDeleteContents" xml:space="preserve"><value>Ordner samt Inhalt löschen</value></data>
+  <data name="LauncherMultiNew" xml:space="preserve"><value>Neuer Multistarter</value></data>
+  <data name="LauncherMultiJob" xml:space="preserve"><value>Startauftrag</value></data>
+  <data name="LauncherMultiTargetEdit" xml:space="preserve"><value>Ziel auswählen / bearbeiten…</value></data>
+  <data name="LauncherWorkingDirectory" xml:space="preserve"><value>Arbeitsverzeichnis (nur direkte Programme)</value></data>
+  <data name="LauncherMultiDelay" xml:space="preserve"><value>Wartezeit nach diesem Auftrag (Millisekunden; letzter Auftrag ohne Wartezeit)</value></data>
+  <data name="LauncherMultiSkip" xml:space="preserve"><value>Bereits laufendes Programm überspringen</value></data>
+  <data name="LauncherMultiSkipShort" xml:space="preserve"><value>Laufende überspringen</value></data>
+  <data name="LauncherMultiProbeHint" xml:space="preserve"><value>Die Prüfung vergleicht EXE-Pfade, keine Profile oder Argumente. Bei unbekanntem Zustand wird gestartet. Shell-Verknüpfungen behalten ihre eingebetteten Einstellungen.</value></data>
+  <data name="LauncherMultiChooseTarget" xml:space="preserve"><value>Noch kein Startziel ausgewählt.</value></data>
+  <data name="LauncherMultiInvalidJob" xml:space="preserve"><value>Bitte ein gültiges Startziel und gegebenenfalls ein vorhandenes absolutes Arbeitsverzeichnis wählen.</value></data>
+  <data name="LauncherMultiInvalid" xml:space="preserve"><value>Bitte einen gültigen Namen und mindestens einen Startauftrag angeben.</value></data>
+  <data name="LauncherMultiErrorPolicy" xml:space="preserve"><value>Verhalten bei Startfehlern</value></data>
+  <data name="LauncherMultiContinue" xml:space="preserve"><value>Mit weiteren Aufträgen fortfahren (Standard)</value></data>
+  <data name="LauncherMultiAbort" xml:space="preserve"><value>Verbleibende Aufträge abbrechen</value></data>
+  <data name="LauncherMultiRemoveConfirm" xml:space="preserve"><value>Multistarter „{0}“ mit {1} Startaufträgen entfernen? Verknüpfte Programme und Dateien bleiben erhalten.</value></data>
+  <data name="LauncherMultiProgress" xml:space="preserve"><value>Wird gestartet: {0} von {1} Aufträgen abgearbeitet.</value></data>
+  <data name="LauncherMultiFinishedSummary" xml:space="preserve"><value>Fertig: {0} gestartet, {1} übersprungen, {2} fehlgeschlagen, {3} nicht ausgeführt.</value></data>
+  <data name="LauncherMultiCanceledSummary" xml:space="preserve"><value>Abgebrochen: {0} gestartet, {1} übersprungen, {2} fehlgeschlagen, {3} nicht ausgeführt.</value></data>
+  <data name="LauncherMultiAlreadyRunning" xml:space="preserve"><value>Dieser Multistarter wird bereits ausgeführt.</value></data>
+  <data name="LauncherMultiShowResult" xml:space="preserve"><value>Ausführungsergebnis anzeigen</value></data>
+  <data name="LauncherMultiOutcomeStarted" xml:space="preserve"><value>Gestartet</value></data>
+  <data name="LauncherMultiOutcomeSkipped" xml:space="preserve"><value>Bereits laufend – übersprungen</value></data>
+  <data name="LauncherMultiOutcomeFailed" xml:space="preserve"><value>Fehlgeschlagen</value></data>
+  <data name="LauncherMultiOutcomeNotRun" xml:space="preserve"><value>Nicht ausgeführt</value></data>
+  <data name="LauncherMultiErrorAccessDenied" xml:space="preserve"><value>Zugriff verweigert</value></data>
+  <data name="LauncherMultiErrorMissingTarget" xml:space="preserve"><value>Ziel nicht gefunden</value></data>
+  <data name="LauncherMultiErrorStartFailed" xml:space="preserve"><value>Ziel konnte nicht gestartet werden</value></data>
+  <data name="LauncherTargetProgram" xml:space="preserve"><value>Programm</value></data>
+  <data name="LauncherTargetFile" xml:space="preserve"><value>Datei</value></data>
+  <data name="LauncherTargetFolder" xml:space="preserve"><value>Dateisystemordner</value></data>
+  <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
+  <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell-Verknüpfung</value></data>
 </root>

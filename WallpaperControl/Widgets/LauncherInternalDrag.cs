@@ -29,7 +29,7 @@ internal sealed class LauncherInternalDrag
         if(entry!=null&&center.Contains(p))
         {
             if(entry.Folder is {} folder){bool valid=source is not FolderLauncherItem||!LauncherOperations.PathTo(w,folder.Id).Contains(source.Id);Target=new(valid?LauncherDropKind.IntoFolder:LauncherDropKind.Invalid,folder.Id,folder.Content.Items.Count,folder.Id,box);dwellTarget=null;return;}
-            if(source is SingleLauncherItem){if(dwellTarget!=entry.Id){dwellTarget=entry.Id;dwellStart=milliseconds;}Target=new(milliseconds-dwellStart>=DwellMilliseconds?LauncherDropKind.Combine:LauncherDropKind.WaitingForFolder,view,hit.Index,entry.Id,box);return;}
+            if(source is SingleLauncherItem&&entry.Multi==null){if(dwellTarget!=entry.Id){dwellTarget=entry.Id;dwellStart=milliseconds;}Target=new(milliseconds-dwellStart>=DwellMilliseconds?LauncherDropKind.Combine:LauncherDropKind.WaitingForFolder,view,hit.Index,entry.Id,box);return;}
         }
         dwellTarget=null;bool after=entry!=null&&(p.Y>=box.Top+box.Height*.8f||p.Y>=box.Top+box.Height*.15f&&p.X>box.Left+box.Width/2);int index=hit.Index+(after?1:0);Target=new(LauncherDropKind.Reorder,view,index,entry?.Id,new(after?box.Right:box.Left,box.Top,0,box.Height));
     }

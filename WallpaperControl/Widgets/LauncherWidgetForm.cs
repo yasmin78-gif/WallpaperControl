@@ -28,7 +28,7 @@ internal sealed partial class LauncherWidgetForm : Form
     private readonly System.Windows.Forms.Timer iconTimer=new() { Interval=100 };
     private readonly System.Collections.Concurrent.ConcurrentQueue<(string Target,Bitmap? Icon,int Pixels)> completed=new();
     private readonly HashSet<string> failedIcons=new(StringComparer.OrdinalIgnoreCase);
-    private static string? IconKey(LauncherEntry entry)=>entry.Folder!=null?entry.CustomIcon:entry.CustomIcon??(LauncherTargets.IsWebsite(entry.Target)?entry.WebsiteIcon:entry.Target);
+    private static string? IconKey(LauncherEntry entry)=>entry.Folder!=null||entry.Multi!=null?entry.CustomIcon:entry.CustomIcon??(LauncherTargets.IsWebsite(entry.Target)?entry.WebsiteIcon:entry.Target);
     private string? hover;
     private float thumbGrab;
     private readonly Action<Size,Size,bool>? resized;
@@ -98,7 +98,8 @@ internal sealed partial class LauncherWidgetForm : Form
         {
             var entry=i<settings.Entries.Count?settings.Entries[i]:null;
             var bounds=new RectangleF(12+(i%columns)*CellWidth,header+(i/columns)*CellHeight-viewport.ScrollOffset,CellWidth,CellHeight); cells.Add((bounds,entry)); if(!bounds.IntersectsWith(viewport.ContentBounds))continue;
-            if(entry?.Folder is {} folder)DrawFolder(g,folder,bounds,iconSize,accent.Color);
+            if(entry?.Multi is {} multi)LauncherMultiIcons.Draw(g,multi,new(bounds.X+(CellWidth-iconSize)/2f,bounds.Y+6,iconSize,iconSize),CachedIcon);
+            else if(entry?.Folder is {} folder)DrawFolder(g,folder,bounds,iconSize,accent.Color);
             else if(entry!=null&&IconKey(entry) is string key&&icons.TryGetValue(key,out var websiteIcon))g.DrawImage(websiteIcon,new RectangleF(bounds.X+(CellWidth-iconSize)/2f,bounds.Y+5,iconSize,iconSize));
             else if(entry!=null&&LauncherTargets.IsWebsite(entry.Target))
             {
@@ -106,6 +107,10 @@ internal sealed partial class LauncherWidgetForm : Form
             }
             else if(entry!=null&&IconKey(entry) is string source&&icons.TryGetValue(source,out var icon))g.DrawImage(icon,new RectangleF(bounds.X+(CellWidth-iconSize)/2f,bounds.Y+5,iconSize,iconSize));
             else { using var large=new Font("Segoe UI Symbol",Math.Max(20,iconSize-4),FontStyle.Regular,GraphicsUnit.Pixel); g.DrawString(entry==null?"+":"▣",large,accent,bounds.X+(CellWidth-(iconSize-2))/2f,bounds.Y+2); }
+            if(entry?.Multi!=null&&settings.Binding?.Context.MultiRunner.Status(entry.Id) is {Running:true} progress)
+            {
+                using var running=new SolidBrush(accent.Color);using var pill=WidgetDrawing.RoundedRectangle(new(bounds.Right-35,bounds.Top+3,31,16),5);g.FillPath(running,pill);using var small=new Font("Segoe UI",9,FontStyle.Bold,GraphicsUnit.Pixel);using var contrast=new SolidBrush(Color.FromArgb(15,35,45));g.DrawString(progress.Completed+"/"+progress.Total,small,contrast,new RectangleF(bounds.Right-35,bounds.Top+4,31,15),format);
+            }
             if(entry!=null&&LauncherTargets.IsWebsite(entry.Target))
             {
                 // Match the lower-left placement of the shell shortcut badge, without modifying the cached icon.
@@ -164,14 +169,14 @@ internal sealed partial class LauncherWidgetForm : Form
         if(resizing) {var delta=new Size(Cursor.Position.X-resizeOrigin.X,Cursor.Position.Y-resizeOrigin.Y);settings.LegacyLayout=false;settings.LogicalSize=LauncherAppearance.NormalizeSize(new(resizeStart.Width+(int)(delta.Width/viewport.Scale),resizeStart.Height+(int)(delta.Height/viewport.Scale)));Render();return;}
         if(thumbDragging) { viewport.DragThumb(e.Y/viewport.Scale,thumbGrab); Render(); return; }
         var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);bool near=resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24;if(near!=resizeHover) {resizeHover=near;Cursor=near?Cursors.SizeNWSE:Cursors.Default;Render();} var entry=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)).Entry:null;
-        string? next=entry?.Name??(navigation?.IsRoot==false&&p.Y<54?navigation.Title:settings.ShowTitle&&p.Y<54?settings.DisplayTitle:null); if(next!=hover) { hover=next; tooltip.SetToolTip(this,next); } base.OnMouseMove(e);
+        string? next=MultiTooltip(entry)??(navigation?.IsRoot==false&&p.Y<54?navigation.Title:settings.ShowTitle&&p.Y<54?settings.DisplayTitle:null); if(next!=hover) { hover=next; tooltip.SetToolTip(this,next); } base.OnMouseMove(e);
     }
     protected override void OnMouseUp(MouseEventArgs e) { if(itemPointer!=null&&e.Button==MouseButtons.Left){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));EndInternalPointer();return;} if(resizing) {resizing=false;Capture=false;resized?.Invoke(settings.LogicalSize,resizeBaseline,resizeWasLegacy);return;} if(thumbDragging) { StopDrag(); return; } bool closeBlank=e.Button==MouseButtons.Left&&blankPress!=null&&!blankMoved&&Location==blankOwnerLocation&&IsBlankPoint(new(e.X/viewport.Scale,e.Y/viewport.Scale));blankPress=null;suppressBlankMove=closeBlank;try{base.OnMouseUp(e);}finally{suppressBlankMove=false;}if(closeBlank)CloseMini(); }
     protected override void OnMouseCaptureChanged(EventArgs e) { if(!Capture) {blankPress=null;CancelInternalPointer();thumbDragging=false;if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;Render();}} base.OnMouseCaptureChanged(e); }
     private void StopDrag() { CancelInternalPointer();thumbDragging=false; if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;} if(Capture)Capture=false; }
     private void Start(LauncherEntry entry,bool parent=false)
     {
-        try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent);if(IsMini&&!parent)FamilyRoot.CloseMini(); }
+        try { if(entry.Multi!=null&&settings.Binding!=null){var started=settings.Binding.Context.StartMulti(entry.Id);if(started.Started){if(IsMini)FamilyRoot.CloseMini();}else tooltip.Show(Localization.Get("LauncherMultiAlreadyRunning",language),this,12,12,2500);return;} if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent);if(IsMini&&!parent)FamilyRoot.CloseMini(); }
         catch(Exception ex) when(ex is IOException or ArgumentException or System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException or System.Security.SecurityException)
         { AppLogger.Info($"Launcher start failed: type={ex.GetType().Name}"); LauncherDialogs.Message(this,Localization.Get("LauncherStartFailed",language),entry.Name,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
@@ -181,7 +186,13 @@ internal sealed partial class LauncherWidgetForm : Form
     {
         foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose(); menu.Items.Clear();
         if(entry==null&&!IsMini&&DuplicateWidget!=null)menu.Items.Add(Localization.Get("LauncherDuplicate",language),null,(_,_)=>DuplicateWidget()); string L(string key)=>Localization.Get(key,language);
-        if(entry?.Folder is {} folder)
+        if(entry?.Multi is {} multi)
+        {
+            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>Start(entry));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditMultiAsync(multi));
+            menu.Items.Add(L("LauncherDuplicate"),null,(_,_)=>{if(ScopedBinding is {} binding)binding.Context.ObserveUiOperation(binding.Context.DuplicateMultiAsync(binding.WidgetId,binding.Version,multi),language);});
+            menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveMultiAsync(multi));if(settings.Binding?.Context.MultiRunner.Status(entry.Id)!=null)menu.Items.Add(L("LauncherMultiShowResult"),null,(_,_)=>ShowMultiSummary(entry.Id));menu.Items.Add(new ToolStripSeparator());
+        }
+        else if(entry?.Folder is {} folder)
         {
             menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherDuplicate"),null,async(_,_)=>await DuplicateFolderAsync(folder));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));menu.Items.Add(new ToolStripSeparator());
         }

@@ -120,7 +120,8 @@ internal static class LauncherMultiWidgetTests
         check(Wait(c.RemoveWidgetAsync(other.Id,old,otherFingerprint)).Confirmed&&c.Widgets.Single().Id==w.Id,"Independent stale remove safely revalidates only the affected widget");
         check(!Wait(c.SetWidgetEnabledAsync(w.Id,old,false,true)).Confirmed&&c.Widgets[0].Enabled,"Stale enabled-state guard rejects conflicting user intent");
         f.External(d=>d.Widgets[0].Root.Items.Add(new App.MultiLauncherItem {Id=Guid.NewGuid(),Name="Future multi-launcher",Jobs=[new(){Id=Guid.NewGuid(),LaunchTarget=new(){Kind=App.LauncherLaunchTargetKind.Website,Target="https://example.invalid/future"}}]}));
-        check(!f.Projection(w.Id).Binding!.Editable,"Phase-04 multi-launchers block only their own unsupported projection without data loss");
+        check(f.Projection(w.Id).Binding!.Editable,"Phase-04 multistarters are now representable without data loss");
+        f.External(d=>d.Widgets[0].Presentation.IconSize=31);check(!f.Projection(w.Id).Binding!.Editable,"Unsupported presentation still blocks only its own projection without data loss");
         Guid fresh=Guid.NewGuid();Wait(c.CreateWidgetAsync(c.State.Version,fresh,new(0,0,1600,1000)));
         check(Wait(f.Projection(fresh).Binding!.AddAsync(Entry())).Confirmed&&f.Document.Widgets[0].Root.Items.OfType<App.MultiLauncherItem>().Count()==1,"Other representable widget remains independently editable beside unsupported container");
     }

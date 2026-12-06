@@ -19,7 +19,7 @@ internal sealed class LauncherEntryForm : Form
     private bool iconsDisposed;
     private bool iconPreviewClosed;
     internal LauncherEntry? Result { get; private set; }
-    internal LauncherEntryForm(LauncherEntry? entry,string language,SystemWidgetStyle style,bool dark,string? dropped=null,IEnumerable<LauncherEntry>? cachedEntries=null,LauncherWebsiteIcons? websiteIcons=null,LauncherDraftSession? draftSession=null)
+    internal LauncherEntryForm(LauncherEntry? entry,string language,SystemWidgetStyle style,bool dark,string? dropped=null,IEnumerable<LauncherEntry>? cachedEntries=null,LauncherWebsiteIcons? websiteIcons=null,LauncherDraftSession? draftSession=null,bool programOptionsOnly=false)
     {
         this.draftSession=draftSession;
         iconStore=websiteIcons??draftSession?.Context.CreateIconStore()??new(LauncherWebsiteIcons.DefaultDirectory);
@@ -48,11 +48,12 @@ internal sealed class LauncherEntryForm : Form
         var reset=new Button { Text=L("LauncherWebsiteIcon"),Location=new(100,207),Size=new(260,32) };
         var iconLabel=new Label { Text=L("LauncherCurrentIcon"),Location=new(18,138),AutoSize=true };
         Controls.AddRange([websitePreview,choose,reset,iconLabel]);
+        bool DirectProgram()=>LauncherTargets.Kind(Environment.ExpandEnvironmentVariables(target.Text.Trim().Trim('"')))==LauncherTargetKind.Program;
         void WebsiteControls()
         {
             bool website=LauncherTargets.IsWebsite(target.Text.Trim());
             websitePreview.Visible=choose.Visible=reset.Visible=iconLabel.Visible=website;
-            arguments.Visible=argumentsLabel.Visible=!website;
+            arguments.Visible=argumentsLabel.Visible=!website&&(!programOptionsOnly||DirectProgram());
             ClientSize=new(590,website?330:285); save.Top=cancel.Top=website?280:235; RefreshIconPreview();
         }
         websitePreview.Paint+=(_,e)=> { if(websitePreview.Image==null) { using var pen=new Pen(ForeColor,1.5f); e.Graphics.DrawEllipse(pen,16,16,32,32); e.Graphics.DrawEllipse(pen,25,16,14,32); e.Graphics.DrawLine(pen,16,32,48,32); } };
@@ -71,8 +72,8 @@ internal sealed class LauncherEntryForm : Form
             finally { if(!IsDisposed&&!iconPreviewClosed)choose.Enabled=reset.Enabled=save.Enabled=true; }
         };
         reset.Click+=(_,_)=> { if(draftSession!=null)draftSession.IconIntent=true; customIcon=null; RefreshIconPreview(); };
-        save.Click+=(_,_)=> { try { var created=LauncherTargets.Create(name.Text,target.Text,LauncherTargets.IsWebsite(target.Text.Trim())?"":arguments.Text,entry?.Id);
-                Result=created with { CustomIcon=LauncherTargets.IsWebsite(created.Target)?customIcon:null,Favicon=automaticIcons.GetValueOrDefault(created.Target)??entry?.Favicon,FaviconFor=automaticIcons.ContainsKey(created.Target)?created.Target:entry?.FaviconFor }; DialogResult=DialogResult.OK; }
+        save.Click+=(_,_)=> { try { var created=LauncherTargets.Create(name.Text,target.Text,LauncherTargets.IsWebsite(target.Text.Trim())||programOptionsOnly&&!DirectProgram()?"":arguments.Text,entry?.Id);
+                Result=created with { CustomIcon=LauncherTargets.IsWebsite(created.Target)||programOptionsOnly?customIcon:null,Favicon=automaticIcons.GetValueOrDefault(created.Target)??entry?.Favicon,FaviconFor=automaticIcons.ContainsKey(created.Target)?created.Target:entry?.FaviconFor }; DialogResult=DialogResult.OK; }
             catch(Exception ex) when(ex is ArgumentException or IOException or NotSupportedException or System.Security.SecurityException)
             { LauncherDialogs.Message(this,L(ex is ArgumentException&&ex.Message=="LauncherArgumentsOnly"?"LauncherArgumentsOnly":"LauncherInvalidTarget"),Text,MessageBoxButtons.OK,MessageBoxIcon.Warning); } };
         Controls.AddRange([save,cancel]); AcceptButton=save; CancelButton=cancel; NotesDialogStyle.Apply(this,style,dark);
