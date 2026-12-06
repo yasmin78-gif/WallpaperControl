@@ -2058,4 +2058,5 @@ Would you like to open the release page?</value>
   <data name="LauncherNewFolder" xml:space="preserve"><value>New folder</value></data>
   <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Automatic preview / remove custom icon</value></data>
   <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Delete folder “{0}” with {1} contained entries (including nested folders)?</value></data>
+  <data name="LauncherMiniNoSpace" xml:space="preserve"><value>There is no space for a mini launcher beside the main widget.</value></data>
 </root>

@@ -38,12 +38,14 @@ internal sealed partial class LauncherWidgetForm : Form
     private bool resizeWasLegacy;
     private int renderWidth;
     private int requestedIconPixels=32;
-    internal LauncherWidgetForm(LauncherSettings settings,string language,Action<Point> moved,Action<List<LauncherEntry>> saveEntries,Action manage,Action<Size,Size,bool>? resized=null)
+    internal LauncherWidgetForm(LauncherSettings settings,string language,Action<Point> moved,Action<List<LauncherEntry>> saveEntries,Action manage,Action<Size,Size,bool>? resized=null,LauncherWidgetForm? popupOwner=null,Guid? popupFolder=null)
     {
+        this.popupOwner=popupOwner;miniAnchor=popupFolder;
         this.resized=resized; this.settings=settings.Clone(); this.language=language; this.saveEntries=saveEntries; this.manage=manage; viewport=new(LogicalWidth);
         FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false; StartPosition=FormStartPosition.Manual; AutoScaleMode=AutoScaleMode.None; ClientSize=new(LogicalWidth,160); AllowDrop=true;
-        navigation=settings.Binding is {} binding?new(binding.Context,binding.WidgetId):null;
-        drag=new(this,()=>this.settings.Locked||itemPointer!=null,Render,moved);
+        navigation=settings.Binding is {} binding?new(binding.Context,binding.WidgetId):null;if(popupFolder is Guid folder)navigation?.Select(folder);
+        ConnectPopupLifetime();
+        drag=new(this,()=>IsMini||this.settings.Locked||itemPointer!=null,Render,moved);
         iconTimer.Tick+=(_,_)=>DrainIcons();
         DragEnter+=(_,e)=> { LogDrop("Enter",e); e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data)); AppLogger.Info($"Launcher drag decision: effect={e.Effect}"); };
         DragOver+=(_,e)=>e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data));
@@ -57,11 +59,11 @@ internal sealed partial class LauncherWidgetForm : Form
     protected override bool ShowWithoutActivation=>true;
     protected override CreateParams CreateParams { get { var cp=base.CreateParams; cp.ExStyle|=0x80000|0x80|0x08000000; return cp; } }
     internal void Apply(LauncherSettings value,string lang)
-    { settings=value.Clone(); language=lang; RefreshTree(); AllowDrop=!suspended&&!powerSuspended; PruneIcons(); Render(); }
+    { settings=value.Clone(); language=lang; RefreshTree(); AllowDrop=!suspended&&!powerSuspended; PruneIcons(); Render();SyncMini(); }
     internal void ApplyTheme(bool value) { dark=value; Render(); }
     internal void SetActivitySuspended(bool value) { suspended=value; UpdateSuspension(); }
     internal void SetPowerSuspended(bool value) { powerSuspended=value; UpdateSuspension(); }
-    private void UpdateSuspension() { AllowDrop=!suspended&&!powerSuspended; StopDrag(); tooltip.Hide(this); if(!suspended&&!powerSuspended) { DrainIcons(); Render(); } }
+    private void UpdateSuspension() {if(suspended||powerSuspended)FamilyRoot.CloseMini(); AllowDrop=!suspended&&!powerSuspended; StopDrag(); tooltip.Hide(this); if(!suspended&&!powerSuspended) { DrainIcons(); Render(); } }
     protected override void OnShown(EventArgs e) { base.OnShown(e); AppLogger.Info($"Launcher drop target ready: allowDrop={AllowDrop} enabled={Enabled} positionLocked={settings.Locked}"); Render(); }
     protected override void OnDpiChanged(DpiChangedEventArgs e) { base.OnDpiChanged(e); Render(); }
     protected override void WndProc(ref Message m)
@@ -69,14 +71,15 @@ internal sealed partial class LauncherWidgetForm : Form
     private void Render()
     {
         if(disposed||suspended||powerSuspended||!IsHandleCreated)return;
-        using var bitmap=RenderBitmap(Screen.FromControl(this).WorkingArea.Height,DeviceDpi,Screen.FromControl(this).WorkingArea.Width); RequestIcons(); ClientSize=bitmap.Size; if(!settings.LegacyLayout&&!resizing)Location=LauncherAppearance.VisibleLocation(Location,Size,Screen.FromControl(this).WorkingArea); LayeredWidgetBitmap.Update(Handle,Location,bitmap);
+        using var bitmap=RenderBitmap(Screen.FromControl(this).WorkingArea.Height,DeviceDpi,Screen.FromControl(this).WorkingArea.Width); RequestIcons(); ClientSize=bitmap.Size; if(!IsMini&&!settings.LegacyLayout&&!resizing)Location=LauncherAppearance.VisibleLocation(Location,Size,Screen.FromControl(this).WorkingArea); if(IsMini)PositionMini();if(disposed)return;LayeredWidgetBitmap.Update(Handle,Location,bitmap);
     }
     internal Bitmap RenderBitmap(int workHeight=2000,int dpi=96,int workWidth=10000)
     {
         RefreshTree();
-        int width=Math.Min(LogicalWidth,Math.Max(180,(int)(Math.Min(4096,workWidth)/(Math.Clamp(dpi,48,768)/96f)))),columns=LauncherAppearance.EffectiveColumns(settings,width); renderWidth=width; int count=settings.Entries.Count+1; int iconSize=settings.IconSize,header=HeaderHeight;
+        if(IsMini){var area=MiniAvailableArea();if(!area.IsEmpty){workWidth=Math.Min(workWidth,area.Width);workHeight=Math.Min(workHeight,area.Height);}}
+        int width=IsMini?LauncherMiniLayout.Width(settings,settings.Entries.Count+1,workWidth,dpi):Math.Min(LogicalWidth,Math.Max(180,(int)(Math.Min(4096,workWidth)/(Math.Clamp(dpi,48,768)/96f)))),columns=LauncherAppearance.EffectiveColumns(settings,width); renderWidth=width; int count=settings.Entries.Count+1; int iconSize=settings.IconSize,header=HeaderHeight;
         int pixels=(int)Math.Ceiling(iconSize*Math.Clamp(dpi,48,768)/96f);if(requestedIconPixels!=pixels) {requestedIconPixels=pixels;failedIcons.Clear();}
-        viewport.Update(((count+columns-1)/columns)*CellHeight,settings.MaximumHeight,workHeight,dpi,width,header,settings.LegacyLayout?null:LauncherAppearance.NormalizeSize(settings.LogicalSize).Height);
+        viewport.Update(((count+columns-1)/columns)*CellHeight,settings.MaximumHeight,workHeight,dpi,width,header,IsMini?null:settings.LegacyLayout?null:LauncherAppearance.NormalizeSize(settings.LogicalSize).Height);
         if(navigationRestoreOffset is float offset){viewport.SetOffset(offset);navigationRestoreOffset=null;}
         Bitmap bitmap=new((int)Math.Ceiling(width*viewport.Scale),viewport.PhysicalHeight,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         using var g=Graphics.FromImage(bitmap); g.Clear(Color.Transparent); g.ScaleTransform(viewport.Scale,viewport.Scale); g.SmoothingMode=SmoothingMode.AntiAlias;
@@ -87,9 +90,9 @@ internal sealed partial class LauncherWidgetForm : Form
         using var border=new Pen(accent.Color,settings.Style==SystemWidgetStyle.Glow?2:1); using var font=new Font("Segoe UI",12,FontStyle.Regular,GraphicsUnit.Pixel); using var bold=new Font("Segoe UI",13,FontStyle.Bold,GraphicsUnit.Pixel);
         using var format=new StringFormat { Alignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap };
         g.FillPath(panel,path); g.DrawPath(border,path);
-        if(navigation?.IsRoot==false){g.DrawString("←",bold,accent,12,14);g.DrawString(navigation.Title,bold,text,new RectangleF(42,14,width-82,26),format);}
+        if(IsMini||navigation?.IsRoot==false){if(CanNavigateBack)g.DrawString("←",bold,accent,12,14);g.DrawString(navigation!.Title,bold,text,new RectangleF(CanNavigateBack?42:16,14,width-(CanNavigateBack?112:86),26),format);}
         else if(settings.ShowTitle)WidgetHeader.Draw(g,settings.DisplayTitle??Localization.Get("LauncherTitle",language),language,settings.Style,width,48,text.Color,accent.Color,fontFamily:settings.DisplayTitle?.Any(char.IsSurrogate)==true?"Segoe UI Emoji":"Segoe UI Semibold");
-        g.DrawString("⋮",bold,accent,width-30,settings.ShowTitle||navigation?.IsRoot==false?14:3);
+        g.DrawString("⋮",bold,accent,width-(IsMini?56:30),IsMini||settings.ShowTitle||navigation?.IsRoot==false?14:3);if(IsMini)g.DrawString("×",bold,text,width-28,14);
         var state=g.Save(); g.SetClip(viewport.ContentBounds); cells.Clear();
         for(int i=0;i<count;i++)
         {
@@ -144,8 +147,9 @@ internal sealed partial class LauncherWidgetForm : Form
     {
         if(suspended||powerSuspended)return; RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
         if(e.Button==MouseButtons.Left&&resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24) {resizeBaseline=settings.LogicalSize;resizeWasLegacy=settings.LegacyLayout;resizing=true;resizeOrigin=Cursor.Position;resizeStart=new(renderWidth,(int)viewport.LogicalHeight);Capture=true;return;}
-        if(e.Button==MouseButtons.Left&&navigation?.IsRoot==false&&p.Y<54&&p.X<42) {NavigateBack();return;}
-        if(p.Y<HeaderHeight&&p.X>=renderWidth-40) { ShowMenu(null); return; }
+        if(IsMini&&e.Button==MouseButtons.Left&&p.Y<54&&p.X>=renderWidth-32){FamilyRoot.CloseMini();return;}
+        if(e.Button==MouseButtons.Left&&CanNavigateBack&&p.Y<54&&p.X<42) {NavigateBack();return;}
+        if(p.Y<HeaderHeight&&p.X>=renderWidth-(IsMini?68:40)) { ShowMenu(null); return; }
         var cell=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)):default;
         if(e.Button==MouseButtons.Right) { ShowMenu(cell.Entry); return; }
         if(e.Button!=MouseButtons.Left)return;
@@ -166,7 +170,7 @@ internal sealed partial class LauncherWidgetForm : Form
     private void StopDrag() { CancelInternalPointer();thumbDragging=false; if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;} if(Capture)Capture=false; }
     private void Start(LauncherEntry entry,bool parent=false)
     {
-        try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent); }
+        try { if(settings.Binding!=null)settings.Binding.Context.Start(entry.Id,parent); else LauncherTargets.Start(entry,parent);if(IsMini&&!parent)FamilyRoot.CloseMini(); }
         catch(Exception ex) when(ex is IOException or ArgumentException or System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException or System.Security.SecurityException)
         { AppLogger.Info($"Launcher start failed: type={ex.GetType().Name}"); MessageBox.Show(Localization.Get("LauncherStartFailed",language),entry.Name,MessageBoxButtons.OK,MessageBoxIcon.Warning); }
     }
@@ -175,16 +179,17 @@ internal sealed partial class LauncherWidgetForm : Form
     private void PopulateMenu(LauncherEntry? entry)
     {
         foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose(); menu.Items.Clear();
-        if(DuplicateWidget!=null)menu.Items.Add(Localization.Get("LauncherDuplicate",language),null,(_,_)=>DuplicateWidget()); string L(string key)=>Localization.Get(key,language);
+        if(entry==null&&!IsMini&&DuplicateWidget!=null)menu.Items.Add(Localization.Get("LauncherDuplicate",language),null,(_,_)=>DuplicateWidget()); string L(string key)=>Localization.Get(key,language);
         if(entry?.Folder is {} folder)
         {
-            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherDuplicate"),null,async(_,_)=>await DuplicateFolderAsync(folder));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));menu.Items.Add(new ToolStripSeparator());
         }
         else if(entry!=null)
         {
             menu.Items.Add(L("LauncherOpen"),null,(_,_)=>Start(entry));
             if(LauncherTargets.IsWebsite(entry.Target))menu.Items.Add(L("LauncherCopyAddress"),null,(_,_)=> { try { Clipboard.SetText(entry.Target); } catch(ExternalException) { MessageBox.Show(L("ClipboardBusy")); } });
             else if(LauncherTargets.Kind(entry.Target)!=LauncherTargetKind.Folder)menu.Items.Add(L("LauncherOpenFolder"),null,(_,_)=>Start(entry,true));
+            if(IsMini)menu.Items.Add(L("LauncherDuplicate"),null,(_,_)=>{if(ScopedBinding is {} current)current.Context.ObserveUiOperation(current.Context.DuplicateSingleAsync(current.WidgetId,current.Version,entry),language);});
             menu.Items.Add(L("LauncherEdit"),null,(_,_)=>Edit(entry));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(L("LauncherDelete"),null,async (_,_)=>
@@ -194,7 +199,7 @@ internal sealed partial class LauncherWidgetForm : Form
             });
             menu.Items.Add(new ToolStripSeparator());
         }
-        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
+        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(entry==null&&!IsMini&&RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
     }
     private async void Edit(LauncherEntry entry)
     {
@@ -312,7 +317,7 @@ internal sealed partial class LauncherWidgetForm : Form
     protected override void Dispose(bool disposing)
     {
         if(disposing)foreach(var editor in activeEditors.ToArray())if(!editor.IsDisposed)editor.Close();
-        if(disposing&&!disposed) { internalTimer.Dispose();newTypes?.Dispose(); lock(completed)disposed=true; iconTimer.Dispose(); drag.Dispose(); tooltip.Dispose(); menu.Dispose(); foreach(var icon in icons.Values)icon.Dispose(); icons.Clear(); while(completed.TryDequeue(out var value))value.Icon?.Dispose(); cells.Clear(); }
+        if(disposing&&!disposed) { internalTimer.Dispose();newTypes?.Dispose(); lock(completed)disposed=true;DisposePopupLifetime(); iconTimer.Dispose(); drag.Dispose(); tooltip.Dispose(); menu.Dispose(); foreach(var icon in icons.Values)icon.Dispose(); icons.Clear(); while(completed.TryDequeue(out var value))value.Icon?.Dispose(); cells.Clear(); }
         base.Dispose(disposing);
     }
 }

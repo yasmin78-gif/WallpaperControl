@@ -33,6 +33,8 @@ internal sealed partial class LauncherAggregateContext
             return result;
         },Rejected);
     private static string CopyName(string title,LauncherDocument document,string language)
+        =>CopyName(title,document.Widgets.Select(w=>w.Name),language);
+    private static string CopyName(string title,IEnumerable<string> names,string language)
     {
         string word=Localization.Get("LauncherCopyWord",language);
         string stem=System.Text.RegularExpressions.Regex.Replace(title,@" \("+System.Text.RegularExpressions.Regex.Escape(word)+@"(?: [0-9]+)?\)$","");
@@ -43,7 +45,7 @@ internal sealed partial class LauncherAggregateContext
             if(start.Length>limit)start=stem[..elements.LastOrDefault(index=>index<=limit)];
             if(string.IsNullOrWhiteSpace(start))start=Localization.Get("LauncherTitle",language);
             string candidate=start+suffix;if(!LauncherAppearance.ValidTitle(candidate))candidate=Localization.Get("LauncherTitle",language)+suffix;
-            if(LauncherAppearance.ValidTitle(candidate)&&document.Widgets.All(w=>w.Name!=candidate))return candidate;
+            if(LauncherAppearance.ValidTitle(candidate)&&!names.Contains(candidate))return candidate;
         }
     }
     internal Task<LauncherCommitResult> RemoveWidgetAsync(Guid id,LauncherVersion? version,string expectedFingerprint)

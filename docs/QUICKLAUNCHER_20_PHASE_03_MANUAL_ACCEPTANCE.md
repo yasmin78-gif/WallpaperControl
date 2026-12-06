@@ -1,14 +1,13 @@
 # Schnellstarter 2.0 – persönliche Kurzcheckliste Phase 03
 
-> Wechsel durchgeführt, technische Gesamtfreigabe wegen Statistikabweichung angehalten. Persönliche Prüfungen und Neustarttest vorerst nicht beginnen; [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+> Aktuell Phase 03D, 06.12.2026: Benutzer bestätigt acht von elf Phase-03-Punkten ohne Einzelzuordnung. Keine individuellen Häkchen ergänzen; Gesamtfreigabe offen. Produktiver Wechsel d0ad147 erfolgte bereits, Statistikbefund bleibt ungeklärt. 03D ausschließlich isoliert, keine produktive Aktivierung oder Phase 04. Folgende Punkte erst nach gesonderter Wechsel-Freigabe produktiv prüfen.
 
-Stand: 06.12.2026. **Vorbereitet, noch nicht durchgeführt.** Erst nach gesonderter Wechsel-Freigabe und erfolgreicher technischer Startprüfung des Kandidaten aus `d0ad147` verwenden. Vollständiger Plan: [gemeinsamer Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md). Phase 02 einschließlich 02D ist bereits vollständig abgenommen; Phase 04 bleibt gesperrt.
 
 ## Persönliche Prüfpunkte
 
 - [ ] **Bestand:** Bisherige Schnellstarter, Inhalte, Reihenfolge, Positionen, Abmessungen, Icons und übrige Widget-Einstellungen vollständig erhalten.
 - [ ] **Hinzufügen:** Einzelstarter/Ordner wählen, Multistarter deaktiviert. Leer-/Unterordner, Name, eigenes Icon, automatische Vorschau, Icon entfernen, Speichern/Abbrechen prüfen.
-- [ ] **Navigation:** Im selben Widget öffnen, jeweils eine Ebene zurück, auch ohne Root-Titel. Mehrere Widgets/Scrollstände unabhängig; feste Abmessungen erhalten.
+- [ ] **Navigation:** Im temporären Mini öffnen, jeweils eine Ebene zurück, auch ohne Root-Titel. Mehrere Widgets/Scrollstände unabhängig; feste Abmessungen erhalten.
 - [ ] **Verwaltung/Löschen:** Richtiger Startcontainer, bearbeiten, hoch/runter. Nachfrage nennt Name und Unterbaumanzahl; Abbrechen unverändert, andere Widgets/Ressourcen erhalten. Entfernte offene Ordner sicher verlassen.
 - [ ] **Darstellung/Kopie:** Leerordner, Vorschau und eigenes Icon unterscheidbar. ShowNames, Größen/Stile und verschachtelte Widget-Duplizierung unabhängig prüfen.
 - [ ] **Klick/Drag:** Klick startet/öffnet einmal; Drag startet nichts. Umsortieren in mehreren Rasterzeilen mit eindeutiger Einfügemarkierung, Namen an/aus.
@@ -29,3 +28,12 @@ Weitere Abweichungen: ____________________.
 Persönliche Schlussentscheidung / Datum: ____________________.
 
 Bei Sperre/Fehler keine automatische Rücksetzung, keine Remigration, keinen Legacy-Fallback und keine Manipulation von Registry, Backups oder Recovery-Dateien. Nach dem Anlegen neuer Ordner ist ein älterer flacher Stand **kein allgemein verlustfreier Rückkehrweg**. Phase 04 bleibt bis zu eigenem Auftrag gesperrt.
+
+## Zusaetzliche Phase-03D-Abnahme (offen)
+
+- [ ] Mini ohne Root-Überdeckung, automatische Größe/Scrollen und geerbte Darstellung. Start, Außenklick, Escape, Fokuswechsel und erneuter Ordnerklick schließen korrekt.
+- [ ] Hauptwidget bleibt Root; Unterordner/Zurück nur im Mini. Root-Mini-Drags und innere Moves funktionieren; kein Schließen waehrend Drag, andere Widgets unverändert.
+- [ ] Herausziehen/Löschen reduziert zwei direkte Kinder auf eines: verbleibender Unterbaum am alten Parent-Slot. Bewusste Leer-/Ein-Kind-Ordner bleiben erhalten.
+- [ ] Ordner-Duplizieren erzeugt nur eine unabhängige Unterbaumkopie neben dem Original, kein zusätzliches Widget.
+- [ ] Mehrere Ordnererstellungen und Moves unmittelbar nacheinander, Dialog bestätigen/abbrechen, ohne Neustart.
+- [ ] Neustart erst nach gesonderter Freigabe: gespeicherte Ordnerstruktur erhalten, Mini nicht persistiert.

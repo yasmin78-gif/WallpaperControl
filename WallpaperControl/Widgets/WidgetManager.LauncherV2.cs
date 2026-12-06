@@ -80,7 +80,7 @@ internal sealed partial class WidgetManager
                 {
                     var binding=context.ProjectWidget(id).Binding!;
                     context.ObserveUiOperation(context.PositionAsync(id,binding.Version,point),settings.ClockLanguageCode);
-                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id,launcherWindows.GetValueOrDefault(id)?.CurrentContainerId),(size,was,wasLegacy)=>
+                },SaveLauncherEntries,()=>ShowLauncherManagerFor(id,launcherWindows.GetValueOrDefault(id)?.ManagerContainerId),(size,was,wasLegacy)=>
                 {
                     var current=context.ProjectWidget(id);var confirmed=context.Widgets.FirstOrDefault(w=>w.Id==id);if(confirmed==null)return;
                     if(previewMode) {current.LegacyLayout=false;current.LogicalSize=size;context.Preview(current);ApplyV2Launcher(false);LauncherEntriesChanged?.Invoke();}

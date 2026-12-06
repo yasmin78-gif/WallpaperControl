@@ -28,6 +28,8 @@ namespace WallpaperControl
         {
             appSettings = new AppSettingsStore(widgets?.SettingsRegistryPath ?? WidgetSettings.RegistryPath);
             servicesEnabled = startServices;
+            // Navigation-only UI fixtures must never save to the real statistics file.
+            statistics = new WallpaperStatistics(saveOverride: startServices ? null : () => {});
             readNativeSlideshowStatus = nativeStatus ?? ReadNativeSlideshowStatus;
             pauseOnFullscreen = appSettings.LoadPauseOnFullscreen();
             widgetManager = widgets ?? new WidgetManager(() =>

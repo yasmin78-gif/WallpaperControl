@@ -69,7 +69,7 @@ namespace WallpaperControl
         // History and statistics
         private readonly List<string> wallpaperHistory = new();
         private const int MaxWallpaperHistory = 10;
-        private readonly WallpaperStatistics statistics = new();
+        private readonly WallpaperStatistics statistics;
         private string? lastRejectedSourcePath;
         private string? lastRejectedDestinationPath;
 

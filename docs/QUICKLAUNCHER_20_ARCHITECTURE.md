@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell, 06.12.2026: Nach ausdrücklicher Wechsel-Freigabe wurde der vorbereitete Phase-03-Kandidat `d0ad147` nach frischer vollständiger verifizierter privater Sicherung gestartet. Launcher-Bestand, 270 Launcher-Dateien, alle 133 gespeicherten Werte, Herkunft, Installation und Autostart unverändert. Technische Gesamtabnahme **angehalten**: nicht sicher erklärte Diskontinuität der persistenten Wallpaper-Statistik; keine Rücksetzung oder weiteren produktiven Funktionsprüfungen. Persönliche Abnahme offen, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03A/B/C produktiv zur persönlichen Prüfung bereitgestellt; der Benutzer bestätigt acht von elf Punkten, ohne Einzelzuordnung. Gesamtfreigabe bleibt offen. Phase 03D ist ausschließlich isoliert umgesetzt und wartet auf manuelle Freigabe. Keine produktive 03D-Aktivierung und keine Phase 04. Der Statistikbefund aus dem Aktivierungsbericht bleibt ungeklärt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Aktivierungsbericht und Haltegrund](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+> [03D-Bericht](QUICKLAUNCHER_20_PHASE_03D_REPORT.md) · [historischer Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -96,7 +96,7 @@ Jede Operation ist ein Commit über das gesamte Dokument. Keine Quelle vor Zielv
 
 Persistente Inhalte/Struktur und verwerfbare Darstellungsentwürfe pro Widget bleiben getrennt. Preview ist ein Overlay auf dem aktuellen bestätigten Dokument; Discard entfernt nur das Overlay. Entfernte Widgets dürfen durch alte Vorschau-Baselines nicht auferstehen. Positionen folgen dem aktuellen Live-Zustand, nicht veralteten Editorständen. Neu/Duplizieren/Entfernen benötigen explizit gekennzeichnete sofortige Aktionen (D12).
 
-Navigation ist pro Fenster flüchtig: Pfad aus Folder-IDs, Scrollposition pro besuchtem Container. Wird ein Ordner verschoben/gelöscht, Pfad auf letzten gültigen Vorfahren zurücksetzen. Root-Titel nutzt Instanzname; Ordnerkopf nutzt Zurück/Ordnername, auch bei ausgeblendetem Root-Titel (D05). Header-Zonen dürfen nicht versehentlich Elemente starten oder Fenster ziehen.
+Historischer Stand vor 03D: Navigation ist pro Fenster flüchtig: Pfad aus Folder-IDs, Scrollposition pro besuchtem Container. Wird ein Ordner verschoben/gelöscht, Pfad auf letzten gültigen Vorfahren zurücksetzen. Root-Titel nutzt Instanzname; Ordnerkopf nutzt Zurück/Ordnername, auch bei ausgeblendetem Root-Titel (D05). Header-Zonen dürfen nicht versehentlich Elemente starten oder Fenster ziehen.
 
 ## 7. Interaktion und Drag & Drop
 
@@ -146,3 +146,15 @@ Die konkrete Converter-Implementierung, Registry-Fehler-/Durabilitätseigenschaf
 Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
 in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
 Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
+
+## Phase 03D: aktuelles Ordnerkonzept
+
+Ordner öffnen einen temporären Mini-Schnellstarter; das Hauptwidget bleibt voll sichtbar auf Root. Ein Mini je Hauptwidget, ohne persistierte Widget-ID, Position oder eigene Darstellung. Freie Arbeitsfläche oberhalb, alternativ unterhalb/seitlich, begrenzt automatische Größe und Scrollen. Fehlt Platz, erscheint ein Hinweis statt einer Überdeckung. Stil, Farben, Transparenz, Icongröße und ShowNames stammen vom Hauptwidget. Unterordner und Zurück navigieren nur im Mini.
+
+Programmstart, Außenklick, Escape, Fokuswechsel, erneuter Ordnerklick und Owner-Disable/Delete/Dispose schließen das Mini. Drag und Dialog blockieren vorzeitiges Schließen. Root und Mini teilen dieselbe Drag-Sitzung, die Quelle behält Capture und das Ziel zeichnet Feedback; unabhängige Widgets bleiben Phase 06.
+
+Nur Reduktion von zwei auf ein direktes Kind durch Herausziehen oder Löschen ersetzt den betroffenen Ordner am Parent-Slot durch das verbleibende Element samt Unterbaum. Move und Auflösung sind eine atomare zentrale Transaktion. Keine globale Normalisierung: neue leere und erstbefüllte Ordner bleiben erhalten. Abbruch/Speicherfehler hinterlassen keine Teilzustände. Schema 2 und D12 bleiben unverändert.
+
+Ordner-Duplizieren kopiert nur den Unterbaum direkt neben das Original, mit neuen IDs und lokalisiertem Kopienamen. Gemeinsame Ressourcen bleiben erhalten. Widget-Duplizieren steht ausschließlich im Widget-Kontextmenü.
+
+Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufende Geste bleibt strikt revisionsgebunden. Vor modalen Dialogen werden Capture, Timer und Hover gelöscht. Der Abschluss läuft über den langlebigen Root, auch wenn die Auflösung das Quellpopup bereits geschlossen hat.

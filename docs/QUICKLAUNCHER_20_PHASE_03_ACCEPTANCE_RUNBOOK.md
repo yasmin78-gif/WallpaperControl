@@ -1,8 +1,7 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
-> Abnahmevorbereitung erfolgreich, produktiver Wechsel weiterhin nicht freigegeben. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakte persönliche Checkliste einschließlich Neustarttest und visueller Hinweise](QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md).
+> Aktuell Phase 03D, 06.12.2026: Benutzer bestätigt acht von elf Phase-03-Punkten ohne Einzelzuordnung. Keine individuellen Häkchen ergänzen; Gesamtfreigabe offen. Produktiver Wechsel d0ad147 erfolgte bereits, Statistikbefund bleibt ungeklärt. 03D ausschließlich isoliert, keine produktive Aktivierung oder Phase 04. Folgende Punkte erst nach gesonderter Wechsel-Freigabe produktiv prüfen.
 
-Stand: 06.12.2026. Ein gemeinsamer Abnahmehalt nach 03A, 03B und 03C; keine Zwischenfreigaben. Phase 02 einschließlich 02D ist bereits vollständig persönlich abgenommen. Phase 04 bleibt gesperrt.
 
 ## Rahmen
 
@@ -15,7 +14,7 @@ Vor interaktiver Abnahme das konkrete Testprofil und den Kandidaten eindeutig fe
 - [ ] „+ Neu“ und Hinzufügen: Einzelstarter, Ordner und sichtbar deaktivierter Multistarter; Dateisystemordner bleiben Einzelstarterziele.
 - [ ] Leerordner und gefüllten Ordner anlegen; speichern/abbrechen; Namen mit Unicode; eigenes Icon wählen und entfernen, automatische Vorschau wiederherstellen.
 - [ ] Bis zu vier direkte Einträge in der Ordnervorschau; Unterordner nur als einfache Ordnersymbole; leere und individuell bebilderte Ordner erkennbar.
-- [ ] Einfacher Klick öffnet im selben Widget; Unterordner, Zurück jeweils genau eine Ebene; Root-Titel ausblenden und inneren Kopf/Pfeil weiterhin bedienen.
+- [ ] Einfacher Klick öffnet im temporären Mini; Unterordner, Zurück jeweils genau eine Ebene; Root-Titel ausblenden und inneren Kopf/Pfeil weiterhin bedienen.
 - [ ] Zwei Widgets unabhängig navigieren; Scrollstände je Container; feste Widgetgröße beim Navigieren unverändert, automatisches Layout sinnvoll.
 - [ ] Einträge im aktuellen Ordner hinzufügen/bearbeiten/löschen; externe Datei-/Website-/Shell-Drops landen im geöffneten Ordner.
 - [ ] Ordner bearbeiten; Löschen nennt Namen und vollständige Unterbaumanzahl; Nein/Abbrechen erhält alles. Andere Widgets und gemeinsame Icons/Shortcuts bleiben erhalten.
@@ -56,3 +55,12 @@ Datum / verwendeter isolierter Kandidat / tatsächliche Monitor-Skalierung: ____
 Beobachtete Abweichungen: ____________________
 
 Gemeinsame Phase-03-Abnahme: offen. Erst nach ausdrücklicher Gesamtfreigabe und eigenem Folgeauftrag weiterarbeiten. Kein automatischer produktiver Wechsel und keine Phase 04.
+
+## Zusaetzliche Phase-03D-Abnahme (offen)
+
+- [ ] Mini ohne Root-Überdeckung, automatische Größe/Scrollen und geerbte Darstellung. Start, Außenklick, Escape, Fokuswechsel und erneuter Ordnerklick schließen korrekt.
+- [ ] Hauptwidget bleibt Root; Unterordner/Zurück nur im Mini. Root-Mini-Drags und innere Moves funktionieren; kein Schließen waehrend Drag, andere Widgets unverändert.
+- [ ] Herausziehen/Löschen reduziert zwei direkte Kinder auf eines: verbleibender Unterbaum am alten Parent-Slot. Bewusste Leer-/Ein-Kind-Ordner bleiben erhalten.
+- [ ] Ordner-Duplizieren erzeugt nur eine unabhängige Unterbaumkopie neben dem Original, kein zusätzliches Widget.
+- [ ] Mehrere Ordnererstellungen und Moves unmittelbar nacheinander, Dialog bestätigen/abbrechen, ohne Neustart.
+- [ ] Neustart erst nach gesonderter Freigabe: gespeicherte Ordnerstruktur erhalten, Mini nicht persistiert.

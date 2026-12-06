@@ -39,57 +39,32 @@ Produktiven Zustand dem Benutzer überlassen; keine eigenen produktiven
 CRUD-/Duplizierungs-/Resize-/Crash-/Fehlertests. Kein eigenständiger weiterer
 Restart/Rollback, keine Remigration, Installation, Versionsanhebung,
 Autostartänderung oder Ressourcenbereinigung. Kein Merge/Rebase/Push, keine
-produktive Aktivierung von Phase 03. Alte separate Stände und installierte 2.7.0 erhalten.
+weitere produktive Aktivierung ohne Auftrag. Alte separate Stände und installierte 2.7.0 erhalten.
 R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindliche
 Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
 Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
-Phase 03A/B/C gemeinsam zur isolierten vollständigen Umsetzung freigegeben. Keine
-manuellen Zwischenhalte zwischen den Teilphasen. Vorhandenes V2-Schema und alle
-Sicherheitsverträge erhalten; bei notwendiger Schema-/Sicherheitsarchitekturänderung
-vor Umsetzung anhalten. Nur synthetische isolierte Prüfungen. Isolierte Umsetzung am 06.12.2026 zur Sicherung und Abnahmevorbereitung freigegeben;
-separaten normalen Kandidaten erstellen und reales Profil nur lesend prüfen.
-Keine produktive Aktivierung; gesonderter Wechsel-Haltepunkt bleibt verbindlich.
-Produktiven Phase-02D-Stand unverändert lassen. Keine Phase 04.
+## Aktueller Phase-03-Stand (ersetzt alte Vorbereitungsgrenzen)
 
-Phase 03A/B/C gemeinsam isoliert umgesetzt. Bericht:
-docs/QUICKLAUNCHER_20_PHASE_03_REPORT.md; gemeinsamer Abnahmeplan:
-docs/QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md.
-Laufzeit-Containeridentität: Widget-ID für Wurzel, Ordner-ID für dessen Inhalt;
-Navigation/Scroll/Drag unpersistiert. D12 und Schema 2 unverändert. Neue Baum-
-Operationen verwenden denselben zentralen Writer strikt revisionsgebunden.
-Manuelle Gesamtfreigabe offen; kein produktiver Phase-03-Start und keine Phase 04.
+03A/B/C wurden als d0ad147 gesichert, nach gesonderter Freigabe kontrolliert
+produktiv gestartet und dem Benutzer überlassen. Historische Berichte bleiben
+unverändert. Acht von elf persönlichen Punkten sind laut Benutzer bestätigt;
+deren Einzelzuordnung fehlt, Gesamtfreigabe bleibt offen. Statistikbefund aus
+docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md nicht als gelöst behandeln
+oder ungefragt produktiv korrigieren. Keine aktuelle Prozess-ID unterstellen.
 
-Abschließende lesende Phase-03-Prüfung: keine produktive Instanz aktiv; EXE/DLL
-des separaten Phase-02D-Stands unverändert. Kein eigenständiger Start.
+03D ausschließlich isoliert autorisiert und umgesetzt: temporärer Mini statt
+Root-Inline-Navigation, atomare gezielte 2-auf-1-Ordnerauflösung, Unterbaumkopie
+und wiederholbare Drag-Sitzungen. D12, Schema 2, Ressourcenhaltung und strikte
+Revisionsprüfung unverändert. Keine produktive Aktivierung/Datenänderung,
+keine eigenmächtige Beendigung oder Neustarts. Keine Migration, Installation,
+Versionsanhebung, Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push.
+03D uncommittet und unstaged vorlegen; Halt zur gemeinsamen manuellen Freigabe.
+Phase 04 bleibt gesperrt. Bericht: docs/QUICKLAUNCHER_20_PHASE_03D_REPORT.md.
 
-Phase-03-Vorbereitungsauftrag: freigegebene Implementierung/Medien committen,
-keinen produktiven Prozess starten, unveränderte Format-2-/Recovery-Verträge prüfen
-und private Sicherungen/Wechselbelege vorbereiten. Pfeilgröße, Parent-Drop-Ziel und
-helle Scrollbar im dunklen Widget erst persönlich beurteilen, noch nicht ändern.
-
-Phase-03-Vorbereitung vollständig: Code/Medien d0ad147 gesichert, separater normaler
-Kandidat gebaut, aktueller bestätigter Bestand ausschließlich lesend kompatibel
-geprüft, bestehende konkrete Format-2-/Recovery-Verträge gültig, private vollständige
-Vorbereitungssicherung verifiziert. Bericht:
-docs/QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md.
-Kompakte Checkliste: docs/QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md.
-Keine produktive Instanz gestartet, keine produktive Aktivierung/Funktionsabnahme.
-Halt zur gesonderten Wechsel-Freigabe; vor Wechsel erneut prüfen und frisch ruhend
-vollständig sichern. Nach neuen Ordnern kein allgemein verlustfreier alter flacher
-Rückkehrweg. Pfeil/Drop-Ziel/Scrollbar unverändert, nur spätere Beurteilung.
-
-Aktuell maßgeblich: Produktiver Phase-03-Wechsel ausdrücklich genehmigt und mit
-vorbereitetem Kandidaten d0ad147 nach neu verifizierter vollständiger ruhender
-Sicherung ausgeführt. Genau eine korrekte primäre Instanz (zuletzt PID 26540),
-Launcher-Dokument/270 Dateien, 133 native Werte und Herkunft unverändert.
-Technische Gesamtabnahme angehalten: nicht sicher erklärte Diskontinuität der
-persistenten Wallpaper-Statistik. Bericht:
-docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md.
-Keine weiteren produktiven Funktionsprüfungen, keine automatische Beendigung,
-Rücksetzung, Remigration, Legacy-Rückkehr oder Codeänderung aus diesem Befund
-ableiten. Private Ursprungs-/Nachherbelege vollständig erhalten. Persönliche
-Abnahme und Neustarttest bis Klärung offen; keine Phase 04. Die historische
-Nichtstart-/Prozess-null-Aussage der Vorbereitung beschreibt nicht mehr den
-aktuellen Zustand. Vier regulär nach unveränderter Ein-Stunden-Einstellung
-abgelaufene Clipboard-Screenshots sind vollständig in der frischen Sicherung.
+Neueste Freigabe: Phase 03D ist zur Sicherung im Commit, Vorbereitung und zum
+kontrollierten produktiven Wechsel ohne weiteren Zwischenhalt autorisiert, sofern
+alle Sicherheits- und Bestandsprüfungen bestehen. Frische vollständige private
+ruhende Sicherung, bestehende gültige Format-2-Datei, separater normaler Kandidat.
+Danach persönliche Funktionsabnahme abwarten. Statistikbefund bleibt offen;
+keine eigene produktive CRUD-Prüfung, keine Phase 04 und keine Autostartänderung.

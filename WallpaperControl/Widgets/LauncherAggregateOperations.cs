@@ -139,7 +139,7 @@ internal sealed partial class LauncherAggregateContext
         {
             var found = Find(d, original.Id);
             if (found == null || !CanPresentWidget(found.Value.Owner) || (expectedWidgetId!=null&&found.Value.Owner.Id!=expectedWidgetId) || !SameUserFields(ToEntry(found.Value.Item), original)) return LauncherOperationDecision.Reject("MissingOrChangedItem");
-            found.Value.Container.Items.Remove(found.Value.Item); return LauncherOperationDecision.Applied;
+            int beforeCount=found.Value.Container.Items.Count;found.Value.Container.Items.Remove(found.Value.Item);LauncherOperations.DissolveReducedFolder(found.Value.Owner,found.Value.Container,beforeCount); return LauncherOperationDecision.Applied;
         }), Rejected);
     }
     internal Task<LauncherCommitResult> MoveAsync(LauncherVersion? version, Guid widgetId, Guid itemId, Guid neighborId, int direction)

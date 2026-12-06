@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Nach ausdrücklicher Wechsel-Freigabe wurde der vorbereitete Phase-03-Kandidat `d0ad147` nach frischer vollständiger verifizierter privater Sicherung gestartet. Launcher-Bestand, 270 Launcher-Dateien, alle 133 gespeicherten Werte, Herkunft, Installation und Autostart unverändert. Technische Gesamtabnahme **angehalten**: nicht sicher erklärte Diskontinuität der persistenten Wallpaper-Statistik; keine Rücksetzung oder weiteren produktiven Funktionsprüfungen. Persönliche Abnahme offen, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03A/B/C produktiv zur persönlichen Prüfung bereitgestellt; der Benutzer bestätigt acht von elf Punkten, ohne Einzelzuordnung. Gesamtfreigabe bleibt offen. Phase 03D ist ausschließlich isoliert umgesetzt und wartet auf manuelle Freigabe. Keine produktive 03D-Aktivierung und keine Phase 04. Der Statistikbefund aus dem Aktivierungsbericht bleibt ungeklärt; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 >
-> [Aktivierungsbericht und Haltegrund](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+> [03D-Bericht](QUICKLAUNCHER_20_PHASE_03D_REPORT.md) · [historischer Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -90,7 +90,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Phase 03 – Ordner, Navigation und internes Drag & Drop
 
-**Gemeinsam beauftragt und isoliert umgesetzt:** 03A → 03B → 03C, keine manuellen Zwischenhalte. Vorhandenes Schema 2 unverändert. Gesamte Implementierung zur Abnahmevorbereitung freigegeben und als `d0ad147` auf `feature/quicklauncher-20-phase-03` gesichert; Vorbereitungsprüfungen erfolgreich, gesonderter Wechsel-Haltepunkt vor produktiver Aktivierung und Phase 04. Aktuelle Details und Prüfergebnisse siehe gemeinsamen Bericht.
+**Gemeinsam beauftragt und isoliert umgesetzt:** 03A → 03B → 03C, keine manuellen Zwischenhalte. Vorhandenes Schema 2 unverändert. Gesamte Implementierung zur Abnahmevorbereitung freigegeben und als `d0ad147` auf `feature/quicklauncher-20-phase-03` gesichert; Vorbereitungsprüfungen und gesondert freigegebener Wechsel ausgeführt. Acht von elf persönlichen Punkten bestätigt; Gesamtfreigabe offen. 03D ergänzt das Bedienkonzept, Phase 04 bleibt gesperrt.
 
 - **Ziel:** Verschachtelte Container im bestehenden Fenster sicher organisieren (R01, R03–R06).
 - **Komponenten:** Container-Operationen, `LauncherWidgetForm`, Kontextmenüs, Header/Hit-Tests, Icon-Vorschau, Verwaltungsliste und Ressourcenindex.
@@ -100,7 +100,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 - **Abhängigkeiten:** Phase 01/02 sowie freigegebene und kurzabgenommene Phase 02D, eigener Phase-03-Auftrag und D05/D06. Multistarter-Typ im Modell vorhanden; dessen Ausführung folgt in 04.
 - **Risiken:** MouseDown startet beim Drag; falsche Indexkorrektur; rekursive Vorschau; unklare Geste; ausgeblendeter Titel verhindert Navigation.
 - **Automatisiert:** TREE, DND, UI, ICON, DPI, L10N; Invarianten/randomisierte Moves sowie Abbruch ohne Persistenzänderung.
-- **Manuelle Abnahme:** Tiefe Ordner, Herausziehen und Sortieren klar verständlich; keine neuen Navigationsfenster; keinerlei Start während Drag; Dateiordner-Startziel eindeutig von Container unterscheidbar.
+- **Manuelle Abnahme:** Tiefe Ordner, Herausziehen und Sortieren klar verständlich; temporäres Mini bei unverändert sichtbarem Hauptwidget; keinerlei Start während Drag; Dateiordner-Startziel eindeutig von Container unterscheidbar.
 - **Abschluss:** Alle Container-Operationen validiert, Kreisstrukturen unmöglich, Ordnererstellung und Umsortieren visuell abgenommen, Kontexte vollständig lokalisiert.
 
 ## Phase 04 – Multistarter und Startkonfiguration
@@ -159,7 +159,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -190,3 +190,7 @@ Version-/Autostartänderung, Remigration, Ressourcenbereinigung oder Merge/Push.
 Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
 in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
 Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
+
+## Phase 03D - Mini-Schnellstarter und Korrekturen
+
+Abhängigkeit: 03A/B/C und persönliche Teilrückmeldung acht von elf Punkten, keine Gesamtfreigabe. Temporaeres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Uncommittet/unstaged vorlegen; produktiver Wechsel benötigt gesonderten Auftrag. Phase 04 bleibt gesperrt.

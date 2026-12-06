@@ -22,14 +22,29 @@ internal static partial class LauncherOperations
         if(item is FolderLauncherItem&&PathTo(w,targetContainer).Contains(item.Id))return LauncherOperationDecision.Reject("CyclicMove");
         int old=source.Items.IndexOf(item);if(ReferenceEquals(source,target)&&index>old)index--;
         if(ReferenceEquals(source,target)&&index==old)return LauncherOperationDecision.Applied;
-        source.Items.RemoveAt(old);target.Items.Insert(index,item);return LauncherOperationDecision.Applied;
+        int sourceCount=source.Items.Count;source.Items.RemoveAt(old);target.Items.Insert(index,item);if(!ReferenceEquals(source,target))DissolveReducedFolder(w,source,sourceCount);return LauncherOperationDecision.Applied;
+    }
+    // Only the container reduced by this operation is eligible; never normalize on load/add.
+    internal static void DissolveReducedFolder(LauncherWidgetSettings w,LauncherContainer reduced,int previousCount)
+    {
+        if(previousCount!=2||reduced.Items.Count!=1||ReferenceEquals(reduced,w.Root))return;
+        var stack=new Stack<LauncherContainer>();stack.Push(w.Root);
+        while(stack.TryPop(out var parent))foreach(var folder in parent.Items.OfType<FolderLauncherItem>().ToArray())
+        {
+            if(ReferenceEquals(folder.Content,reduced)){parent.Items[parent.Items.IndexOf(folder)]=reduced.Items[0];return;}stack.Push(folder.Content);
+        }
     }
     internal static LauncherOperationDecision Combine(LauncherWidgetSettings w,Guid containerId,Guid sourceId,Guid targetId,FolderLauncherItem folder)
+        =>Combine(w,containerId,containerId,sourceId,targetId,folder);
+    internal static LauncherOperationDecision Combine(LauncherWidgetSettings w,Guid sourceContainer,Guid targetContainer,Guid sourceId,Guid targetId,FolderLauncherItem folder)
     {
-        var c=Container(w,containerId);var source=c?.Items.SingleOrDefault(i=>i.Id==sourceId) as SingleLauncherItem;var target=c?.Items.SingleOrDefault(i=>i.Id==targetId) as SingleLauncherItem;
-        if(c==null||source==null||target==null||sourceId==targetId||folder.Content.Items.Count!=0||!LauncherAppearance.ValidTitle(folder.Name)||Locate(w,folder.Id)!=null)return LauncherOperationDecision.Reject("InvalidFolderPair");
-        int index=c.Items.IndexOf(target);if(c.Items.IndexOf(source)<index)index--;c.Items.Remove(source);c.Items.Remove(target);var created=new FolderLauncherItem{Id=folder.Id,Name=folder.Name,CustomIcon=folder.CustomIcon,Content=new(){Items=[target,source]}};c.Items.Insert(index,created);return LauncherOperationDecision.Applied;
+        var from=Container(w,sourceContainer);var into=Container(w,targetContainer);var source=from?.Items.SingleOrDefault(i=>i.Id==sourceId) as SingleLauncherItem;var target=into?.Items.SingleOrDefault(i=>i.Id==targetId) as SingleLauncherItem;
+        if(from==null||into==null||source==null||target==null||sourceId==targetId||folder.Content.Items.Count!=0||!LauncherAppearance.ValidTitle(folder.Name)||Locate(w,folder.Id)!=null)return LauncherOperationDecision.Reject("InvalidFolderPair");
+        int oldCount=from.Items.Count,index=into.Items.IndexOf(target);if(ReferenceEquals(from,into)&&from.Items.IndexOf(source)<index)index--;
+        from.Items.Remove(source);into.Items.Remove(target);var created=new FolderLauncherItem{Id=folder.Id,Name=folder.Name,CustomIcon=folder.CustomIcon,Content=new(){Items=[target,source]}};into.Items.Insert(index,created);
+        if(!ReferenceEquals(from,into))DissolveReducedFolder(w,from,oldCount);return LauncherOperationDecision.Applied;
     }
+
 }
 internal sealed partial class LauncherAggregateContext
 {
@@ -40,9 +55,20 @@ internal sealed partial class LauncherAggregateContext
     internal Task<LauncherCommitResult> EditFolderAsync(Guid widget,LauncherVersion? version,FolderLauncherItem original,string name,string? icon)
         =>TreeAsync(widget,version,w=>{var item=LauncherOperations.Locate(w,original.Id)?.Item as FolderLauncherItem;if(item==null||LauncherOperations.Fingerprint(item)!=LauncherOperations.Fingerprint(original)||!LauncherAppearance.ValidTitle(name))return LauncherOperationDecision.Reject("FolderChanged");item.Name=name;item.CustomIcon=icon;return LauncherOperationDecision.Applied;});
     internal Task<LauncherCommitResult> RemoveFolderAsync(Guid widget,LauncherVersion? version,FolderLauncherItem original)
-        =>TreeAsync(widget,version,w=>{var found=LauncherOperations.Locate(w,original.Id);if(found?.Item is not FolderLauncherItem item||LauncherOperations.Fingerprint(item)!=LauncherOperations.Fingerprint(original))return LauncherOperationDecision.Reject("FolderChanged");found.Value.Parent.Items.Remove(item);return LauncherOperationDecision.Applied;});
+        =>TreeAsync(widget,version,w=>{var found=LauncherOperations.Locate(w,original.Id);if(found?.Item is not FolderLauncherItem item||LauncherOperations.Fingerprint(item)!=LauncherOperations.Fingerprint(original))return LauncherOperationDecision.Reject("FolderChanged");int count=found.Value.Parent.Items.Count;found.Value.Parent.Items.Remove(item);LauncherOperations.DissolveReducedFolder(w,found.Value.Parent,count);return LauncherOperationDecision.Applied;});
     internal Task<LauncherCommitResult> MoveTreeAsync(Guid widget,LauncherVersion? version,Guid source,Guid item,Guid target,int index)
         =>TreeAsync(widget,version,w=>LauncherOperations.Move(w,source,item,target,index));
     internal Task<LauncherCommitResult> CombineAsync(Guid widget,LauncherVersion? version,Guid container,Guid source,Guid target,FolderLauncherItem folder)
-        =>TreeAsync(widget,version,w=>LauncherOperations.Combine(w,container,source,target,folder));
+        =>CombineAsync(widget,version,container,container,source,target,folder);
+    internal Task<LauncherCommitResult> CombineAsync(Guid widget,LauncherVersion? version,Guid sourceContainer,Guid targetContainer,Guid source,Guid target,FolderLauncherItem folder)
+        =>TreeAsync(widget,version,w=>LauncherOperations.Combine(w,sourceContainer,targetContainer,source,target,folder));
+    internal Task<LauncherCommitResult> DuplicateFolderAsync(Guid widget,LauncherVersion? version,FolderLauncherItem original)
+        =>TreeAsync(widget,version,w=>{var found=LauncherOperations.Locate(w,original.Id);if(found?.Item is not FolderLauncherItem folder||LauncherOperations.Fingerprint(folder)!=LauncherOperations.Fingerprint(original))return LauncherOperationDecision.Reject("FolderChanged");
+            // Reuse the established deep copier, including nested item/job identity renewal.
+            var copy=(FolderLauncherItem)LauncherDocumentJson.Duplicate(new LauncherWidgetSettings{Id=Guid.NewGuid(),Name=folder.Name,Root=new(){Items=[folder]}}).Root.Items.Single();
+            copy.Name=CopyName(folder.Name,found.Value.Parent.Items.Select(i=>i.Name),Language);found.Value.Parent.Items.Insert(found.Value.Parent.Items.IndexOf(folder)+1,copy);return LauncherOperationDecision.Applied;});
+    internal Task<LauncherCommitResult> DuplicateSingleAsync(Guid widget,LauncherVersion? version,LauncherEntry original)
+        =>TreeAsync(widget,version,w=>{var found=LauncherOperations.Locate(w,original.Id);if(found?.Item is not SingleLauncherItem item||!SameUserFields(ToEntry(item),original))return LauncherOperationDecision.Reject("ItemChanged");
+            var copy=LauncherDocumentJson.Duplicate(new LauncherWidgetSettings{Id=Guid.NewGuid(),Name=item.Name,Root=new(){Items=[item]}}).Root.Items.Single();copy.Name=CopyName(item.Name,found.Value.Parent.Items.Select(i=>i.Name),Language);found.Value.Parent.Items.Insert(found.Value.Parent.Items.IndexOf(item)+1,copy);return LauncherOperationDecision.Applied;});
+
 }
