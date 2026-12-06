@@ -3,10 +3,16 @@ internal static class LauncherMultiUi
 {
     internal static async Task<LauncherCommitResult?> EditAsync(LauncherUiBinding binding,MultiLauncherItem? original,string language,SystemWidgetStyle style,bool dark,IWin32Window owner,Func<MultiLauncherItem?,MultiLauncherItem?>? editor=null)
     {
-        MultiLauncherItem? value;
-        if(binding.Context.Mode==LauncherOperatingMode.IsolatedV2&&editor!=null)value=editor(original);
-        else {using var dialog=new LauncherMultiForm(original,binding.Context.CreateDraft(),language,style,dark);value=LauncherDialogs.Show(dialog,owner,binding)==DialogResult.OK?dialog.Result:null;}
-        return value==null?null:await binding.Context.SaveMultiAsync(binding.WidgetId,binding.ContainerId??binding.WidgetId,binding.Version,original,value);
+        if(binding.Context.Mode==LauncherOperatingMode.IsolatedV2&&editor!=null)
+        {
+            var value=editor(original);
+            return value==null?null:await binding.Context.SaveMultiAsync(binding.WidgetId,binding.ContainerId??binding.WidgetId,binding.Version,original,value);
+        }
+        // Shell-only Start menu drops are staged for the draft. Keep the dialog (and staging)
+        // alive until the central writer has imported every shortcut into managed resources.
+        using var dialog=new LauncherMultiForm(original,binding.Context.CreateDraft(),language,style,dark);
+        if(LauncherDialogs.Show(dialog,owner,binding)!=DialogResult.OK||dialog.Result==null)return null;
+        return await binding.Context.SaveMultiAsync(binding.WidgetId,binding.ContainerId??binding.WidgetId,binding.Version,original,dialog.Result);
     }
     internal static async Task<LauncherCommitResult?> RemoveAsync(LauncherUiBinding binding,MultiLauncherItem multi,string language,IWin32Window owner,Func<MultiLauncherItem,bool>? confirm=null)
     {

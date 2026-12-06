@@ -2095,4 +2095,5 @@ Would you like to open the release page?</value>
   <data name="LauncherTargetFolder" xml:space="preserve"><value>File system folder</value></data>
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell shortcut</value></data>
+  <data name="LauncherMultiDropHint" xml:space="preserve"><value>Drag programs, files or shortcuts into the job list.</value></data>
 </root>

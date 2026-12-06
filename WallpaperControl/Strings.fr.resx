@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -2011,4 +2011,89 @@ Voulez-vous ouvrir la page de la version ?</value>
 <data name="PinnedLimit" xml:space="preserve"><value>Les écrans connectés peuvent accueillir {0} notes. Retirez une note avant de continuer.</value></data>
 <data name="PinnedLimitChanged" xml:space="preserve"><value>Il ne reste plus assez de place pour une autre note.</value></data>
 <data name="PinnedEditHint" xml:space="preserve"><value>Double-cliquer pour modifier</value></data>
+  <data name="LauncherV2Missing" xml:space="preserve"><value>Aucune configuration de lanceur disponible. Le mode V2 isolé reste désactivé.</value></data>
+  <data name="LauncherV2Blocked" xml:space="preserve"><value>Le stockage du lanceur est inconnu, endommagé ou bloqué. Les modifications sont désactivées. Aucune restauration automatique.</value></data>
+  <data name="LauncherV2UnsupportedView" xml:space="preserve"><value>Ce document ne peut pas être entièrement modifié dans la vue actuelle du lanceur. Ses données sont conservées.</value></data>
+  <data name="LauncherV2Conflict" xml:space="preserve"><value>L’élément concerné a été modifié. Cette modification n’a pas été appliquée. Vérifiez l’état actuel.</value></data>
+  <data name="LauncherV2BackupFailed" xml:space="preserve"><value>La sauvegarde requise a échoué. La modification n’a pas été enregistrée. Vérifiez l’espace libre et les sauvegardes bloquantes.</value></data>
+  <data name="LauncherV2Invalid" xml:space="preserve"><value>La modification contient des données non valides et n’a pas été enregistrée.</value></data>
+  <data name="LauncherV2WriteFailed" xml:space="preserve"><value>La modification du lanceur n’a pas pu être confirmée. Vérifiez l’état actuel du stockage.</value></data>
+  <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} entrées réparées, {1} archivées. L’original inchangé a été protégé dans une sauvegarde.</value></data>
+  <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>La migration isolée est bloquée ou a échoué. Les données d’origine sont conservées ; les modifications sont désactivées.</value></data>
+  <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>Le lanceur n’a pas pu être rattaché au bureau. Les données enregistrées sont conservées.</value></data>
+  <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>L’activation V2 a été bloquée. Vérifiez le profil cible, l’autorisation et l’aperçu de migration inchangé. Aucun système d’écriture Legacy de remplacement n’a été démarré.</value></data>
+  <data name="LauncherInstanceInactive" xml:space="preserve"><value>inactif</value></data>
+  <data name="LauncherInstanceCreate" xml:space="preserve"><value>Nouveau lanceur</value></data>
+  <data name="LauncherInstanceActivate" xml:space="preserve"><value>Activer</value></data>
+  <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="LauncherInstanceRemove" xml:space="preserve"><value>Supprimer le lanceur</value></data>
+  <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>Supprimer « {0} » et toutes ses entrées ? Les autres lanceurs sont conservés.</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>La création, la duplication et la suppression sont enregistrées immédiatement. Les copies utilisent uniquement les paramètres confirmés ; les aperçus en cours sont conservés.</value></data>
+  <data name="LauncherV2Hint" xml:space="preserve"><value>Les entrées sont enregistrées immédiatement. Vous pouvez aussi déposer des fichiers, programmes, dossiers du système de fichiers et adresses HTTP/HTTPS sur le lanceur concerné.</value></data>
+  <data name="LauncherGeneral" xml:space="preserve"><value>Général</value></data>
+  <data name="LauncherWidgetTitle" xml:space="preserve"><value>Titre du widget (1–160 caractères)</value></data>
+  <data name="LauncherShowTitle" xml:space="preserve"><value>Afficher le titre du widget</value></data>
+  <data name="LauncherAppearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="LauncherIconSize" xml:space="preserve"><value>Taille des icônes (pixels logiques)</value></data>
+  <data name="LauncherDimensions" xml:space="preserve"><value>Dimensions</value></data>
+  <data name="LauncherAutomaticLayout" xml:space="preserve"><value>Disposition automatique</value></data>
+  <data name="LauncherWidth" xml:space="preserve"><value>Largeur (pixels logiques)</value></data>
+  <data name="LauncherHeight" xml:space="preserve"><value>Hauteur (pixels logiques)</value></data>
+  <data name="LauncherLayoutHint" xml:space="preserve"><value>La largeur et la hauteur sont indépendantes. Si moins de colonnes tiennent, le contenu défile verticalement. La disposition automatique utilise la hauteur maximale. Faites glisser le coin pour redimensionner ; lorsque les paramètres sont ouverts, il s’agit d’un aperçu.</value></data>
+  <data name="LauncherInvalidTitle" xml:space="preserve"><value>Saisissez un titre de 1 à 160 caractères, sans caractères de contrôle.</value></data>
+  <data name="LauncherCopyWord" xml:space="preserve"><value>Copie</value></data>
+  <data name="LauncherDuplicate" xml:space="preserve"><value>Dupliquer</value></data>
+  <data name="LauncherRecoveryCorrupt" xml:space="preserve"><value>Les données du lanceur ou les preuves de récupération sont endommagées. Le stockage reste bloqué. Vérifiez les diagnostics et les sauvegardes.</value></data>
+  <data name="LauncherRecoveryForeign" xml:space="preserve"><value>Les données du lanceur ou les preuves de récupération ne correspondent pas au profil et à la migration autorisés. Aucune restauration automatique.</value></data>
+  <data name="LauncherRecoveryMissing" xml:space="preserve"><value>Lanceur : des preuves de sauvegarde protégées requises sont manquantes. Vérifiez les sauvegardes d’origine.</value></data>
+  <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>Lanceur : le résultat d’une écriture est indéterminé. Le démarrage reste bloqué ; conservez les données et sauvegardes et vérifiez les diagnostics.</value></data>
+  <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>Lanceur : le format de configuration ou de preuve n’est pas pris en charge. Utilisez une version de développement compatible.</value></data>
+  <data name="LauncherRecoveryStorage" xml:space="preserve"><value>Lanceur : les preuves de récupération ne peuvent pas être lues ou enregistrées en toute sécurité, ou leur limite est atteinte. Vérifiez l’accès au stockage et les diagnostics.</value></data>
+  <data name="LauncherInstanceEnabled" xml:space="preserve"><value>Lanceur rapide activé</value></data>
+  <data name="LauncherNamesVisible" xml:space="preserve"><value>Icône + nom</value></data>
+  <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Icônes uniquement</value></data>
+  <data name="LauncherSingleType" xml:space="preserve"><value>Lanceur simple</value></data>
+  <data name="LauncherOrganizationalFolder" xml:space="preserve"><value>Dossier</value></data>
+  <data name="LauncherMultiType" xml:space="preserve"><value>Lanceur multiple</value></data>
+  <data name="LauncherNewFolder" xml:space="preserve"><value>Nouveau dossier</value></data>
+  <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Aperçu automatique / supprimer l’icône personnalisée</value></data>
+  <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Supprimer le dossier « {0} » contenant {1} entrées (sous-dossiers compris) ?</value></data>
+  <data name="LauncherMiniNoSpace" xml:space="preserve"><value>Il n’y a pas de place pour un mini-lanceur à côté du widget principal.</value></data>
+  <data name="LauncherMiniRemoveFilled" xml:space="preserve"><value>Supprimer le dossier « {0} » contenant {1} entrées directes ? Les programmes et fichiers liés ne seront pas supprimés.</value></data>
+  <data name="LauncherMiniRemoveEmpty" xml:space="preserve"><value>Supprimer le dossier vide « {0} » ?</value></data>
+  <data name="LauncherMiniMoveEntries" xml:space="preserve"><value>Déplacer les entrées</value></data>
+  <data name="LauncherMiniDeleteContents" xml:space="preserve"><value>Supprimer le dossier et son contenu</value></data>
+  <data name="LauncherMultiNew" xml:space="preserve"><value>Nouveau lanceur multiple</value></data>
+  <data name="LauncherMultiJob" xml:space="preserve"><value>Tâche de lancement</value></data>
+  <data name="LauncherMultiTargetEdit" xml:space="preserve"><value>Choisir / modifier la cible…</value></data>
+  <data name="LauncherWorkingDirectory" xml:space="preserve"><value>Dossier de travail (programmes directs uniquement)</value></data>
+  <data name="LauncherMultiDelay" xml:space="preserve"><value>Délai après cette tâche (millisecondes ; aucun délai après la dernière)</value></data>
+  <data name="LauncherMultiSkip" xml:space="preserve"><value>Ignorer le programme s’il est déjà en cours d’exécution</value></data>
+  <data name="LauncherMultiSkipShort" xml:space="preserve"><value>Ignorer ceux en cours</value></data>
+  <data name="LauncherMultiProbeHint" xml:space="preserve"><value>La vérification compare les chemins des exécutables, pas les profils ni les arguments. En cas d’état inconnu, le lancement s’effectue normalement. Les raccourcis Shell conservent leurs paramètres intégrés.</value></data>
+  <data name="LauncherMultiChooseTarget" xml:space="preserve"><value>Aucune cible de lancement sélectionnée.</value></data>
+  <data name="LauncherMultiInvalidJob" xml:space="preserve"><value>Choisissez une cible de lancement valide et, si nécessaire, un dossier de travail absolu existant.</value></data>
+  <data name="LauncherMultiInvalid" xml:space="preserve"><value>Saisissez un nom valide et au moins une tâche de lancement.</value></data>
+  <data name="LauncherMultiErrorPolicy" xml:space="preserve"><value>En cas d’échec du lancement</value></data>
+  <data name="LauncherMultiContinue" xml:space="preserve"><value>Continuer les tâches restantes (par défaut)</value></data>
+  <data name="LauncherMultiAbort" xml:space="preserve"><value>Annuler les tâches restantes</value></data>
+  <data name="LauncherMultiRemoveConfirm" xml:space="preserve"><value>Supprimer le lanceur multiple « {0} » et ses {1} tâches de lancement ? Les programmes et fichiers liés sont conservés.</value></data>
+  <data name="LauncherMultiProgress" xml:space="preserve"><value>Lancement : {0} tâches sur {1} traitées.</value></data>
+  <data name="LauncherMultiFinishedSummary" xml:space="preserve"><value>Terminé : {0} lancées, {1} ignorées, {2} échouées, {3} non exécutées.</value></data>
+  <data name="LauncherMultiCanceledSummary" xml:space="preserve"><value>Annulé : {0} lancées, {1} ignorées, {2} échouées, {3} non exécutées.</value></data>
+  <data name="LauncherMultiAlreadyRunning" xml:space="preserve"><value>Ce lanceur multiple est déjà en cours d’exécution.</value></data>
+  <data name="LauncherMultiShowResult" xml:space="preserve"><value>Afficher les résultats du lancement</value></data>
+  <data name="LauncherMultiOutcomeStarted" xml:space="preserve"><value>Lancé</value></data>
+  <data name="LauncherMultiOutcomeSkipped" xml:space="preserve"><value>Déjà en cours – ignoré</value></data>
+  <data name="LauncherMultiOutcomeFailed" xml:space="preserve"><value>Échec</value></data>
+  <data name="LauncherMultiOutcomeNotRun" xml:space="preserve"><value>Non exécuté</value></data>
+  <data name="LauncherMultiErrorAccessDenied" xml:space="preserve"><value>Accès refusé</value></data>
+  <data name="LauncherMultiErrorMissingTarget" xml:space="preserve"><value>Cible introuvable</value></data>
+  <data name="LauncherMultiErrorStartFailed" xml:space="preserve"><value>Impossible de lancer la cible</value></data>
+  <data name="LauncherTargetProgram" xml:space="preserve"><value>Programme</value></data>
+  <data name="LauncherTargetFile" xml:space="preserve"><value>Fichier</value></data>
+  <data name="LauncherTargetFolder" xml:space="preserve"><value>Dossier du système de fichiers</value></data>
+  <data name="LauncherTargetWebsite" xml:space="preserve"><value>Site Web</value></data>
+  <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Raccourci Shell</value></data>
+  <data name="LauncherMultiDropHint" xml:space="preserve"><value>Déposez des programmes, fichiers ou raccourcis dans la liste des tâches.</value></data>
 </root>

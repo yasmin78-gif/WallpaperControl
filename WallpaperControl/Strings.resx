@@ -2095,4 +2095,5 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherTargetFolder" xml:space="preserve"><value>Dateisystemordner</value></data>
   <data name="LauncherTargetWebsite" xml:space="preserve"><value>Website</value></data>
   <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>Shell-Verknüpfung</value></data>
+  <data name="LauncherMultiDropHint" xml:space="preserve"><value>Programme, Dateien oder Verknüpfungen in die Auftragsliste ziehen.</value></data>
 </root>

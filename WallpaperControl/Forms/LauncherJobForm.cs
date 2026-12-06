@@ -3,7 +3,7 @@ internal sealed class LauncherJobForm:Form
 {
     private readonly TextBox name=new(){Dock=DockStyle.Fill},working=new(){Dock=DockStyle.Fill};
     private readonly NumericUpDown delay=new(){Maximum=int.MaxValue,Dock=DockStyle.Fill};
-    private readonly CheckBox skip=new(){AutoSize=true};
+    private readonly CheckBox skip=new(){AutoSize=true,Checked=true};
     private readonly Label targetLabel=new(){AutoSize=true,MaximumSize=new(580,0),UseMnemonic=false};
     private readonly LauncherLaunchJob? original;
     private LauncherLaunchTarget? target;
@@ -48,5 +48,5 @@ internal sealed class LauncherJobForm:Form
         if(LauncherDialogs.Show(editor,this)!=DialogResult.OK||editor.Result==null)return;
         target=LauncherMultiTargets.FromEntry(editor.Result);if(string.IsNullOrWhiteSpace(name.Text))name.Text=editor.Result.Name;RefreshTarget();
     }
-    private void RefreshTarget(){working.Enabled=target?.Kind==LauncherLaunchTargetKind.Program;if(!working.Enabled)working.Text="";skip.Enabled=target?.Kind==LauncherLaunchTargetKind.Program;if(!skip.Enabled)skip.Checked=false;targetLabel.Text=target==null?Localization.Get("LauncherMultiChooseTarget",language):Localization.Get("LauncherTarget",language)+": "+target.Target;}
+    private void RefreshTarget(){working.Enabled=target?.Kind==LauncherLaunchTargetKind.Program;if(!working.Enabled)working.Text="";skip.Enabled=target?.Kind is LauncherLaunchTargetKind.Program or LauncherLaunchTargetKind.ShellShortcut;targetLabel.Text=target==null?Localization.Get("LauncherMultiChooseTarget",language):Localization.Get("LauncherTarget",language)+": "+target.Target;}
 }

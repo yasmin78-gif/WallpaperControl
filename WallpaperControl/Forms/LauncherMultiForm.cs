@@ -1,5 +1,5 @@
 namespace WallpaperControl;
-internal sealed class LauncherMultiForm:Form
+internal sealed partial class LauncherMultiForm:Form
 {
     private readonly TextBox name=new(){Width=540};
     private readonly ListBox list=new(){Dock=DockStyle.Fill,IntegralHeight=false,AllowDrop=true,DrawMode=DrawMode.OwnerDrawFixed,ItemHeight=30};
@@ -30,7 +30,7 @@ internal sealed class LauncherMultiForm:Form
         var top=new FlowLayoutPanel{Dock=DockStyle.Top,Height=220,Padding=new(16),FlowDirection=FlowDirection.TopDown,WrapContents=false};Controls.Add(top);
         top.Controls.Add(new Label{Text=L("LauncherName"),AutoSize=true});name.Text=value.Name;top.Controls.Add(name);
         var imageRow=new FlowLayoutPanel{AutoSize=true};var choose=new Button{Text=L("LauncherChooseIcon"),AutoSize=true};var automatic=new Button{Text=L("LauncherAutomaticFolderIcon"),AutoSize=true};imageRow.Controls.AddRange([preview,choose,automatic]);top.Controls.Add(imageRow);
-        top.Controls.Add(new Label{Text=L("LauncherMultiErrorPolicy"),AutoSize=true});policy.Items.AddRange([L("LauncherMultiContinue"),L("LauncherMultiAbort")]);policy.SelectedIndex=value.ErrorPolicy==LauncherErrorPolicy.Abort?1:0;top.Controls.Add(policy);
+        top.Controls.Add(new Label{Text=L("LauncherMultiErrorPolicy"),AutoSize=true});policy.Items.AddRange([L("LauncherMultiContinue"),L("LauncherMultiAbort")]);policy.SelectedIndex=value.ErrorPolicy==LauncherErrorPolicy.Abort?1:0;top.Controls.Add(policy);top.Controls.Add(new Label{Text=L("LauncherMultiDropHint"),AutoSize=true,MaximumSize=new(700,0)});
         choose.Click+=async(_,_)=>{if(iconPending)return;using var picker=new OpenFileDialog{Filter=L("LauncherImageFilter"),CheckFileExists=true};if(LauncherDialogs.Pick(picker,this)!=DialogResult.OK)return;choose.Enabled=automatic.Enabled=false;try{await SelectIconAsync(picker.FileName);}catch(OperationCanceledException){}catch(Exception){if(!IsDisposed)LauncherDialogs.Message(this,L("LauncherInvalidIcon"),Text);}finally{if(!IsDisposed)choose.Enabled=automatic.Enabled=true;}};
         automatic.Click+=(_,_)=>{value.CustomIcon=null;RefreshPreview();};
         var bottom=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=48,Padding=new(16,5,0,0)};save.Text=L("LauncherSave");var cancel=new Button{Text=L("LauncherCancel"),AutoSize=true,DialogResult=DialogResult.Cancel};bottom.Controls.AddRange([save,cancel]);Controls.Add(bottom);AcceptButton=save;CancelButton=cancel;
@@ -43,10 +43,10 @@ internal sealed class LauncherMultiForm:Form
         list.MouseDown+=(_,e)=>{down=e.Location;downIndex=e.Button==MouseButtons.Left?list.IndexFromPoint(e.Location):-1;};
         list.MouseMove+=(_,e)=>{if(downIndex<0||e.Button!=MouseButtons.Left||Math.Max(Math.Abs(e.X-down.X),Math.Abs(e.Y-down.Y))<6)return;int index=downIndex;downIndex=-1;var data=new DataObject();data.SetData("WallpaperControl.Multi.JobOrder",false,dragSession+":"+value.Jobs[index].Id.ToString("N"));list.DoDragDrop(data,DragDropEffects.Move);};
         bool Valid(IDataObject? data,out Guid id){id=Guid.Empty;var text=data?.GetData("WallpaperControl.Multi.JobOrder",false) as string;return text!=null&&text.StartsWith(dragSession+":",StringComparison.Ordinal)&&Guid.TryParseExact(text[(dragSession.Length+1)..],"N",out id)&&value.Jobs.Select(j=>j.Id).Contains(id);}
-        list.DragEnter+=(_,e)=>e.Effect=Valid(e.Data,out var payloadId)?DragDropEffects.Move:DragDropEffects.None;
-        list.DragOver+=(_,e)=>{if(!Valid(e.Data,out var payloadId)){e.Effect=DragDropEffects.None;return;}var p=list.PointToClient(new(e.X,e.Y));int i=list.IndexFromPoint(p);insertIndex=i<0?value.Jobs.Count:i+(p.Y>list.GetItemRectangle(i).Top+list.ItemHeight/2?1:0);e.Effect=DragDropEffects.Move;list.Invalidate();};
+        list.DragEnter+=(_,e)=>e.Effect=DropEffect(e.Data,e.AllowedEffect,Valid(e.Data,out var payloadId));
+        list.DragOver+=(_,e)=>{e.Effect=DropEffect(e.Data,e.AllowedEffect,Valid(e.Data,out var payloadId));insertIndex=e.Effect==DragDropEffects.None?-1:DropInsertion(e.X,e.Y);list.Invalidate();};
         list.DragLeave+=(_,_)=>{insertIndex=-1;list.Invalidate();};
-        list.DragDrop+=(_,e)=>{if(Valid(e.Data,out var id))MoveJob(value.Jobs.FindIndex(j=>j.Id==id),insertIndex<0?value.Jobs.Count:insertIndex);insertIndex=-1;list.Invalidate();};
+        list.DragDrop+=(_,e)=>{try{e.Effect=DropEffect(e.Data,e.AllowedEffect,Valid(e.Data,out var payloadId));if(e.Effect==DragDropEffects.None)return;int insertion=DropInsertion(e.X,e.Y);if(Valid(e.Data,out var id))MoveJob(value.Jobs.FindIndex(j=>j.Id==id),insertion);else {var paths=ResolveDropTargets(e.Data);if(paths.Length==0){e.Effect=DragDropEffects.None;return;}AddDroppedJobs(paths,insertion); }}catch(Exception ex) when(ex is IOException or ArgumentException or UnauthorizedAccessException or System.Runtime.InteropServices.ExternalException or NotSupportedException){e.Effect=DragDropEffects.None;LauncherDialogs.Message(this,L("LauncherInvalidTarget"),Text);}finally{insertIndex=-1;list.Invalidate();}};
         save.Click+=(_,_)=>{if(iconPending)return;if(!LauncherAppearance.ValidTitle(name.Text)||value.Jobs.Count==0){LauncherDialogs.Message(this,L("LauncherMultiInvalid"),Text);return;}value.Name=name.Text.Trim();value.ErrorPolicy=policy.SelectedIndex==1?LauncherErrorPolicy.Abort:LauncherErrorPolicy.Continue;Result=LauncherMultiRunner.Copy(value);DialogResult=DialogResult.OK;};
         NotesDialogStyle.Apply(this,style,dark);RefreshJobs();
     }
@@ -69,5 +69,5 @@ internal sealed class LauncherMultiForm:Form
         try{draft.Context.RequireSyntheticFile(path);var icon=await draft.WorkAsync(token=>icons.ImportAsync(path,token),lifetime.Token);draft.Track(icon);if(IsDisposed)return;value.CustomIcon=icon;RefreshPreview();}
         finally{iconPending=false;if(!IsDisposed)save.Enabled=true;}
     }
-    protected override void Dispose(bool disposing){if(disposing&&!released){released=true;stopping.Dispose();lifetime.Cancel();preview.Image?.Dispose();icons.Dispose();draft.Dispose();lifetime.Dispose();}base.Dispose(disposing);}
+    protected override void Dispose(bool disposing){if(disposing&&!released){released=true;stopping.Dispose();lifetime.Cancel();ReleaseDropStaging();preview.Image?.Dispose();icons.Dispose();draft.Dispose();lifetime.Dispose();}base.Dispose(disposing);}
 }

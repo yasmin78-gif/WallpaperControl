@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1983,4 +1983,89 @@
 <data name="PinnedLimit" xml:space="preserve"><value>接続された画面には最大{0}枚のメモを貼れます。先にメモを外してください。</value></data>
 <data name="PinnedLimitChanged" xml:space="preserve"><value>新しいメモを貼る画面スペースが足りません。</value></data>
 <data name="PinnedEditHint" xml:space="preserve"><value>ダブルクリックで編集</value></data>
+  <data name="LauncherV2Missing" xml:space="preserve"><value>ランチャー設定がありません。分離された V2 モードは無効のままです。</value></data>
+  <data name="LauncherV2Blocked" xml:space="preserve"><value>ランチャーの保存状態が不明、破損、またはロックされています。変更は無効です。自動復元は行いません。</value></data>
+  <data name="LauncherV2UnsupportedView" xml:space="preserve"><value>このドキュメントは現在のランチャー表示では完全に編集できません。データは保持されます。</value></data>
+  <data name="LauncherV2Conflict" xml:space="preserve"><value>対象の項目が変更されています。この変更は適用されませんでした。現在の状態を確認してください。</value></data>
+  <data name="LauncherV2BackupFailed" xml:space="preserve"><value>必要なバックアップに失敗しました。変更は保存されませんでした。空き容量と処理を妨げているバックアップを確認してください。</value></data>
+  <data name="LauncherV2Invalid" xml:space="preserve"><value>変更に無効なデータが含まれているため、保存されませんでした。</value></data>
+  <data name="LauncherV2WriteFailed" xml:space="preserve"><value>ランチャーの変更を確認できませんでした。現在の保存状態を確認してください。</value></data>
+  <data name="LauncherV2MigrationInfo" xml:space="preserve"><value>{0} 件の項目を修復し、{1} 件をアーカイブしました。未変更の元データはバックアップで保護されています。</value></data>
+  <data name="LauncherV2MigrationBlocked" xml:space="preserve"><value>分離された移行がブロックされたか、失敗しました。元データは保持され、変更は無効になっています。</value></data>
+  <data name="LauncherV2DesktopFailed" xml:space="preserve"><value>ランチャーをデスクトップに接続できませんでした。保存済みデータは保持されます。</value></data>
+  <data name="LauncherV2ActivationBlocked" xml:space="preserve"><value>V2 の有効化がブロックされました。対象プロファイル、承認、および未変更の移行プレビューを確認してください。代替の Legacy 書き込み処理は開始されていません。</value></data>
+  <data name="LauncherInstanceInactive" xml:space="preserve"><value>無効</value></data>
+  <data name="LauncherInstanceCreate" xml:space="preserve"><value>新しいランチャー</value></data>
+  <data name="LauncherInstanceActivate" xml:space="preserve"><value>有効にする</value></data>
+  <data name="LauncherInstanceDeactivate" xml:space="preserve"><value>無効にする</value></data>
+  <data name="LauncherInstanceRemove" xml:space="preserve"><value>ランチャーを削除</value></data>
+  <data name="LauncherInstanceRemoveConfirm" xml:space="preserve"><value>「{0}」とそのすべての項目を削除しますか？他のランチャーは保持されます。</value></data>
+  <data name="LauncherInstanceHint" xml:space="preserve"><value>作成、複製、削除はすぐに保存されます。複製には確定済みの設定のみを使用し、未確定のプレビューは保持されます。</value></data>
+  <data name="LauncherV2Hint" xml:space="preserve"><value>項目はすぐに保存されます。ファイル、プログラム、ファイルシステムのフォルダー、HTTP/HTTPS アドレスを対象のランチャーにドロップすることもできます。</value></data>
+  <data name="LauncherGeneral" xml:space="preserve"><value>全般</value></data>
+  <data name="LauncherWidgetTitle" xml:space="preserve"><value>ウィジェットのタイトル（1～160 文字）</value></data>
+  <data name="LauncherShowTitle" xml:space="preserve"><value>ウィジェットのタイトルを表示</value></data>
+  <data name="LauncherAppearance" xml:space="preserve"><value>表示</value></data>
+  <data name="LauncherIconSize" xml:space="preserve"><value>アイコンのサイズ（論理ピクセル）</value></data>
+  <data name="LauncherDimensions" xml:space="preserve"><value>サイズ</value></data>
+  <data name="LauncherAutomaticLayout" xml:space="preserve"><value>自動レイアウト</value></data>
+  <data name="LauncherWidth" xml:space="preserve"><value>幅（論理ピクセル）</value></data>
+  <data name="LauncherHeight" xml:space="preserve"><value>高さ（論理ピクセル）</value></data>
+  <data name="LauncherLayoutHint" xml:space="preserve"><value>幅と高さはそれぞれ独立しています。列が収まらない場合は縦にスクロールします。自動レイアウトでは最大の高さを使用します。角をドラッグするとサイズを変更できます。設定画面が開いている間はプレビューになります。</value></data>
+  <data name="LauncherInvalidTitle" xml:space="preserve"><value>制御文字を含まない 1～160 文字のタイトルを入力してください。</value></data>
+  <data name="LauncherCopyWord" xml:space="preserve"><value>コピー</value></data>
+  <data name="LauncherDuplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="LauncherRecoveryCorrupt" xml:space="preserve"><value>ランチャーのデータまたは復旧記録が破損しています。保存領域はロックされたままです。診断情報とバックアップを確認してください。</value></data>
+  <data name="LauncherRecoveryForeign" xml:space="preserve"><value>ランチャーのデータまたは復旧記録が、承認されたプロファイルおよび移行状態と一致しません。自動復元は行いません。</value></data>
+  <data name="LauncherRecoveryMissing" xml:space="preserve"><value>ランチャー：必要な保護バックアップ記録が見つかりません。元のバックアップ一式を確認してください。</value></data>
+  <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>ランチャー：書き込み結果が確定していません。起動はブロックされたままです。データとバックアップを保持し、診断情報を確認してください。</value></data>
+  <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>ランチャー：設定または記録の形式がサポートされていません。互換性のある開発版を使用してください。</value></data>
+  <data name="LauncherRecoveryStorage" xml:space="preserve"><value>ランチャー：復旧記録を安全に読み書きできないか、その上限に達しています。保存領域へのアクセスと診断情報を確認してください。</value></data>
+  <data name="LauncherInstanceEnabled" xml:space="preserve"><value>クイックランチャーを有効にする</value></data>
+  <data name="LauncherNamesVisible" xml:space="preserve"><value>アイコンと名前</value></data>
+  <data name="LauncherSymbolsOnly" xml:space="preserve"><value>アイコンのみ</value></data>
+  <data name="LauncherSingleType" xml:space="preserve"><value>単一起動</value></data>
+  <data name="LauncherOrganizationalFolder" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="LauncherMultiType" xml:space="preserve"><value>マルチランチャー</value></data>
+  <data name="LauncherNewFolder" xml:space="preserve"><value>新しいフォルダー</value></data>
+  <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>自動プレビュー／独自のアイコンを削除</value></data>
+  <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>{1} 件の項目（サブフォルダーを含む）が入ったフォルダー「{0}」を削除しますか？</value></data>
+  <data name="LauncherMiniNoSpace" xml:space="preserve"><value>メインウィジェットの横にミニランチャーを表示するスペースがありません。</value></data>
+  <data name="LauncherMiniRemoveFilled" xml:space="preserve"><value>{1} 件の直下項目を含むフォルダー「{0}」を削除しますか？リンク先のプログラムやファイルは削除されません。</value></data>
+  <data name="LauncherMiniRemoveEmpty" xml:space="preserve"><value>空のフォルダー「{0}」を削除しますか？</value></data>
+  <data name="LauncherMiniMoveEntries" xml:space="preserve"><value>項目を移動</value></data>
+  <data name="LauncherMiniDeleteContents" xml:space="preserve"><value>フォルダーと内容を削除</value></data>
+  <data name="LauncherMultiNew" xml:space="preserve"><value>新しいマルチランチャー</value></data>
+  <data name="LauncherMultiJob" xml:space="preserve"><value>起動タスク</value></data>
+  <data name="LauncherMultiTargetEdit" xml:space="preserve"><value>起動先を選択／編集…</value></data>
+  <data name="LauncherWorkingDirectory" xml:space="preserve"><value>作業ディレクトリ（直接起動するプログラムのみ）</value></data>
+  <data name="LauncherMultiDelay" xml:space="preserve"><value>このタスクの後の待機時間（ミリ秒。最後のタスクの後は待機しません）</value></data>
+  <data name="LauncherMultiSkip" xml:space="preserve"><value>実行中のプログラムをスキップ</value></data>
+  <data name="LauncherMultiSkipShort" xml:space="preserve"><value>実行中ならスキップ</value></data>
+  <data name="LauncherMultiProbeHint" xml:space="preserve"><value>確認では実行ファイルのパスを比較します。プロファイルや引数は比較しません。状態が不明な場合は通常どおり起動します。シェルショートカットは内部の設定を保持します。</value></data>
+  <data name="LauncherMultiChooseTarget" xml:space="preserve"><value>起動先がまだ選択されていません。</value></data>
+  <data name="LauncherMultiInvalidJob" xml:space="preserve"><value>有効な起動先を選択してください。作業ディレクトリを使用する場合は、存在する絶対パスを指定してください。</value></data>
+  <data name="LauncherMultiInvalid" xml:space="preserve"><value>有効な名前と、少なくとも 1 つの起動タスクを指定してください。</value></data>
+  <data name="LauncherMultiErrorPolicy" xml:space="preserve"><value>起動に失敗した場合</value></data>
+  <data name="LauncherMultiContinue" xml:space="preserve"><value>残りのタスクを続行（既定）</value></data>
+  <data name="LauncherMultiAbort" xml:space="preserve"><value>残りのタスクを中止</value></data>
+  <data name="LauncherMultiRemoveConfirm" xml:space="preserve"><value>{1} 件の起動タスクを含むマルチランチャー「{0}」を削除しますか？リンク先のプログラムやファイルは保持されます。</value></data>
+  <data name="LauncherMultiProgress" xml:space="preserve"><value>起動中：{1} 件中 {0} 件のタスクを処理済み。</value></data>
+  <data name="LauncherMultiFinishedSummary" xml:space="preserve"><value>完了：起動 {0} 件、スキップ {1} 件、失敗 {2} 件、未実行 {3} 件。</value></data>
+  <data name="LauncherMultiCanceledSummary" xml:space="preserve"><value>中止：起動 {0} 件、スキップ {1} 件、失敗 {2} 件、未実行 {3} 件。</value></data>
+  <data name="LauncherMultiAlreadyRunning" xml:space="preserve"><value>このマルチランチャーはすでに実行中です。</value></data>
+  <data name="LauncherMultiShowResult" xml:space="preserve"><value>実行結果を表示</value></data>
+  <data name="LauncherMultiOutcomeStarted" xml:space="preserve"><value>起動済み</value></data>
+  <data name="LauncherMultiOutcomeSkipped" xml:space="preserve"><value>実行中のためスキップ</value></data>
+  <data name="LauncherMultiOutcomeFailed" xml:space="preserve"><value>失敗</value></data>
+  <data name="LauncherMultiOutcomeNotRun" xml:space="preserve"><value>未実行</value></data>
+  <data name="LauncherMultiErrorAccessDenied" xml:space="preserve"><value>アクセスが拒否されました</value></data>
+  <data name="LauncherMultiErrorMissingTarget" xml:space="preserve"><value>起動先が見つかりません</value></data>
+  <data name="LauncherMultiErrorStartFailed" xml:space="preserve"><value>起動先を開始できませんでした</value></data>
+  <data name="LauncherTargetProgram" xml:space="preserve"><value>プログラム</value></data>
+  <data name="LauncherTargetFile" xml:space="preserve"><value>ファイル</value></data>
+  <data name="LauncherTargetFolder" xml:space="preserve"><value>ファイルシステムのフォルダー</value></data>
+  <data name="LauncherTargetWebsite" xml:space="preserve"><value>ウェブサイト</value></data>
+  <data name="LauncherTargetShellShortcut" xml:space="preserve"><value>シェルショートカット</value></data>
+  <data name="LauncherMultiDropHint" xml:space="preserve"><value>プログラム、ファイル、ショートカットをタスク一覧にドラッグしてください。</value></data>
 </root>

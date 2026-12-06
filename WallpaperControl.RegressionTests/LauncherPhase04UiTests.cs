@@ -5,22 +5,30 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using static LauncherPhase03DTests;
 
-internal static class LauncherPhase04UiTests
+internal static partial class LauncherPhase04UiTests
 {
-    internal static void Run(Action<bool,string> check){Jobs(check);MenuAndDrag(check);NativeHierarchy(check);Failures(check);FeedbackScope(check);}
+    internal static void Run(Action<bool,string> check){StartMenuDrops(check);ExternalDrops(check);Jobs(check);MenuAndDrag(check);NativeHierarchy(check);Failures(check);FeedbackScope(check);}
     static void During(Action action,Action body)
     {Exception? error=null;using var timer=new System.Windows.Forms.Timer{Interval=30};timer.Tick+=(_,_)=>{timer.Stop();try{action();}catch(Exception ex){error=ex;foreach(var f in Application.OpenForms.Cast<Form>().Where(f=>f.Modal).Reverse().ToArray())f.Close();}};timer.Start();body();if(error!=null)throw error;}
     static void Jobs(Action<bool,string> check)
     {
         foreach(string language in new[]{"de","en"})foreach(bool dark in new[]{false,true})using(var f=Seed(language))using(var root=Window(f,dark))
         {
+            using(var fresh=new App.LauncherJobForm(null,f.Context,language,App.SystemWidgetStyle.Glow,dark))
+                check(Field<CheckBox>(fresh,"skip").Checked,"New manually created job defaults to skip-running enabled");
+            foreach(bool preference in new[]{false,true})foreach(var kind in new[]{App.LauncherLaunchTargetKind.Program,App.LauncherLaunchTargetKind.ShellShortcut})
+            {
+                var existing=LauncherPhase04Tests.Multi(f).Jobs[0];existing.SkipIfRunning=preference;if(kind==App.LauncherLaunchTargetKind.ShellShortcut){string shortcut=Path.Combine(f.Root,"skip-preference.lnk");File.WriteAllText(shortcut,"Synthetic shortcut");existing.LaunchTarget=new(){Kind=kind,Target=shortcut};}
+                using var edit=new App.LauncherJobForm(existing,f.Context,language,App.SystemWidgetStyle.Glow,dark);
+                check(Field<CheckBox>(edit,"skip").Checked==preference&&Field<CheckBox>(edit,"skip").Enabled,"Existing confirmed skip choice stays editable and unchanged for program/shortcut");
+            }
             var sample=LauncherPhase04Tests.Multi(f).Jobs[0];string file=Path.Combine(f.Root,"synthetic.txt"),link=Path.Combine(f.Root,"synthetic.lnk");File.WriteAllText(file,"synthetic");File.WriteAllText(link,"synthetic");
             foreach(var kind in Enum.GetValues<App.LauncherLaunchTargetKind>())
             {
                 var target=kind switch{App.LauncherLaunchTargetKind.Program=>sample.LaunchTarget,App.LauncherLaunchTargetKind.File=>new(){Kind=kind,Target=file},App.LauncherLaunchTargetKind.Folder=>new(){Kind=kind,Target=f.Root},App.LauncherLaunchTargetKind.ShellShortcut=>new(){Kind=kind,Target=link},_=>new App.LauncherLaunchTarget{Kind=kind,Target="https://example.invalid/synthetic"}};
                 var job=new App.LauncherLaunchJob{Id=Guid.NewGuid(),Name="Synthetischer Auftrag",LaunchTarget=target,DelayAfterMs=17,SkipIfRunning=true};string original=System.Text.Json.JsonSerializer.Serialize(job);
                 using var editor=new App.LauncherJobForm(job,f.Context,language,App.SystemWidgetStyle.Glow,dark);editor.Show(root);Application.DoEvents();
-                check(Field<TextBox>(editor,"working").Enabled==(kind==App.LauncherLaunchTargetKind.Program)&&Field<CheckBox>(editor,"skip").Enabled==(kind==App.LauncherLaunchTargetKind.Program),"Working-directory and running controls offered only for direct programs in both languages/themes");
+                check(Field<TextBox>(editor,"working").Enabled==(kind==App.LauncherLaunchTargetKind.Program)&&Field<CheckBox>(editor,"skip").Enabled==(kind is App.LauncherLaunchTargetKind.Program or App.LauncherLaunchTargetKind.ShellShortcut),"Working directory is program-only; skip preference is editable for programs and shell shortcuts");
                 Field<NumericUpDown>(editor,"delay").Value=29;((Button)editor.AcceptButton!).PerformClick();check(editor.Result?.Id==job.Id&&editor.Result.DelayAfterMs==29&&editor.Result.LaunchTarget.Kind==kind,"Job editor preserves ID and target kind with editable delay");
                 check(editor.Result!.LaunchTarget.Arguments==(kind==App.LauncherLaunchTargetKind.Program?sample.LaunchTarget.Arguments:"")&&editor.Result.LaunchTarget.WorkingDirectory==(kind==App.LauncherLaunchTargetKind.Program?f.Root:null),"Program options retained while shell and non-program targets keep embedded/default options");check(System.Text.Json.JsonSerializer.Serialize(job)==original,"Editing job draft never mutates its original target object");
             }

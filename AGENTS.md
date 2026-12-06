@@ -44,42 +44,34 @@ R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindlich
 Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
 Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
-## Abgeschlossene Phase 03 und aktueller Phase-04-Auftrag
+## Aktueller Auftrag: Abschluss Phase 04 und Phase 05.0
 
-Phase 03 vollständig persönlich freigegeben: 03D 11/11, 03E 12/12, 03F 8/8.
-Vollständigkeit der Implementierungscommits d0ad147, be3b8a0, dfc03cd, fd5d099
-und ihrer Dokumentation geprüft; Abschlusscommit 23f1ae4 auf
-feature/quicklauncher-20-phase-03. Abschlussbericht:
-docs/QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md.
+Phase 03 vollständig abgeschlossen (03D 11/11, 03E 12/12, 03F 8/8), Abschluss
+23f1ae4. Phase 04 durch ausdrückliche persönliche produktive Gesamtfreigabe
+abgenommen, einschließlich Multistarter-Drops aus Explorer/Startmenü und echter
+Programmstarts. Abschluss: docs/QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md.
+Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
+Der neue Skip-Standard wurde isoliert geprüft; sein persönlicher produktiver
+Einzeltest wird durch die Gesamtfreigabe nicht rückwirkend behauptet.
 
-Phase 04A/B/C ist gemeinsam ausschließlich isoliert umgesetzt auf
-feature/quicklauncher-20-phase-04. Bestehendes Schema 2, zentraler Writer,
-Ressourcen-/Backup-/Recovery-Verträge, Dialogservice und Containeroperationen
-wiederverwendet. Bericht: docs/QUICKLAUNCHER_20_PHASE_04_REPORT.md.
-Abnahmeplan: docs/QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md.
-Die isolierte Phase-04-Implementierung ist freigegeben und als 4328dc1 gesichert.
-Separater normaler Kandidat und vollständige private Sicherung sind verifiziert;
-alle 20 relevanten Prüfgruppen erneut erfolgreich (3398 Prüfungen).
-Vorbereitungsbericht: docs/QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md.
-Ausdrückliche Wechsel-Freigabe für 4328dc1/9e0f642 ausgeführt: frische vollständige
-ruhende private Sicherung unabhängig verifiziert, separater normaler Kandidat
-mit bestehender konkreter Format-2-Datei gestartet. Technische Launcher-Prüfung
-erfolgreich, Revision 47 und gesamter aktueller Bestand erhalten.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md.
-Kandidaten laufen lassen; persönliche Abnahme aller 14 Punkte steht aus.
-Keine weiteren eigenständigen produktiven Starts/Stopps, CRUD- oder Fehlertests.
-03F ist nach neuen Multistartern kein allgemein verlustfreier Rückweg.
-Keine weitere produktive Aktivierung oder Änderungen realer Konfiguration/Statistik,
-keine eigenmächtigen Stopps/Neustarts des produktiven Standes, Migration,
-Bereinigung, Installation, Versionsanhebung oder Autostartänderung. Keine
-Phase 05/06, kein Merge/Rebase/Push. R20/R21 bleiben verpflichtende Phase-07-Gates.
-Der frühere produktive Statistikbefund bleibt separat offen; nicht als behoben
-behandeln und keine eigenmächtige Korrektur/Rücksetzung. Produktiven 03F-Stand,
-alte Kandidaten, Backups, private Freigaben und installierte 2.7.0 erhalten.
+Nach Abschlusscommit sauber von feature/quicklauncher-20-phase-04 auf neuen
+Branch feature/quicklauncher-20-phase-05 wechseln. Ausschließlich Phase 05.0:
+V2 dauerhaft in regulären Start integrieren, F5/Strg+F5/Debug-/Release-EXE ohne
+private Freigabedateien oder Kandidatenverzeichnisse. Bestand, Herkunft,
+Backups/Recovery und alleinigen Writer erhalten; beschädigten/unklaren V2-Stand
+sperren, kein Legacy-Fallback, keine automatische Rücksetzung oder Remigration.
+Neuinstallation und Legacy-Erstübernahme sicher berücksichtigen. Tests isoliert.
+Vor erstem realen Start neue vollständige ruhende Sicherung unabhängig prüfen.
+Laufende Instanz nicht eigenmächtig oder erzwungen beenden. Danach zur persönlichen
+F5-Abnahme halten. Bericht: docs/QUICKLAUNCHER_20_PHASE_05_0_REPORT.md.
 
-Phase-06-Ergänzung ausschließlich verbindlich dokumentiert, nicht implementiert:
-Drag ohne Modifikator verschiebt; Strg+Drag kopiert; Esc bricht ab; Modifikator
-während Drag wechselbar, eindeutiges Copy-/Move-Feedback. Geltung innerhalb
-eines Widgets, zwischen dessen Minis und unabhängigen Widgets. Vollständige
-tiefe Ordner-/Multistarterkopien mit neuen IDs; Ordnerauflösung nur nach
-tatsächlicher Entfernung. Phase 05/06 bleiben bis ausdrücklicher Freigabe gesperrt.
+Eigentliche Phase 05 mit Umwandlungen und Phase 06 bleiben gesperrt.
+Phase-06-Vertrag weiterhin nur dokumentiert: Drag ohne Modifikator verschiebt,
+Strg+Drag kopiert, Esc bricht ab; Modifikator während Drag wechselbar, eindeutiges
+Feedback; innerhalb eines Widgets, zwischen Minis und unabhängigen Widgets.
+Tiefe Ordner-/Multistarterkopien mit neuen IDs; Ordnerauflösung nur nach tatsächlicher
+Entfernung. Keine Implementierung dieses Vertrags vor ausdrücklicher Freigabe.
+Statistikbefund separat offen; R20/R21 weiterhin Phase-07-Release-Gates.
+Keine Statistikreparatur, Installation, Versionsanhebung, Autostartänderung,
+Ressourcenbereinigung, automatischer Rollback, Merge/Rebase/Push. Alte Kandidaten,
+private Freigaben, Backups, Legacy-Original und installierte 2.7.0 erhalten.

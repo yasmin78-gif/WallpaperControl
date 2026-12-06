@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Ausdrücklich freigegebener kontrollierter Wechsel ausgeführt; technischer Launcher-Start erfolgreich, persönliche produktive Abnahme offen. Schema 2 unverändert, keine Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell: Phase 04 durch den Benutzer vollständig produktiv abgenommen, einschließlich externer Datei-/Startmenü-Drops im Multistarter und tatsächlicher Programmstarts. Phase 05.0 zur regulären Startintegration beauftragt; eigentliche Phase 05 (Ordner-/Widget-Umwandlungen) und Phase 06 weiterhin gesperrt. Statistikbefund separat offen, R20/R21 verpflichtende Phase-07-Release-Gates.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -186,3 +186,8 @@ Produktionsdispatch verwendet den bestehenden injizierten Shell-Startadapter üb
 Widget-Löschung und Context.StopAsync stornieren ausstehende Aufträge, ohne bereits gestartete Prozesse anzufassen. Abbruch erfolgt außerhalb des Runner-Locks, damit synchrone Token-Callbacks die aktive Sammlung nicht während ihrer Enumeration ändern. Ressourcenlease bleibt bis zum Laufabschluss; Status/Fortschritt bleiben flüchtig und erzeugen keine Writer-Transaktion. Ein gelöschter einzelner Multi-Eintrag lässt den bereits bestätigten Snapshot weiterlaufen; D08 bindet den Abbruch an Widget-Löschung/App-Ende.
 
 Am Eintrag laufendes Badge und Fortschrittstooltip; Abschlussfehler/Skips kompakt und nur in der eigenen Widget-Familie, bei Bedarf Ergebnisdialog. Erfolgreiche Läufe ohne modale Abschlussmeldung. Ergebnisse enthalten Anzeigenamen und sichere Fehlercodes, keine Argumente, Zielpfade oder Exception-Texte. Shell-Annahme ist keine Garantie für gestartete Betriebsbereitschaft.
+
+
+## Abschluss Phase 04 und Auftrag Phase 05.0
+
+Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Keine Umwandlungsfunktionen aus Phase 05 und keine Phase 06 vor gesonderter Freigabe.
