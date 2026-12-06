@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Projektübersicht
 
-> Aktuell, 06.12.2026: Phase-03-Implementierung und synthetische Medien zur Abnahmevorbereitung freigegeben und als `d0ad147` gesichert. Separater normaler Kandidat gebaut; tatsächlicher Benutzerbestand, bestehende Format-2-/Recovery-Belege und vollständige private Sicherung erfolgreich ausschließlich lesend verifiziert. Keine produktive Aktivierung oder persönliche Phase-03-Funktionsabnahme; gesonderte Wechsel-Freigabe ausstehend. Phase 04 gesperrt, R20/R21 verpflichtende Phase-07-Gates.
+> Aktuell, 06.12.2026: Nach ausdrücklicher Wechsel-Freigabe wurde der vorbereitete Phase-03-Kandidat `d0ad147` nach frischer vollständiger verifizierter privater Sicherung gestartet. Launcher-Bestand, 270 Launcher-Dateien, alle 133 gespeicherten Werte, Herkunft, Installation und Autostart unverändert. Technische Gesamtabnahme **angehalten**: nicht sicher erklärte Diskontinuität der persistenten Wallpaper-Statistik; keine Rücksetzung oder weiteren produktiven Funktionsprüfungen. Persönliche Abnahme offen, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
 >
-> [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md) · [Kompakte Checkliste](QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md) · [Vollständiger Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
+> [Aktivierungsbericht und Haltegrund](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 

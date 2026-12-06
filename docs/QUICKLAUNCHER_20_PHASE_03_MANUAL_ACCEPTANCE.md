@@ -1,5 +1,7 @@
 # Schnellstarter 2.0 – persönliche Kurzcheckliste Phase 03
 
+> Wechsel durchgeführt, technische Gesamtfreigabe wegen Statistikabweichung angehalten. Persönliche Prüfungen und Neustarttest vorerst nicht beginnen; [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+
 Stand: 06.12.2026. **Vorbereitet, noch nicht durchgeführt.** Erst nach gesonderter Wechsel-Freigabe und erfolgreicher technischer Startprüfung des Kandidaten aus `d0ad147` verwenden. Vollständiger Plan: [gemeinsamer Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md). Phase 02 einschließlich 02D ist bereits vollständig abgenommen; Phase 04 bleibt gesperrt.
 
 ## Persönliche Prüfpunkte

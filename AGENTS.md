@@ -78,3 +78,18 @@ Keine produktive Instanz gestartet, keine produktive Aktivierung/Funktionsabnahm
 Halt zur gesonderten Wechsel-Freigabe; vor Wechsel erneut prüfen und frisch ruhend
 vollständig sichern. Nach neuen Ordnern kein allgemein verlustfreier alter flacher
 Rückkehrweg. Pfeil/Drop-Ziel/Scrollbar unverändert, nur spätere Beurteilung.
+
+Aktuell maßgeblich: Produktiver Phase-03-Wechsel ausdrücklich genehmigt und mit
+vorbereitetem Kandidaten d0ad147 nach neu verifizierter vollständiger ruhender
+Sicherung ausgeführt. Genau eine korrekte primäre Instanz (zuletzt PID 26540),
+Launcher-Dokument/270 Dateien, 133 native Werte und Herkunft unverändert.
+Technische Gesamtabnahme angehalten: nicht sicher erklärte Diskontinuität der
+persistenten Wallpaper-Statistik. Bericht:
+docs/QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md.
+Keine weiteren produktiven Funktionsprüfungen, keine automatische Beendigung,
+Rücksetzung, Remigration, Legacy-Rückkehr oder Codeänderung aus diesem Befund
+ableiten. Private Ursprungs-/Nachherbelege vollständig erhalten. Persönliche
+Abnahme und Neustarttest bis Klärung offen; keine Phase 04. Die historische
+Nichtstart-/Prozess-null-Aussage der Vorbereitung beschreibt nicht mehr den
+aktuellen Zustand. Vier regulär nach unveränderter Ein-Stunden-Einstellung
+abgelaufene Clipboard-Screenshots sind vollständig in der frischen Sicherung.
