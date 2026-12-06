@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung freigegeben; Sicherung und Vorbereitung der produktiven Abnahme beauftragt. Gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Produktive Abnahme vorbereitet, gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
 >
-> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -217,4 +217,4 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - 04A: Multi-Typ, Vorschau, Editor/Jobeditor, Strukturaktionen und Dialogservice.
 - 04B: asynchroner snapshotbasierter Runner, D07/D08, Ressourcenleases, Fortschritt und Fehlerzusammenfassung.
 - 04C: Running/NotRunning/Unknown anhand tatsächlicher EXE-Pfade, kein Name-only-Skip und keine Unterdrückung bei Unknown.
-- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat und Wechselunterlagen vorbereiten, keine produktive Aktivierung. Keine Phase 05/06.
+- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat und Wechselunterlagen vollständig vorbereitet, keine produktive Aktivierung. Keine Phase 05/06.

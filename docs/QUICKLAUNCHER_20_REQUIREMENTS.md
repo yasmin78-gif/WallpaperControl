@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung freigegeben; Sicherung und Vorbereitung der produktiven Abnahme beauftragt. Gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Produktive Abnahme vorbereitet, gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
 >
-> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -106,4 +106,4 @@ Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufe
 
 ## Phase 04A/B/C – aktueller Nachweisstand
 
-R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Persönliche Freigabe offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.
+R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Isolierte Umsetzung freigegeben; produktive Vorbereitung abgeschlossen, gesonderte Wechsel-Freigabe und persönliche Funktionsabnahme offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.

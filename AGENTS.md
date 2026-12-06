@@ -57,7 +57,14 @@ feature/quicklauncher-20-phase-04. Bestehendes Schema 2, zentraler Writer,
 Ressourcen-/Backup-/Recovery-Verträge, Dialogservice und Containeroperationen
 wiederverwendet. Bericht: docs/QUICKLAUNCHER_20_PHASE_04_REPORT.md.
 Abnahmeplan: docs/QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md.
-Die isolierte Phase-04-Implementierung ist freigegeben; zugehörige Änderungen committen und einen separaten normalen Kandidaten zur produktiven Abnahme vorbereiten. Keine Aktivierung ohne gesonderte Wechsel-Freigabe; laufende produktive Instanz nicht beenden.
+Die isolierte Phase-04-Implementierung ist freigegeben und als 4328dc1 gesichert.
+Separater normaler Kandidat und vollständige private Sicherung sind verifiziert;
+alle 20 relevanten Prüfgruppen erneut erfolgreich (3398 Prüfungen).
+Vorbereitungsbericht: docs/QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md.
+Gesonderte Wechsel-Freigabe und persönliche produktive Abnahme stehen aus.
+Keine Aktivierung, laufende produktive Instanz nicht beenden oder eine ruhende starten.
+Vor Wechsel aktuellen Bestand neu prüfen und frisch ruhend unabhängig sichern.
+03F ist nach neuen Multistartern kein allgemein verlustfreier Rückweg.
 Keine produktive Aktivierung oder Änderungen realer Konfiguration/Statistik,
 keine eigenmächtigen Stopps/Neustarts des produktiven Standes, Migration,
 Bereinigung, Installation, Versionsanhebung oder Autostartänderung. Keine
