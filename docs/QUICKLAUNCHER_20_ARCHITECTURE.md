@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell: Phase 04 produktiv abgeschlossen und als `afed9f5` gesichert. Phase 05.0 auf `feature/quicklauncher-20-phase-05` umgesetzt: regulärer V2-Start ohne private Aktivierungsdatei, isoliert geprüfte Debug-/Release-Startlogik und Erhalt der bisherigen Recovery-Bindung. Phase 05.0 persönlich mit 7/7 Punkten abgenommen. Phase 05A/B/C (Umwandlungen) jetzt beauftragt, Phase 06 weiterhin gesperrt; Statistikbefund offen, R20/R21 verbindlich.
+> Aktuell: Phase 04 produktiv abgeschlossen und als `afed9f5` gesichert. Phase 05.0 auf `feature/quicklauncher-20-phase-05` umgesetzt: regulärer V2-Start ohne private Aktivierungsdatei, isoliert geprüfte Debug-/Release-Startlogik und Erhalt der bisherigen Recovery-Bindung. Phase 05.0 persönlich mit 7/7 Punkten abgenommen. Phase 05A/B/C persönlich mit 14/14 Punkten abgeschlossen; Phase 06A/B/C/D ausdrücklich beauftragt; Statistikbefund offen, R20/R21 verbindlich.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -190,9 +190,56 @@ Am Eintrag laufendes Badge und Fortschrittstooltip; Abschlussfehler/Skips kompak
 
 ## Abschluss Phase 04 und Auftrag Phase 05.0
 
-Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Keine Umwandlungsfunktionen aus Phase 05 und keine Phase 06 vor gesonderter Freigabe.
+Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Die damalige Sperre der Umwandlungsfunktionen ist durch den anschließenden Auftrag 05A/B/C aufgehoben; Phase 06 bleibt gesperrt.
 
 
 ## Phase 05.0 – umgesetzte reguläre Startintegration
 
-Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Persönlicher realer F5-Start ausstehend; Umwandlungsphase 05 und Phase 06 noch nicht beauftragt.
+Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Phase 05.0 persönlich vollständig abgenommen (7/7), Commit aab8696. Phase 05A/B/C anschließend separat beauftragt und isoliert umgesetzt; persönliche F5-Abnahme offen. Phase 06 bleibt gesperrt.
+
+## Phase 05A/B/C – bidirektionale Umwandlungen zur F5-Abnahme
+
+Phase 05.0 ist persönlich mit 7/7 Punkten abgeschlossen und als `aab8696` gesichert.
+Beide Umwandlungen sind gemeinsam isoliert umgesetzt; die persönliche Abnahme
+steht aus. Regulärer Entwicklungsstart ohne Aktivierungsparameter, kein separater
+Kandidat. Siehe [Bericht](QUICKLAUNCHER_20_PHASE_05_REPORT.md) und
+[persönliche Checkliste](QUICKLAUNCHER_20_PHASE_05_MANUAL_ACCEPTANCE.md).
+
+R12/R13 und D11: vollständige Inhalte einschließlich Job-IDs, Reihenfolge, Ziele,
+Argumente und Ressourcen werden in genau einer revisionsgebundenen zentralen
+Strukturtransaktion verschoben. Neue Hüllen erhalten neue IDs. Folder→Widget
+übernimmt bestätigte Herkunftsdarstellung, sonst Quellwidgetdarstellung, aktiviert
+das neue Widget und platziert es auf der aktuellen Arbeitsfläche. Widget→Folder
+bietet andere geeignete Widgets (auch deaktivierte, gekennzeichnet) und tiefe
+Zielordner; Vorschau und editierbarer Name, Abbrechen ohne Änderungen. Die Quelle
+wird erst nach bestätigtem Commit entfernt/geschlossen. Gezielte 2→1-Auflösung
+betrifft nur tatsächliche Entfernung; neu erzeugte leere/einzelne Ordner bleiben.
+
+D11-Befund: bisherige OriginPresentation/OriginGeometry reichen für Aussehen und
+Größe, aber nicht für ursprüngliche Widget-ID, Titel, Aktivierung, Sperre,
+Erweiterungseigenschaften und ein beim Hüllenwechsel unsichtbares Ordnericon.
+Kompatible optionale `Conversion`-Metadaten mit eigenem `FormatVersion=1` ergänzen
+diese Informationen, ohne SchemaVersion 2 anzuheben oder Altbestände zu migrieren.
+Fehlende Metadaten bleiben beim Schreiben ausgelassen. Provenienz ist keine aktive
+Identität; Wiederherstellung erzeugt eine neue Hülle. Herkunft bleibt begrenzt,
+keine rekursiv wachsende Historie. Unbekannte Erweiterungsdaten und Metadatenicons
+sind in Ressourcenschutz, Backup und expliziter Ressourcenwiederherstellung enthalten.
+Ältere Builds sind nach Nutzung der neuen Metadaten kein freigegebener verlustfreier
+Schreib-/Rückkehrweg; keine automatische Rücksicherung.
+
+D08 bleibt unverändert: Umwandlung eines Widgets mit aktiver Snapshot-Folge wird
+verständlich gesperrt, auch wenn nur ein Unterordner betroffen ist. Reservierung
+und Startschutz verwenden dasselbe Runner-Gate; kein Start während des Commits.
+Läufe im unveränderten Zielwidget laufen weiter. Keine Programmbeendigung.
+Bestätigte Publikation steuert Fenster-/Mini-Abgleich, unklare Speicherung bleibt
+gesperrt nach dem bestehenden Recovery-Vertrag. Beide betroffenen Fensterfamilien
+werden über LauncherDialogs behandelt, DE/EN/FR/ES/JA sowie Hell/Dunkel unterstützt.
+
+Phase-05-Implementierung, Dokumentation und synthetische Vorschauen verbleiben
+uncommittet und unstaged. Vor persönlicher F5-Prüfung lesende Bestandskompatibilität
+und unabhängig verifizierte ruhende Vollsicherung. Phase 06 nicht implementiert;
+Statistikbefund offen, R20/R21 unverändert verpflichtend für Phase 07.
+
+## Persönlicher Abschluss Phase 05 und Auftrag Phase 06
+
+Phase 05A/B/C persönlich vollständig abgenommen (14/14). Die bisherigen Abnahmehalte und Phase-06-Sperren dokumentieren den vorherigen Stand und sind durch diesen Auftrag überholt. Phase 06A/B/C/D gemeinsam beauftragt, regulärer F5-Betrieb bleibt verbindlich. Phase 07 bleibt gesperrt; Statistikbefund und R20/R21 unverändert.

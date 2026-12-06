@@ -141,7 +141,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
         var notice = new LauncherContextNotice(Interlocked.Increment(ref sequence), result, key);
         foreach (var handler in Changed?.GetInvocationList() ?? []) try { ((Action<LauncherContextNotice>)handler)(notice); } catch { /* Subscriber failure cannot roll back confirmed state. */ }
     }
-    internal static string ErrorKey(LauncherCommitResult result) => result.ErrorCode?.StartsWith("LauncherRecovery",StringComparison.Ordinal)==true?result.ErrorCode:result.Status switch
+    internal static string ErrorKey(LauncherCommitResult result) => (result.ErrorCode?.StartsWith("LauncherRecovery",StringComparison.Ordinal)==true||result.ErrorCode=="LauncherConversionRunning")?result.ErrorCode:result.Status switch
     {
         LauncherCommitStatus.Conflict or LauncherCommitStatus.OperationFailed => "LauncherV2Conflict",
         LauncherCommitStatus.BackupFailed => "LauncherV2BackupFailed",

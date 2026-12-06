@@ -17,7 +17,7 @@ internal static class LauncherDocumentResources
             Add(owner, LauncherResourceKind.Favicon, target.Favicon);
         }
         var containers = new Stack<LauncherContainer>();
-        foreach (var widget in document.Widgets) containers.Push(widget.Root);
+        foreach (var widget in document.Widgets) {containers.Push(widget.Root);Add(widget.Id,LauncherResourceKind.CustomIcon,widget.Conversion?.FolderIcon);}
         while (containers.TryPop(out var container))
             foreach (var item in container.Items)
             {
@@ -25,7 +25,7 @@ internal static class LauncherDocumentResources
                 switch (item)
                 {
                     case SingleLauncherItem single: Target(single.Id, single.LaunchTarget); break;
-                    case FolderLauncherItem folder: containers.Push(folder.Content); break;
+                    case FolderLauncherItem folder: Add(folder.Id,LauncherResourceKind.CustomIcon,folder.Conversion?.FolderIcon);containers.Push(folder.Content); break;
                     case MultiLauncherItem multi:
                         foreach (var job in multi.Jobs) Target(job.Id, job.LaunchTarget);
                         break;

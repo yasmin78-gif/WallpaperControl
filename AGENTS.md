@@ -44,64 +44,41 @@ R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindlich
 Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
 Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
-## Aktueller Auftrag: Abschluss Phase 04 und Phase 05.0
+## Aktueller Stand: Phase 05A/B/C zur persönlichen F5-Abnahme
 
 Phase 03 vollständig abgeschlossen (03D 11/11, 03E 12/12, 03F 8/8), Abschluss
-23f1ae4. Phase 04 durch ausdrückliche persönliche produktive Gesamtfreigabe
-abgenommen, einschließlich Multistarter-Drops aus Explorer/Startmenü und echter
-Programmstarts. Abschluss: docs/QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md.
+23f1ae4. Phase 04 persönlich produktiv abgenommen und als afed9f5 gesichert,
+einschließlich Multistarter-Drops aus Explorer/Startmenü und echter Programmstarts.
+Phase 05.0 persönlich mit 7/7 Punkten vollständig abgenommen, Commit aab8696.
+Regulärer F5-/Strg+F5-/Debug-/Release-Start ohne manuelle Aktivierungsparameter
+bleibt verbindlich. Keine separate Kandidatenerstellung mehr für diese Abnahme.
+Vorhandene migrierte Profile behalten Herkunft und Format-2-Recovery-Bindung;
+native Profile eigene Ursprungs-/Abschlussbelege. Kein Fallback/Reset/Remigration.
+
+Phase 05A/B/C gemeinsam implementiert: atomare Ordner-/Widget-Umwandlungen,
+D11-Herkunft, zentrale Writerqueue, Ressourcenhaltung und Dialoghierarchie.
+SchemaVersion bleibt 2; optionale Conversion-Metadaten (FormatVersion 1) sichern
+auch Widget-/Ordner-Erweiterungen und das Ordnericon beim Wechsel der Hülle.
+Aktive Quellwidget-Multistarter sperren Umwandlungen; keine Änderung von D08,
+kein Beenden gestarteter Programme. Laufende Zielwidget-Folgen bleiben erhalten.
+Nur isolierte Tests. Vor persönlicher F5-Abnahme aktuellen realen Bestand lesend
+prüfen und neue vollständige ruhende private Sicherung unabhängig verifizieren.
+Kein produktiver Start, keine produktiven CRUD-/Fehlertests durch den Agenten.
+Phase-05-Änderungen bleiben uncommittet und unstaged, Index leer; zur persönlichen
+Abnahme anhalten. Bericht: docs/QUICKLAUNCHER_20_PHASE_05_REPORT.md.
+Checkliste: docs/QUICKLAUNCHER_20_PHASE_05_MANUAL_ACCEPTANCE.md.
 Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
-Der neue Skip-Standard wurde isoliert geprüft; sein persönlicher produktiver
-Einzeltest wird durch die Gesamtfreigabe nicht rückwirkend behauptet.
 
-Phase 04 als afed9f5 auf feature/quicklauncher-20-phase-04 abgeschlossen;
-sauberer Status vor Erstellung von feature/quicklauncher-20-phase-05 bestätigt.
-Ausschließlich Phase 05.0:
-V2 dauerhaft in regulären Start integrieren, F5/Strg+F5/Debug-/Release-EXE ohne
-private Freigabedateien oder Kandidatenverzeichnisse. Bestand, Herkunft,
-Backups/Recovery und alleinigen Writer erhalten; beschädigten/unklaren V2-Stand
-sperren, kein Legacy-Fallback, keine automatische Rücksetzung oder Remigration.
-Neuinstallation und Legacy-Erstübernahme sicher berücksichtigen. Tests isoliert.
-Vor erstem realen Start neue vollständige ruhende Sicherung unabhängig prüfen.
-Laufende Instanz nicht eigenmächtig oder erzwungen beenden. Danach zur persönlichen
-F5-Abnahme halten. Bericht: docs/QUICKLAUNCHER_20_PHASE_05_0_REPORT.md.
-
-Eigentliche Phase 05 mit Umwandlungen und Phase 06 bleiben gesperrt.
-Phase-06-Vertrag weiterhin nur dokumentiert: Drag ohne Modifikator verschiebt,
-Strg+Drag kopiert, Esc bricht ab; Modifikator während Drag wechselbar, eindeutiges
-Feedback; innerhalb eines Widgets, zwischen Minis und unabhängigen Widgets.
-Tiefe Ordner-/Multistarterkopien mit neuen IDs; Ordnerauflösung nur nach tatsächlicher
-Entfernung. Keine Implementierung dieses Vertrags vor ausdrücklicher Freigabe.
-Statistikbefund separat offen; R20/R21 weiterhin Phase-07-Release-Gates.
+Phase 06 bleibt gesperrt. Verbindlicher Vertrag weiterhin nur dokumentiert:
+Drag ohne Modifikator verschiebt, Strg+Drag kopiert, Esc bricht ab; Modifikator
+während Drag wechselbar, eindeutiges Feedback; innerhalb eines Widgets, zwischen
+Minis und unabhängigen Widgets. Tiefe Ordner-/Multistarterkopien mit neuen IDs;
+Ordnerauflösung nur nach tatsächlicher Entfernung. Keine Implementierung vor Freigabe.
+Statistikbefund separat offen; R20/R21 weiterhin verpflichtende Phase-07-Release-Gates.
 Keine Statistikreparatur, Installation, Versionsanhebung, Autostartänderung,
 Ressourcenbereinigung, automatischer Rollback, Merge/Rebase/Push. Alte Kandidaten,
 private Freigaben, Backups, Legacy-Original und installierte 2.7.0 erhalten.
 
-## Phase 05.0 – regulärer Entwicklungsstart
+## Folgeauftrag Phase 06
 
-Implementiert: Program.Main wählt ohne Kompatibilitätsparameter immer den
-regulären V2-Start, auch bei F5/Strg+F5/Debug/Release/--tray. Migrierte Profile
-werden aus geschütztem Originalplan und bestehenden Recovery-Belegen validiert,
-mit unveränderter Format-2-Recovery-Bindung; keine privaten Freigabedateien nötig.
-Neue Profile verwenden eigene native V2-Ursprungs-/Abschlussbelege. Legacy wird
-nur nach exakter Vorschau und Bestätigung in der Anwendung einmalig übernommen.
-Unbekannte/beschädigte Bestände und unklare Bootstrap-/Recovery-Ausgänge sperren,
-kein Reset/Remigration/Fallback. Tests inklusive Diagnoselog vollständig isoliert.
-Persönlicher erster realer F5-Start durch den Benutzer; Agent startet oder beendet
-keine produktive Instanz für eigene Funktionsprüfungen. Vorher neue ruhende
-vollständige private Sicherung unabhängig verifizieren und Belege erhalten.
-Phase-05.0-Code/Dokumentation uncommittet/unstaged zur Abnahme vorlegen.
-Eigentliche Phase 05 und Phase 06 bleiben gesperrt, R20/R21 verpflichtend.
-
-## Aktueller Auftrag Phase 05A/B/C
-
-Phase 05.0 persönlich vollständig abgenommen: alle sieben Punkte erfolgreich,
-regulärer F5-Start funktioniert. Phase-05.0-Änderungen jetzt vollständig sichern.
-Anschließend auf feature/quicklauncher-20-phase-05 weiterarbeiten; beide
-Ordner-/Widget-Umwandlungen gemeinsam implementieren, D11 und zentrale atomare
-Strukturtransaktion, Ressourcenschutz, IDs, Snapshot-Runner und Dialoghierarchie
-erhalten. Nur isolierte Tests. Vor persönlicher F5-Abnahme realen aktuellen
-Bestand lesend prüfen und neue vollständige ruhende Sicherung unabhängig prüfen.
-Keine Kandidaten oder manuellen Aktivierungsparameter; keine produktiven CRUD-
-Tests. Phase-05-Änderungen uncommittet/unstaged vorlegen und anhalten.
-Phase 06 gesperrt; Statistikbefund offen, R20/R21 unverändert verpflichtend.
+Phase 05A/B/C persönlich vollständig abgenommen, 14/14 Punkte erfolgreich. Sämtliche zugehörigen Änderungen sichern; danach Branch feature/quicklauncher-20-phase-06 auf Basis des abgeschlossenen Stands erstellen. Phase 06A/B/C/D (widgetübergreifendes Drag & Drop, Strg-Kopie, Esc-Abbruch, visuelles Feedback und isolierte Tests) ausdrücklich beauftragt. Frühere Phase-06-Sperre damit aufgehoben. Phase 07 bleibt gesperrt. Vor persönlicher F5-Abnahme lesende Kompatibilität und neue ruhende unabhängige Vollsicherung, keine produktive Instanz eigenmächtig starten/beenden. Phase-06-Änderungen uncommittet/unstaged vorlegen. Statistikbefund offen, R20/R21 verpflichtend.

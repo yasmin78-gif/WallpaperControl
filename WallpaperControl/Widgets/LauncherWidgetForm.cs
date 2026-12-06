@@ -194,7 +194,7 @@ internal sealed partial class LauncherWidgetForm : Form
         }
         else if(entry?.Folder is {} folder)
         {
-            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherDuplicate"),null,async(_,_)=>await DuplicateFolderAsync(folder));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(L("LauncherOpen"),null,(_,_)=>NavigateFolder(folder.Id));menu.Items.Add(L("LauncherDuplicate"),null,async(_,_)=>await DuplicateFolderAsync(folder));menu.Items.Add(L("LauncherEdit"),null,async(_,_)=>await EditFolderAsync(folder));menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveFolderAsync(folder));AddFolderConversion(folder);menu.Items.Add(new ToolStripSeparator());
         }
         else if(entry!=null)
         {
@@ -211,6 +211,7 @@ internal sealed partial class LauncherWidgetForm : Form
             });
             menu.Items.Add(new ToolStripSeparator());
         }
+        if(entry==null){if(!IsMini)AddWidgetConversion();else if(ScopedBinding is {} current&&LauncherOperations.Locate(current.Context.Widgets.Single(w=>w.Id==current.WidgetId),CurrentContainerId??Guid.Empty)?.Item is FolderLauncherItem ownFolder)AddFolderConversion(ownFolder);}
         menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(entry==null&&!IsMini&&RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} if(entry==null&&IsMini){menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveMiniFolderAsync());} ContextMenuTheme.Apply(menu,dark);
     }
     private async void Edit(LauncherEntry entry)

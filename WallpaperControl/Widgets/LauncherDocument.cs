@@ -31,6 +31,7 @@ internal sealed class LauncherWidgetSettings : LauncherData
     public LauncherPresentation Presentation { get; set; } = new();
     public LauncherGeometry Geometry { get; set; } = new();
     [JsonRequired] public LauncherContainer Root { get; set; } = new();
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LauncherConversionMetadata? Conversion {get;set;}
 }
 internal sealed class LauncherPresentation : LauncherData
 {
@@ -69,6 +70,21 @@ internal sealed class FolderLauncherItem : LauncherItem
     [JsonRequired] public LauncherContainer Content { get; set; } = new();
     public LauncherPresentation? OriginPresentation { get; set; }
     public LauncherGeometry? OriginGeometry { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public LauncherConversionMetadata? Conversion {get;set;}
+}
+// Optional Schema-2 extension. Provenance IDs are not active element identities.
+// No content tree is stored here, so repeated conversions do not grow a recursive history.
+internal sealed class LauncherConversionProperties:LauncherData { }
+internal sealed class LauncherConversionMetadata:LauncherData
+{
+    [JsonRequired] public int FormatVersion {get;set;}=1;
+    public Guid? PreviousWidgetId {get;set;}
+    public string? PreviousWidgetName {get;set;}
+    public bool? PreviousEnabled {get;set;}
+    public bool? PreviousLocked {get;set;}
+    public string? FolderIcon {get;set;}
+    public LauncherConversionProperties? WidgetProperties {get;set;}
+    public LauncherConversionProperties? FolderProperties {get;set;}
 }
 internal enum LauncherErrorPolicy { Continue, Abort }
 internal sealed class MultiLauncherItem : LauncherItem

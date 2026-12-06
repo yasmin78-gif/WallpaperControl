@@ -209,14 +209,14 @@ internal sealed class LauncherRepository : IDisposable
             if (target.ManagedShortcut) target.Target = Replace(target.Target)!;
             target.CustomIcon = Replace(target.CustomIcon); target.Favicon = Replace(target.Favicon);
         }
-        var stack = new Stack<LauncherContainer>(); foreach (var widget in document.Widgets) stack.Push(widget.Root);
+        var stack = new Stack<LauncherContainer>(); foreach (var widget in document.Widgets) {stack.Push(widget.Root);if(widget.Conversion!=null)widget.Conversion.FolderIcon=Replace(widget.Conversion.FolderIcon);}
         while (stack.TryPop(out var container)) foreach (var item in container.Items)
         {
             item.CustomIcon = Replace(item.CustomIcon);
             switch (item)
             {
                 case SingleLauncherItem single: Target(single.LaunchTarget); break;
-                case FolderLauncherItem folder: stack.Push(folder.Content); break;
+                case FolderLauncherItem folder: if(folder.Conversion!=null)folder.Conversion.FolderIcon=Replace(folder.Conversion.FolderIcon);stack.Push(folder.Content); break;
                 case MultiLauncherItem multi: foreach (var job in multi.Jobs) Target(job.LaunchTarget); break;
             }
         }

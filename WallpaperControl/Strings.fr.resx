@@ -2098,4 +2098,14 @@ Voulez-vous ouvrir la page de la version ?</value>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Déposez des programmes, fichiers ou raccourcis dans la liste des tâches.</value></data>
   <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Passer au lanceur rapide 2.0</value></data>
   <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>Transférer une fois la configuration actuelle du lanceur vers V2 ? {0} entrées seront importées, {1} réparées et {2} archivées. L’original inchangé et les ressources existantes seront protégés dans une sauvegarde. Sans accord, l’application reste fermée ; aucun mode Legacy de remplacement ne démarre.</value></data>
+  <data name="LauncherConvertFolderToWidget" xml:space="preserve"><value>Convertir en widget lanceur</value></data>
+  <data name="LauncherConvertWidgetToFolder" xml:space="preserve"><value>Convertir en dossier</value></data>
+  <data name="LauncherConversionTargetWidget" xml:space="preserve"><value>Lanceur cible</value></data>
+  <data name="LauncherConversionName" xml:space="preserve"><value>Nom du dossier</value></data>
+  <data name="LauncherConversionDestination" xml:space="preserve"><value>Dossier de destination</value></data>
+  <data name="LauncherConversionRoot" xml:space="preserve"><value>Racine</value></data>
+  <data name="LauncherConversionConfirm" xml:space="preserve"><value>Convertir</value></data>
+  <data name="LauncherConversionNoTarget" xml:space="preserve"><value>Aucun autre lanceur compatible disponible. Créez d’abord un autre lanceur.</value></data>
+  <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversion bloquée : un lanceur multiple est encore actif dans le widget source. Attendez la fin de la séquence. Les programmes déjà lancés ne seront pas arrêtés.</value></data>
+  <data name="LauncherConversionPreview" xml:space="preserve"><value>Déplacer « {0} » et ses {1} entrées racines, sous-dossiers et lanceurs multiples compris, vers « {2} », sous « {3} », dans le dossier « {4} ». Le widget source n’est supprimé qu’après enregistrement réussi.</value></data>
 </root>

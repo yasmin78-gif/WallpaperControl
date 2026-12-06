@@ -157,6 +157,7 @@ try
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-production-host-checks") { LauncherProductionHostTests.Run(Check); Console.WriteLine($"All {passed} production host checks passed."); return 0; }
     if(args.Length==1&&args[0] is "--launcher-03a-checks" or "--launcher-03b-checks" or "--launcher-03c-checks") {LauncherPhase03Tests.Run(args[0][13]-'a'+1,Check);Console.WriteLine($"All {passed} phase {args[0]} checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-startup-checks") {LauncherRegularStartupTests.Run(Check);Console.WriteLine($"All {passed} regular startup checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--localization-checks") {LocalizationResourceTests.Run(Check);Console.WriteLine($"All {passed} localization checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-04-checks") {LauncherPhase04Tests.Run(Check);Console.WriteLine($"All {passed} phase 04 checks passed.");return 0;}
@@ -221,6 +222,7 @@ try
     if (args.Contains("--packages")) { PackageTrackingTests.Run(Check); Console.WriteLine($"All {passed} package checks passed."); return 0; }
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
+    LauncherConversionTests.Run(Check);
     LauncherRegularStartupTests.Run(Check);
     LocalizationResourceTests.Run(Check);
     LauncherPhase03DTests.Run(Check);

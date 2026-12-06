@@ -71,6 +71,7 @@ internal static class LauncherDocumentValidation
                     Child(widget.Presentation, path + ".Presentation", depth);
                     Child(widget.Geometry, path + ".Geometry", depth);
                     Child(widget.Root, path + ".Root", 1);
+                    if(widget.Conversion!=null)Child(widget.Conversion,path+".Conversion",depth);
                     break;
                 case LauncherPresentation presentation:
                     if (!Enum.IsDefined(presentation.Style)) Error("InvalidStyle", path + ".Style");
@@ -87,6 +88,13 @@ internal static class LauncherDocumentValidation
                     if (depth > LauncherDocumentLimits.MaximumContainerDepth) { Error("ContainerDepthBudget", path); break; }
                     Child(container.Items, path + ".Items", depth);
                     break;
+                case LauncherConversionMetadata metadata:
+                    if(metadata.FormatVersion!=1)Error("UnsupportedConversionMetadata",path);
+                    if(metadata.PreviousWidgetId==Guid.Empty)Error("InvalidConversionOrigin",path);
+                    if(metadata.WidgetProperties!=null)Child(metadata.WidgetProperties,path+".WidgetProperties",depth);
+                    if(metadata.FolderProperties!=null)Child(metadata.FolderProperties,path+".FolderProperties",depth);
+                    break;
+                case LauncherConversionProperties: break;
                 case LauncherItem item:
                     Id(item.Id, path + ".Id"); Required(item.Name, path + ".Name");
                     switch (item)
@@ -96,6 +104,7 @@ internal static class LauncherDocumentValidation
                             Child(folder.Content, path + ".Content", depth + 1);
                             if (folder.OriginPresentation != null) Child(folder.OriginPresentation, path + ".OriginPresentation", depth);
                             if (folder.OriginGeometry != null) Child(folder.OriginGeometry, path + ".OriginGeometry", depth);
+                            if(folder.Conversion!=null)Child(folder.Conversion,path+".Conversion",depth);
                             break;
                         case MultiLauncherItem multi:
                             if (!Enum.IsDefined(multi.ErrorPolicy)) Error("InvalidErrorPolicy", path + ".ErrorPolicy");

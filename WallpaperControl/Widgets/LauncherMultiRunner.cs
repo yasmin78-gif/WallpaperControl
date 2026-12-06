@@ -48,6 +48,18 @@ internal sealed class LauncherMultiRunner
     }
     private readonly object gate=new();
     private readonly Dictionary<Guid,Run> active=[];
+    private readonly HashSet<Guid> conversionOwners=[];
+    internal bool OwnerBusy(Guid widget){lock(gate)return active.Values.Any(r=>r.Progress.WidgetId==widget)||conversionOwners.Contains(widget);}
+    internal IDisposable? TryReserveConversion(Guid widget)
+    {
+        lock(gate){if(stopping||active.Values.Any(r=>r.Progress.WidgetId==widget)||!conversionOwners.Add(widget))return null;return new ConversionLease(this,widget);}
+    }
+    private sealed class ConversionLease(LauncherMultiRunner owner,Guid widget):IDisposable
+    {public void Dispose(){lock(owner.gate)owner.conversionOwners.Remove(widget);}}
+    // Resolve the confirmed owner under the same gate as conversion reservation.
+    // A caller must not carry a pre-conversion owner across a completed commit.
+    internal LauncherMultiStart Start(Func<(Guid Owner,MultiLauncherItem Item)> resolve)
+    {lock(gate){var source=resolve();return Start(source.Owner,source.Item);}}
     private readonly Dictionary<Guid,LauncherMultiProgress> last=[];
     private readonly Func<LauncherLaunchTarget,CancellationToken,Task> dispatch;
     private readonly Func<LauncherLaunchTarget,CancellationToken,Task<LauncherRunningState>> probe;
@@ -68,6 +80,7 @@ internal sealed class LauncherMultiRunner
         Run run;MultiLauncherItem snapshot;
         lock(gate)
         {
+            if(conversionOwners.Contains(widget))throw new InvalidOperationException("LauncherConversionRunning");
             if(active.TryGetValue(source.Id,out var existing))return new(false,existing.Done.Task);
             if(stopping||lifetime.IsCancellationRequested)return new(false,Task.FromResult(new LauncherMultiProgress(widget,source.Id,source.Name,source.Jobs.Count,false,[],true)));
             snapshot=Copy(source);run=new(widget,snapshot,CancellationTokenSource.CreateLinkedTokenSource(lifetime),protect(snapshot));active.Add(source.Id,run);

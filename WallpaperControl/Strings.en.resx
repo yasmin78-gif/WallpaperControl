@@ -2098,4 +2098,14 @@ Would you like to open the release page?</value>
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Drag programs, files or shortcuts into the job list.</value></data>
   <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Upgrade to Quick Launcher 2.0</value></data>
   <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>Upgrade the existing launcher configuration to V2 once? {0} entries will be imported, {1} repaired and {2} archived. The unchanged original and existing resources will be protected in a backup. Without consent the application stays closed; no Legacy fallback is started.</value></data>
+  <data name="LauncherConvertFolderToWidget" xml:space="preserve"><value>Convert to launcher widget</value></data>
+  <data name="LauncherConvertWidgetToFolder" xml:space="preserve"><value>Convert to folder</value></data>
+  <data name="LauncherConversionTargetWidget" xml:space="preserve"><value>Target launcher</value></data>
+  <data name="LauncherConversionName" xml:space="preserve"><value>Folder name</value></data>
+  <data name="LauncherConversionDestination" xml:space="preserve"><value>Destination container</value></data>
+  <data name="LauncherConversionRoot" xml:space="preserve"><value>Root</value></data>
+  <data name="LauncherConversionConfirm" xml:space="preserve"><value>Convert</value></data>
+  <data name="LauncherConversionNoTarget" xml:space="preserve"><value>No suitable other launcher is available. Create another launcher first.</value></data>
+  <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversion blocked: a multi launcher is still running in the source widget. Wait for the sequence to finish. Started programs will not be terminated.</value></data>
+  <data name="LauncherConversionPreview" xml:space="preserve"><value>Move “{0}” with all {1} root entries, including subfolders and multi launchers, into “{2}” under “{3}” as folder “{4}”. The source widget is removed only after saving succeeds.</value></data>
 </root>

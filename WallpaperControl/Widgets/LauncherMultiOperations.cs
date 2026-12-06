@@ -18,11 +18,11 @@ internal sealed partial class LauncherAggregateContext
         var thread=new Thread(()=>{try{token.ThrowIfCancellationRequested();if(start==null)throw new InvalidOperationException("Explicit start adapter required");start(LauncherMultiTargets.StartInfo(target));done.SetResult();}catch(OperationCanceledException){done.TrySetCanceled(token);}catch(Exception ex){done.TrySetException(ex);}}){IsBackground=true,Name="Launcher shell dispatch"};thread.SetApartmentState(ApartmentState.STA);thread.Start();return done.Task;
     }
     internal LauncherMultiStart StartMulti(Guid id)
-    {
+        =>MultiRunner.Start(()=> {
         var document=State.GetDocument();var owner=document?.Widgets.FirstOrDefault(w=>LauncherOperations.Locate(w,id)?.Item is MultiLauncherItem);
         if(owner==null||!owner.Enabled||IsStopping||LauncherOperations.Locate(owner,id)?.Item is not MultiLauncherItem multi||multi.Jobs.Count==0)throw new InvalidOperationException("Missing confirmed multistarter");
-        return MultiRunner.Start(owner.Id,multi);
-    }
+        return (owner.Id,multi);
+    });
     internal Task<LauncherCommitResult> SaveMultiAsync(Guid widget,Guid container,LauncherVersion? version,MultiLauncherItem? original,MultiLauncherItem value)
     {
         var copy=LauncherMultiRunner.Copy(value);

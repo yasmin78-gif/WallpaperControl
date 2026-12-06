@@ -2070,4 +2070,14 @@
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>プログラム、ファイル、ショートカットをタスク一覧にドラッグしてください。</value></data>
   <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>クイックランチャー 2.0 に移行</value></data>
   <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>既存のランチャー設定を一度だけ V2 に移行しますか？{0} 件を取り込み、{1} 件を修復し、{2} 件をアーカイブします。未変更の元データと既存のリソースはバックアップで保護されます。同意しない場合はアプリを終了し、Legacy モードには切り替えません。</value></data>
+  <data name="LauncherConvertFolderToWidget" xml:space="preserve"><value>ランチャーウィジェットに変換</value></data>
+  <data name="LauncherConvertWidgetToFolder" xml:space="preserve"><value>フォルダーに変換</value></data>
+  <data name="LauncherConversionTargetWidget" xml:space="preserve"><value>移動先のランチャー</value></data>
+  <data name="LauncherConversionName" xml:space="preserve"><value>フォルダー名</value></data>
+  <data name="LauncherConversionDestination" xml:space="preserve"><value>移動先フォルダー</value></data>
+  <data name="LauncherConversionRoot" xml:space="preserve"><value>ルート</value></data>
+  <data name="LauncherConversionConfirm" xml:space="preserve"><value>変換</value></data>
+  <data name="LauncherConversionNoTarget" xml:space="preserve"><value>適切な移動先のランチャーがありません。先に別のランチャーを作成してください。</value></data>
+  <data name="LauncherConversionRunning" xml:space="preserve"><value>変換できません：元のウィジェットでマルチランチャーが実行中です。処理の完了をお待ちください。起動済みのプログラムは終了されません。</value></data>
+  <data name="LauncherConversionPreview" xml:space="preserve"><value>「{0}」のルート項目 {1} 件をサブフォルダーやマルチランチャーごと、「{2}」の「{3}」へフォルダー「{4}」として移動します。元のウィジェットは保存に成功した後で削除されます。</value></data>
 </root>

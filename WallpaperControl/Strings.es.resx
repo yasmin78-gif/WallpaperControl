@@ -2098,4 +2098,14 @@ Versión instalada: {0}
   <data name="LauncherMultiDropHint" xml:space="preserve"><value>Arrastre programas, archivos o accesos directos a la lista de tareas.</value></data>
   <data name="LauncherRegularMigrationTitle" xml:space="preserve"><value>Actualizar al lanzador rápido 2.0</value></data>
   <data name="LauncherRegularMigrationConfirm" xml:space="preserve"><value>¿Transferir la configuración actual del lanzador a V2 una sola vez? Se importarán {0} entradas, se repararán {1} y se archivarán {2}. El original sin cambios y los recursos existentes se protegerán en una copia de seguridad. Sin consentimiento, la aplicación permanece cerrada; no se inicia un modo Legacy alternativo.</value></data>
+  <data name="LauncherConvertFolderToWidget" xml:space="preserve"><value>Convertir en widget lanzador</value></data>
+  <data name="LauncherConvertWidgetToFolder" xml:space="preserve"><value>Convertir en carpeta</value></data>
+  <data name="LauncherConversionTargetWidget" xml:space="preserve"><value>Lanzador de destino</value></data>
+  <data name="LauncherConversionName" xml:space="preserve"><value>Nombre de carpeta</value></data>
+  <data name="LauncherConversionDestination" xml:space="preserve"><value>Carpeta de destino</value></data>
+  <data name="LauncherConversionRoot" xml:space="preserve"><value>Raíz</value></data>
+  <data name="LauncherConversionConfirm" xml:space="preserve"><value>Convertir</value></data>
+  <data name="LauncherConversionNoTarget" xml:space="preserve"><value>No hay otro lanzador adecuado. Cree primero otro lanzador.</value></data>
+  <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversión bloqueada: hay un lanzador múltiple en ejecución en el widget de origen. Espere a que termine la secuencia. No se cerrarán los programas ya iniciados.</value></data>
+  <data name="LauncherConversionPreview" xml:space="preserve"><value>Mover «{0}» con sus {1} entradas raíz, incluidas subcarpetas y lanzadores múltiples, a «{2}», dentro de «{3}», como carpeta «{4}». El widget de origen solo se elimina tras guardar correctamente.</value></data>
 </root>
