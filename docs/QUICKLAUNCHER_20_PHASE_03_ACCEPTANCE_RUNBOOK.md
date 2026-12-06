@@ -1,5 +1,7 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
+> Abnahmevorbereitung erfolgreich, produktiver Wechsel weiterhin nicht freigegeben. [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakte persönliche Checkliste einschließlich Neustarttest und visueller Hinweise](QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md).
+
 Stand: 06.12.2026. Ein gemeinsamer Abnahmehalt nach 03A, 03B und 03C; keine Zwischenfreigaben. Phase 02 einschließlich 02D ist bereits vollständig persönlich abgenommen. Phase 04 bleibt gesperrt.
 
 ## Rahmen

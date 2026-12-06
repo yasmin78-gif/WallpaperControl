@@ -67,3 +67,14 @@ Phase-03-Vorbereitungsauftrag: freigegebene Implementierung/Medien committen,
 keinen produktiven Prozess starten, unveränderte Format-2-/Recovery-Verträge prüfen
 und private Sicherungen/Wechselbelege vorbereiten. Pfeilgröße, Parent-Drop-Ziel und
 helle Scrollbar im dunklen Widget erst persönlich beurteilen, noch nicht ändern.
+
+Phase-03-Vorbereitung vollständig: Code/Medien d0ad147 gesichert, separater normaler
+Kandidat gebaut, aktueller bestätigter Bestand ausschließlich lesend kompatibel
+geprüft, bestehende konkrete Format-2-/Recovery-Verträge gültig, private vollständige
+Vorbereitungssicherung verifiziert. Bericht:
+docs/QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md.
+Kompakte Checkliste: docs/QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md.
+Keine produktive Instanz gestartet, keine produktive Aktivierung/Funktionsabnahme.
+Halt zur gesonderten Wechsel-Freigabe; vor Wechsel erneut prüfen und frisch ruhend
+vollständig sichern. Nach neuen Ordnern kein allgemein verlustfreier alter flacher
+Rückkehrweg. Pfeil/Drop-Ziel/Scrollbar unverändert, nur spätere Beurteilung.

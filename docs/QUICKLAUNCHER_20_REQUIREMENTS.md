@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Phase 02 einschließlich 02D ist persönlich vollständig abgenommen (14 ursprüngliche und vier Kurzabnahmepunkte), Abschlussunterlagen `b6e0134`. Phase 03A/B/C wurde gemeinsam ohne Zwischenhalte isoliert umgesetzt und zur gemeinsamen manuellen Abnahme vorgelegt. Produktionsstand bleibt der separate Phase-02D-Kandidat `a38034f`. Kein produktiver Phase-03-Start; Phase 04 gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase-03-Implementierung und synthetische Medien zur Abnahmevorbereitung freigegeben und als `d0ad147` gesichert. Separater normaler Kandidat gebaut; tatsächlicher Benutzerbestand, bestehende Format-2-/Recovery-Belege und vollständige private Sicherung erfolgreich ausschließlich lesend verifiziert. Keine produktive Aktivierung oder persönliche Phase-03-Funktionsabnahme; gesonderte Wechsel-Freigabe ausstehend. Phase 04 gesperrt, R20/R21 verpflichtende Phase-07-Gates.
 >
-> [Gemeinsamer Phase-03-Bericht](QUICKLAUNCHER_20_PHASE_03_REPORT.md) · [Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
+> [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_PREPARATION_REPORT.md) · [Kompakte Checkliste](QUICKLAUNCHER_20_PHASE_03_MANUAL_ACCEPTANCE.md) · [Vollständiger Abnahmeplan](QUICKLAUNCHER_20_PHASE_03_ACCEPTANCE_RUNBOOK.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
