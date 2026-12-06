@@ -118,7 +118,7 @@ internal static class LauncherAppearanceTests
         title.Text="";check(Field<Label>(editor,"launcherTitleError").Text.Length>0&&c.ProjectWidget(ids[1]).DisplayTitle=="Gemeinsam 📌","Invalid empty title has visible feedback and preserves last valid preview");
         title.Text="Werkzeuge";choices.SelectedIndex=0;check(title.Text=="Gemeinsam 📌","Switching widgets restores previous title draft");
         manager.CancelPreview(manager.Settings);editor.RefreshLauncherEntries();check(!c.HasPresentationChanges&&title.Text=="Recherche 🌐","Global cancel removes only independent presentation drafts");
-        check(Field<CheckBox>(editor,"launcherEnabled").Parent==null&&Field<Button>(editor,"launcherToggle").Parent!=null,"V2 activation has one nonredundant control");
+        check(Field<CheckBox>(editor,"launcherEnabled").Parent==null&&Field<CheckBox>(editor,"launcherToggle").Parent!=null&&Field<CheckBox>(editor,"launcherToggle").Checked==c.Widgets.First(w=>w.Id==manager.SelectedLauncherWidgetId).Enabled,"V2 activation has one nonredundant control");
         check(manager.LauncherWindowsForChecks.Count==3&&manager.LauncherWindowsForChecks.Values.All(w=>w.Visible),"Three differently configured synthetic windows really visible together");
         manager.SetEditing(true);var current=f.Project(ids[0]);var window=manager.LauncherWindowsForChecks[ids[0]];var resize=Field<Action<Size,Size,bool>>(window,"resized");
         resize(new(current.LogicalSize.Width+20,current.LogicalSize.Height),current.LogicalSize,current.LegacyLayout);

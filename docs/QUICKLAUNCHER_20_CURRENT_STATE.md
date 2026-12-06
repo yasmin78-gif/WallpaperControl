@@ -1,11 +1,13 @@
 # Schnellstarter 2.0 – Bestandsaufnahme
 
-> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 02D einschließlich kompakter Radiobutton-Abstände ist freigegeben; kontrollierter Wechsel unter unveränderten Sicherheitsverträgen beauftragt. Persönliche Kurzabnahme folgt erst nach erfolgreichem Start. Phase 03 bleibt gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [Phase-02D-Bericht](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) · [Aktivierungsbericht Phase 02](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
 
-> Stand 05.12.2026: Freigegebener Phase-02-Kandidat `63e9319` kontrolliert mit genehmigter Format-2-Datei gestartet. Vorbereitung als `6bf6d73` gesichert; ursprüngliche elf Einträge/Revision 2 unverändert. [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md). Kandidat läuft zur persönlichen Abnahme; Halt vor Phase 03. R20/R21 weiterhin ausschließlich Phase-07-Planung.
+## Historische Planungs-/Bestandsbasis aus Phase 00
 
-Stand: 05.12.2026; Quellcodebasis `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.
-Die folgenden Pfade sind relativ zum Repository. Methoden- und Typnamen dienen als überprüfbare Fundstellen.
+Die folgenden Ausgangsbefunde beschreiben den damaligen Stand, keine heute offene Phase-02-Abnahme. Maßgeblich für den produktiven Wechsel ist der unmittelbar davor bestätigte Benutzerbestand; ein Widget oder elf Einträge sind kein aktueller Sollbestand.
+
 
 ## Direkte Komponenten
 

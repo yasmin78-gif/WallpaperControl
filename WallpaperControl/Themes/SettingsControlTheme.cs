@@ -56,6 +56,11 @@ namespace WallpaperControl
                     checkBox.ForeColor =
                         foreground;
                 }
+                else if (control is RadioButton radioButton)
+                {
+                    radioButton.BackColor = background;
+                    radioButton.ForeColor = foreground;
+                }
                 else if (control is TextBox textBox)
                 {
                     textBox.BackColor =

@@ -18,6 +18,8 @@ internal sealed class LauncherWidgetForm : Form
     private readonly Action manage;
     [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     internal Action? DuplicateWidget {get;set;}
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal Action? RemoveWidget {get;set;}
     private CalendarViewport viewport;
     private readonly List<(RectangleF Bounds,LauncherEntry? Entry)> cells=[];
     private readonly Dictionary<string,Bitmap> icons=new(StringComparer.OrdinalIgnoreCase);
@@ -179,7 +181,7 @@ internal sealed class LauncherWidgetForm : Form
             });
             menu.Items.Add(new ToolStripSeparator());
         }
-        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>Add(null)); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); ContextMenuTheme.Apply(menu,dark);
+        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>Add(null)); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
     }
     private async void Edit(LauncherEntry entry)
     {

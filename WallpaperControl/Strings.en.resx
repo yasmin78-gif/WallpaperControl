@@ -2049,4 +2049,7 @@ Would you like to open the release page?</value>
   <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>Launcher: a write outcome is unresolved. Startup remains blocked; preserve data and backups and review diagnostics.</value></data>
   <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>Launcher: configuration or evidence format is unsupported. Use a compatible development build.</value></data>
   <data name="LauncherRecoveryStorage" xml:space="preserve"><value>Launcher: recovery evidence cannot be safely read or written, or its budget is exhausted. Check storage access and diagnostics.</value></data>
+  <data name="LauncherInstanceEnabled" xml:space="preserve"><value>Quick launcher enabled</value></data>
+  <data name="LauncherNamesVisible" xml:space="preserve"><value>Icon + name</value></data>
+  <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Icons only</value></data>
 </root>

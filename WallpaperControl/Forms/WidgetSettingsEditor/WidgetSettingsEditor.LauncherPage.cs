@@ -1,7 +1,8 @@
 namespace WallpaperControl;
 internal sealed partial class WidgetSettingsEditor
 {
-    private readonly CheckBox launcherEnabled=new(),launcherLocked=new(),launcherNames=new();
+    private readonly CheckBox launcherEnabled=new(),launcherLocked=new();
+    private readonly RadioButton launcherNames=new(),launcherSymbolsOnly=new();
     private readonly ComboBox launcherStyle=new() { DropDownStyle=ComboBoxStyle.DropDownList,Width=280 };
     private readonly NumericUpDown launcherColumns=new() { Minimum=2,Maximum=6,Width=100 },launcherHeight=new() { Minimum=300,Maximum=1400,Increment=50,Width=100 };
     private readonly ToolTip launcherTitleTip=new();
@@ -17,7 +18,8 @@ internal sealed partial class WidgetSettingsEditor
     private readonly ComboBox launcherWidgetChoice=new() { DropDownStyle=ComboBoxStyle.DropDownList,Width=550 };
     private readonly FlowLayoutPanel launcherMultiPanel=new() { AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false };
     private readonly Button launcherDuplicate=new() {AutoSize=true};
-    private readonly Button launcherCreate=new() { AutoSize=true },launcherRemove=new() { AutoSize=true },launcherToggle=new() { AutoSize=true };
+    private readonly Button launcherCreate=new() { AutoSize=true },launcherRemove=new() { AutoSize=true };
+    private readonly CheckBox launcherToggle=new() {AutoSize=true};
     private Guid launcherSelection;
     internal Func<LauncherWidgetSettings,bool>? ConfirmLauncherRemovalForChecks;
     private bool launcherManagementPending;
@@ -52,7 +54,7 @@ internal sealed partial class WidgetSettingsEditor
                 launcherToggle.Enabled=valid&&launcherSelection!=Guid.Empty;
                 launcherWidgetChoice.Enabled=!launcherManagementPending;
                 bool enabled=widgets.FirstOrDefault(w=>w.Id==launcherSelection)?.Enabled==true;
-                launcherToggle.Text=Localization.Get(enabled?"LauncherInstanceDeactivate":"LauncherInstanceActivate",previewLanguageCode);
+                launcherToggle.Checked=enabled;
                 launcherCreate.Text=Localization.Get("LauncherInstanceCreate",previewLanguageCode);launcherRemove.Text=Localization.Get("LauncherInstanceRemove",previewLanguageCode);
             }
             finally {loadingControls=previous;}
@@ -81,19 +83,32 @@ internal sealed partial class WidgetSettingsEditor
         string? fingerprint=widget==null?null:LauncherAggregateContext.WidgetFingerprint(widget);
         if(action==1&&(widget==null||(context.Mode==LauncherOperatingMode.IsolatedV2&&ConfirmLauncherRemovalForChecks!=null ? !ConfirmLauncherRemovalForChecks(widget) : MessageBox.Show(FindForm(),string.Format(Localization.Get("LauncherInstanceRemoveConfirm",previewLanguageCode),widget.Name),Localization.Get("LauncherTitle",previewLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)))return;
         launcherManagementPending=true;RefreshLauncherEntries();
+        LauncherCommitResult? result=null;
         try
         {
-            LauncherCommitResult result;
             if(action==0) {id=Guid.NewGuid();result=await context.CreateWidgetAsync(version,id,Screen.FromControl(this).WorkingArea);}
             else if(action==3)result=await context.DuplicateWidgetAsync(id,version,Screen.FromControl(this).WorkingArea,DeviceDpi);
             else if(action==1)result=await context.RemoveWidgetAsync(id,version,fingerprint!);
             else {if(widget==null)return;result=await context.SetWidgetEnabledAsync(id,version,widget.Enabled,!widget.Enabled);}
-            if(!context.UiHostAttached&&!result.Confirmed)context.Report(LauncherAggregateContext.ErrorKey(result),previewLanguageCode);
-            if(result.Confirmed&&action==0)launcherSelection=id;
-            if(result.Confirmed&&action==3)launcherSelection=result.CreatedWidgetId!.Value;
         }
-        finally {launcherManagementPending=false;if(!IsDisposed)RefreshLauncherEntries();}
+        finally
+        {
+            void Complete()
+            {
+                launcherManagementPending=false;if(IsDisposed)return;
+                if(result!=null)
+                {
+                    if(!context.UiHostAttached&&!result.Confirmed)context.Report(LauncherAggregateContext.ErrorKey(result),previewLanguageCode);
+                    if(result.Confirmed&&action==0)launcherSelection=id;
+                    if(result.Confirmed&&action==3)launcherSelection=result.CreatedWidgetId!.Value;
+                }
+                RefreshLauncherEntries();
+            }
+            if(!IsDisposed&&InvokeRequired) {try {BeginInvoke((Action)Complete);}catch(InvalidOperationException) {}}
+            else Complete();
+        }
     }
+
     private void InitializeLauncherPage(TabPage page)
     {
         var layout=new FlowLayoutPanel { AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false,Location=new(18,18) }; page.Controls.Add(layout);
@@ -101,10 +116,11 @@ internal sealed partial class WidgetSettingsEditor
         if(initialWidgetSettings.LauncherContext!=null)
         {
             launcherSelection=initialWidgetSettings.Launcher.Binding?.WidgetId??Guid.Empty;
-            var row=new FlowLayoutPanel {AutoSize=true,WrapContents=true,MaximumSize=new(550,0)};row.Controls.AddRange([launcherCreate,launcherDuplicate,launcherToggle,launcherRemove]);
+            var row=new FlowLayoutPanel {AutoSize=true,WrapContents=true,MaximumSize=new(550,0)};row.Controls.AddRange([launcherCreate,launcherDuplicate,launcherRemove]);
             launcherMultiPanel.Controls.Add(launcherWidgetChoice);launcherMultiPanel.Controls.Add(row);
+            AddWallpaperInfoControl(launcherMultiPanel,launcherToggle,"LauncherInstanceEnabled");
             var managementHint=new Label {AutoSize=true,MaximumSize=new(550,0),Text=Localization.Get("LauncherInstanceHint",previewLanguageCode)};launcherMultiPanel.Controls.Add(managementHint);layout.Controls.Add(launcherMultiPanel);
-            launcherDuplicate.Click+=async(_,_)=>await ManageLauncherAsync(3);launcherCreate.Click+=async(_,_)=>await ManageLauncherAsync(0);launcherRemove.Click+=async(_,_)=>await ManageLauncherAsync(1);launcherToggle.Click+=async(_,_)=>await ManageLauncherAsync(2);
+            launcherDuplicate.Click+=async(_,_)=>await ManageLauncherAsync(3);launcherCreate.Click+=async(_,_)=>await ManageLauncherAsync(0);launcherRemove.Click+=async(_,_)=>await ManageLauncherAsync(1);launcherToggle.CheckedChanged+=async(_,_)=> {if(!loadingControls)await ManageLauncherAsync(2);};
             launcherWidgetChoice.SelectedIndexChanged+=(_,_)=>
             {
                 if(loadingControls||launcherWidgetChoice.SelectedItem is not Choice choice)return;
@@ -122,7 +138,10 @@ internal sealed partial class WidgetSettingsEditor
         AddWallpaperInfoControl(layout,launcherLocked,"SettingsWidgetLocked");
         if(initialWidgetSettings.LauncherContext!=null)AddWallpaperInfoControl(layout,new Label {Font=CreateOwnedFont("Segoe UI",10,FontStyle.Bold)},"LauncherAppearance");
         AddWallpaperInfoControl(layout,new Label(),"SettingsSystemStyle"); layout.Controls.Add(launcherStyle);
-        AddWallpaperInfoControl(layout,launcherNames,"LauncherNames"); AddWallpaperInfoControl(layout,new Label(),"LauncherColumns"); layout.Controls.Add(launcherColumns);
+        var nameOptions=new FlowLayoutPanel {AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false};
+        AddWallpaperInfoControl(nameOptions,launcherNames,"LauncherNamesVisible");AddWallpaperInfoControl(nameOptions,launcherSymbolsOnly,"LauncherSymbolsOnly");
+        launcherNames.Margin=new Padding(0,4,0,0);launcherSymbolsOnly.Margin=new Padding(0,0,0,12);
+        layout.Controls.Add(nameOptions); AddWallpaperInfoControl(layout,new Label(),"LauncherColumns"); layout.Controls.Add(launcherColumns);
         if(initialWidgetSettings.LauncherContext!=null)
         {
             AddWallpaperInfoControl(layout,new Label(),"LauncherIconSize");launcherIconSize.Items.AddRange([24,32,48,64]);layout.Controls.Add(launcherIconSize);
@@ -142,7 +161,7 @@ internal sealed partial class WidgetSettingsEditor
         launcherAutoLayout.CheckedChanged+=(_,_)=> {launcherWidth.Enabled=launcherFixedHeight.Enabled=!launcherAutoLayout.Checked;launcherHeight.Enabled=launcherAutoLayout.Checked;NotifyWidgetPreviewChanged();};
         launcherWidth.ValueChanged+=(_,_)=> {if(!loadingControls){launcherAutoLayout.Checked=false;NotifyWidgetPreviewChanged();}};
         launcherFixedHeight.ValueChanged+=(_,_)=> {if(!loadingControls){launcherAutoLayout.Checked=false;NotifyWidgetPreviewChanged();}};
-        launcherEnabled.CheckedChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherLocked.CheckedChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherNames.CheckedChanged+=(_,_)=>NotifyWidgetPreviewChanged();
+        launcherEnabled.CheckedChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherLocked.CheckedChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherNames.CheckedChanged+=(_,_)=> {if(launcherNames.Checked)NotifyWidgetPreviewChanged();}; launcherSymbolsOnly.CheckedChanged+=(_,_)=> {if(launcherSymbolsOnly.Checked)NotifyWidgetPreviewChanged();};
         launcherColumns.ValueChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherHeight.ValueChanged+=(_,_)=>NotifyWidgetPreviewChanged(); launcherStyle.SelectedIndexChanged+=(_,_)=> { launcherList.ApplyPresentation(previewLanguageCode,(SystemWidgetStyle)Math.Max(0,launcherStyle.SelectedIndex),darkMode); NotifyWidgetPreviewChanged(); };
     }
     private void LoadLauncherControls(WidgetSettings value)
@@ -154,13 +173,13 @@ internal sealed partial class WidgetSettingsEditor
             launcher=context.ProjectWidget(launcherSelection);
         }
         launcherProjectionLoaded=launcher.Binding?.Version!=null;
-        if(value.LauncherContext!=null) { bool editable=launcher.Binding?.Editable==true; launcherEnabled.Enabled=launcherLocked.Enabled=launcherNames.Enabled=launcherStyle.Enabled=launcherColumns.Enabled=launcherHeight.Enabled=editable; }
+        if(value.LauncherContext!=null) { bool editable=launcher.Binding?.Editable==true; launcherEnabled.Enabled=launcherLocked.Enabled=launcherSymbolsOnly.Enabled=launcherNames.Enabled=launcherStyle.Enabled=launcherColumns.Enabled=launcherHeight.Enabled=editable; }
         launcherTitle.Text=launcher.DisplayTitle??Localization.Get("LauncherTitle",previewLanguageCode);launcherShowTitle.Checked=launcher.ShowTitle;
         launcherIconSize.SelectedItem=launcher.IconSize;launcherAutoLayout.Checked=launcher.LegacyLayout;
         launcherWidth.Value=Math.Clamp(launcher.LogicalSize.Width,180,2400);launcherFixedHeight.Value=Math.Clamp(launcher.LogicalSize.Height,120,1400);
         launcherWidth.Enabled=launcherFixedHeight.Enabled=!launcher.LegacyLayout&&launcher.Binding?.Editable==true;launcherHeight.Enabled=launcher.LegacyLayout;
         launcherTitle.Enabled=launcherShowTitle.Enabled=launcherIconSize.Enabled=launcherAutoLayout.Enabled=launcher.Binding?.Editable==true;
-        launcherEnabled.Checked=launcher.Enabled; launcherLocked.Checked=launcher.Locked; launcherNames.Checked=launcher.ShowNames;
+        launcherEnabled.Checked=launcher.Enabled; launcherLocked.Checked=launcher.Locked; launcherNames.Checked=launcher.ShowNames;launcherSymbolsOnly.Checked=!launcher.ShowNames;
         launcherColumns.Value=Math.Clamp(launcher.Columns,2,6); launcherHeight.Value=CalendarViewport.NormalizeMaximum(launcher.MaximumHeight); launcherEntries=launcher.Entries.ToList();
         RefreshWidgetStyleChoices(launcherStyle,launcher.Style); launcherList.RefreshEntries();
     }

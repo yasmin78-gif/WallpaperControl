@@ -12,6 +12,7 @@ internal sealed partial class WidgetManager
     private readonly Dictionary<Guid,LauncherWidgetForm> launcherWindows=[];
     private readonly Dictionary<Guid,string> launcherRendered=[];
     private Guid selectedLauncherId;
+    internal Func<LauncherWidgetSettings,bool>? ConfirmLauncherRemovalForChecks;
     internal Action<Guid>? LauncherSelectionRequested {get;set;}
     internal Guid SelectedLauncherWidgetId => launcherContext?.Widgets.Any(w=>w.Id==selectedLauncherId)==true ? selectedLauncherId : launcherContext?.Widgets.FirstOrDefault()?.Id ?? Guid.Empty;
     internal LauncherSettings CurrentLauncherProjection => launcherContext?.ProjectWidget(SelectedLauncherWidgetId) ?? settings.Launcher.Clone();
@@ -103,6 +104,15 @@ internal sealed partial class WidgetManager
                         return result;
                     }
                     context.ObserveUiOperation(Duplicate(),settings.ClockLanguageCode);
+                };
+                if(context.AllowsWidgetStructureChanges)window.RemoveWidget=()=>
+                {
+                    var widget=context.Widgets.FirstOrDefault(w=>w.Id==id);if(widget==null)return;
+                    var version=context.State.Version;var expected=LauncherAggregateContext.WidgetFingerprint(widget);
+                    bool confirmed=context.Mode==LauncherOperatingMode.IsolatedV2&&ConfirmLauncherRemovalForChecks!=null
+                        ? ConfirmLauncherRemovalForChecks(widget)
+                        : MessageBox.Show(window,string.Format(Localization.Get("LauncherInstanceRemoveConfirm",settings.ClockLanguageCode),widget.Name),Localization.Get("LauncherTitle",settings.ClockLanguageCode),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
+                    if(confirmed)context.ObserveUiOperation(context.RemoveWidgetAsync(id,version,expected),settings.ClockLanguageCode);
                 };
                 launcherWindows[id]=window;window.Location=projected.Location;
                 window.SetActivitySuspended(activitySuspended);window.SetPowerSuspended(packagePowerSuspended);

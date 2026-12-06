@@ -2049,4 +2049,7 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherRecoveryUnresolved" xml:space="preserve"><value>Schnellstarter: Ein Schreibausgang ist nicht eindeutig belegt. Start bleibt gesperrt; Daten und Sicherungen unverändert lassen und Diagnose prüfen.</value></data>
   <data name="LauncherRecoveryUnsupported" xml:space="preserve"><value>Schnellstarter: Die Konfiguration oder das Belegformat wird nicht unterstützt. Bitte einen kompatiblen Entwicklungsstand verwenden.</value></data>
   <data name="LauncherRecoveryStorage" xml:space="preserve"><value>Schnellstarter: Wiederanlaufbelege können nicht sicher gelesen oder gespeichert werden, oder ihr Schutzbudget ist erreicht. Bitte Speicherzugriff und Diagnose prüfen.</value></data>
+  <data name="LauncherInstanceEnabled" xml:space="preserve"><value>Schnellstarter aktiviert</value></data>
+  <data name="LauncherNamesVisible" xml:space="preserve"><value>Symbol + Name</value></data>
+  <data name="LauncherSymbolsOnly" xml:space="preserve"><value>Nur Symbole</value></data>
 </root>

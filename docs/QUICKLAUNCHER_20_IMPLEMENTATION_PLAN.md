@@ -1,8 +1,12 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Persönliche Abnahme am 06.12.2026: Der Benutzer bestätigt alle 14 Prüfpunkte im realen Desktopbetrieb. Nicht vorhandene Monitor-/DPI-Konfigurationen wurden nicht persönlich geprüft; konkrete Skalierungswerte sind nicht mitgeteilt. Phase 02 ist abgenommen. Phase 02D ist ausschließlich zur isolierten Umsetzung freigegeben; produktiver Stand unverändert, Phase 03 gesperrt.
+> Aktuell, 06.12.2026: Phase 02 mit allen 14 persönlichen Prüfpunkten abgeschlossen. Nicht vorhandene Monitor-/DPI-Konfigurationen nicht persönlich geprüft. Phase 02D einschließlich kompakter Radiobutton-Abstände ist freigegeben; kontrollierter Wechsel unter unveränderten Sicherheitsverträgen beauftragt. Persönliche Kurzabnahme folgt erst nach erfolgreichem Start. Phase 03 bleibt gesperrt. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [Phase-02D-Bericht](QUICKLAUNCHER_20_PHASE_02D_REPORT.md) · [Aktivierungsbericht Phase 02](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md).
 
-> Stand 05.12.2026: Freigegebener Phase-02-Kandidat `63e9319` kontrolliert mit genehmigter Format-2-Datei gestartet. Vorbereitung als `6bf6d73` gesichert; ursprüngliche elf Einträge/Revision 2 unverändert. [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_02_ACTIVATION_REPORT.md). Kandidat läuft zur persönlichen Abnahme; Halt vor Phase 03. R20/R21 weiterhin ausschließlich Phase-07-Planung.
+## Historische Planungs-/Bestandsbasis aus Phase 00
+
+Die folgenden Ausgangsbefunde beschreiben den damaligen Stand, keine heute offene Phase-02-Abnahme. Maßgeblich für den produktiven Wechsel ist der unmittelbar davor bestätigte Benutzerbestand; ein Widget oder elf Einträge sind kein aktueller Sollbestand.
 
 Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigabehalt.
 
@@ -77,6 +81,13 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 - **Manuelle Abnahme:** Mehrere Widgets mit unterschiedlichen Titeln/Layouts nach Neustart unabhängig; Duplikat separat editierbar; Titel aus, alle Stile und Mixed-DPI; Desktop-/Power-Verhalten aller Instanzen.
 - **Abschluss:** Sämtliche Launcher-Lifecycle-Pfade iterieren über IDs, keine Eininstanz-Annahmen, Legacy-Darstellung erhalten, Darstellung/Struktur-Speichervertrag dokumentiert.
 
+## Phase 02D – Zusätzliche Bedienungsverbesserungen
+
+- **Abhängigkeit:** Phase 02a/b/c und abgeschlossene persönliche 14-Punkte-Abnahme.
+- **Umfang:** Kontextmenü-Löschen mit namensbezogener Bestätigung über zentrale Operation; Aktivierungscheckbox mit bestätigtem Zustand; kompakte ShowNames-Radiogruppe. D12, Schema und Migration unverändert; DE/EN, hell/dunkel, UI-Thread-Race behoben.
+- **Freigabe:** Umsetzung und 2371 Prüfungen akzeptiert. Kontrollierter separater Release-Wechsel mit gültiger Format-2-Freigabe, vollständiger verifizierter ruhender Sicherung und Bestandsvergleich beauftragt. Keine produktiven Agenten-CRUD-Tests.
+- **Haltepunkt:** Persönliche Kurzabnahme der drei Änderungen und Erhalt des Benutzerbestands. Phase 03 benötigt danach einen eigenen Auftrag.
+
 ## Phase 03 – Ordner, Navigation und internes Drag & Drop
 
 - **Ziel:** Verschachtelte Container im bestehenden Fenster sicher organisieren (R01, R03–R06).
@@ -84,7 +95,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 - **Arbeitspakete 03a:** `+ Neu`-Auswahl, Ordnerdialog/Edit/Delete, eigener oder zusammengesetzter Icon, Navigation/Zurück/Ordnerkopf und Scrollzustände.
 - **Arbeitspakete 03b:** Klick-vs.-Drag-Schwelle, internes Payload, Reorder, Hinein/Heraus, Zielprüfung und Escape; Modelloperationen unabhängig von UI testen.
 - **Arbeitspakete 03c:** Gezielte Single-auf-Single-Ordnererstellung, eindeutige Rand-/Mitte-Vorschau, Auto-Scroll, Navigation nach Move/Delete reparieren.
-- **Abhängigkeiten:** Phase 01/02 und D05/D06. Multistarter-Typ im Modell vorhanden; dessen Ausführung folgt in 04.
+- **Abhängigkeiten:** Phase 01/02 sowie freigegebene und kurzabgenommene Phase 02D, eigener Phase-03-Auftrag und D05/D06. Multistarter-Typ im Modell vorhanden; dessen Ausführung folgt in 04.
 - **Risiken:** MouseDown startet beim Drag; falsche Indexkorrektur; rekursive Vorschau; unklare Geste; ausgeblendeter Titel verhindert Navigation.
 - **Automatisiert:** TREE, DND, UI, ICON, DPI, L10N; Invarianten/randomisierte Moves sowie Abbruch ohne Persistenzänderung.
 - **Manuelle Abnahme:** Tiefe Ordner, Herausziehen und Sortieren klar verständlich; keine neuen Navigationsfenster; keinerlei Start während Drag; Dateiordner-Startziel eindeutig von Container unterscheidbar.
@@ -146,7 +157,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme → eigene Freigabe → 03a/b/c → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
