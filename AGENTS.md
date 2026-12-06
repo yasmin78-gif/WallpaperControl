@@ -94,21 +94,22 @@ neuen Auftrag. Private Belege außerhalb Git; R20/R21 bleiben Phase-07-Gates.
 
 Persönliche Phase-03E-Abnahme am 06.12.2026 vollständig bestätigt (12/12).
 Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md.
-Phase 03F ausschließlich isoliert beauftragt: zentrale Dialoghierarchie und
-vereinheitlichte Ordnerentfernung. Keine produktive Aktivierung, Schema-,
-Statistik- oder Konfigurationsänderung, keine Phase 04. 03F uncommittet/unstaged
-zur manuellen Freigabe vorlegen. R20/R21 und alle bisherigen Schutzverträge gelten.
+Phase 03F ist nach ausdrücklicher Freigabe als fd5d099 gesichert und am 06.12.2026
+um 14:24 Uhr kontrolliert produktiv gestartet. Separater normaler Kandidat mit
+bestehender gültiger Format-2-Datei, vollständig verifizierte frische ruhende
+private Sicherung. Vor Wechsel keine primäre Instanz, danach genau eine korrekte
+Instanz. Rohdokument Revision 46, alle 319 Launcher-Dateien und 133 native Werte
+sowie Installation/Autostart unverändert; tatsächlicher aktueller Bestand erhalten,
+keine automatische Auflösung beim Laden oder erneute Migration.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_03F_ACTIVATION_REPORT.md.
+Checkliste: docs/QUICKLAUNCHER_20_PHASE_03F_MANUAL_ACCEPTANCE.md.
 
-03F isoliert umgesetzt: LauncherDialogs als zentraler Owner-/Modal-/Fokus-Scope,
-keine dauerhaften TopMost-Änderungen. LauncherFolderUi.RemoveAsync vereinheitlicht
-alle Ordner-Löschzugriffe vor dem bestehenden zentralen Writer.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_03F_REPORT.md. 03F bleibt uncommittet/unstaged;
-manuelle Freigabe offen, keine produktive Aktivierung oder Phase 04.
-
-Neueste Freigabe: Phase 03F vollständig akzeptiert; Commit, Vorbereitung und
-anschließender kontrollierter produktiver Wechsel ohne weiteren Zwischenhalt
-autorisiert, sofern sämtliche Sicherheits-/Bestandsprüfungen bestehen. Frische
-vollständige private ruhende Sicherung verifizieren; separaten normalen Kandidaten
-mit bestehender gültiger Format-2-Datei starten. Danach persönliche Abnahme
-auf Dialoghierarchie und einheitliches Löschen konzentrieren. Statistikbefund
-bleibt separat offen; R20/R21 unverändert, keine Phase 04.
+Persönliche 03F-Abnahme zu Dialoghierarchie und einheitlicher Ordnerentfernung
+offen. Kandidat laufen lassen und dem Benutzer überlassen; keine eigenen
+produktiven CRUD-/Fehlertests. Statistikdiskontinuität erneut beobachtet (drei
+Datensätze vor Start, zwei danach; neue Tracking-Zeiten). Befund separat offen,
+keine uneingeschränkte technische Gesamtfreigabe oder Statistikfehlerbehebung
+behaupten, keine Korrektur/Rücksetzung. Keine weiteren Designänderungen,
+Neustarts/Rollbacks, Migration, Installation, Versionsanhebung, Autostartänderung,
+Ressourcenbereinigung, Merge/Rebase/Push oder Phase 04 ohne neuen Auftrag.
+Private Belege außerhalb Git; R20/R21 bleiben verpflichtende Phase-07-Gates.

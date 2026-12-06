@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig bestätigt (12/12), separat als `0f80e35` dokumentiert. Phase 03F isoliert umgesetzt: zentrale temporäre Dialoghierarchie und einheitliche Ordnerentfernung. Uncommittet/unstaged zur manuellen Freigabe, keine produktive Aktivierung oder Phase 04. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell, 06.12.2026: Phase 03F freigegeben und als `fd5d099` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument (Revision 46), alle 319 Launcher-Dateien und 133 native Werte sowie Installation/Autostart unverändert. Persönliche 03F-Abnahme zu Dialoghierarchie und einheitlicher Ordnerentfernung offen, 03E-Abnahme (12/12) abgeschlossen. Statistikdiskontinuität erneut beobachtet (drei Datensätze vor Start, zwei danach); Befund separat offen, keine Korrektur/Rücksetzung und keine uneingeschränkte technische Gesamtfreigabe. Keine Phase 04. R20/R21 unverändert verpflichtend.
 >
-> [03F-Bericht](QUICKLAUNCHER_20_PHASE_03F_REPORT.md) · [03E-Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md).
+> [03F-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03F_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03F_MANUAL_ACCEPTANCE.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -209,4 +209,4 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - Zentraler Dialogscope für Owner, temporäres Familien-TopMost und Fokus, einschließlich nativer geschachtelter Auswahl/Bestätigung und Fehlerhinweisen.
 - Ein zentraler Ordnerentfernungsdialog für Mini, Root-/Parent-Ordnersymbole und beide Verwaltungen; bestehender atomarer Writer unverändert.
 - Echte isolierte Owner-/Z-Order-/Fokus- und Löschpfadprüfungen, fünf synthetische Screenshots, bestehende Gruppen und Release-Build.
-- 03F uncommittet/unstaged zur manuellen Freigabe; keine produktive Aktivierung, Schema-/Statistikänderung oder Phase 04.
+- 03F als fd5d099 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Abnahme offen. Keine weiteren produktiven Eingriffe oder Phase 04 ohne neuen Auftrag.
