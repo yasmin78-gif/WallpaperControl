@@ -83,7 +83,7 @@ Leer-/Ein-Kind-Ordnern erhalten, keine automatische Auflösung beim Laden.
 Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACTIVATION_REPORT.md.
 Checkliste: docs/QUICKLAUNCHER_20_PHASE_03E_MANUAL_ACCEPTANCE.md.
 
-Persönliche 03E-Funktionsabnahme offen. Kandidat laufen lassen und dem Benutzer
+Persönliche 03E-Funktionsabnahme vollständig bestätigt (12/12). Kandidat laufen lassen und dem Benutzer
 überlassen; keine eigenen produktiven CRUD-/Fehlertests. Statistikdiskontinuität
 erneut beobachtet (vier Datensätze vor Start, einer danach; neue Tracking-Zeiten).
 Befund separat offen, keine uneingeschränkte technische Gesamtfreigabe oder
@@ -91,3 +91,10 @@ Statistikfehlerbehebung behaupten, keine Korrektur/Rücksetzung. Keine weiteren
 Designänderungen, Neustarts/Rollbacks, Migration, Installation, Versionsanhebung,
 Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push oder Phase 04 ohne
 neuen Auftrag. Private Belege außerhalb Git; R20/R21 bleiben Phase-07-Gates.
+
+Persönliche Phase-03E-Abnahme am 06.12.2026 vollständig bestätigt (12/12).
+Bericht: docs/QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md.
+Phase 03F ausschließlich isoliert beauftragt: zentrale Dialoghierarchie und
+vereinheitlichte Ordnerentfernung. Keine produktive Aktivierung, Schema-,
+Statistik- oder Konfigurationsänderung, keine Phase 04. 03F uncommittet/unstaged
+zur manuellen Freigabe vorlegen. R20/R21 und alle bisherigen Schutzverträge gelten.

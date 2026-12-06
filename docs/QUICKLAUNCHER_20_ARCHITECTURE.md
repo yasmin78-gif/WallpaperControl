@@ -1,8 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell, 06.12.2026: Phase 03E freigegeben und als `dfc03cd` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument (Revision 42), alle 311 Launcher-Dateien und 133 native Werte sowie Installation/Autostart unverändert. Persönliche 03E-Funktionsabnahme offen, 03D-Abnahme (11/11) abgeschlossen. Statistikdiskontinuität erneut beobachtet (vier Datensätze vor Start, einer danach); Befund separat offen, keine Korrektur/Rücksetzung und keine uneingeschränkte technische Gesamtfreigabe. Keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
->
-> [03E-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03E_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03E_MANUAL_ACCEPTANCE.md).
+> Aktuell, 06.12.2026: Persönliche produktive Phase-03E-Abnahme vollständig durch den Benutzer bestätigt (12/12). [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03E_ACCEPTANCE_REPORT.md). Phase 03F ausschließlich isoliert beauftragt: Dialoghierarchie und einheitliche Ordnerentfernung. Keine produktive Aktivierung, Schemaänderung oder Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
