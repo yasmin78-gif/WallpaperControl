@@ -2,7 +2,7 @@ namespace WallpaperControl;
 
 // All methods are synchronous so the OS mutex is released on its acquiring thread.
 // No production caller is connected in Phase 01B.
-internal sealed class LauncherRepository : IDisposable
+internal sealed partial class LauncherRepository : IDisposable
 {
     private readonly object sync = new();
     private readonly ILauncherDocumentStore store;
@@ -201,7 +201,7 @@ internal sealed class LauncherRepository : IDisposable
     }
     private static bool Same(LauncherStoredValue? left, LauncherStoredValue? right)
         => left == null ? right == null : right != null && left.Hash == right.Hash && left.Raw == right.Raw && left.NativeKind == right.NativeKind && left.IsJsonString == right.IsJsonString;
-    private static void RewriteResources(LauncherDocument document, Dictionary<string, string> replacements)
+    internal static void RewriteResources(LauncherDocument document, Dictionary<string, string> replacements)
     {
         string? Replace(string? path) => path != null && replacements.TryGetValue(path, out var updated) ? updated : path;
         void Target(LauncherLaunchTarget target)
@@ -230,7 +230,7 @@ internal sealed class LauncherRepository : IDisposable
             {
                 using var gate = store.Acquire(); var active = store.Read(); var archived = backups.InspectResources();
                 return new(!disposed && !busy && !blocked && confirmed?.Status == LauncherLoadStatus.Valid && Same(active, confirmed.Stored)
-                    && held.CanConsiderCleanup && archived.CanConsiderCleanup,
+                    && held.CanConsiderCleanup && archived.CanConsiderCleanup && recovery?.HoldsRecoveryResources!=true,
                     held.RetainedPaths.Concat(archived.RetainedPaths).ToHashSet(StringComparer.OrdinalIgnoreCase));
             }
             catch (Exception) { return new(false, held.RetainedPaths); }

@@ -61,19 +61,33 @@ namespace WallpaperControl
             ApplicationConfiguration.Initialize();
             Localization.Initialize();
 
+            bool recoveryRequested=Environment.GetCommandLineArgs().Any(a=>a=="--launcher-recovery");
+            while(true)
+            {
+            if(recoveryRequested)
+            {
+                using var recovery=new LauncherRecoveryForm(LauncherRecoveryService.Production(instance,Localization.CurrentLanguage),Localization.CurrentLanguage,NotesDialogStyle.ResolveDarkMode());
+                if(LauncherDialogs.Show(recovery,null)!=DialogResult.OK)return;recoveryRequested=false;
+            }
             LauncherAggregateContext? launcher = null;
             try
             {
                 launcher=LauncherRegularStartup.Select(Environment.GetCommandLineArgs().Skip(1),
                     ()=>LauncherAggregateContext.CreateRegular(instance,Localization.CurrentLanguage,ConfirmRegularMigration),
                     path=>LauncherAggregateContext.CreateProduction(LauncherProductionApproval.Read(path),instance,Localization.CurrentLanguage));
+                var ready=launcher.InitializeAsync().GetAwaiter().GetResult();
+                if(ready.Status!=LauncherLoadStatus.Valid||launcher.Widgets.Any(w=>!LauncherAggregateContext.CanPresentWidget(w)))throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
             }
             catch(OperationCanceledException){return;}
             catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException or TimeoutException or System.Security.SecurityException)
             {
+                if(launcher!=null){launcher.StopAsync().GetAwaiter().GetResult();launcher.Dispose();launcher=null;}
                 AppLogger.Info($"Launcher production activation refused: type={ex.GetType().Name}");
-                MessageBox.Show(Localization.Get(ex is LauncherRecoveryException problem?problem.MessageKey:ex is IOException?"LauncherRecoveryStorage":"LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);
-                return; // Never fall back to a Legacy writer after an explicit failed V2 request.
+                if(Environment.GetCommandLineArgs().Any(a=>a.StartsWith("--launcher-v2-approval=",StringComparison.OrdinalIgnoreCase)))
+                {MessageBox.Show(Localization.Get("LauncherV2ActivationBlocked"),"Wallpaper Control",MessageBoxButtons.OK,MessageBoxIcon.Warning);return;}
+                // No aggregate/writer exists here. Recovery retains the same primary instance guard.
+                using var recovery=new LauncherRecoveryForm(LauncherRecoveryService.Production(instance,Localization.CurrentLanguage),Localization.CurrentLanguage,NotesDialogStyle.ResolveDarkMode());
+                if(LauncherDialogs.Show(recovery,null)!=DialogResult.OK)return;continue;
             }
             using var launcherLifetime=launcher;
             MainForm form = new MainForm(launcher!);
@@ -107,6 +121,10 @@ namespace WallpaperControl
             }
 
             Application.Run(form);
+            if(!form.RecoveryRequested)return;
+            var stop=launcher!.StopAsync();while(!stop.IsCompleted){Application.DoEvents();Thread.Sleep(1);}stop.GetAwaiter().GetResult();
+            recoveryRequested=true;
+            }
         }
 
         private static bool ConfirmRegularMigration(LauncherMigrationPreview preview)

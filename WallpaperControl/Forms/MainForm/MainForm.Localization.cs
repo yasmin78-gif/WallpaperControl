@@ -208,7 +208,8 @@ namespace WallpaperControl
             trayMenu.Items[5].Text =
                 Localization.Get("OpenRejectedFolder");
 
-            trayMenu.Items[9].Text =
+            if(launcherRecoveryItem!=null)launcherRecoveryItem.Text=Localization.Get("RecoveryTitle");
+            trayMenu.Items[trayMenu.Items.Count-1].Text =
                 Localization.Get("Exit");
 
             if (videoLiveTestItem != null) videoLiveTestItem.Text = Localization.Get("VideoLiveTest");

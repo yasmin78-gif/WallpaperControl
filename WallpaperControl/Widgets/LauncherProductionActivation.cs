@@ -43,8 +43,9 @@ internal sealed class LauncherProductionApproval
     internal string RecoveryBinding(string root)=>LauncherBackupStore.Hash(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new {TargetSid,Profile=Path.TrimEndingDirectorySeparator(Path.GetFullPath(ProfileDirectory)).ToUpperInvariant(),Root=Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)).ToUpperInvariant(),Store=new LauncherRegistryDocumentStore(RegistryPath).Identity,MigrationAnchor,MigrationContextHash,LegacyHash})));
     internal void VerifyState(LauncherRepositoryState state,LauncherStoredValue? legacy,LauncherManagedAssets assets,string language,string root,bool allowPreparedBackup=false)
     {
+        if(FormatVersion==2)LauncherRecoveryCheckpoint.RequireFinished(root,Directory.Exists(Path.Combine(root,LauncherRecoverySafety.Folder))?RecoveryBinding(root):null);
         if(legacy?.Hash!=LegacyHash)throw new LauncherRecoveryException("LauncherRecoveryForeign");
-        if(FormatVersion==1&&Directory.Exists(Path.Combine(root,"Recovery")))throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
+        if(FormatVersion==1&&LauncherRecoveryJournal.Exists(root))throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
         if(state.Status==LauncherLoadStatus.Valid)
         {
             if(FormatVersion==2)
@@ -61,7 +62,7 @@ internal sealed class LauncherProductionApproval
                     if(directory.Files().Length!=0)throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
                     var catalog=new LauncherBackupStore(catalogRoot,assets);
                     long latest=-1;var equalBackups=new List<LauncherBackupPackage>();var normalBackups=new List<LauncherBackupPackage>();
-                    IReadOnlyList<LauncherRecoveryJournal.Evidence> evidence=Directory.Exists(Path.Combine(root,"Recovery"))?new LauncherRecoveryJournal(root,RecoveryBinding(root)).Inspect(state,allowPreparedBackup):[];
+                    IReadOnlyList<LauncherRecoveryJournal.Evidence> evidence=LauncherRecoveryJournal.Exists(root)?new LauncherRecoveryJournal(root,RecoveryBinding(root)).Inspect(state,allowPreparedBackup):[];
                     foreach(string child in directory.Directories())
                     {
                         if(!Guid.TryParseExact(child,"N",out var id))throw new LauncherRecoveryException("LauncherRecoveryCorrupt");

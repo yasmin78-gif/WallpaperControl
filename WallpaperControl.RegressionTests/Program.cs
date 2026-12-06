@@ -157,6 +157,11 @@ try
     if(args.Length==1&&args[0]=="--calendar-scroll-checks") { CalendarScrollTests.Run(Check); Console.WriteLine($"All {passed} calendar scroll checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--launcher-production-host-checks") { LauncherProductionHostTests.Run(Check); Console.WriteLine($"All {passed} production host checks passed."); return 0; }
     if(args.Length==1&&args[0] is "--launcher-03a-checks" or "--launcher-03b-checks" or "--launcher-03c-checks") {LauncherPhase03Tests.Run(args[0][13]-'a'+1,Check);Console.WriteLine($"All {passed} phase {args[0]} checks passed.");return 0;}
+    if(args.Length==5&&args[0]=="--launcher-07-child")return LauncherRecoveryTests.Child(args[1],args[2],args[3],args[4]);
+    if(args.Length==1&&args[0]=="--launcher-07-crash-checks") {LauncherRecoveryTests.Crashes(Check);LauncherRecoveryTests.FullBudget(Check);Console.WriteLine($"All {passed} recovery crash/budget checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-recovery-preview") {LauncherRecoveryTests.Preview();return 0;}
+    if(args.Length==1&&args[0]=="--launcher-07-ui-checks") {LauncherRecoveryTests.Ui(Check);Console.WriteLine($"All {passed} recovery UI checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-07-checks") {LauncherRecoveryTests.Run(Check);Console.WriteLine($"All {passed} phase07 recovery checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-06-checks") {LauncherConversionTests.RunDrag(Check);Console.WriteLine($"All {passed} phase06 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-startup-checks") {LauncherRegularStartupTests.Run(Check);Console.WriteLine($"All {passed} regular startup checks passed.");return 0;}
@@ -223,6 +228,10 @@ try
     if (args.Contains("--packages")) { PackageTrackingTests.Run(Check); Console.WriteLine($"All {passed} package checks passed."); return 0; }
     if (args.Contains("--amazon")) { AmazonLogisticsTests.Run(Check); Console.WriteLine($"All {passed} Amazon checks passed."); return 0; }
     if (args.Contains("--package-refresh")) { PackageRefreshTests.Run(Check); Console.WriteLine($"All {passed} package refresh checks passed."); return 0; }
+    LauncherRecoveryTests.Run(Check);
+    LauncherRecoveryTests.Ui(Check);
+    LauncherRecoveryTests.Crashes(Check);
+    LauncherRecoveryTests.FullBudget(Check);
     LauncherConversionTests.Run(Check);
     LauncherConversionTests.RunDrag(Check);
     LauncherRegularStartupTests.Run(Check);

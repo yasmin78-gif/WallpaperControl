@@ -2084,4 +2084,45 @@
   <data name="LauncherDragCopy" xml:space="preserve"><value>コピー</value></data>
   <data name="LauncherDragInvalid" xml:space="preserve"><value>無効な移動先</value></data>
   <data name="LauncherDragRunning" xml:space="preserve"><value>マルチランチャーの実行中は別のウィジェットに移動できません。</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>ランチャーの復元</value></data>
+  <data name="RecoveryHealthy" xml:space="preserve"><value>ランチャーデータは確認済みで、通常どおり使用できます。</value></data>
+  <data name="RecoveryStep1" xml:space="preserve"><value>1 · 診断</value></data>
+  <data name="RecoveryStep2" xml:space="preserve"><value>2 · 選択肢</value></data>
+  <data name="RecoveryStep3" xml:space="preserve"><value>3 · バックアップ</value></data>
+  <data name="RecoveryStep4" xml:space="preserve"><value>4 · プレビュー</value></data>
+  <data name="RecoveryStep5" xml:space="preserve"><value>5 · 結果</value></data>
+  <data name="RecoveryReadable" xml:space="preserve"><value>現在のデータを読み取れます。</value></data>
+  <data name="RecoveryUnreadable" xml:space="preserve"><value>現在のデータが存在しないか、正しく読み取れません。</value></data>
+  <data name="RecoveryResourcesOk" xml:space="preserve"><value>現在の管理対象リソースは存在しています。</value></data>
+  <data name="RecoveryResourcesUnknown" xml:space="preserve"><value>現在のリソースがすべて揃っていることは確認できません。</value></data>
+  <data name="RecoveryCounts" xml:space="preserve"><value>ウィジェット: {0} · 単体ランチャー: {1} · フォルダー: {2} · マルチランチャー: {3}</value></data>
+  <data name="RecoveryExcluded" xml:space="preserve"><value>確認済みバックアップ: {0}。利用できない、または不完全なパッケージ: {1}。</value></data>
+  <data name="RecoveryContinue" xml:space="preserve"><value>確認済みの中断処理を完了する</value></data>
+  <data name="RecoveryResume" xml:space="preserve"><value>準備済みの復元を続行する</value></data>
+  <data name="RecoveryRestore" xml:space="preserve"><value>確認済みの V2 バックアップを復元する</value></data>
+  <data name="RecoveryNoOptions" xml:space="preserve"><value>この証拠から安全な書き込みは確認できません。再確認、最小限の診断のエクスポート、または変更せず終了できます。</value></data>
+  <data name="RecoveryUnknown" xml:space="preserve"><value>差分やその後の変更を正確に確認できません。</value></data>
+  <data name="RecoveryBackupRevision" xml:space="preserve"><value>リビジョン {0}</value></data>
+  <data name="RecoveryValidated" xml:space="preserve"><value>内容とバックアップリソースを確認済み</value></data>
+  <data name="RecoveryExternal" xml:space="preserve"><value>プログラムや外部ファイルはバックアップに含まれません。</value></data>
+  <data name="RecoveryPreviewRestore" xml:space="preserve"><value>選択したデータでランチャーの設定、位置、フォルダー、起動タスクを置き換えます。他の種類のウィジェットは変更しません。不完全なパッケージは削除せず別途保管します。</value></data>
+  <data name="RecoveryPreviewContinue" xml:space="preserve"><value>証拠のある処理を安全に完了します。構造変更は再適用しません。復元先が書き込み済みの場合、不足する完了証拠のみを追加します。</value></data>
+  <data name="RecoveryCurrent" xml:space="preserve"><value>現在のデータ</value></data>
+  <data name="RecoverySelected" xml:space="preserve"><value>選択したバックアップ</value></data>
+  <data name="RecoveryLaterLoss" xml:space="preserve"><value>その後の変更が失われる可能性があります。開始前に現在の生データと証拠を保護して保存します。選択した日付と内容を確認してください。</value></data>
+  <data name="RecoveryRestart" xml:space="preserve"><value>検証後、確認済みデータでアプリを再度開けます。</value></data>
+  <data name="RecoveryConfirm" xml:space="preserve"><value>プレビューを確認し、この復元を明示的に承認します。</value></data>
+  <data name="RecoveryRecheck" xml:space="preserve"><value>再確認</value></data>
+  <data name="RecoveryExport" xml:space="preserve"><value>最小限の診断をエクスポート…</value></data>
+  <data name="RecoveryExit" xml:space="preserve"><value>追加の変更をせず終了</value></data>
+  <data name="RecoveryNext" xml:space="preserve"><value>次へ</value></data>
+  <data name="RecoveryBack" xml:space="preserve"><value>戻る</value></data>
+  <data name="RecoveryExecute" xml:space="preserve"><value>保護した状態で実行</value></data>
+  <data name="RecoveryBusy" xml:space="preserve"><value>バックアップ、再検証、復元を実行中です。重要な書き込み中はキャンセルできません。</value></data>
+  <data name="RecoverySucceeded" xml:space="preserve"><value>復元が完了しました。データ、リソース、由来、復元の証拠を再確認しました。</value></data>
+  <data name="RecoveryFailed" xml:space="preserve"><value>復元を完全に確認できませんでした。保護は継続します。終了して次回起動時に再確認してください。追加の自動書き込みは行いません。</value></data>
+  <data name="RecoveryNormalStart" xml:space="preserve"><value>通常のアプリを開く</value></data>
+  <data name="RecoveryOpenConfirm" xml:space="preserve"><value>復元前に通常動作を終了します。未実行のタスクは中止しますが、起動済みプログラムは終了しません。続行しますか？</value></data>
+  <data name="RecoveryResourceCount" xml:space="preserve"><value>確認済み管理対象リソース: {0}</value></data>
+  <data name="RecoveryDifferences" xml:space="preserve"><value>削除／追加ウィジェット: {0}/{1}。削除／追加項目: {2}/{3}。変更項目: {4}。変更設定: {5}。</value></data>
 </root>

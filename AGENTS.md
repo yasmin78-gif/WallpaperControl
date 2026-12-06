@@ -10,75 +10,59 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 - `docs/` für Dokumentationsänderungen.
 - `release/` für Release-Vorbereitungen.
 
-Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-06`.
+Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-07`.
 Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
 `feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
 Produkt- und Marketing-Builds strikt trennen. Keine Historienbereinigung ohne Auftrag.
 Historische Abschlussberichte behalten ihre damaligen Branch-Bezeichnungen.
 
-## Schnellstarter 2.0
+## Schnellstarter 2.0 – aktueller verbindlicher Stand
 
-Die gesamte Phase 01 einschließlich produktiver Migration und aller neun
-persönlichen Sicht-/Funktionsprüfungen ist am 05.12.2026 vollständig abgenommen.
-Abschlussbericht: docs/QUICKLAUNCHER_20_PHASE_01C3_MIGRATION_REPORT.md.
-Der bestehende separate V2-Stand, dessen Dateien, produktive Daten, Legacy-Original,
-geschütztes Backup, private Freigabe und installierte Version bleiben unverändert.
-Legacy-Autostart bleibt deaktiviert; keine eigenständige dauerhafte Umstellung.
-Phase 02 (63e9319, Vorbereitung 6bf6d73, Abnahme 67914b5) ist vollständig
-abgeschlossen; der Benutzer hat am 06.12.2026 alle 14 persönlichen Punkte bestätigt.
-Nicht vorhandene Monitor-/DPI-Konfigurationen nicht als persönlich geprüft darstellen.
-Phase 02D einschließlich kompakter Radiobutton-Abstände ist als a38034f freigegeben
-und kontrolliert produktiv gestartet: reguläres Tray-Beenden, bestätigtes Prozessende,
-vollständig verifizierte ruhende private Sicherung, unveränderte konkret genehmigte
-Format-2-Datei, separater normaler Release-Kandidat. Aktueller bestätigter Bestand
-und alle Ressourcen/Backups/Recovery-Belege sind beim Start unverändert erhalten.
-Bericht: docs/QUICKLAUNCHER_20_PHASE_02D_ACTIVATION_REPORT.md.
-Persönliche Kurzabnahme aller vier Punkte am 06.12.2026 durch den Benutzer bestätigt.
-Produktiven Zustand dem Benutzer überlassen; keine eigenen produktiven
-CRUD-/Duplizierungs-/Resize-/Crash-/Fehlertests. Kein eigenständiger weiterer
-Restart/Rollback, keine Remigration, Installation, Versionsanhebung,
-Autostartänderung oder Ressourcenbereinigung. Kein Merge/Rebase/Push, keine
-weitere produktive Aktivierung ohne Auftrag. Alte separate Stände und installierte 2.7.0 erhalten.
-R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindliche
-Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
-Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
+Phasen 01–06 funktional persönlich vollständig abgenommen. Phase 06: 19/19,
+Abschlusscommit 388b997; aktuelle Entwicklung feature/quicklauncher-20-phase-07.
+Frühere Abnahmehalte und Sperren dokumentieren historische Stände; der explizite
+Folgeauftrag autorisiert 07A R20 und 07B R21. Beide persönlich vollständig abgenommen: A 4/4, B 11/11. R20/R21 mit technischen
+und persönlichen Nachweisen geschlossen. Phase 07A/B jetzt gesondert committen.
+07C zur kritischen technischen Gesamtabnahme beauftragt; 07D und Veröffentlichung gesperrt. Kein Merge/Rebase/Push.
 
-## Aktueller Stand: Phase 06A/B/C/D zur persönlichen F5-Abnahme
+R20: 4096 ist das aktive Segmentbudget, keine permanente Gesamtsperre. Vollständige
+append-only Archivkette mit Vorgängerhash, Herkunft, Revision, Rücklesesicherung.
+R21: Diagnose ohne normalen Writer; nur belegte explizite Recovery-Aktionen nach
+Vorschau/Bestätigung. Rohwerte und Belege vor Writes geschützt sichern; nur exakt
+alte/neue Transaktionen abschließen, niemals Patch wiederholen. Backup-Restore als
+neuer überprüfter Checkpoint; Wiederaufnahme mit demselben eingefrorenen Ziel.
+Unklare/fremde/widersprüchliche Zustände bleiben gesperrt. Schema 2 unverändert.
+Gesunder F5/Strg+F5/Debug/Release-Start ohne Aktivierungsdatei oder Zusatzdialog.
+Kein produktiver Testmodus/Profil-Override; synthetischer Harness nur im Testprojekt.
 
-Phase 03 abgeschlossen (03D 11/11, 03E 12/12, 03F 8/8), Abschluss 23f1ae4.
-Phase 04 persönlich produktiv abgenommen und als afed9f5 gesichert. Phase 05.0
-persönlich 7/7, Commit aab8696; Phase 05A/B/C persönlich 14/14, Commit 39f56e0.
-Phase 06A/B/C/D gemeinsam beauftragt und isoliert umgesetzt. Regulärer Start über
-F5/Strg+F5/Debug/Release ohne manuelle Aktivierung bleibt verbindlich. Keine
-separaten Kandidaten. Bestehende Herkunft und Format-2-Recovery-Bindung erhalten.
+Agent startet/beendet keine produktive Instanz. Nur isolierte CRUD-/Recovery-/
+Crash-Tests. Vor persönlicher F5-Abnahme realen aktuellen Bestand lesend prüfen,
+neue ruhende Vollsicherung unabhängig verifizieren. Private Daten, Einzelbelege,
+Aktivierungen und Sicherungen bleiben außerhalb Git. Keine produktive Recovery,
+Remigration, Rücksetzung, Ressourcenbereinigung, Installation, Versionsanhebung
+oder Autostartänderung. Alte separate Stände und installierte 2.7.0 erhalten.
+Statistikbefund separat offen. R20/R21 sind nach vollständigem technischen und persönlichem Nachweis geschlossen;
+die technische Gesamtbewertung und öffentliche Freigabe bleiben davon getrennt.
+Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
 
-Einheitliches internes Drag & Drop über Hauptwidgets und sämtliche Minis:
-normal verschieben, Strg kopieren, Zustand beim Ablegen maßgeblich; Esc bricht ab.
-Eindeutige Sitzung pro Kontext, externe Datei-/Startmenü-Drops getrennt erhalten.
-Zentrale aggregatweite Transaktion, stabile Quell-/Ziel-/Anker-IDs, Fingerprint-
-Prüfung und aktuelle bestätigte Revision; kein veralteter nackter Listenindex.
-Verschieben erhält IDs, tiefe Kopie erneuert sämtliche aktiven Eintrags-/Job-IDs,
-behält D11-Provenienz und sichere gemeinsame Ressourcen. Gezielte Ordnerauflösung
-nur nach tatsächlicher Entnahme; No-op erzeugt keine Speichertransaktion.
-Aktive Quellwidget-Folgen sperren widgetübergreifendes Verschieben; Kopieren ist
-möglich ohne Laufzustandsübernahme. Innerhalb derselben Besitzerinstanz bleiben
-aktive Folgen erhalten. D08 unverändert, gestartete Programme niemals beenden.
-Schema 2 und bestehende Schutzmechanismen bleiben erhalten. Unklarer Ausgang
-bleibt gesperrt; keine automatische Rücksicherung, Remigration oder Legacy-Rückkehr.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_07AB_REPORT.md.
+Persönliche Prüfung: docs/QUICKLAUNCHER_20_PHASE_07AB_MANUAL_ACCEPTANCE.md.
+Entscheidungen: docs/QUICKLAUNCHER_20_RECOVERY_STATE_MATRIX.md.
 
-Nur isolierte Tests. Vor persönlicher F5-Abnahme aktuellen realen Bestand lesend
-prüfen und neue ruhende Vollsicherung unabhängig verifizieren. Agent startet und
-beendet keine produktive Instanz. Keine produktiven CRUD-/Fehlertests. Phase-06-
-Änderungen bleiben uncommittet und unstaged; Index leer. Bericht und Checkliste:
-docs/QUICKLAUNCHER_20_PHASE_06_REPORT.md,
-docs/QUICKLAUNCHER_20_PHASE_06_MANUAL_ACCEPTANCE.md.
-Zur persönlichen Abnahme halten, keine Prüfung nicht vorhandener Monitor-/DPI-
-Konfigurationen behaupten. Phase 07 bleibt gesperrt. Statistikbefund separat offen;
-R20 Journal-Fortführung und R21 Wiederherstellungsassistent verpflichtende Gates.
-Keine Installation, Versionsanhebung, Autostartänderung, Ressourcenbereinigung,
-Statistikreparatur, Merge/Rebase/Push. Alte Stände und private Belege erhalten.
+## Phase 07C – Grenzen
 
-## Folgeauftrag Phase 07A/B
-
-Phase 06 persönlich vollständig abgenommen (19/19), sämtliche Änderungen jetzt sichern. Danach Branch feature/quicklauncher-20-phase-07 auf abgeschlossenem Stand erstellen. R20 sichere Journal-Fortführung (ursprünglich Budget/Archiv/Checkpoint) und R21 Recovery-Assistent gemeinsam beauftragt. Vor Implementierung vollständige Bestandsaufnahme und Entscheidungsmatrix, bei grundlegenden unauflösbaren Widersprüchen betreffenden Teil anhalten. Nur isolierte Recovery-/Crash-Prüfungen; kein produktiver Start/Stop/Restore. Vor F5 lesende Bestandskompatibilität und neue ruhende unabhängige Vollsicherung. Isolierten synthetischen Assistentenharness bereitstellen. 07A/B uncommittet/unstaged zur persönlichen Abnahme, Phase 07C/D und Veröffentlichung gesperrt. Statistikbefund offen.
+Gesamten Stand seit Phase 00 kritisch prüfen, Anforderungen D01–D12/R01–R21
+mit technischen/persönlichen Nachweisen verknüpfen. Migration/Recovery nur isoliert.
+Native UI/Fokus/OLE-Prüfungen sequenziell. Keine externen API-/Preis-/Nachrichten-/
+Geräteaktionen. Performance und Langlauf reproduzierbar messen. Eng begrenzte
+Launcher-Fehler dürfen mit Regressionstest behoben werden; keine pauschalen Umbauten.
+Grundlegende Architektur-/Produktänderungen oder Fehler außerhalb des freigegebenen
+Umfangs erfordern gesonderte Freigabe. Statistikbefund offen und auf Release-Relevanz
+bewerten; keine realen Daten reparieren. Git-Abstammung und 07D-Merge-/Push-Plan
+dokumentieren, keine tatsächliche Integration. 07C uncommittet/unstaged lassen.
+Vor Übergabe aktueller Bestand nur lesend, frische ruhende Vollsicherung unabhängig
+verifizieren. Keine produktiven Starts/Stops, Installation, Versionsänderung oder
+Autostartänderung. 07D-Git-Abschluss einschließlich master/Remote-Prüfung, relevanter
+Marketing-Abstammung, späterem Merge, Release-Commit und ausdrücklich freigegebenem
+Push/Tag/Remote-Verifikation ist verpflichtend; Veröffentlichung/Website separat.

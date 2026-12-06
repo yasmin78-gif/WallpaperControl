@@ -125,7 +125,7 @@ internal static class LauncherCompletionTests
             var approval=Approval(f);Pump(f.Context.StopAsync());using var repo=new App.LauncherRepository(f.Storage,new App.LauncherBackupStore(Path.Combine(f.Root,"Backups"),f.Assets),f.Assets,recovery:new(f.Root,approval.RecoveryBinding(f.Root),2));f.Storage.Fail=true;
             for(int n=0;n<2;n++)repo.Commit(repo.Load().Version!,d=>{d.Widgets[0].Name="Budget "+n;return App.LauncherOperationDecision.Applied;});
             int before=Directory.GetDirectories(Path.Combine(f.Root,"Backups")).Length;var blocked=repo.Commit(repo.Load().Version!,d=>{d.Widgets[0].Name="Beyond";return App.LauncherOperationDecision.Applied;});f.Storage.Fail=false;
-            check(blocked.Status==App.LauncherCommitStatus.BackupFailed&&Directory.GetDirectories(Path.Combine(f.Root,"Backups")).Length==before&&!Reject(()=>Verify(f,approval)),"Journal budget stops before new backup or write, preserving restart evidence");
+            check(blocked.Status==App.LauncherCommitStatus.WriteFailed&&Directory.GetDirectories(Path.Combine(f.Root,"Backups")).Length==before+1&&Directory.GetDirectories(f.Root,"RecoveryHistory-*").Length==1&&!Reject(()=>Verify(f,approval)),"R20 archives a full proven segment and continues without losing restart evidence");
         }
         using(var f=new Fixture(true))
         {

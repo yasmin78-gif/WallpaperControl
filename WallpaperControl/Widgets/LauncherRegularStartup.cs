@@ -21,6 +21,7 @@ internal static class LauncherRegularStartup
     }
     internal static LauncherRegularSession InspectExisting(LauncherStartupIdentity identity,LauncherRepositoryState state,LauncherStoredValue? legacy,LauncherManagedAssets assets,string language)
     {
+        LauncherRecoveryCheckpoint.RequireFinished(identity.ResourceRoot);
         if(state.Status!=LauncherLoadStatus.Valid)throw new LauncherRecoveryException(state.Status==LauncherLoadStatus.Unsupported?"LauncherRecoveryUnsupported":"LauncherRecoveryCorrupt");
         if(state.GetDocument()!.Migration is not { } lineage)
         {

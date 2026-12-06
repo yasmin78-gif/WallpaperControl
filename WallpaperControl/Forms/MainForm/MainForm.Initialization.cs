@@ -534,6 +534,8 @@ namespace WallpaperControl
             trayMenu.Items.Add(
                 new ToolStripSeparator());
 
+            launcherRecoveryItem=trayMenu.Items.Add(Localization.Get("RecoveryTitle"),null,(_,_)=>OpenLauncherRecovery());
+
             trayMenu.Items.Add(
                 Localization.Get("Exit"),
                 null,

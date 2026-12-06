@@ -59,23 +59,25 @@ internal sealed class LauncherNativeProfile
     {
         if(state.Stored?.Hash!=initialHash)throw new LauncherRecoveryException("LauncherRecoveryUnresolved");
         var bytes=Encode(new Completion(originHash,initialHash));
-        using var directory=new LauncherSafeDirectory(root,false);directory.WriteNew(CompleteFile,bytes);
+        using var directory=new LauncherSafeDirectory(root,false);if(!directory.Exists(CompleteFile))directory.WriteNew(CompleteFile,bytes);
         if(!directory.Read(CompleteFile,64*1024).SequenceEqual(bytes))throw new IOException("Native completion verification failed");
     }
-    internal static LauncherNativeProfile Read(LauncherStartupIdentity identity)
+    internal string InitialJson=>origin.InitialJson;
+    internal static LauncherNativeProfile Read(LauncherStartupIdentity identity,bool allowIncomplete=false)
     {
         using var root=new LauncherSafeDirectory(identity.ResourceRoot,false);
-        if(!root.Exists(OriginFile)||!root.Exists(CompleteFile))throw new LauncherRecoveryException("LauncherRecoveryMissing");
+        if(!root.Exists(OriginFile)||!allowIncomplete&&!root.Exists(CompleteFile))throw new LauncherRecoveryException("LauncherRecoveryMissing");
         var bytes=root.Read(OriginFile,64*1024);var origin=Decode<Origin>(bytes);
         if(origin.FormatVersion!=1)throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
         var initial=LauncherRepositoryState.Decode(new(origin.InitialJson));
         if(origin.Id==Guid.Empty||origin.ProfileBinding!=identity.Binding||initial.Status!=LauncherLoadStatus.Valid||initial.Version!.Revision!=0||initial.GetDocument()!.Migration!=null||initial.GetDocument()!.Widgets.Any(w=>w.Root.Items.Count!=0))throw new LauncherRecoveryException("LauncherRecoveryForeign");
         var profile=new LauncherNativeProfile(origin,LauncherBackupStore.Hash(bytes));
-        if(Decode<Completion>(root.Read(CompleteFile,64*1024))!=new Completion(profile.originHash,profile.initialHash))throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
+        if(root.Exists(CompleteFile)&&Decode<Completion>(root.Read(CompleteFile,64*1024))!=new Completion(profile.originHash,profile.initialHash))throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
         return profile;
     }
     internal void Verify(LauncherRepositoryState state,LauncherStoredValue? legacy,LauncherManagedAssets assets,string root,bool allowPending=false)
     {
+        LauncherRecoveryCheckpoint.RequireFinished(root,RecoveryBinding);
         using(var directory=new LauncherSafeDirectory(root,false))
             if(LauncherBackupStore.Hash(directory.Read(OriginFile,64*1024))!=originHash||Decode<Completion>(directory.Read(CompleteFile,64*1024))!=new Completion(originHash,initialHash))throw new LauncherRecoveryException("LauncherRecoveryCorrupt");
         if(legacy!=null||state.Status!=LauncherLoadStatus.Valid||state.GetDocument()!.Migration!=null)throw new LauncherRecoveryException("LauncherRecoveryForeign");
@@ -97,7 +99,7 @@ internal sealed class LauncherNativeProfile
             }
         }
         else if(File.Exists(path))throw new LauncherRecoveryException("LauncherRecoveryStorage");
-        if(state.Version.Revision>0&&evidence.Count==0)throw new LauncherRecoveryException("LauncherRecoveryMissing");
+        if(state.Version.Revision>0&&evidence.Count==0&&!LauncherRecoveryCheckpoint.Confirms(root,RecoveryBinding,state))throw new LauncherRecoveryException("LauncherRecoveryMissing");
         if(evidence.Count>0&&!evidence.Any(e=>packages.Any(p=>p.Manifest.Id==e.Intent.BackupId&&p.Stored.Hash==e.Intent.OldHash)&&(e.Completion?.ObservedHash==state.Stored!.Hash||allowPending&&e.Completion==null&&(e.Intent.OldHash==state.Stored!.Hash||e.Intent.NewHash==state.Stored!.Hash))))throw new LauncherRecoveryException("LauncherRecoveryMissing");
     }
 }

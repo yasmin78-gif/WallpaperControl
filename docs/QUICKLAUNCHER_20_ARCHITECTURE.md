@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell: Phase 05.0 persönlich 7/7 (aab8696), Phase 05A/B/C persönlich 14/14 abgeschlossen und als 39f56e0 gesichert. Phase 06A/B/C/D gemeinsam isoliert umgesetzt auf feature/quicklauncher-20-phase-06, persönliche F5-Abnahme offen. Regulärer Entwicklungsstart ohne Aktivierungsparameter; Phase 07 gesperrt, Statistikbefund offen, R20/R21 verpflichtend.
+> Aktuell: Phase 07A/B persönlich vollständig abgenommen: Bereich A 4/4, Bereich B 11/11. R20 und R21 sind mit 4.504 technischen Release-Checks, 305 Debug-Checks und persönlicher Abnahme als Recovery-Release-Gates geschlossen. Dies ist keine öffentliche Release-Freigabe; Phase 07C ist zur kritischen technischen Gesamtabnahme beauftragt, 07D und Veröffentlichung bleiben gesperrt. Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -143,8 +143,7 @@ Die konkrete Converter-Implementierung, Registry-Fehler-/Durabilitätseigenschaf
   Codex, manuelle Registry-Bearbeitung oder Manipulation von Journaldateien
   behandelbar sein; Fail-closed und kein stiller Datenverlust bleiben verbindlich.
 
-Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
-in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
+Gesonderte Freigabe für Phase 07A/B liegt vor; R20/R21 sind isoliert umgesetzt, persönliche Abnahme und vollständiger Release-Nachweis noch offen. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
 Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
 
 ## Phase 03E: aktuelle Mini-Kaskaden
@@ -190,12 +189,12 @@ Am Eintrag laufendes Badge und Fortschrittstooltip; Abschlussfehler/Skips kompak
 
 ## Abschluss Phase 04 und Auftrag Phase 05.0
 
-Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Die damalige Sperre der Umwandlungsfunktionen ist durch den anschließenden Auftrag 05A/B/C aufgehoben; Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Phase 07 bleibt gesperrt.
+Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Die damalige Sperre der Umwandlungsfunktionen ist durch den anschließenden Auftrag 05A/B/C aufgehoben; Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Die damalige Phase-07-Sperre ist für 07A/B aufgehoben; 07C/D bleiben gesperrt.
 
 
 ## Phase 05.0 – umgesetzte reguläre Startintegration
 
-Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Phase 05.0 persönlich vollständig abgenommen (7/7), Commit aab8696. Phase 05A/B/C anschließend separat beauftragt und isoliert umgesetzt; persönliche F5-Abnahme offen. Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Phase 07 bleibt gesperrt.
+Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Phase 05.0 persönlich vollständig abgenommen (7/7), Commit aab8696. Phase 05A/B/C anschließend persönlich vollständig abgenommen (14/14), Commit 39f56e0. Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Die damalige Phase-07-Sperre ist für 07A/B aufgehoben; 07C/D bleiben gesperrt.
 
 ## Phase 05A/B/C – bidirektionale Umwandlungen, persönlich abgenommen
 
@@ -240,7 +239,7 @@ Statistikbefund offen, R20/R21 unverändert verpflichtend für Phase 07.
 
 ## Persönlicher Abschluss Phase 05 und Auftrag Phase 06
 
-Phase 05A/B/C persönlich vollständig abgenommen (14/14). Die bisherigen Abnahmehalte und Phase-06-Sperren dokumentieren den vorherigen Stand und sind durch diesen Auftrag überholt. Phase 06A/B/C/D gemeinsam beauftragt, regulärer F5-Betrieb bleibt verbindlich. Phase 07 bleibt gesperrt; Statistikbefund und R20/R21 unverändert.
+Phase 05A/B/C persönlich vollständig abgenommen (14/14). Die bisherigen Abnahmehalte und Phase-06-Sperren dokumentieren den vorherigen Stand und sind durch diesen Auftrag überholt. Phase 06A/B/C/D gemeinsam beauftragt, regulärer F5-Betrieb bleibt verbindlich. Die damalige Phase-07-Sperre ist für 07A/B aufgehoben; 07C/D bleiben gesperrt; Statistikbefund und R20/R21 unverändert.
 
 ## Phase 06A/B/C/D – einheitliches Drag & Drop
 
@@ -287,9 +286,23 @@ entfernt. DE/EN/FR/ES/JA, Hell/Dunkel und vorhandene DPI-Mechanismen erhalten.
 Siehe [Phase-06-Bericht](QUICKLAUNCHER_20_PHASE_06_REPORT.md) und
 [persönliche Checkliste](QUICKLAUNCHER_20_PHASE_06_MANUAL_ACCEPTANCE.md).
 Vor F5 aktuelle lesende Kompatibilität und unabhängig verifizierte ruhende
-Vollsicherung. Phase-06-Änderungen uncommittet/unstaged, persönliche Abnahme offen.
-Phase 07 nicht begonnen; Statistikbefund offen, R20/R21 verpflichtend.
+Vollsicherung war Voraussetzung der damaligen Übergabe. Inzwischen Phase 06 persönlich 19/19 abgenommen und als 388b997 gesichert.
+Historischer Phase-06-Übergabestand: Phase 07 war noch nicht begonnen; Statistikbefund offen, R20/R21 verpflichtend.
 
 ## Folgeauftrag Phase 07A/B
 
 Phase 06 persönlich vollständig abgenommen: 19/19 Punkte erfolgreich. Phasen 01–06 funktional persönlich abgeschlossen. Anschließend R20 (einschließlich ursprünglicher Journal-Budget-Fortführung) und R21 gemeinsam beauftragt; früherer Phase-07-Halt insoweit aufgehoben. Vollständige Gesamtabnahme und Release-Vorbereitung erst nach persönlicher Abnahme von 07A/B. Phase 07C/D bleiben gesperrt, Statistikbefund offen. Regulärer F5-Betrieb verbindlich.
+
+## Phase 07A/B – Implementierungsstand zur persönlichen Abnahme
+
+R20 archiviert vollständig abgeschlossene Journalsegmente vor Erschöpfung des aktiven 4096-Budgets. Geschützte Rücklesesicherung, versiegelte Dateiliste, Vorgängerhash, Profilbindung und terminaler Hash/Revision bleiben erhalten; keine Historienlöschung oder permanente Gesamtgrenze. Originaldateien bleiben unverändert. Unterbrechungen der Versiegelung/Veröffentlichung sind nur bei vollständig nachgewiesenen Zuständen fortsetzbar.
+
+R21 diagnostiziert ohne normalen schreibenden Aggregatkontext. Die fünf Schritte Diagnose, Möglichkeiten, Sicherung, Vorschau und Ergebnis bieten ausschließlich belegte Optionen. Exakte alte/neue Transaktionen werden ausdrücklich abgeschlossen, ohne die Mutation zu wiederholen. Expliziter vollständiger Backup-Restore erzeugt einen neuen überprüften Recovery-Checkpoint mit monotoner Revision. Vor jedem Write werden Rohbestand/Belege geschützt gesichert; Wiederaufnahme verwendet denselben eingefrorenen Zielzustand. Unklare, fremde oder widersprüchliche Zustände bleiben gesperrt. Ursprüngliche native beziehungsweise migrierte Herkunft bleibt verbindlich.
+
+Schema 2 und V2-Datenmodell unverändert; zusätzliche append-only Recovery-Metadaten. Nach einem neuen Recovery-Checkpoint ist ein alter Programmstand ohne diese Prüfung kein allgemein sicherer Rückkehrweg. Kein automatischer Restore, Reset, Legacy-Fallback oder Remigration. Gesunder Start bleibt ohne Assistent/Neuspeicherung; Zugriff über Tray oder bei belegter Startsperre unter primärem Instanzbesitz. Kein öffentlicher Testprofil-Override.
+
+Nachweise und Grenzen: [Bericht](QUICKLAUNCHER_20_PHASE_07AB_REPORT.md), [Entscheidungsmatrix](QUICKLAUNCHER_20_RECOVERY_STATE_MATRIX.md), [persönliche Prüfung A/B](QUICKLAUNCHER_20_PHASE_07AB_MANUAL_ACCEPTANCE.md). R20/R21 sind technisch umgesetzt und isoliert geprüft, jedoch noch nicht persönlich vollständig abgenommen oder öffentlich freigegeben. Keine nachträgliche Statistikreparatur. 07C/D nicht begonnen.
+
+## Persönlicher Abschluss Phase 07A/B und Auftrag 07C
+
+Phase 07A/B persönlich vollständig abgenommen: Bereich A 4/4, Bereich B 11/11. R20 und R21 sind mit 4.504 technischen Release-Checks, 305 Debug-Checks und persönlicher Abnahme als Recovery-Release-Gates geschlossen. Dies ist keine öffentliche Release-Freigabe; Phase 07C ist zur kritischen technischen Gesamtabnahme beauftragt, 07D und Veröffentlichung bleiben gesperrt. Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.

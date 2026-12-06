@@ -2112,4 +2112,45 @@ Versión instalada: {0}
   <data name="LauncherDragCopy" xml:space="preserve"><value>Copiar</value></data>
   <data name="LauncherDragInvalid" xml:space="preserve"><value>Destino no válido</value></data>
   <data name="LauncherDragRunning" xml:space="preserve"><value>Este lanzador no se puede mover a otro widget durante una secuencia de inicio.</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>Recuperación de lanzadores</value></data>
+  <data name="RecoveryHealthy" xml:space="preserve"><value>Los datos de lanzadores están verificados y listos para usar.</value></data>
+  <data name="RecoveryStep1" xml:space="preserve"><value>1 · Diagnóstico</value></data>
+  <data name="RecoveryStep2" xml:space="preserve"><value>2 · Opciones</value></data>
+  <data name="RecoveryStep3" xml:space="preserve"><value>3 · Copia</value></data>
+  <data name="RecoveryStep4" xml:space="preserve"><value>4 · Vista previa</value></data>
+  <data name="RecoveryStep5" xml:space="preserve"><value>5 · Resultado</value></data>
+  <data name="RecoveryReadable" xml:space="preserve"><value>Los datos actuales se pueden leer.</value></data>
+  <data name="RecoveryUnreadable" xml:space="preserve"><value>Los datos actuales faltan o no se pueden leer con fiabilidad.</value></data>
+  <data name="RecoveryResourcesOk" xml:space="preserve"><value>Los recursos administrados actuales están presentes.</value></data>
+  <data name="RecoveryResourcesUnknown" xml:space="preserve"><value>No se ha confirmado que estén todos los recursos actuales.</value></data>
+  <data name="RecoveryCounts" xml:space="preserve"><value>Widgets: {0} · Lanzadores: {1} · Carpetas: {2} · Multilanzadores: {3}</value></data>
+  <data name="RecoveryExcluded" xml:space="preserve"><value>Copias verificadas: {0}. Paquetes no disponibles o incompletos: {1}.</value></data>
+  <data name="RecoveryContinue" xml:space="preserve"><value>Completar una operación interrumpida verificada</value></data>
+  <data name="RecoveryResume" xml:space="preserve"><value>Continuar la recuperación preparada</value></data>
+  <data name="RecoveryRestore" xml:space="preserve"><value>Restaurar una copia V2 verificada</value></data>
+  <data name="RecoveryNoOptions" xml:space="preserve"><value>Estas pruebas no permiten una escritura segura. Vuelva a comprobar, exporte un diagnóstico mínimo o salga sin cambios.</value></data>
+  <data name="RecoveryUnknown" xml:space="preserve"><value>No se pueden determinar con fiabilidad las diferencias y los cambios posteriores.</value></data>
+  <data name="RecoveryBackupRevision" xml:space="preserve"><value>Revisión {0}</value></data>
+  <data name="RecoveryValidated" xml:space="preserve"><value>Contenido y recursos de copia verificados</value></data>
+  <data name="RecoveryExternal" xml:space="preserve"><value>Los programas y archivos externos no están incluidos en la copia.</value></data>
+  <data name="RecoveryPreviewRestore" xml:space="preserve"><value>Los datos seleccionados sustituyen todos los ajustes, posiciones, carpetas y tareas de lanzadores. Los demás widgets no cambian. Los paquetes incompletos se conservan aparte.</value></data>
+  <data name="RecoveryPreviewContinue" xml:space="preserve"><value>La operación demostrada se completa de forma controlada. El cambio estructural no se repite. Si el destino ya está escrito, solo se añaden las pruebas de finalización.</value></data>
+  <data name="RecoveryCurrent" xml:space="preserve"><value>Datos actuales</value></data>
+  <data name="RecoverySelected" xml:space="preserve"><value>Copia seleccionada</value></data>
+  <data name="RecoveryLaterLoss" xml:space="preserve"><value>Se pueden perder cambios posteriores. Los datos originales y sus pruebas se protegen antes de recuperar. Compruebe la fecha y el contenido.</value></data>
+  <data name="RecoveryRestart" xml:space="preserve"><value>Tras verificar, se puede reabrir la aplicación con los datos verificados.</value></data>
+  <data name="RecoveryConfirm" xml:space="preserve"><value>He revisado la vista previa y confirmo expresamente esta recuperación.</value></data>
+  <data name="RecoveryRecheck" xml:space="preserve"><value>Volver a comprobar</value></data>
+  <data name="RecoveryExport" xml:space="preserve"><value>Exportar diagnóstico mínimo…</value></data>
+  <data name="RecoveryExit" xml:space="preserve"><value>Salir sin más cambios</value></data>
+  <data name="RecoveryNext" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="RecoveryBack" xml:space="preserve"><value>Atrás</value></data>
+  <data name="RecoveryExecute" xml:space="preserve"><value>Realizar recuperación protegida</value></data>
+  <data name="RecoveryBusy" xml:space="preserve"><value>Copia, verificación y recuperación en curso. Espere. Las escrituras críticas no se pueden cancelar.</value></data>
+  <data name="RecoverySucceeded" xml:space="preserve"><value>Recuperación completada. Se han vuelto a verificar datos, recursos, origen y pruebas.</value></data>
+  <data name="RecoveryFailed" xml:space="preserve"><value>No se ha podido confirmar toda la recuperación. La protección continúa. Salga y vuelva a comprobar al iniciar. No se realizará otra escritura automática.</value></data>
+  <data name="RecoveryNormalStart" xml:space="preserve"><value>Abrir la aplicación normal</value></data>
+  <data name="RecoveryOpenConfirm" xml:space="preserve"><value>Se cerrará el funcionamiento normal antes de recuperar. Se cancelan las tareas pendientes, pero los programas ya iniciados siguen abiertos. ¿Continuar?</value></data>
+  <data name="RecoveryResourceCount" xml:space="preserve"><value>Recursos administrados verificados: {0}</value></data>
+  <data name="RecoveryDifferences" xml:space="preserve"><value>Widgets eliminados/añadidos: {0}/{1}. Elementos eliminados/añadidos: {2}/{3}. Elementos cambiados: {4}. Ajustes cambiados: {5}.</value></data>
 </root>

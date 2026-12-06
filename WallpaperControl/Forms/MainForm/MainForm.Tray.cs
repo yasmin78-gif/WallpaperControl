@@ -96,6 +96,16 @@ namespace WallpaperControl
         /// <summary>
         /// Updates the tray action text to match the user&apos;s manual pause state.
         /// </summary>
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        internal bool RecoveryRequested {get;private set;}
+        private ToolStripItem? launcherRecoveryItem;
+        private void OpenLauncherRecovery()
+        {
+            var context=widgetManager.LauncherContext;var scopes=context?.Widgets.Select(w=>LauncherDialogs.Begin(null,context.ProjectWidget(w.Id).Binding)).ToArray()??[];
+            try{if(LauncherDialogs.Message(this,Localization.Get("RecoveryOpenConfirm"),Localization.Get("RecoveryTitle"),MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+            RecoveryRequested=true;exitRequested=true;Close();if(!IsDisposed){RecoveryRequested=false;exitRequested=false;}}
+            finally{foreach(var scope in scopes.Reverse())scope.Dispose();}
+        }
         private void UpdateTrayPauseText()
         {
             if (VisitorFolderActive) { trayPauseItem.Text = Localization.Get(visitorMode!.Settings.SlideshowPaused ? "ResumeSlideshow" : "PauseSlideshow"); return; }

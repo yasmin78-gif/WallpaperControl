@@ -2112,4 +2112,45 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherDragCopy" xml:space="preserve"><value>Kopieren</value></data>
   <data name="LauncherDragInvalid" xml:space="preserve"><value>Ungültiges Ziel</value></data>
   <data name="LauncherDragRunning" xml:space="preserve"><value>Während einer laufenden Multistarter-Folge kann dieser Schnellstarter nicht in ein anderes Widget verschoben werden.</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>Schnellstarter wiederherstellen</value></data>
+  <data name="RecoveryHealthy" xml:space="preserve"><value>Der Schnellstarter-Bestand ist überprüft und kann normal verwendet werden.</value></data>
+  <data name="RecoveryStep1" xml:space="preserve"><value>1 · Diagnose</value></data>
+  <data name="RecoveryStep2" xml:space="preserve"><value>2 · Möglichkeiten</value></data>
+  <data name="RecoveryStep3" xml:space="preserve"><value>3 · Sicherung</value></data>
+  <data name="RecoveryStep4" xml:space="preserve"><value>4 · Vorschau</value></data>
+  <data name="RecoveryStep5" xml:space="preserve"><value>5 · Ergebnis</value></data>
+  <data name="RecoveryReadable" xml:space="preserve"><value>Der aktuelle Bestand ist lesbar.</value></data>
+  <data name="RecoveryUnreadable" xml:space="preserve"><value>Der aktuelle Bestand fehlt oder kann nicht zuverlässig gelesen werden.</value></data>
+  <data name="RecoveryResourcesOk" xml:space="preserve"><value>Die aktuell verwalteten Ressourcen sind vorhanden.</value></data>
+  <data name="RecoveryResourcesUnknown" xml:space="preserve"><value>Die Vollständigkeit der aktuellen Ressourcen ist nicht bestätigt.</value></data>
+  <data name="RecoveryCounts" xml:space="preserve"><value>Schnellstarter: {0} · Einzelstarter: {1} · Ordner: {2} · Multistarter: {3}</value></data>
+  <data name="RecoveryExcluded" xml:space="preserve"><value>Überprüfte Sicherungen: {0}. Nicht angebotene/unvollständige Pakete: {1}.</value></data>
+  <data name="RecoveryContinue" xml:space="preserve"><value>Nachgewiesene Unterbrechung abschließen</value></data>
+  <data name="RecoveryResume" xml:space="preserve"><value>Bereits vorbereitete Wiederherstellung fortsetzen</value></data>
+  <data name="RecoveryRestore" xml:space="preserve"><value>Überprüfte V2-Sicherung wiederherstellen</value></data>
+  <data name="RecoveryNoOptions" xml:space="preserve"><value>Eine sichere schreibende Wiederherstellung ist mit diesen Belegen nicht nachgewiesen. Sie können erneut prüfen, eine datensparsame Diagnose exportieren oder ohne Änderungen beenden.</value></data>
+  <data name="RecoveryUnknown" xml:space="preserve"><value>Unterschiede und spätere Änderungen sind nicht zuverlässig ermittelbar.</value></data>
+  <data name="RecoveryBackupRevision" xml:space="preserve"><value>Revision {0}</value></data>
+  <data name="RecoveryValidated" xml:space="preserve"><value>Inhalt und Sicherungsressourcen überprüft</value></data>
+  <data name="RecoveryExternal" xml:space="preserve"><value>Programme und externe Dateien sind nicht Bestandteil der Sicherung.</value></data>
+  <data name="RecoveryPreviewRestore" xml:space="preserve"><value>Der ausgewählte Stand ersetzt die gesamte Schnellstarter-Konfiguration einschließlich Darstellung, Positionen, Ordnern und Aufträgen. Andere Widgetarten bleiben unverändert. Unvollständige Sicherungspakete werden geschützt beiseitegelegt, nicht gelöscht.</value></data>
+  <data name="RecoveryPreviewContinue" xml:space="preserve"><value>Die bereits belegte Operation wird kontrolliert abgeschlossen. Eine Strukturänderung wird nicht erneut angewendet. Bei bereits geschriebenem Ziel werden nur die fehlenden Abschlussbelege ergänzt.</value></data>
+  <data name="RecoveryCurrent" xml:space="preserve"><value>Aktueller Bestand</value></data>
+  <data name="RecoverySelected" xml:space="preserve"><value>Ausgewählte Sicherung</value></data>
+  <data name="RecoveryLaterLoss" xml:space="preserve"><value>Spätere Änderungen können verloren gehen. Vor Beginn wird der aktuelle Rohbestand mit seinen Belegen geschützt gesichert. Prüfen Sie Datum und Inhalt der Auswahl sorgfältig.</value></data>
+  <data name="RecoveryRestart" xml:space="preserve"><value>Nach erfolgreicher Prüfung kann die Anwendung mit dem überprüften Stand neu geöffnet werden.</value></data>
+  <data name="RecoveryConfirm" xml:space="preserve"><value>Ich habe die Vorschau geprüft und bestätige diese Wiederherstellung ausdrücklich.</value></data>
+  <data name="RecoveryRecheck" xml:space="preserve"><value>Erneut prüfen</value></data>
+  <data name="RecoveryExport" xml:space="preserve"><value>Datensparsame Diagnose exportieren…</value></data>
+  <data name="RecoveryExit" xml:space="preserve"><value>Ohne weitere Änderungen beenden</value></data>
+  <data name="RecoveryNext" xml:space="preserve"><value>Weiter</value></data>
+  <data name="RecoveryBack" xml:space="preserve"><value>Zurück</value></data>
+  <data name="RecoveryExecute" xml:space="preserve"><value>Jetzt geschützt durchführen</value></data>
+  <data name="RecoveryBusy" xml:space="preserve"><value>Sicherung, erneute Prüfung und Durchführung laufen. Bitte warten. Während kritischer Schreibabschnitte kann nicht abgebrochen werden.</value></data>
+  <data name="RecoverySucceeded" xml:space="preserve"><value>Wiederherstellung abgeschlossen. Daten, Ressourcen, Herkunft und Recovery-Belege wurden erneut überprüft.</value></data>
+  <data name="RecoveryFailed" xml:space="preserve"><value>Die Wiederherstellung konnte nicht vollständig bestätigt werden. Der Bestand bleibt geschützt. Beenden Sie die Anwendung und prüfen Sie beim nächsten Start erneut. Es erfolgt kein automatischer weiterer Schreibversuch.</value></data>
+  <data name="RecoveryNormalStart" xml:space="preserve"><value>Normalen Betrieb öffnen</value></data>
+  <data name="RecoveryOpenConfirm" xml:space="preserve"><value>Für die Wiederherstellung wird der normale Betrieb zuerst regulär beendet. Noch ausstehende Multistarter-Aufträge werden abgebrochen; bereits gestartete Programme bleiben geöffnet. Fortfahren?</value></data>
+  <data name="RecoveryResourceCount" xml:space="preserve"><value>Überprüfte verwaltete Ressourcen: {0}</value></data>
+  <data name="RecoveryDifferences" xml:space="preserve"><value>Widgets entfallen/kommen hinzu: {0}/{1}. Einträge entfallen/kommen hinzu: {2}/{3}. Geänderte Einträge: {4}. Geänderte Widget-Einstellungen: {5}.</value></data>
 </root>
