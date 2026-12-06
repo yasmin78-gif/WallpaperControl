@@ -61,14 +61,25 @@ Die isolierte Phase-04-Implementierung ist freigegeben und als 4328dc1 gesichert
 Separater normaler Kandidat und vollständige private Sicherung sind verifiziert;
 alle 20 relevanten Prüfgruppen erneut erfolgreich (3398 Prüfungen).
 Vorbereitungsbericht: docs/QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md.
-Gesonderte Wechsel-Freigabe und persönliche produktive Abnahme stehen aus.
-Keine Aktivierung, laufende produktive Instanz nicht beenden oder eine ruhende starten.
-Vor Wechsel aktuellen Bestand neu prüfen und frisch ruhend unabhängig sichern.
+Ausdrückliche Wechsel-Freigabe für 4328dc1/9e0f642 ausgeführt: frische vollständige
+ruhende private Sicherung unabhängig verifiziert, separater normaler Kandidat
+mit bestehender konkreter Format-2-Datei gestartet. Technische Launcher-Prüfung
+erfolgreich, Revision 47 und gesamter aktueller Bestand erhalten.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md.
+Kandidaten laufen lassen; persönliche Abnahme aller 14 Punkte steht aus.
+Keine weiteren eigenständigen produktiven Starts/Stopps, CRUD- oder Fehlertests.
 03F ist nach neuen Multistartern kein allgemein verlustfreier Rückweg.
-Keine produktive Aktivierung oder Änderungen realer Konfiguration/Statistik,
+Keine weitere produktive Aktivierung oder Änderungen realer Konfiguration/Statistik,
 keine eigenmächtigen Stopps/Neustarts des produktiven Standes, Migration,
 Bereinigung, Installation, Versionsanhebung oder Autostartänderung. Keine
 Phase 05/06, kein Merge/Rebase/Push. R20/R21 bleiben verpflichtende Phase-07-Gates.
 Der frühere produktive Statistikbefund bleibt separat offen; nicht als behoben
 behandeln und keine eigenmächtige Korrektur/Rücksetzung. Produktiven 03F-Stand,
 alte Kandidaten, Backups, private Freigaben und installierte 2.7.0 erhalten.
+
+Phase-06-Ergänzung ausschließlich verbindlich dokumentiert, nicht implementiert:
+Drag ohne Modifikator verschiebt; Strg+Drag kopiert; Esc bricht ab; Modifikator
+während Drag wechselbar, eindeutiges Copy-/Move-Feedback. Geltung innerhalb
+eines Widgets, zwischen dessen Minis und unabhängigen Widgets. Vollständige
+tiefe Ordner-/Multistarterkopien mit neuen IDs; Ordnerauflösung nur nach
+tatsächlicher Entfernung. Phase 05/06 bleiben bis ausdrücklicher Freigabe gesperrt.

@@ -1,6 +1,6 @@
 # Phase 04 – Vorbereitung der produktiven Abnahme
 
-Stand: 06.12.2026. **Vollständig vorbereitet, nicht produktiv aktiviert.** Die isolierte Umsetzung und synthetischen Vorschauen sind freigegeben; persönliche produktive Funktionsabnahme und gesonderte Wechsel-Freigabe stehen aus. Keine Phase 05/06.
+Historischer Vorbereitungsstand, 06.12.2026. Der später ausdrücklich freigegebene Wechsel ist im [Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) dokumentiert. Zum folgenden Prüfzeitpunkt: **vollständig vorbereitet, nicht produktiv aktiviert.** Die isolierte Umsetzung und synthetischen Vorschauen sind freigegeben; persönliche produktive Funktionsabnahme und gesonderte Wechsel-Freigabe stehen aus. Keine Phase 05/06.
 
 ## 1. Implementierung und Git
 

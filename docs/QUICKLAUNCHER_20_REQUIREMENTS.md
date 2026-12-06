@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Produktive Abnahme vorbereitet, gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Ausdrücklich freigegebener kontrollierter Wechsel ausgeführt; technischer Launcher-Start erfolgreich, persönliche produktive Abnahme offen. Schema 2 unverändert, keine Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
 >
-> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -27,7 +27,7 @@ Stand: 05.12.2026. Verbindlicher Funktionsumfang aus dem Phase-00-Auftrag; konkr
 | R11 | Erstellung über Widget-Verwaltung und vollständige Duplizierung mit neuen IDs | 02 | INST, ID |
 | R12 | „Als eigenständiges Widget auslagern“ verschiebt Ordnerinhalte vollständig, entfernt Quellordner und übernimmt Namen; sichtbare Position, ausfallsicher | 05 | CONVERT, TX |
 | R13 | „Als Ordner in anderes Widget verschieben …“ übernimmt Quelltitel/Inhalte und entfernt Quelle erst nach Erfolg; Selbstziel ausgeschlossen, ohne Ziel deaktiviert | 05 | CONVERT, TX |
-| R14 | Widgetübergreifende Moves für alle Typen, in/für Ordner, aus Ordnern; Abbruch unverändert, keine versehentlichen Duplikate, visuelles Feedback | 06 | DND, TX |
+| R14 | Drag ohne Modifikator verschiebt; Strg+Drag kopiert; Esc bricht ab. Modifikator während Drag wechselbar, eindeutiges Copy-/Move-Feedback. Innerhalb eines Widgets, zwischen dessen Minis und unabhängigen Widgets; tiefe Ordner-/Multi-Kopien mit neuen IDs; Ordnerauflösung nur nach tatsächlicher Entfernung | 06 | DND, TX, TREE, ID |
 | R15 | Farben, Rahmen, Transparenz, Glow und Programmicons bleiben; Ordner/Multistarter unterscheidbar; Menüs/Dialoge passen zum Bestand | 02–07 | UI, REG |
 | R16 | DE/EN vollständig; bestehende Skalierung, Positionierung, Darstellung und DPI erhalten; Name „Schnellstarter“ bleibt allgemeine Widget-Bezeichnung | alle | L10N, DPI |
 | R17 | Automatische idempotente Migration bewahrt sämtliche Einträge, Namen, Icons, Ziele, Reihenfolge, Position, Geometrie und Einstellungen; Backup/Restore | 01 | MIG |
@@ -106,4 +106,4 @@ Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufe
 
 ## Phase 04A/B/C – aktueller Nachweisstand
 
-R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Isolierte Umsetzung freigegeben; produktive Vorbereitung abgeschlossen, gesonderte Wechsel-Freigabe und persönliche Funktionsabnahme offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.
+R01/R07–R09 und D07–D10 sind gemeinsam isoliert umgesetzt: aktiver Multi-Eintragstyp, Editor und Auftragsliste, alle fünf Zieltypen, immutable bestätigte Laufkopie, D07-Delay, Continue/Abort, ID-basierter Running-Guard und unabhängige Läufe, dreistufige pfadbezogene Prozessprüfung, D08-Abbruch ohne Prozessbeendigung. UI/Dialogs und Ressourcenhaltung verwenden die bestehenden Sicherheitsverträge. Keine privaten Argumente/Pfade in Ergebnisprotokollen. Multi- und Job-IDs bei Kopien neu; Schema 2 unverändert. Isolierte Umsetzung freigegeben; ausdrücklich freigegebener Wechsel und technische Launcher-Startprüfung ausgeführt, persönliche Funktionsabnahme offen; R20/R21 bleiben Release-Gates und Phase 05/06 unbeauftragt.

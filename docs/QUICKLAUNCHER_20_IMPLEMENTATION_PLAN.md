@@ -1,8 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Produktive Abnahme vorbereitet, gesonderte Wechsel-Freigabe erforderlich. Schema 2 unverändert, keine produktive Aktivierung oder Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und als `23f1ae4` dokumentiert. Phase 04A/B/C gemeinsam isoliert umgesetzt auf `feature/quicklauncher-20-phase-04`: Multistarter-Editor, asynchroner Snapshot-Runner und dreistufige Prozessprüfung. Isolierte Implementierung als `4328dc1` gesichert und freigegeben; separater normaler Kandidat, 3398 erneute Prüfungen und vollständige private Sicherung verifiziert. Ausdrücklich freigegebener kontrollierter Wechsel ausgeführt; technischer Launcher-Start erfolgreich, persönliche produktive Abnahme offen. Schema 2 unverändert, keine Phase 05/06. Statistikbefund separat offen; R20/R21 unverändert verpflichtend.
 >
-> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
+> [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -131,14 +131,17 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Phase 06 – Widgetübergreifendes Drag & Drop und Feinschliff
 
-- **Ziel:** Dieselben Move-Regeln widgetübergreifend ohne Duplikate anwenden (R14–R16).
+- **Status:** Ausschließlich verbindlich geplante Ergänzung vom 06.12.2026; noch nicht implementieren. Phase 05 und 06 bleiben bis ausdrücklicher Freigabe gesperrt.
+- **Ziel:** Einheitliches Verschieben/Kopieren innerhalb eines Schnellstarters, zwischen seinen Minis und zwischen unabhängigen Schnellstartern (R14–R16).
+- **Verbindlicher Bedienvertrag:** Drag & Drop ohne Modifikatortaste verschiebt, Strg + Drag & Drop kopiert, Esc bricht unverändert ab. Die Modifikatortaste darf während des Ziehens geändert werden; eindeutiges visuelles Feedback unterscheidet den jeweils aktuellen Kopier-/Verschiebemodus.
+- **Kopier-/Auflösungsvertrag:** Ordner und Multistarter vollständig tief kopieren, mit neuen IDs für alle kopierten Elemente und Startaufträge. Automatische Ordnerauflösung ausschließlich nach tatsächlicher Entfernung von Einträgen; Kopieren allein entfernt nichts und löst den Quellordner nicht auf.
 - **Komponenten:** Drag-Controller/Payload, alle Launcher-Fenster, Operationsschicht, gemeinsamer Icon-Cache und Interaktionsfeedback.
 - **Arbeitspakete 06a:** Sitzungsgesicherte Cross-Widget-Payload, Quelle/Ziel nach ID, Drop in Unterordner und aus Ordnern; Revisionskonflikte und doppelte Zustellung behandeln.
 - **Arbeitspakete 06b:** Zielnavigation/Auto-Scroll, konsistente Preview, Lock/Suspension und Fensterverlust; externe Copy/Link-Imports getrennt erhalten.
 - **Arbeitspakete 06c:** Sichtbarkeitsorientiertes Rendering, Cache-Leases/LRU, begrenzte Worker, Ordner-Vorschau-Budget, Lastmessung, Lokalisierungs-/DPI-Feinschliff.
 - **Abhängigkeiten:** Phase 03-Move-Controller, 05-Transaktionen und alle Elementtypen aus 04.
 - **Risiken:** Interne Moves als externe Datei-Moves behandeln; stale Payload; doppelte Verarbeitung; GDI-/Downloadwachstum; UI wird bei tiefen Bäumen langsam.
-- **Automatisiert:** DND, TX, TREE, ICON, PERF, DPI, L10N, REG; Lastprofile und randomisierte widgetübergreifende Operationsfolgen.
+- **Automatisiert (erst nach Freigabe):** DND, TX, TREE, ID, ICON, PERF, DPI, L10N, REG; Move/Copy/Modifikatorwechsel/Esc in allen drei Geltungsbereichen, tiefe Kopien mit neuen IDs, keine Quellauflösung beim Kopieren; Lastprofile und randomisierte widgetübergreifende Operationsfolgen.
 - **Manuelle Abnahme:** Drag zwischen mehreren Monitoren/Widgets und Unterordnern; Escape/fehlendes Ziel ohne Änderung; visuelles Feedback eindeutig, Explorer-Verhalten erhalten.
 - **Abschluss:** Alle Move-Szenarien unter demselben Commit-Vertrag, keine versehentlichen Duplikate, Lastbudgets und Messwerte dokumentiert, kein Ressourcenwachstum im Wiederholungstest.
 
@@ -217,4 +220,4 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - 04A: Multi-Typ, Vorschau, Editor/Jobeditor, Strukturaktionen und Dialogservice.
 - 04B: asynchroner snapshotbasierter Runner, D07/D08, Ressourcenleases, Fortschritt und Fehlerzusammenfassung.
 - 04C: Running/NotRunning/Unknown anhand tatsächlicher EXE-Pfade, kein Name-only-Skip und keine Unterdrückung bei Unknown.
-- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat und Wechselunterlagen vollständig vorbereitet, keine produktive Aktivierung. Keine Phase 05/06.
+- Gemeinsam isoliert umgesetzt; alle Ergebnisse siehe Phase-04-Bericht. Isolierte Umsetzung freigegeben; produktive persönliche Abnahme bleibt offen. Kandidat nach ausdrücklicher Freigabe mit frischer unabhängig verifizierter ruhender Sicherung kontrolliert gestartet; technische Launcher-Startprüfung erfolgreich, persönliche Funktionsabnahme offen. Keine Phase 05/06.
