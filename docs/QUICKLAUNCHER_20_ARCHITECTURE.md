@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03D-Abnahme durch den Benutzer vollständig bestätigt, alle elf von elf Prüfpunkten. [Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Der separate Statistikbefund bleibt offen. Phase 03E ausschließlich isoliert beauftragt, keine produktive Aktivierung und keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03D persönlich vollständig abgenommen (11/11), dokumentiert im [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Phase 03E ausschließlich isoliert umgesetzt: temporäre Fensterkaskaden, Leerflächenklick und sichere Mini-Ordnerentfernung. Implementierung uncommittet/unstaged zur manuellen Freigabe. Keine produktive 03E-Aktivierung und keine Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [03E-Bericht](QUICKLAUNCHER_20_PHASE_03E_REPORT.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -145,14 +147,16 @@ Jetzt ausschließlich geplant. Implementierung erst nach gesonderter Freigabe
 in Phase 07. Release-Abnahme benötigt automatisierte Budget-/Crash-/Retention-/
 Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
 
-## Phase 03D: aktuelles Ordnerkonzept
+## Phase 03E: aktuelle Mini-Kaskaden
 
-Ordner öffnen einen temporären Mini-Schnellstarter; das Hauptwidget bleibt voll sichtbar auf Root. Ein Mini je Hauptwidget, ohne persistierte Widget-ID, Position oder eigene Darstellung. Freie Arbeitsfläche oberhalb, alternativ unterhalb/seitlich, begrenzt automatische Größe und Scrollen. Fehlt Platz, erscheint ein Hinweis statt einer Überdeckung. Stil, Farben, Transparenz, Icongröße und ShowNames stammen vom Hauptwidget. Unterordner und Zurück navigieren nur im Mini.
+Das Hauptwidget bleibt sichtbar auf Root. Jeder Mini zeigt genau den Inhalt seines Ankerordners; Unterordner öffnen einen weiteren Mini. Pro Familie besteht ein zusammenhängender Zweig: jeder Parent hat höchstens ein direktes Kindfenster, ohne künstliche Zwei-Ebenen-Grenze. Das ersetzt die frühere Navigation innerhalb eines einzelnen Minis. Widget-ID, Position und Darstellung der Minis bleiben vollständig flüchtig; Schema 2 unverändert. Stil, Farben, Transparenz, ShowNames und Icongröße werden weiterhin vom Hauptwidget geerbt.
 
-Programmstart, Außenklick, Escape, Fokuswechsel, erneuter Ordnerklick und Owner-Disable/Delete/Dispose schließen das Mini. Drag und Dialog blockieren vorzeitiges Schließen. Root und Mini teilen dieselbe Drag-Sitzung, die Quelle behält Capture und das Ziel zeichnet Feedback; unabhängige Widgets bleiben Phase 06.
+Der erste Mini nutzt freie Fläche über dem Hauptwidget, alternativ darunter/seitlich. Weitere Ebenen bevorzugen rechts, dann links beziehungsweise andere freie Arbeitsfläche. Rechtecksubtraktion der Vorfahren begrenzt Größe/Scrollen; wenn kein kollisionsfreier Platz bleibt, dürfen Minis als letzte Alternative überlappen, das Hauptwidget bleibt frei. Keine persistierten Mini-Positionen oder eigenen Widget-Identitäten. Während eines internen Drags bleibt die Platzierung stabil.
 
-Nur Reduktion von zwei auf ein direktes Kind durch Herausziehen oder Löschen ersetzt den betroffenen Ordner am Parent-Slot durch das verbleibende Element samt Unterbaum. Move und Auflösung sind eine atomare zentrale Transaktion. Keine globale Normalisierung: neue leere und erstbefüllte Ordner bleiben erhalten. Abbruch/Speicherfehler hinterlassen keine Teilzustände. Schema 2 und D12 bleiben unverändert.
+Eine Root-Familienprüfung erfasst alle Fenster für Außenklick, Fokus und laufende Bearbeitungen. Escape schließt pro Tastendruck nur die tiefste Ebene; ein gehaltener Tastendruck leert nicht die Kaskade. Schließen eines Minis entsorgt dessen gesamten Unterzweig und erhält die Eltern. Anderer Ordner derselben Ebene ersetzt nur den bisherigen Unterzweig. Erfolgreicher Programmstart, Außenklick, einfacher Leerflächenklick im Hauptwidget und Owner-Disable/Delete/Dispose schließen die ganze Kaskade. Ein Maus-Down allein, Widget-Verschieben, Resize, Scrollbar, Einträge und Bedieneinrichtungen sind keine Leerflächenklicks. Ein einfacher Leerflächenklick speichert keine unveränderte Widget-Position.
 
-Ordner-Duplizieren kopiert nur den Unterbaum direkt neben das Original, mit neuen IDs und lokalisiertem Kopienamen. Gemeinsame Ressourcen bleiben erhalten. Widget-Duplizieren steht ausschließlich im Widget-Kontextmenü.
+Root und alle Minis teilen eine interne Drag-Sitzung, die Quelle behält Capture; Hit-Testing und Feedback folgen der Zieloberfläche. Jede neue Geste verwendet die aktuelle bestätigte Version, laufende Gesten bleiben strikt revisionsgebunden. Alle Ebenen bleiben während des Drags geöffnet; externe unabhängige Widgets sind weiterhin keine internen Ziele (Phase 06). Aufgelöste/entfernte/verschobene Anker schließen den betroffenen Fensterzweig, gültige Vorfahren werden aktualisiert. Dialogabschluss wird auf dem langlebigen Root abgewickelt.
 
-Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufende Geste bleibt strikt revisionsgebunden. Vor modalen Dialogen werden Capture, Timer und Hover gelöscht. Der Abschluss läuft über den langlebigen Root, auch wenn die Auflösung das Quellpopup bereits geschlossen hat.
+Die gezielte 03D-Regel bleibt: Reduktion 2→1 durch Herausziehen oder Löschen ersetzt den betroffenen Ordner an seinem Parent-Slot durch das verbleibende Element samt Unterbaum. Keine globale Normalisierung beim Laden/Hinzufügen/Umsortieren. Ordner-Duplizieren kopiert nur den Unterbaum mit neuen IDs; Widget-Duplizieren bleibt im Widget-Menü.
+
+Das Hintergrund-/Kopf-Kontextmenü eines Minis bietet Löschen für dessen Ankerordner. Leere Ordner erfordern Bestätigung mit Abbruch als Standard. Gefüllte Ordner nennen Namen und direkte Eintragszahl; drei lokalisierte Optionen: Einträge verschieben (bevorzugt/Enter), Ordner samt Inhalt löschen, Abbrechen (Escape/Fenster-X). Verschieben entfernt die Hülle und fügt direkte Kinder am alten Slot in unveränderter Reihenfolge/Identität samt Unterbäumen ein. Die bestehende zentrale RemoveFolderAsync-Operation führt beide Modi als jeweils eine revisionsgebundene Gesamtdokument-Transaktion aus. Fehler/Abbruch veröffentlichen nichts und erhalten die Kaskade; Fenster schließen erst bei bestätigtem Bestand. Keine tatsächlichen Zieldateien oder Ressourcen werden bereinigt.

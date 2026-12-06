@@ -2059,4 +2059,8 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherAutomaticFolderIcon" xml:space="preserve"><value>Automatische Vorschau / eigenes Icon entfernen</value></data>
   <data name="LauncherFolderRemoveConfirm" xml:space="preserve"><value>Ordner „{0}“ mit {1} enthaltenen Einträgen (einschließlich Unterordnern) löschen?</value></data>
   <data name="LauncherMiniNoSpace" xml:space="preserve"><value>Für den Mini-Schnellstarter ist neben dem Hauptwidget kein Platz verfügbar.</value></data>
+  <data name="LauncherMiniRemoveFilled" xml:space="preserve"><value>Ordner „{0}“ mit {1} direkten Einträgen entfernen? Die verknüpften Programme und Dateien werden nicht gelöscht.</value></data>
+  <data name="LauncherMiniRemoveEmpty" xml:space="preserve"><value>Leeren Ordner „{0}“ löschen?</value></data>
+  <data name="LauncherMiniMoveEntries" xml:space="preserve"><value>Einträge verschieben</value></data>
+  <data name="LauncherMiniDeleteContents" xml:space="preserve"><value>Ordner samt Inhalt löschen</value></data>
 </root>

@@ -1,6 +1,11 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03D-Abnahme durch den Benutzer vollständig bestätigt, alle elf von elf Prüfpunkten. [Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Der separate Statistikbefund bleibt offen. Phase 03E ausschließlich isoliert beauftragt, keine produktive Aktivierung und keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03D persönlich vollständig abgenommen (11/11), dokumentiert im [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Phase 03E ausschließlich isoliert umgesetzt: temporäre Fensterkaskaden, Leerflächenklick und sichere Mini-Ordnerentfernung. Implementierung uncommittet/unstaged zur manuellen Freigabe. Keine produktive 03E-Aktivierung und keine Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [03E-Bericht](QUICKLAUNCHER_20_PHASE_03E_REPORT.md).
+
+
+Die ursprünglichen Prüflisten unterhalb sind historische Referenzvorlagen des abgeschlossenen Phase-03D-Stands; ihre unveränderten Kästchen weisen keine aktuelle offene 03D-Abnahme aus. Maßgeblich ist die vollständige Benutzerbestätigung (11/11). Nur der abschließende Phase-03E-Abschnitt ist neu und offen.
 
 ## Rahmen
 
@@ -55,11 +60,22 @@ Beobachtete Abweichungen: ____________________
 
 Gemeinsame Phase-03-Abnahme: offen. Erst nach ausdrücklicher Gesamtfreigabe und eigenem Folgeauftrag weiterarbeiten. Kein automatischer produktiver Wechsel und keine Phase 04.
 
-## Zusaetzliche Phase-03D-Abnahme (offen)
+## Historische Phase-03D-Prüfreferenz (Abnahme vollständig bestätigt)
 
 - [ ] Mini ohne Root-Überdeckung, automatische Größe/Scrollen und geerbte Darstellung. Start, Außenklick, Escape, Fokuswechsel und erneuter Ordnerklick schließen korrekt.
-- [ ] Hauptwidget bleibt Root; Unterordner/Zurück nur im Mini. Root-Mini-Drags und innere Moves funktionieren; kein Schließen waehrend Drag, andere Widgets unverändert.
+- [ ] Hauptwidget bleibt Root; Unterordner als weitere Minis, Zurück schließt die aktuelle Ebene. Root-Mini-Drags und innere Moves funktionieren; kein Schließen waehrend Drag, andere Widgets unverändert.
 - [ ] Herausziehen/Löschen reduziert zwei direkte Kinder auf eines: verbleibender Unterbaum am alten Parent-Slot. Bewusste Leer-/Ein-Kind-Ordner bleiben erhalten.
 - [ ] Ordner-Duplizieren erzeugt nur eine unabhängige Unterbaumkopie neben dem Original, kein zusätzliches Widget.
 - [ ] Mehrere Ordnererstellungen und Moves unmittelbar nacheinander, Dialog bestätigen/abbrechen, ohne Neustart.
 - [ ] Neustart erst nach gesonderter Freigabe: gespeicherte Ordnerstruktur erhalten, Mini nicht persistiert.
+
+## Phase 03E – isolierte manuelle Freigabe (offen)
+
+- [ ] Leerflächenklick im Hauptwidget schließt seine ganze Kaskade; Move, Resize, Drag, Scrollbar und Eintrags-/Menüklick tun dies nicht.
+- [ ] Mindestens drei Ordnerebenen gleichzeitig geöffnet; Eltern und Root sichtbar, rechts/links/Monitorgrenzen, automatische Größe/Scrollen und Darstellung sinnvoll. Tatsächlich verfügbare Monitor-/DPI-Konfiguration festhalten.
+- [ ] Geschwisterzweig ersetzen, einzelnes Mini samt Kindern schließen, Eltern erhalten; Escape schrittweise, Fokus/Klick innerhalb der Familie ohne unbeabsichtigtes Schließen; Start/Außenklick komplette Kaskade.
+- [ ] Drag zwischen allen Ebenen einschließlich übersprungener Ebenen, Umsortieren und geschlossenen Ordnern; keine Zyklen, kein Familienwechsel. Auflösung schließt nur betroffenen Zweig.
+- [ ] Mini-Menü Löschen betrifft dessen Ordner, nicht Widget. Leerbestätigung abbrechbar; gefüllt nennt direkte Anzahl, sichere Standardaktion Einträge verschieben, alternativ Inhalt löschen oder abbrechen.
+- [ ] Übernahme am alten Slot mit exakter Reihenfolge/IDs/Unterbäumen; Abbruch/isolierter Speicherfehler ohne Teilzustände oder vorschnell geschlossene Fenster; andere Familien/Ressourcen erhalten.
+
+Nur synthetisch isoliert prüfen. Kein produktiver 03E-Start oder realer Testbestand ohne gesonderten Auftrag. Persönliche 03D-Abnahme (11/11) bleibt abgeschlossen; Statistikbefund bleibt separat offen.

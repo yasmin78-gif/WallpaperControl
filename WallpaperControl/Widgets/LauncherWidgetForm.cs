@@ -45,7 +45,7 @@ internal sealed partial class LauncherWidgetForm : Form
         FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false; StartPosition=FormStartPosition.Manual; AutoScaleMode=AutoScaleMode.None; ClientSize=new(LogicalWidth,160); AllowDrop=true;
         navigation=settings.Binding is {} binding?new(binding.Context,binding.WidgetId):null;if(popupFolder is Guid folder)navigation?.Select(folder);
         ConnectPopupLifetime();
-        drag=new(this,()=>IsMini||this.settings.Locked||itemPointer!=null,Render,moved);
+        drag=new(this,()=>IsMini||this.settings.Locked||itemPointer!=null,()=>{Render();SyncMini();},point=>{if(!suppressBlankMove)moved(point);});
         iconTimer.Tick+=(_,_)=>DrainIcons();
         DragEnter+=(_,e)=> { LogDrop("Enter",e); e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data)); AppLogger.Info($"Launcher drag decision: effect={e.Effect}"); };
         DragOver+=(_,e)=>e.Effect=DropEffect(e.AllowedEffect,CanDrop(e.Data));
@@ -60,7 +60,7 @@ internal sealed partial class LauncherWidgetForm : Form
     protected override CreateParams CreateParams { get { var cp=base.CreateParams; cp.ExStyle|=0x80000|0x80|0x08000000; return cp; } }
     internal void Apply(LauncherSettings value,string lang)
     { settings=value.Clone(); language=lang; RefreshTree(); AllowDrop=!suspended&&!powerSuspended; PruneIcons(); Render();SyncMini(); }
-    internal void ApplyTheme(bool value) { dark=value; Render(); }
+    internal void ApplyTheme(bool value) { dark=value; Render();mini?.ApplyTheme(value); }
     internal void SetActivitySuspended(bool value) { suspended=value; UpdateSuspension(); }
     internal void SetPowerSuspended(bool value) { powerSuspended=value; UpdateSuspension(); }
     private void UpdateSuspension() {if(suspended||powerSuspended)FamilyRoot.CloseMini(); AllowDrop=!suspended&&!powerSuspended; StopDrag(); tooltip.Hide(this); if(!suspended&&!powerSuspended) { DrainIcons(); Render(); } }
@@ -147,7 +147,7 @@ internal sealed partial class LauncherWidgetForm : Form
     {
         if(suspended||powerSuspended)return; RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
         if(e.Button==MouseButtons.Left&&resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24) {resizeBaseline=settings.LogicalSize;resizeWasLegacy=settings.LegacyLayout;resizing=true;resizeOrigin=Cursor.Position;resizeStart=new(renderWidth,(int)viewport.LogicalHeight);Capture=true;return;}
-        if(IsMini&&e.Button==MouseButtons.Left&&p.Y<54&&p.X>=renderWidth-32){FamilyRoot.CloseMini();return;}
+        if(IsMini&&e.Button==MouseButtons.Left&&p.Y<54&&p.X>=renderWidth-32){CloseBranch();return;}
         if(e.Button==MouseButtons.Left&&CanNavigateBack&&p.Y<54&&p.X<42) {NavigateBack();return;}
         if(p.Y<HeaderHeight&&p.X>=renderWidth-(IsMini?68:40)) { ShowMenu(null); return; }
         var cell=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)):default;
@@ -155,18 +155,19 @@ internal sealed partial class LauncherWidgetForm : Form
         if(e.Button!=MouseButtons.Left)return;
         var track=viewport.Track; track.Inflate(7,0);
         if(viewport.CanScroll&&track.Contains(p)) { if(viewport.Thumb.Contains(p)) { thumbDragging=true; thumbGrab=p.Y-viewport.Thumb.Top; Capture=true; } else { viewport.SetOffset(viewport.ScrollOffset+(p.Y<viewport.Thumb.Top?-1:1)*viewport.ViewportHeight); Render(); } return; }
-        if(cell.Bounds!=RectangleF.Empty) { if(cell.Entry==null)ShowNewTypes(); else if(settings.Binding!=null)BeginInternalPointer(cell.Entry,p); else Start(cell.Entry); return; } base.OnMouseDown(e);
+        if(cell.Bounds!=RectangleF.Empty) { if(cell.Entry==null)ShowNewTypes(); else if(settings.Binding!=null)BeginInternalPointer(cell.Entry,p); else Start(cell.Entry); return; } if(!IsMini&&IsBlankPoint(p)){blankPress=PointToScreen(e.Location);blankOwnerLocation=Location;blankMoved=false;} base.OnMouseDown(e);
     }
     protected override void OnMouseMove(MouseEventArgs e)
     {
+        if(blankPress is Point press&&(Location!=blankOwnerLocation||Math.Abs(PointToScreen(e.Location).X-press.X)>=6*viewport.Scale||Math.Abs(PointToScreen(e.Location).Y-press.Y)>=6*viewport.Scale))blankMoved=true;
         if(itemPointer!=null){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));return;}
         if(resizing) {var delta=new Size(Cursor.Position.X-resizeOrigin.X,Cursor.Position.Y-resizeOrigin.Y);settings.LegacyLayout=false;settings.LogicalSize=LauncherAppearance.NormalizeSize(new(resizeStart.Width+(int)(delta.Width/viewport.Scale),resizeStart.Height+(int)(delta.Height/viewport.Scale)));Render();return;}
         if(thumbDragging) { viewport.DragThumb(e.Y/viewport.Scale,thumbGrab); Render(); return; }
         var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);bool near=resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24;if(near!=resizeHover) {resizeHover=near;Cursor=near?Cursors.SizeNWSE:Cursors.Default;Render();} var entry=viewport.ContentBounds.Contains(p)?cells.FirstOrDefault(c=>c.Bounds.Contains(p)).Entry:null;
         string? next=entry?.Name??(navigation?.IsRoot==false&&p.Y<54?navigation.Title:settings.ShowTitle&&p.Y<54?settings.DisplayTitle:null); if(next!=hover) { hover=next; tooltip.SetToolTip(this,next); } base.OnMouseMove(e);
     }
-    protected override void OnMouseUp(MouseEventArgs e) { if(itemPointer!=null&&e.Button==MouseButtons.Left){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));EndInternalPointer();return;} if(resizing) {resizing=false;Capture=false;resized?.Invoke(settings.LogicalSize,resizeBaseline,resizeWasLegacy);return;} if(thumbDragging) { StopDrag(); return; } base.OnMouseUp(e); }
-    protected override void OnMouseCaptureChanged(EventArgs e) { if(!Capture) {CancelInternalPointer();thumbDragging=false;if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;Render();}} base.OnMouseCaptureChanged(e); }
+    protected override void OnMouseUp(MouseEventArgs e) { if(itemPointer!=null&&e.Button==MouseButtons.Left){MoveInternalPointer(new(e.X/viewport.Scale,e.Y/viewport.Scale));EndInternalPointer();return;} if(resizing) {resizing=false;Capture=false;resized?.Invoke(settings.LogicalSize,resizeBaseline,resizeWasLegacy);return;} if(thumbDragging) { StopDrag(); return; } bool closeBlank=e.Button==MouseButtons.Left&&blankPress!=null&&!blankMoved&&Location==blankOwnerLocation&&IsBlankPoint(new(e.X/viewport.Scale,e.Y/viewport.Scale));blankPress=null;suppressBlankMove=closeBlank;try{base.OnMouseUp(e);}finally{suppressBlankMove=false;}if(closeBlank)CloseMini(); }
+    protected override void OnMouseCaptureChanged(EventArgs e) { if(!Capture) {blankPress=null;CancelInternalPointer();thumbDragging=false;if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;Render();}} base.OnMouseCaptureChanged(e); }
     private void StopDrag() { CancelInternalPointer();thumbDragging=false; if(resizing) {settings.LogicalSize=resizeBaseline;settings.LegacyLayout=resizeWasLegacy;resizing=false;} if(Capture)Capture=false; }
     private void Start(LauncherEntry entry,bool parent=false)
     {
@@ -199,7 +200,7 @@ internal sealed partial class LauncherWidgetForm : Form
             });
             menu.Items.Add(new ToolStripSeparator());
         }
-        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(entry==null&&!IsMini&&RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} ContextMenuTheme.Apply(menu,dark);
+        menu.Items.Add(L("LauncherAdd"),null,(_,_)=>ShowNewTypes()); menu.Items.Add(L("LauncherManage"),null,(_,_)=>manage()); if(entry==null&&!IsMini&&RemoveWidget!=null) {menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,(_,_)=>RemoveWidget());} if(entry==null&&IsMini){menu.Items.Add(new ToolStripSeparator());menu.Items.Add(L("LauncherDelete"),null,async(_,_)=>await RemoveMiniFolderAsync());} ContextMenuTheme.Apply(menu,dark);
     }
     private async void Edit(LauncherEntry entry)
     {

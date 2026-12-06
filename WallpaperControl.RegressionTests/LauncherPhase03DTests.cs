@@ -9,16 +9,16 @@ using System.Diagnostics;
 internal static class LauncherPhase03DTests
 {
     const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
-    static T Field<T>(object value,string name)=>(T)value.GetType().GetField(name,Private)!.GetValue(value)!;
-    static void Pump(Task task) {var timer=Stopwatch.StartNew();while(!task.IsCompleted){Application.DoEvents();Thread.Sleep(1);if(timer.ElapsedMilliseconds>45000)throw new TimeoutException();}task.GetAwaiter().GetResult();Application.DoEvents();}
-    static T Wait<T>(Task<T> task){Pump(task);return task.GetAwaiter().GetResult();}
+    internal static T Field<T>(object value,string name)=>(T)value.GetType().GetField(name,Private)!.GetValue(value)!;
+    internal static void Pump(Task task) {var timer=Stopwatch.StartNew();while(!task.IsCompleted){Application.DoEvents();Thread.Sleep(1);if(timer.ElapsedMilliseconds>45000)throw new TimeoutException();}task.GetAwaiter().GetResult();Application.DoEvents();}
+    internal static T Wait<T>(Task<T> task){Pump(task);return task.GetAwaiter().GetResult();}
     internal static void Run(Action<bool,string> check){Exception? error=null;var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());Domain(check);Popup(check);Gestures(check);}catch(Exception ex){error=ex;}}){IsBackground=true};thread.SetApartmentState(ApartmentState.STA);thread.Start();if(!thread.Join(120000))throw new TimeoutException("Phase 03D isolated UI suite");if(error!=null)throw new Exception("Phase 03D",error);}
-    sealed class Store(string path):App.ILauncherDocumentStore
+    internal sealed class Store(string path):App.ILauncherDocumentStore
     {
         readonly App.LauncherRegistryDocumentStore inner=new(path);internal bool Fail;
         public string Identity=>inner.Identity;public IDisposable Acquire()=>inner.Acquire();public App.LauncherStoredValue? Read()=>inner.Read();public void Write(string json){if(Fail)throw new IOException("Synthetic failure");inner.Write(json);}
     }
-    sealed class Fixture:IDisposable
+    internal sealed class Fixture:IDisposable
     {
         internal readonly string Key=App.LauncherAggregateContext.RegistryPrefix+Guid.NewGuid().ToString("N"),Root=Path.Combine(Path.GetTempPath(),"WallpaperControl.LauncherIntegration-"+Guid.NewGuid().ToString("N"));
         internal readonly Store Storage;internal readonly App.LauncherManagedAssets Assets;internal App.LauncherAggregateContext Context;
@@ -30,34 +30,34 @@ internal static class LauncherPhase03DTests
         internal void External(Action<App.LauncherDocument> change){using var repo=Repository();var state=repo.Load();if(!repo.Commit(state.Version!,d=>{change(d);return App.LauncherOperationDecision.Applied;}).Confirmed)throw new IOException();Wait(Context.RefreshAsync());}
         public void Dispose(){Pump(Context.StopAsync());Registry.CurrentUser.DeleteSubKeyTree(Key,false);if(Directory.Exists(Root))Directory.Delete(Root,true);}
     }
-    static readonly string Output=Path.GetFullPath("docs/validation/quicklauncher-03d");
-    static object? Invoke(object value,string name,params object?[] args)=>value.GetType().GetMethod(name,Private)!.Invoke(value,args);
-    static void Until(Func<bool> ready){var timer=Stopwatch.StartNew();while(!ready()){Application.DoEvents();Thread.Sleep(1);if(timer.ElapsedMilliseconds>10000)throw new TimeoutException("Synthetic popup/operation");}Application.DoEvents();}
-    static string Raw(Fixture f)=>App.LauncherDocumentJson.Write(f.Context.State.GetDocument()!);
-    static int Backups(Fixture f)=>Directory.GetDirectories(Path.Combine(f.Root,"Backups")).Length;
-    static IEnumerable<App.LauncherItem> All(IEnumerable<App.LauncherItem> items){foreach(var i in items){yield return i;if(i is App.FolderLauncherItem folder)foreach(var child in All(folder.Content.Items))yield return child;}}
-    static Fixture Seed(string language="de")
+    internal static readonly string Output=Path.GetFullPath("docs/validation/quicklauncher-03d");
+    internal static object? Invoke(object value,string name,params object?[] args)=>value.GetType().GetMethod(name,Private)!.Invoke(value,args);
+    internal static void Until(Func<bool> ready){var timer=Stopwatch.StartNew();while(!ready()){Application.DoEvents();Thread.Sleep(1);if(timer.ElapsedMilliseconds>10000)throw new TimeoutException("Synthetic popup/operation");}Application.DoEvents();}
+    internal static string Raw(Fixture f)=>App.LauncherDocumentJson.Write(f.Context.State.GetDocument()!);
+    internal static int Backups(Fixture f)=>Directory.GetDirectories(Path.Combine(f.Root,"Backups")).Length;
+    internal static IEnumerable<App.LauncherItem> All(IEnumerable<App.LauncherItem> items){foreach(var i in items){yield return i;if(i is App.FolderLauncherItem folder)foreach(var child in All(folder.Content.Items))yield return child;}}
+    internal static Fixture Seed(string language="de")
     {
         var f=new Fixture(language);File.WriteAllText(Path.Combine(f.Root,"synthetic.exe"),"Never executed: isolated start adapter");Directory.CreateDirectory(Path.Combine(f.Root,"Icons"));string icon=Path.Combine(f.Root,"Icons","synthetic.png");using(var image=new Bitmap(48,48)){using var g=Graphics.FromImage(image);g.Clear(Color.MediumPurple);g.FillEllipse(Brushes.Gold,10,10,28,28);image.Save(icon);}
         f.External(d=>{d.Widgets=d.Widgets.Take(2).ToList();var w=d.Widgets[0];w.Name="Synthetische Sammlung";w.Enabled=true;w.Locked=true;w.Geometry.Width=350;w.Geometry.Height=350;w.Presentation.LegacyLayout=false;w.Presentation.Columns=3;
         App.SingleLauncherItem Single(string name)=>new(){Id=Guid.NewGuid(),Name=name,CustomIcon=icon,LaunchTarget=new(){Kind=App.LauncherLaunchTargetKind.Program,Target=Path.Combine(f.Root,"synthetic.exe"),Arguments="--fixture",WorkingDirectory=f.Root}};
         w.Root.Items=[Single("Editor"),Single("Werkzeug"),new App.FolderLauncherItem{Id=Guid.NewGuid(),Name="Projekte",Content=new(){Items=[Single("Projekt A"),Single("Projekt B"),new App.FolderLauncherItem{Id=Guid.NewGuid(),Name="Unterordner",Content=new(){Items=[Single("Detail")]}}]}},new App.FolderLauncherItem{Id=Guid.NewGuid(),Name="Ablage",Content=new(){Items=[Single("Notiz A"),Single("Notiz B")]}},new App.FolderLauncherItem{Id=Guid.NewGuid(),Name="Leer"},Single("Terminal"),Single("Notizen"),Single("Hilfsprogramm")];});f.Context.Feedback=_=>{};return f;
     }
-    static App.LauncherWidgetForm Window(Fixture f,bool dark=true)
+    internal static App.LauncherWidgetForm Window(Fixture f,bool dark=true)
     {
         var form=new App.LauncherWidgetForm(f.Context.ProjectWidget(f.Context.Widgets[0].Id),f.Language,_=>{},_=>throw new IOException("No legacy writes"),()=>{});var area=Screen.PrimaryScreen!.WorkingArea;form.Location=new(area.Left+40,Math.Max(area.Top,area.Bottom-370));form.ApplyTheme(dark);form.Show();Application.DoEvents();return form;
     }
-    static List<(RectangleF Bounds,App.LauncherEntry? Entry)> Cells(App.LauncherWidgetForm form){using var image=form.RenderBitmap();return Field<List<(RectangleF Bounds,App.LauncherEntry? Entry)>>(form,"cells");}
-    static PointF Center(RectangleF r)=>new(r.Left+r.Width/2,r.Top+r.Height/2);
-    static void Mouse(App.LauncherWidgetForm form,string method,PointF p)=>Invoke(form,method,new MouseEventArgs(MouseButtons.Left,1,(int)p.X,(int)p.Y,0));
-    static void Click(App.LauncherWidgetForm form,Guid id){var cell=Cells(form).First(c=>c.Entry?.Id==id);Mouse(form,"OnMouseDown",Center(cell.Bounds));Mouse(form,"OnMouseUp",Center(cell.Bounds));Application.DoEvents();}
-    static void Open(App.LauncherWidgetForm form,Guid id){Invoke(form,"NavigateFolder",id);Application.DoEvents();}
-    static void Settle(Fixture f,App.LauncherWidgetForm root){Pump(f.Context.DrainAsync());Until(()=>!Field<bool>(root,"structuralPending"));}
-    static void Drag(App.LauncherWidgetForm source,Guid id,App.LauncherWidgetForm target,PointF targetLogical)
+    internal static List<(RectangleF Bounds,App.LauncherEntry? Entry)> Cells(App.LauncherWidgetForm form){using var image=form.RenderBitmap();return Field<List<(RectangleF Bounds,App.LauncherEntry? Entry)>>(form,"cells");}
+    internal static PointF Center(RectangleF r)=>new(r.Left+r.Width/2,r.Top+r.Height/2);
+    internal static void Mouse(App.LauncherWidgetForm form,string method,PointF p)=>Invoke(form,method,new MouseEventArgs(MouseButtons.Left,1,(int)p.X,(int)p.Y,0));
+    internal static void Click(App.LauncherWidgetForm form,Guid id){var cell=Cells(form).First(c=>c.Entry?.Id==id);Mouse(form,"OnMouseDown",Center(cell.Bounds));Mouse(form,"OnMouseUp",Center(cell.Bounds));Application.DoEvents();}
+    internal static void Open(App.LauncherWidgetForm form,Guid id){Invoke(form,"NavigateFolder",id);Application.DoEvents();}
+    internal static void Settle(Fixture f,App.LauncherWidgetForm root){Pump(f.Context.DrainAsync());Until(()=>!Field<bool>(root,"structuralPending"));}
+    internal static void Drag(App.LauncherWidgetForm source,Guid id,App.LauncherWidgetForm target,PointF targetLogical)
     {
         var from=Cells(source).First(c=>c.Entry?.Id==id);Mouse(source,"OnMouseDown",Center(from.Bounds));var screen=target.PointToScreen(new((int)(targetLogical.X*Field<App.CalendarViewport>(target,"viewport").Scale),(int)(targetLogical.Y*Field<App.CalendarViewport>(target,"viewport").Scale)));var client=source.PointToClient(screen);float scale=Field<App.CalendarViewport>(source,"viewport").Scale;var p=new PointF(client.X/scale,client.Y/scale);Mouse(source,"OnMouseMove",p);Mouse(source,"OnMouseUp",p);
     }
-    static void Domain(Action<bool,string> check)
+    internal static void Domain(Action<bool,string> check)
     {
         foreach(string language in new[]{"de","en"})using(var f=Seed(language))
         {
@@ -90,14 +90,14 @@ internal static class LauncherPhase03DTests
             check(Wait(c.MoveTreeAsync(w.Id,c.State.Version,folder.Id,folder.Content.Items[0].Id,folder.Id,2)).Confirmed&&App.LauncherOperations.Locate(c.Widgets[0],folder.Id)?.Item is App.FolderLauncherItem intact&&intact.Content.Items.Count==2,"Reordering within folder never dissolves it");check(!Wait(c.MoveTreeAsync(w.Id,version,folder.Id,folder.Content.Items[0].Id,w.Id,0)).Confirmed,"Stale structural gesture remains strictly rejected");
         }
     }
-    static void Popup(Action<bool,string> check)
+    internal static void Popup(Action<bool,string> check)
     {
         foreach(bool dark in new[]{false,true})using(var f=Seed())using(var root=Window(f,dark))
         {
             var c=f.Context;var w=c.Widgets[0];var folder=(App.FolderLauncherItem)w.Root.Items[2];string stable=Raw(f);int backups=Backups(f);using var before=root.RenderBitmap();Open(root,folder.Id);var popup=root.MiniForChecks!;
             using var after=root.RenderBitmap();check(root.CurrentContainerId==w.Id&&popup.CurrentContainerId==folder.Id&&before.Size==after.Size,"Root remains root and unchanged size while mini shows folder");check(root.Visible&&popup.Visible&&c.Widgets.Count==2&&Raw(f)==stable&&Backups(f)==backups,"Popup opening creates no persistent widget/position/transaction");
             var p=Field<App.LauncherSettings>(popup,"settings");check(p.Style==w.Presentation.Style&&p.IconSize==w.Presentation.IconSize&&p.ShowNames==w.Presentation.ShowNames,"Mini inherits style icon size and names from owner");check(popup.Height!=root.Height&&Screen.FromControl(popup).WorkingArea.Contains(popup.Bounds)&&!popup.Bounds.IntersectsWith(root.Bounds),$"Automatic mini dimensions fit actual work area popup={popup.Bounds} root={root.Bounds} work={Screen.FromControl(popup).WorkingArea}");
-            var nested=folder.Content.Items.OfType<App.FolderLauncherItem>().Single();Open(popup,nested.Id);check(popup.CurrentContainerId==nested.Id&&root.CurrentContainerId==w.Id,"Subfolder navigates only within mini");Invoke(popup,"NavigateBack");check(popup.CurrentContainerId==folder.Id,"Mini back returns to its anchor folder without replacing root");
+            var nested=folder.Content.Items.OfType<App.FolderLauncherItem>().Single();Open(popup,nested.Id);var child=popup.MiniForChecks!;check(child.CurrentContainerId==nested.Id&&popup.CurrentContainerId==folder.Id&&root.CurrentContainerId==w.Id,"Subfolder opens child mini while parent and root containers remain intact");Invoke(child,"NavigateBack");check(child.IsDisposed&&popup.MiniForChecks==null&&popup.CurrentContainerId==folder.Id,"Mini back closes child branch without replacing root or parent");
             Open(root,folder.Id);check(root.MiniForChecks==null&&popup.IsDisposed,"Repeated click on same root folder closes and disposes mini");Open(root,folder.Id);popup=root.MiniForChecks!;Open(root,w.Root.Items[3].Id);check(popup.IsDisposed&&root.MiniForChecks?.CurrentContainerId==w.Root.Items[3].Id,"Opening another folder replaces old mini");
             Invoke(root,"CheckMiniDismissal",new Point(-9999,-9999),false,true,Field<IntPtr>(root,"foregroundAtOpen"));check(root.MiniForChecks==null,"Escape dismisses popup");Open(root,folder.Id);Invoke(root,"CheckMiniDismissal",new Point(-9999,-9999),true,false,Field<IntPtr>(root,"foregroundAtOpen"));check(root.MiniForChecks==null,"Outside click dismisses popup");
             Open(root,folder.Id);Invoke(root,"CheckMiniDismissal",Point.Empty,false,false,new IntPtr(424242));check(root.MiniForChecks==null,"Foreground/focus change dismisses popup without drag");
@@ -112,15 +112,15 @@ internal static class LauncherPhase03DTests
             var settings=new App.LauncherSettings{Columns=3,IconSize=64};int width=App.LauncherMiniLayout.Width(settings,30,area.Width,dpi);var size=new Size(Math.Min(area.Width,(int)Math.Ceiling(width*dpi/96f)),Math.Min(area.Height,300));foreach(var anchor in new[]{new Rectangle(area.Left,area.Top,60,60),new Rectangle(area.Right-60,area.Bottom-60,60,60)}){var point=App.LauncherMiniLayout.Position(anchor,size,area);check(area.Contains(new Rectangle(point,size)),"Popup placement fits monitor bounds at "+dpi+" DPI including negative origin");}
         }
     }
-    static int HandlerCount(App.LauncherAggregateContext c)=>c.GetType().GetField("Changed",Private)?.GetValue(c) is Delegate d?d.GetInvocationList().Length:0;
-    static void CombineGesture(Fixture f,App.LauncherWidgetForm root,Guid first,Guid second,bool cancel=false,bool actualDialog=false)
+    internal static int HandlerCount(App.LauncherAggregateContext c)=>c.GetType().GetField("Changed",Private)?.GetValue(c) is Delegate d?d.GetInvocationList().Length:0;
+    internal static void CombineGesture(Fixture f,App.LauncherWidgetForm root,Guid first,Guid second,bool cancel=false,bool actualDialog=false)
     {
         var cells=Cells(root);var source=cells.First(x=>x.Entry?.Id==first);var target=cells.First(x=>x.Entry?.Id==second);Mouse(root,"OnMouseDown",Center(source.Bounds));Mouse(root,"OnMouseMove",new(target.Bounds.Left+1,target.Bounds.Top+target.Bounds.Height/2));var drag=Field<App.LauncherInternalDrag>(root,"itemPointer");var view=Field<App.CalendarViewport>(root,"viewport");var w=f.Context.Widgets[0];drag.Update(Center(target.Bounds),0,w,cells,view.ContentBounds,null,root.CurrentContainerId);drag.Update(Center(target.Bounds),550,w,cells,view.ContentBounds,null,root.CurrentContainerId);Mouse(root,"OnMouseMove",Center(target.Bounds));
         root.FolderEditorForChecks=actualDialog?null:_=>cancel?null:new(){Id=Guid.NewGuid(),Name="Neue Gruppe"};using var timer=new System.Windows.Forms.Timer{Interval=30};if(actualDialog){timer.Tick+=(_,_)=>{var dialog=Application.OpenForms.OfType<App.LauncherFolderForm>().FirstOrDefault(d=>ReferenceEquals(d.Owner,root));if(dialog==null)return;timer.Stop();if(cancel){dialog.DialogResult=DialogResult.Cancel;dialog.Close();}else {var save=Descendants(dialog).OfType<Button>().Single(b=>b.Text==App.Localization.Get("LauncherSave","de"));save.PerformClick();}};timer.Start();}
         Mouse(root,"OnMouseUp",Center(target.Bounds));Settle(f,root);
     }
-    static IEnumerable<Control> Descendants(Control c){foreach(Control child in c.Controls){yield return child;foreach(var n in Descendants(child))yield return n;}}
-    static void Gestures(Action<bool,string> check)
+    internal static IEnumerable<Control> Descendants(Control c){foreach(Control child in c.Controls){yield return child;foreach(var n in Descendants(child))yield return n;}}
+    internal static void Gestures(Action<bool,string> check)
     {
         using(var f=Seed())using(var root=Window(f))
         {
@@ -142,12 +142,12 @@ internal static class LauncherPhase03DTests
         }
         Visual(check);
     }
-    static void Visual(Action<bool,string> check)
+    internal static void Visual(Action<bool,string> check)
     {
-        using var f=Seed();using var root=Window(f);var c=f.Context;var w=c.Widgets[0];var folder=(App.FolderLauncherItem)w.Root.Items[2];Open(root,folder.Id);var popup=root.MiniForChecks!;CaptureFamily(root,"01-main-and-mini.png");var nested=folder.Content.Items.OfType<App.FolderLauncherItem>().Single();Open(popup,nested.Id);CaptureFamily(root,"02-subfolder.png");Invoke(popup,"NavigateBack");var cell=Cells(popup).First(x=>x.Entry!=null);Mouse(popup,"OnMouseDown",Center(cell.Bounds));var target=Cells(root).First(x=>x.Entry!=null);var screen=root.PointToScreen(Point.Round(new PointF(target.Bounds.Left+1,target.Bounds.Top+10)));var client=popup.PointToClient(screen);Mouse(popup,"OnMouseMove",new(client.X,client.Y));CaptureFamily(root,"03-drag-from-mini.png");Invoke(popup,"CancelInternalPointer");Invoke(root,"CloseMini");var f2=(App.FolderLauncherItem)c.Widgets[0].Root.Items[3];check(Wait(c.MoveTreeAsync(w.Id,c.State.Version,f2.Id,f2.Content.Items[0].Id,w.Id,c.Widgets[0].Root.Items.Count)).Confirmed,"Visual dissolution fixture uses real atomic operation");Application.DoEvents();CaptureFamily(root,"04-dissolved-folder.png");var current=(App.FolderLauncherItem)c.Widgets[0].Root.Items[2];check(Wait(c.DuplicateFolderAsync(w.Id,c.State.Version,current)).Confirmed,"Visual duplicate fixture uses real subtree operation");Application.DoEvents();CaptureFamily(root,"05-folder-duplicate.png");
+        using var f=Seed();using var root=Window(f);var c=f.Context;var w=c.Widgets[0];var folder=(App.FolderLauncherItem)w.Root.Items[2];Open(root,folder.Id);var popup=root.MiniForChecks!;CaptureFamily(root,"01-main-and-mini.png");var nested=folder.Content.Items.OfType<App.FolderLauncherItem>().Single();Open(popup,nested.Id);CaptureFamily(root,"02-subfolder.png");Invoke(popup.MiniForChecks!,"NavigateBack");var cell=Cells(popup).First(x=>x.Entry!=null);Mouse(popup,"OnMouseDown",Center(cell.Bounds));var target=Cells(root).First(x=>x.Entry!=null);var screen=root.PointToScreen(Point.Round(new PointF(target.Bounds.Left+1,target.Bounds.Top+10)));var client=popup.PointToClient(screen);Mouse(popup,"OnMouseMove",new(client.X,client.Y));CaptureFamily(root,"03-drag-from-mini.png");Invoke(popup,"CancelInternalPointer");Invoke(root,"CloseMini");var f2=(App.FolderLauncherItem)c.Widgets[0].Root.Items[3];check(Wait(c.MoveTreeAsync(w.Id,c.State.Version,f2.Id,f2.Content.Items[0].Id,w.Id,c.Widgets[0].Root.Items.Count)).Confirmed,"Visual dissolution fixture uses real atomic operation");Application.DoEvents();CaptureFamily(root,"04-dissolved-folder.png");var current=(App.FolderLauncherItem)c.Widgets[0].Root.Items[2];check(Wait(c.DuplicateFolderAsync(w.Id,c.State.Version,current)).Confirmed,"Visual duplicate fixture uses real subtree operation");Application.DoEvents();CaptureFamily(root,"05-folder-duplicate.png");
         File.WriteAllText(Path.Combine(Output,"preview.json"),JsonSerializer.Serialize(new{SyntheticOnly=true,SchemaVersion=2,NoProductionFactory=true,NoRealProgramsStarted=true,PopupIsTransient=true},new JsonSerializerOptions{WriteIndented=true}));
     }
-    static void CaptureFamily(App.LauncherWidgetForm root,string name)
+    internal static void CaptureFamily(App.LauncherWidgetForm root,string name)
     {
         Directory.CreateDirectory(Output);foreach(var form in new[]{root,root.MiniForChecks}.Where(x=>x!=null)){Invoke(form!,"RequestIcons");Until(()=>Field<HashSet<string>>(form!,"pending").Count==0);}
         using var main=root.RenderBitmap();var mini=root.MiniForChecks;using var popup=mini?.RenderBitmap();using var image=new Bitmap(main.Width+200,main.Height+330);using(var g=Graphics.FromImage(image)){g.Clear(Color.FromArgb(29,33,40));if(popup!=null&&mini!=null)g.DrawImage(popup,40+mini.Left-root.Left,300+mini.Top-root.Top);g.DrawImage(main,40,300);}image.Save(Path.Combine(Output,name));

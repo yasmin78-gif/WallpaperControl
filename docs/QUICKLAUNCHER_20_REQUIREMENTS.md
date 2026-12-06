@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03D-Abnahme durch den Benutzer vollständig bestätigt, alle elf von elf Prüfpunkten. [Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Der separate Statistikbefund bleibt offen. Phase 03E ausschließlich isoliert beauftragt, keine produktive Aktivierung und keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03D persönlich vollständig abgenommen (11/11), dokumentiert im [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Phase 03E ausschließlich isoliert umgesetzt: temporäre Fensterkaskaden, Leerflächenklick und sichere Mini-Ordnerentfernung. Implementierung uncommittet/unstaged zur manuellen Freigabe. Keine produktive 03E-Aktivierung und keine Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [03E-Bericht](QUICKLAUNCHER_20_PHASE_03E_REPORT.md).
 
 ## Historische Phase-00-Basis und fortgeschriebene Planung
 
@@ -15,7 +17,7 @@ Stand: 05.12.2026. Verbindlicher Funktionsumfang aus dem Phase-00-Auftrag; konkr
 | R01 | `+ Neu` bietet Einzelstarter, Ordner und Multistarter; bestehende Bedienwege bleiben zugänglich | 03/04 | UI |
 | R02 | Einzelstarter starten Programme, Dateisystemordner, HTTP/HTTPS; bestehende Dateien und `.lnk` bleiben nutzbar; Name/Icon, optionale Parameter und Arbeitsverzeichnis | 01/04 | START, REG |
 | R03 | Benannte Ordner enthalten alle drei Typen einschließlich Unterordner; automatische Vorschau oder eigenes Icon | 03 | TREE, ICON |
-| R04 | Temporaerer Mini-Schnellstarter, Root bleibt sichtbar; Unterordner/Zurück im Mini, automatische Größe/Scrollen, keine persistierte Popup-Identitaet | 03/03D | UI, DPI |
+| R04 | Temporäre zusammenhängende Mini-Fensterkaskade für Unterordner; Root und Eltern bleiben sichtbar, automatische Größe/Scrollen, freie Monitorfläche, kein persistierter Mini-Zustand | 03/03D/03E | UI, DPI |
 | R05 | Internes Drag & Drop: hinein, heraus und umsortieren; gezieltes Ablegen eines Einzelstarters auf einen anderen erzeugt Ordner; klare Unterscheidung zum Umsortieren | 03 | DND |
 | R06 | Zyklen, Selbstziele und ungültige Strukturen werden vor jeder Änderung abgewehrt; Kontextmenüs verwalten alle Typen | 01/03 | TREE, TX |
 | R07 | Multistarter: Name/Icon, beliebig viele eigenständig gespeicherte Startaufträge, Programme/Ordner/URLs, individuelle Argumente/Arbeitsverzeichnisse | 04 | MULTI |
@@ -87,3 +89,10 @@ Nur Reduktion von zwei auf ein direktes Kind durch Herausziehen oder Löschen er
 Ordner-Duplizieren kopiert nur den Unterbaum direkt neben das Original, mit neuen IDs und lokalisiertem Kopienamen. Gemeinsame Ressourcen bleiben erhalten. Widget-Duplizieren steht ausschließlich im Widget-Kontextmenü.
 
 Jede neue Drag-Geste bezieht eine frische bestätigte Binding-Version; die laufende Geste bleibt strikt revisionsgebunden. Vor modalen Dialogen werden Capture, Timer und Hover gelöscht. Der Abschluss läuft über den langlebigen Root, auch wenn die Auflösung das Quellpopup bereits geschlossen hat.
+
+## Verbindliche Ergänzung Phase 03E
+
+- Einfacher Leerflächenklick im zugehörigen Hauptwidget schließt dessen ganze Mini-Familie; Widget-Move, Resize, Drag, Scrollbar, Einträge und Bedieneinrichtungen lösen dies nicht aus.
+- Unterordner öffnen weitere Minis, Eltern bleiben sichtbar; Zweigwechsel und Schließen nur im betroffenen Unterzweig, Escape tiefste Ebene, Start/Außenklick ganze Familie. Keine künstliche Zwei-Ebenen-Grenze, keine verwaisten Fenster/Timer/Abonnements.
+- Interne Moves zwischen sämtlichen offenen Ebenen und auf geschlossene Ordner; Zyklen und unabhängige Familien ausgeschlossen. Zentraler Writer, gezielte atomare 2→1-Auflösung und strikte Versionsprüfung unverändert.
+- Mini-Löschen betrifft ausschließlich den angezeigten Ordner: Leerbestätigung oder bei Inhalt drei Optionen mit Name und direkter Anzahl. Einträge verschieben als sichere bevorzugte Aktion erhält Reihenfolge, IDs, Ziele, Icons und Unterbäume am alten Parent-Slot. Löschen samt Inhalt entfernt nur Launcher-Knoten. Abbruch/Persistenzfehler erhalten Daten und Fenster, keine Ressourcenbereinigung.

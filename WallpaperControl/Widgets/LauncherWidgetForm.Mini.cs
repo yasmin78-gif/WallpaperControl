@@ -6,15 +6,42 @@ internal static class LauncherMiniLayout
         float scale=Math.Clamp(dpi,48,768)/96f;int columns=Math.Min(Math.Max(1,cells),Math.Clamp(settings.Columns,2,6));
         return Math.Max(1,Math.Min(columns*LauncherAppearance.CellWidth(settings)+44,(int)(workWidth/scale)));
     }
-    internal static Rectangle Available(Rectangle owner,Rectangle workArea)
+    internal static Rectangle Available(Rectangle owner,Rectangle workArea,int dpi=96)
     {
-        var above=new Rectangle(workArea.Left,workArea.Top,workArea.Width,Math.Max(0,owner.Top-workArea.Top-6));
-        var below=new Rectangle(workArea.Left,Math.Min(workArea.Bottom,owner.Bottom+6),workArea.Width,Math.Max(0,workArea.Bottom-owner.Bottom-6));
-        if(above.Height>=120)return above;if(below.Height>=120)return below;
-        var left=new Rectangle(workArea.Left,workArea.Top,Math.Max(0,owner.Left-workArea.Left-6),workArea.Height);
-        var right=new Rectangle(Math.Min(workArea.Right,owner.Right+6),workArea.Top,Math.Max(0,workArea.Right-owner.Right-6),workArea.Height);
-        if(Math.Max(left.Width,right.Width)>=140)return left.Width>right.Width?left:right;return Rectangle.Empty;
+        float scale=Math.Clamp(dpi,48,768)/96f;int gap=(int)Math.Ceiling(6*scale),minWidth=(int)Math.Ceiling(140*scale),minHeight=(int)Math.Ceiling(120*scale);
+        var above=new Rectangle(workArea.Left,workArea.Top,workArea.Width,Math.Max(0,owner.Top-workArea.Top-gap));
+        var below=new Rectangle(workArea.Left,Math.Min(workArea.Bottom,owner.Bottom+gap),workArea.Width,Math.Max(0,workArea.Bottom-owner.Bottom-gap));
+        bool Fits(Rectangle r)=>r.Width>=minWidth&&r.Height>=minHeight;
+        if(Fits(above))return above;if(Fits(below))return below;
+        var left=new Rectangle(workArea.Left,workArea.Top,Math.Max(0,owner.Left-workArea.Left-gap),workArea.Height);
+        var right=new Rectangle(Math.Min(workArea.Right,owner.Right+gap),workArea.Top,Math.Max(0,workArea.Right-owner.Right-gap),workArea.Height);
+        if(Fits(left)&&(!Fits(right)||left.Width>right.Width))return left;return Fits(right)?right:Rectangle.Empty;
     }
+    internal static Rectangle CascadeArea(Rectangle parent,IReadOnlyList<Rectangle> ancestors,Rectangle workArea,int dpi)
+    {
+        int gap=(int)Math.Ceiling(6*Math.Clamp(dpi,48,768)/96f),minWidth=(int)Math.Ceiling(140*dpi/96f),minHeight=(int)Math.Ceiling(120*dpi/96f);
+        var free=new List<Rectangle>{workArea};
+        foreach(var occupied in ancestors)
+        {
+            var block=occupied;block.Inflate(gap,gap);var next=new List<Rectangle>();
+            foreach(var region in free)
+            {
+                var hit=Rectangle.Intersect(region,block);if(hit.IsEmpty){next.Add(region);continue;}
+                if(hit.Left>region.Left)next.Add(Rectangle.FromLTRB(region.Left,region.Top,hit.Left,region.Bottom));
+                if(hit.Right<region.Right)next.Add(Rectangle.FromLTRB(hit.Right,region.Top,region.Right,region.Bottom));
+                if(hit.Top>region.Top)next.Add(Rectangle.FromLTRB(hit.Left,region.Top,hit.Right,hit.Top));
+                if(hit.Bottom<region.Bottom)next.Add(Rectangle.FromLTRB(hit.Left,hit.Bottom,hit.Right,region.Bottom));
+            }
+            free=next;
+        }
+        var valid=free.Where(r=>r.Width>=minWidth&&r.Height>=minHeight).ToArray();
+        int Priority(Rectangle r)=>r.Left>=parent.Right+gap?0:r.Right<=parent.Left-gap?1:2;
+        if(valid.Length>0)return valid.OrderBy(Priority).ThenBy(r=>Math.Abs(Math.Clamp(parent.Top,r.Top,Math.Max(r.Top,r.Bottom-minHeight))-parent.Top)).ThenByDescending(r=>(long)r.Width*r.Height).First();
+        // Crowded desktop: keep the root visible; overlap minis only as a last resort.
+        return Available(ancestors[^1],workArea,dpi);
+    }
+    internal static Point CascadePosition(Rectangle anchor,Size size,Rectangle area)
+        =>new(Math.Clamp(anchor.Right+6,area.Left,Math.Max(area.Left,area.Right-size.Width)),Math.Clamp(anchor.Top-54,area.Top,Math.Max(area.Top,area.Bottom-size.Height)));
     internal static Point Position(Rectangle anchor,Size size,Rectangle workArea)
     {
         int x=Math.Clamp(anchor.Left+(anchor.Width-size.Width)/2,workArea.Left,Math.Max(workArea.Left,workArea.Right-size.Width));
@@ -25,6 +52,7 @@ internal static class LauncherMiniLayout
 }
 internal sealed partial class LauncherWidgetForm
 {
+    // Each surface owns exactly its next branch; only the root owns family guards.
     private readonly LauncherWidgetForm? popupOwner;
     private readonly Guid? miniAnchor;
     private LauncherWidgetForm? mini;
@@ -32,13 +60,17 @@ internal sealed partial class LauncherWidgetForm
     private bool structuralPending,refreshingFamily;
     private readonly System.Windows.Forms.Timer miniGuard=new(){Interval=40};
     private IntPtr foregroundAtOpen;
-    private bool pointerWasDown;
+    private bool pointerWasDown,escapeWasDown;
     private Guid? requestedManagerContainer;
+    private Point? blankPress;
+    private Point blankOwnerLocation;
+    private bool blankMoved,suppressBlankMove;
     private bool IsMini=>popupOwner!=null;
-    private LauncherWidgetForm FamilyRoot=>popupOwner??this;
-    private bool CanNavigateBack=>navigation!=null&&(IsMini?navigation.CurrentId!=miniAnchor:!navigation.IsRoot);
+    private LauncherWidgetForm FamilyRoot=>popupOwner?.FamilyRoot??this;
+    private bool CanNavigateBack=>IsMini?popupOwner!.IsMini:navigation?.IsRoot==false;
     internal LauncherWidgetForm? MiniForChecks=>mini;
     internal Guid? ManagerContainerId=>requestedManagerContainer??CurrentContainerId;
+    internal IEnumerable<LauncherWidgetForm> FamilySurfaces { get {for(LauncherWidgetForm? f=FamilyRoot;f!=null;f=f.mini)yield return f;} }
     private void ConnectPopupLifetime()
     {
         if(!IsMini&&settings.Binding is {} binding)binding.Context.Changed+=FamilyChanged;
@@ -58,43 +90,67 @@ internal sealed partial class LauncherWidgetForm
     }
     private Point ToScreenPoint(PointF logical)=>PointToScreen(new((int)Math.Round(logical.X*viewport.Scale),(int)Math.Round(logical.Y*viewport.Scale)));
     private PointF FromScreenPoint(Point screen){var physical=PointToClient(screen);return new(physical.X/viewport.Scale,physical.Y/viewport.Scale);}
-    private LauncherWidgetForm? SurfaceAt(Point screen)
-    {
-        if(mini is {IsDisposed:false,Visible:true} popup&&popup.RectangleToScreen(popup.ClientRectangle).Contains(screen))return popup;
-        return !disposed&&RectangleToScreen(ClientRectangle).Contains(screen)?this:null;
-    }
+    private LauncherWidgetForm? SurfaceAt(Point screen)=>FamilyRoot.FamilySurfaces.Reverse().FirstOrDefault(f=>!f.disposed&&f.Visible&&f.RectangleToScreen(f.ClientRectangle).Contains(screen));
     private void OpenMini(Guid id)
     {
-        if(IsMini||navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||structuralPending)return;
-        if(mini?.miniAnchor==id){CloseMini();return;}CloseMini();var anchor=CellScreenBounds(id);if(LauncherMiniLayout.Available(RectangleToScreen(ClientRectangle),Screen.FromRectangle(anchor).WorkingArea).IsEmpty){tooltip.Show(Localization.Get("LauncherMiniNoSpace",language),this,10,10,4000);return;}var projected=ScopedBinding!.Context.ProjectWidget(ScopedBinding.WidgetId);
-        var popup=new LauncherWidgetForm(projected,language,_=>{},_=>throw new InvalidOperationException("Popup uses central container operations"),()=>{if(mini==null)return;requestedManagerContainer=mini.CurrentContainerId;structuralPending=true;try{manage();}finally{structuralPending=false;requestedManagerContainer=null;}},popupOwner:this,popupFolder:id);
-        popup.FolderEditorForChecks=FolderEditorForChecks;popup.FolderRemovalForChecks=FolderRemovalForChecks;popup.EntryEditorForChecks=EntryEditorForChecks;
-        mini=popup;popup.TopMost=true;popup.ApplyTheme(dark);popup.Show();popup.PositionMini();foregroundAtOpen=Foreground();pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;miniGuard.Start();
+        var root=FamilyRoot;
+        if(navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||root.structuralPending||ScopedBinding is not {} binding)return;
+        if(mini?.miniAnchor==id){CloseMini();return;}CloseMini();
+        if(AreaForChild(id).IsEmpty){tooltip.Show(Localization.Get("LauncherMiniNoSpace",language),this,10,10,4000);return;}
+        var popup=new LauncherWidgetForm(binding.Context.ProjectWidget(binding.WidgetId),language,_=>{},_=>throw new InvalidOperationException("Popup uses central container operations"),()=>{if(mini==null)return;root.requestedManagerContainer=mini.CurrentContainerId;root.structuralPending=true;try{root.manage();}finally{root.structuralPending=false;root.requestedManagerContainer=null;}},popupOwner:this,popupFolder:id);
+        popup.FolderEditorForChecks=FolderEditorForChecks;popup.FolderRemovalForChecks=FolderRemovalForChecks;popup.EntryEditorForChecks=EntryEditorForChecks;popup.MiniRemovalForChecks=MiniRemovalForChecks;
+        mini=popup;popup.TopMost=true;popup.ApplyTheme(dark);popup.Show();popup.PositionMini();
+        root.foregroundAtOpen=Foreground();root.pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;root.escapeWasDown=(GetAsyncKeyState(0x1B)&0x8000)!=0;root.miniGuard.Start();
     }
-    private void PositionMini(){if(!IsMini||miniAnchor is not Guid anchor||disposed||FamilyRoot.dragSource!=null)return;var rect=FamilyRoot.CellScreenBounds(anchor);var area=LauncherMiniLayout.Available(FamilyRoot.RectangleToScreen(FamilyRoot.ClientRectangle),Screen.FromRectangle(rect).WorkingArea);if(area.IsEmpty){FamilyRoot.CloseMini();return;}Location=LauncherMiniLayout.Position(rect,Size,area);}
-    private Rectangle MiniAvailableArea(){var rect=FamilyRoot.CellScreenBounds(miniAnchor??Guid.Empty);return LauncherMiniLayout.Available(FamilyRoot.RectangleToScreen(FamilyRoot.ClientRectangle),Screen.FromRectangle(rect).WorkingArea);}
+    private Rectangle AreaForChild(Guid anchor)
+    {
+        var work=Screen.FromRectangle(CellScreenBounds(anchor)).WorkingArea;
+        if(!IsMini)return LauncherMiniLayout.Available(RectangleToScreen(ClientRectangle),work,DeviceDpi);
+        var ancestors=new List<Rectangle>();for(LauncherWidgetForm? f=this;f!=null;f=f.popupOwner)ancestors.Add(f.RectangleToScreen(f.ClientRectangle));
+        return LauncherMiniLayout.CascadeArea(RectangleToScreen(ClientRectangle),ancestors,work,DeviceDpi);
+    }
+    private void PositionMini()
+    {
+        if(!IsMini||miniAnchor is not Guid anchor||disposed||FamilyRoot.dragSource!=null)return;
+        var area=popupOwner!.AreaForChild(anchor);if(area.IsEmpty){CloseBranch();return;}
+        Location=popupOwner.IsMini?LauncherMiniLayout.CascadePosition(popupOwner.CellScreenBounds(anchor),Size,area):LauncherMiniLayout.Position(popupOwner.CellScreenBounds(anchor),Size,area);
+    }
+    private Rectangle MiniAvailableArea()=>popupOwner?.AreaForChild(miniAnchor??Guid.Empty)??Rectangle.Empty;
     private void SyncMini()
     {
-        if(IsMini||mini is not {} popup||popup.disposed)return;
+        if(mini is not {} popup||popup.disposed)return;
         var binding=ScopedBinding;var widget=binding?.Context.Widgets.FirstOrDefault(w=>w.Id==binding.WidgetId);
-        if(disposed||widget==null||!widget.Enabled||popup.miniAnchor is not Guid anchor||LauncherOperations.Locate(widget,anchor)?.Item is not FolderLauncherItem){CloseMini();return;}
+        if(disposed||widget==null||!widget.Enabled||popup.miniAnchor is not Guid anchor||LauncherOperations.Container(widget,navigation!.CurrentId)?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==anchor)!=true){CloseMini();return;}
         popup.Apply(binding!.Context.ProjectWidget(binding.WidgetId),language);popup.ApplyTheme(dark);
     }
     private void CheckMiniDismissal(Point screen,bool down,bool escape,IntPtr foreground)
     {
-        if(mini==null)return;bool click=down&&!pointerWasDown;pointerWasDown=down;
-        if(structuralPending||dragSource!=null||entryActionPending||mini.entryActionPending||menu.Visible||mini.menu.Visible||newTypes?.Visible==true||mini.newTypes?.Visible==true)return;
-        if(escape||click&&SurfaceAt(screen)==null||foreground!=foregroundAtOpen&&foreground!=Handle&&foreground!=mini.Handle)CloseMini();
+        if(mini==null)return;bool click=down&&!pointerWasDown,escapePressed=escape&&!escapeWasDown;pointerWasDown=down;escapeWasDown=escape;
+        var surfaces=FamilySurfaces.ToArray();
+        if(structuralPending||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
+        if(escapePressed){CloseDeepestMini();return;}
+        if(click&&SurfaceAt(screen)==null||foreground!=foregroundAtOpen&&!surfaces.Any(f=>f.Handle==foreground))CloseMini();
     }
+    private void CloseDeepestMini(){var deepest=FamilySurfaces.Last();if(deepest.IsMini)deepest.CloseBranch();}
+    private void CloseBranch()=>popupOwner?.CloseMini();
     private void CloseMini()
     {
-        if(IsMini){FamilyRoot.CloseMini();return;}var popup=mini;mini=null;miniGuard.Stop();if(popup==null)return;
-        if(dragSource!=null)dragSource.CancelInternalPointer();popup.Close();popup.Dispose();
+        var root=FamilyRoot;var popup=mini;mini=null;if(popup==null)return;
+        if(root.dragSource!=null)root.dragSource.CancelInternalPointer();popup.Close();popup.Dispose();
+        if(root.mini==null)root.miniGuard.Stop();
+    }
+    private bool IsBlankPoint(PointF p)
+    {
+        if(p.Y<HeaderHeight&&p.X>=renderWidth-40)return false;
+        if(resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24)return false;
+        var track=viewport.Track;track.Inflate(7,0);if(viewport.CanScroll&&track.Contains(p))return false;
+        return !viewport.ContentBounds.Contains(p)||!cells.Any(c=>c.Bounds.Contains(p));
     }
     private void DisposePopupLifetime()
     {
         if(!IsMini&&settings.Binding is {} binding)binding.Context.Changed-=FamilyChanged;
-        if(IsMini){if(ReferenceEquals(FamilyRoot.mini,this)){FamilyRoot.mini=null;FamilyRoot.miniGuard.Stop();}}
-        else CloseMini();miniGuard.Dispose();
+        CloseMini();
+        if(IsMini&&ReferenceEquals(popupOwner!.mini,this))popupOwner.mini=null;
+        if(FamilyRoot.mini==null)FamilyRoot.miniGuard.Stop();miniGuard.Dispose();
     }
 }

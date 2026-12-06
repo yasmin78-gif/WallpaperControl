@@ -1,6 +1,8 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell, 06.12.2026: Persönliche produktive Phase-03D-Abnahme durch den Benutzer vollständig bestätigt, alle elf von elf Prüfpunkten. [Abnahmebestätigung](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Der separate Statistikbefund bleibt offen. Phase 03E ausschließlich isoliert beauftragt, keine produktive Aktivierung und keine Phase 04. R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+> Aktuell, 06.12.2026: Phase 03D persönlich vollständig abgenommen (11/11), dokumentiert im [Abnahmebericht](QUICKLAUNCHER_20_PHASE_03D_ACCEPTANCE_REPORT.md). Phase 03E ausschließlich isoliert umgesetzt: temporäre Fensterkaskaden, Leerflächenklick und sichere Mini-Ordnerentfernung. Implementierung uncommittet/unstaged zur manuellen Freigabe. Keine produktive 03E-Aktivierung und keine Phase 04. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates.
+>
+> [03E-Bericht](QUICKLAUNCHER_20_PHASE_03E_REPORT.md).
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 
@@ -157,7 +159,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → gemeinsame manuelle Abnahme → eigener Phase-04-Auftrag → 04a/b/c → 05a/b/c → 06a/b/c → 07`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -191,4 +193,12 @@ Herkunfts-/Recovery-Nachweise und persönliche Bedienungsprüfung beider Gates.
 
 ## Phase 03D - Mini-Schnellstarter und Korrekturen
 
-Abhängigkeit: 03A/B/C und persönliche Teilrückmeldung acht von elf Punkten, keine Gesamtfreigabe. Temporaeres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Implementierung als be3b8a0 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme offen. Phase 04 bleibt gesperrt.
+Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8/11). Temporäres Mini, Root-Mini-Drag, atomare gezielte Ordnerauflösung, Unterbaumkopie und wiederholbare modale Drag-Sitzungen. Unverändertes Schema/D12. Isolierte Regression, fünf Vorschauen und GIF. Implementierung als be3b8a0 gesichert und nach ausdrücklicher Freigabe kontrolliert gestartet; persönliche Funktionsabnahme inzwischen vollständig bestätigt (11/11). Phase 04 bleibt gesperrt.
+
+## Phase 03E – erweiterte Mini-Bedienung
+
+- Voraussetzung: vollständige persönliche Phase-03D-Abnahme (11/11), Dokumentation separat als `433dec5` gesichert.
+- Zusammenhängende temporäre Fensterkaskaden, Leerflächenklick mit sicherer Gestenabgrenzung, Drag über alle offenen Ebenen und Mini-Ordnerlöschung mit atomarer Übernahme der Kinder.
+- Bestehendes Schema 2, D12, Versionsschutz, Ressourcenschutz und Phase-06-Grenze unverändert.
+- Ausschließlich isolierte Implementierung, automatisiert bediente WinForms-Prüfungen, sechs tatsächliche synthetische Renderings und GIF; alte relevante Gruppen und Release-Build.
+- 03E uncommittet/unstaged zur gemeinsamen manuellen Freigabe. Keine produktive Aktivierung/Dateneingriffe/Neustarts, kein Phase-04-Beginn.
