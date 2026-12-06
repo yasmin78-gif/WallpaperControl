@@ -10,7 +10,7 @@ Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
 - `docs/` für Dokumentationsänderungen.
 - `release/` für Release-Vorbereitungen.
 
-Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-05`.
+Aktueller Entwicklungsbranch: `feature/quicklauncher-20-phase-06`.
 Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
 `feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
 `feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
@@ -44,41 +44,41 @@ R20 Journal-Fortführung und R21 Wiederherstellungsassistent bleiben verbindlich
 Phase-07-Release-Gates, bis gesonderter Freigabe nur geplant.
 Private Belege/Sicherungen/Freigaben/Startpfade außerhalb Git.
 
-## Aktueller Stand: Phase 05A/B/C zur persönlichen F5-Abnahme
+## Aktueller Stand: Phase 06A/B/C/D zur persönlichen F5-Abnahme
 
-Phase 03 vollständig abgeschlossen (03D 11/11, 03E 12/12, 03F 8/8), Abschluss
-23f1ae4. Phase 04 persönlich produktiv abgenommen und als afed9f5 gesichert,
-einschließlich Multistarter-Drops aus Explorer/Startmenü und echter Programmstarts.
-Phase 05.0 persönlich mit 7/7 Punkten vollständig abgenommen, Commit aab8696.
-Regulärer F5-/Strg+F5-/Debug-/Release-Start ohne manuelle Aktivierungsparameter
-bleibt verbindlich. Keine separate Kandidatenerstellung mehr für diese Abnahme.
-Vorhandene migrierte Profile behalten Herkunft und Format-2-Recovery-Bindung;
-native Profile eigene Ursprungs-/Abschlussbelege. Kein Fallback/Reset/Remigration.
+Phase 03 abgeschlossen (03D 11/11, 03E 12/12, 03F 8/8), Abschluss 23f1ae4.
+Phase 04 persönlich produktiv abgenommen und als afed9f5 gesichert. Phase 05.0
+persönlich 7/7, Commit aab8696; Phase 05A/B/C persönlich 14/14, Commit 39f56e0.
+Phase 06A/B/C/D gemeinsam beauftragt und isoliert umgesetzt. Regulärer Start über
+F5/Strg+F5/Debug/Release ohne manuelle Aktivierung bleibt verbindlich. Keine
+separaten Kandidaten. Bestehende Herkunft und Format-2-Recovery-Bindung erhalten.
 
-Phase 05A/B/C gemeinsam implementiert: atomare Ordner-/Widget-Umwandlungen,
-D11-Herkunft, zentrale Writerqueue, Ressourcenhaltung und Dialoghierarchie.
-SchemaVersion bleibt 2; optionale Conversion-Metadaten (FormatVersion 1) sichern
-auch Widget-/Ordner-Erweiterungen und das Ordnericon beim Wechsel der Hülle.
-Aktive Quellwidget-Multistarter sperren Umwandlungen; keine Änderung von D08,
-kein Beenden gestarteter Programme. Laufende Zielwidget-Folgen bleiben erhalten.
+Einheitliches internes Drag & Drop über Hauptwidgets und sämtliche Minis:
+normal verschieben, Strg kopieren, Zustand beim Ablegen maßgeblich; Esc bricht ab.
+Eindeutige Sitzung pro Kontext, externe Datei-/Startmenü-Drops getrennt erhalten.
+Zentrale aggregatweite Transaktion, stabile Quell-/Ziel-/Anker-IDs, Fingerprint-
+Prüfung und aktuelle bestätigte Revision; kein veralteter nackter Listenindex.
+Verschieben erhält IDs, tiefe Kopie erneuert sämtliche aktiven Eintrags-/Job-IDs,
+behält D11-Provenienz und sichere gemeinsame Ressourcen. Gezielte Ordnerauflösung
+nur nach tatsächlicher Entnahme; No-op erzeugt keine Speichertransaktion.
+Aktive Quellwidget-Folgen sperren widgetübergreifendes Verschieben; Kopieren ist
+möglich ohne Laufzustandsübernahme. Innerhalb derselben Besitzerinstanz bleiben
+aktive Folgen erhalten. D08 unverändert, gestartete Programme niemals beenden.
+Schema 2 und bestehende Schutzmechanismen bleiben erhalten. Unklarer Ausgang
+bleibt gesperrt; keine automatische Rücksicherung, Remigration oder Legacy-Rückkehr.
+
 Nur isolierte Tests. Vor persönlicher F5-Abnahme aktuellen realen Bestand lesend
-prüfen und neue vollständige ruhende private Sicherung unabhängig verifizieren.
-Kein produktiver Start, keine produktiven CRUD-/Fehlertests durch den Agenten.
-Phase-05-Änderungen bleiben uncommittet und unstaged, Index leer; zur persönlichen
-Abnahme anhalten. Bericht: docs/QUICKLAUNCHER_20_PHASE_05_REPORT.md.
-Checkliste: docs/QUICKLAUNCHER_20_PHASE_05_MANUAL_ACCEPTANCE.md.
-Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
+prüfen und neue ruhende Vollsicherung unabhängig verifizieren. Agent startet und
+beendet keine produktive Instanz. Keine produktiven CRUD-/Fehlertests. Phase-06-
+Änderungen bleiben uncommittet und unstaged; Index leer. Bericht und Checkliste:
+docs/QUICKLAUNCHER_20_PHASE_06_REPORT.md,
+docs/QUICKLAUNCHER_20_PHASE_06_MANUAL_ACCEPTANCE.md.
+Zur persönlichen Abnahme halten, keine Prüfung nicht vorhandener Monitor-/DPI-
+Konfigurationen behaupten. Phase 07 bleibt gesperrt. Statistikbefund separat offen;
+R20 Journal-Fortführung und R21 Wiederherstellungsassistent verpflichtende Gates.
+Keine Installation, Versionsanhebung, Autostartänderung, Ressourcenbereinigung,
+Statistikreparatur, Merge/Rebase/Push. Alte Stände und private Belege erhalten.
 
-Phase 06 bleibt gesperrt. Verbindlicher Vertrag weiterhin nur dokumentiert:
-Drag ohne Modifikator verschiebt, Strg+Drag kopiert, Esc bricht ab; Modifikator
-während Drag wechselbar, eindeutiges Feedback; innerhalb eines Widgets, zwischen
-Minis und unabhängigen Widgets. Tiefe Ordner-/Multistarterkopien mit neuen IDs;
-Ordnerauflösung nur nach tatsächlicher Entfernung. Keine Implementierung vor Freigabe.
-Statistikbefund separat offen; R20/R21 weiterhin verpflichtende Phase-07-Release-Gates.
-Keine Statistikreparatur, Installation, Versionsanhebung, Autostartänderung,
-Ressourcenbereinigung, automatischer Rollback, Merge/Rebase/Push. Alte Kandidaten,
-private Freigaben, Backups, Legacy-Original und installierte 2.7.0 erhalten.
+## Folgeauftrag Phase 07A/B
 
-## Folgeauftrag Phase 06
-
-Phase 05A/B/C persönlich vollständig abgenommen, 14/14 Punkte erfolgreich. Sämtliche zugehörigen Änderungen sichern; danach Branch feature/quicklauncher-20-phase-06 auf Basis des abgeschlossenen Stands erstellen. Phase 06A/B/C/D (widgetübergreifendes Drag & Drop, Strg-Kopie, Esc-Abbruch, visuelles Feedback und isolierte Tests) ausdrücklich beauftragt. Frühere Phase-06-Sperre damit aufgehoben. Phase 07 bleibt gesperrt. Vor persönlicher F5-Abnahme lesende Kompatibilität und neue ruhende unabhängige Vollsicherung, keine produktive Instanz eigenmächtig starten/beenden. Phase-06-Änderungen uncommittet/unstaged vorlegen. Statistikbefund offen, R20/R21 verpflichtend.
+Phase 06 persönlich vollständig abgenommen (19/19), sämtliche Änderungen jetzt sichern. Danach Branch feature/quicklauncher-20-phase-07 auf abgeschlossenem Stand erstellen. R20 sichere Journal-Fortführung (ursprünglich Budget/Archiv/Checkpoint) und R21 Recovery-Assistent gemeinsam beauftragt. Vor Implementierung vollständige Bestandsaufnahme und Entscheidungsmatrix, bei grundlegenden unauflösbaren Widersprüchen betreffenden Teil anhalten. Nur isolierte Recovery-/Crash-Prüfungen; kein produktiver Start/Stop/Restore. Vor F5 lesende Bestandskompatibilität und neue ruhende unabhängige Vollsicherung. Isolierten synthetischen Assistentenharness bereitstellen. 07A/B uncommittet/unstaged zur persönlichen Abnahme, Phase 07C/D und Veröffentlichung gesperrt. Statistikbefund offen.

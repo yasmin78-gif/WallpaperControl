@@ -2108,4 +2108,8 @@ Versión instalada: {0}
   <data name="LauncherConversionNoTarget" xml:space="preserve"><value>No hay otro lanzador adecuado. Cree primero otro lanzador.</value></data>
   <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversión bloqueada: hay un lanzador múltiple en ejecución en el widget de origen. Espere a que termine la secuencia. No se cerrarán los programas ya iniciados.</value></data>
   <data name="LauncherConversionPreview" xml:space="preserve"><value>Mover «{0}» con sus {1} entradas raíz, incluidas subcarpetas y lanzadores múltiples, a «{2}», dentro de «{3}», como carpeta «{4}». El widget de origen solo se elimina tras guardar correctamente.</value></data>
+  <data name="LauncherDragMove" xml:space="preserve"><value>Mover</value></data>
+  <data name="LauncherDragCopy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="LauncherDragInvalid" xml:space="preserve"><value>Destino no válido</value></data>
+  <data name="LauncherDragRunning" xml:space="preserve"><value>Este lanzador no se puede mover a otro widget durante una secuencia de inicio.</value></data>
 </root>

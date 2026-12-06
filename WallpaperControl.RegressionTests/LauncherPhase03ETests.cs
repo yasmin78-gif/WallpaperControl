@@ -172,7 +172,7 @@ internal static class LauncherPhase03ETests
         {
             var chain=Cascade(f,root,3);f.External(d=>d.Widgets[1].Root.Items=[new App.FolderLauncherItem{Id=Guid.NewGuid(),Name="Independent"}]);
             using var other=new App.LauncherWidgetForm(f.Context.ProjectWidget(f.Context.Widgets[1].Id),"de",_=>{},_=>throw new Exception(),()=>{});other.Location=new(1800,700);other.Show();Application.DoEvents();Click(other,f.Context.Widgets[1].Root.Items[0].Id);string stable=Raw(f);
-            var source=f.Context.Widgets[0].Root.Items.OfType<App.SingleLauncherItem>().First();Drag(root,source.Id,other,Center(Cells(other).Last().Bounds));Settle(f,root);check(Raw(f)==stable&&root.FamilySurfaces.Count()==4&&other.MiniForChecks!=null,"Independent-family drag remains invalid and preserves both cascades");
+            var source=f.Context.Widgets[0].Root.Items.OfType<App.SingleLauncherItem>().First();Drag(root,source.Id,other,Center(Cells(other).Last().Bounds));Settle(f,root);check(Raw(f)!=stable&&App.LauncherOperations.Locate(f.Context.Widgets[0],source.Id)==null&&App.LauncherOperations.Locate(f.Context.Widgets[1],source.Id)!=null&&root.FamilySurfaces.Count()==4&&other.MiniForChecks!=null,"Independent-family drag moves exactly one entry and preserves both cascades");
             Mouse(root,"OnMouseDown",new(80,root.Height-40));Mouse(root,"OnMouseUp",new(80,root.Height-40));check(root.MiniForChecks==null&&other.MiniForChecks!=null,"Root blank click closes only its own family");
         }
         using(var f=Nested())using(var root=Window(f))

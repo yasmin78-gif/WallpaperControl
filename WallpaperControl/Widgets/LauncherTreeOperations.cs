@@ -14,7 +14,7 @@ internal static partial class LauncherOperations
         return Walk(w.Root,[w.Id])?.ToArray()??[];
     }
     internal static int Descendants(FolderLauncherItem f)=>f.Content.Items.Sum(i=>1+(i is FolderLauncherItem child?Descendants(child):0));
-    internal static string Fingerprint(LauncherItem item)=>System.Text.Json.JsonSerializer.Serialize<LauncherItem>(item);
+    internal static string Fingerprint(LauncherItem item)=>LauncherDocumentJson.Fingerprint<LauncherItem>(item);
     internal static LauncherOperationDecision Move(LauncherWidgetSettings w,Guid sourceContainer,Guid itemId,Guid targetContainer,int index)
     {
         var source=Container(w,sourceContainer);var target=Container(w,targetContainer);var item=source?.Items.FirstOrDefault(i=>i.Id==itemId);

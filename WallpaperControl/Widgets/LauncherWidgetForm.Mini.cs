@@ -116,7 +116,7 @@ internal sealed partial class LauncherWidgetForm
     }
     private void PositionMini()
     {
-        if(!IsMini||miniAnchor is not Guid anchor||disposed||FamilyRoot.dragSource!=null)return;
+        if(!IsMini||miniAnchor is not Guid anchor||disposed||activeDragSource!=null)return;
         var area=popupOwner!.AreaForChild(anchor);if(area.IsEmpty){CloseBranch();return;}
         Location=popupOwner.IsMini?LauncherMiniLayout.CascadePosition(popupOwner.CellScreenBounds(anchor),Size,area):LauncherMiniLayout.Position(popupOwner.CellScreenBounds(anchor),Size,area);
     }
@@ -132,7 +132,7 @@ internal sealed partial class LauncherWidgetForm
     {
         if(mini==null)return;bool click=down&&!pointerWasDown,escapePressed=escape&&!escapeWasDown;pointerWasDown=down;escapeWasDown=escape;
         var surfaces=FamilySurfaces.ToArray();
-        if(LauncherDialogs.IsActive(this)||structuralPending||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
+        if(LauncherDialogs.IsActive(this)||structuralPending||activeDragSource!=null||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
         if(escapePressed){CloseDeepestMini();return;}
         if(click&&SurfaceAt(screen)==null||foreground!=foregroundAtOpen&&!surfaces.Any(f=>f.Handle==foreground))CloseMini();
     }
@@ -153,6 +153,7 @@ internal sealed partial class LauncherWidgetForm
     }
     private void DisposePopupLifetime()
     {
+        if(ReferenceEquals(activeDragSource,this)||ReferenceEquals(activeDragSource?.FamilyRoot.dragTarget,this))activeDragSource?.CancelInternalPointer();
         if(!IsMini&&settings.Binding is {} binding){binding.Context.Changed-=FamilyChanged;binding.Context.MultiRunner.Changed-=MultiChanged;}
         CloseMini();
         if(IsMini&&ReferenceEquals(popupOwner!.mini,this))popupOwner.mini=null;

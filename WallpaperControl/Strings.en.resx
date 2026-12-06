@@ -2108,4 +2108,8 @@ Would you like to open the release page?</value>
   <data name="LauncherConversionNoTarget" xml:space="preserve"><value>No suitable other launcher is available. Create another launcher first.</value></data>
   <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversion blocked: a multi launcher is still running in the source widget. Wait for the sequence to finish. Started programs will not be terminated.</value></data>
   <data name="LauncherConversionPreview" xml:space="preserve"><value>Move “{0}” with all {1} root entries, including subfolders and multi launchers, into “{2}” under “{3}” as folder “{4}”. The source widget is removed only after saving succeeds.</value></data>
+  <data name="LauncherDragMove" xml:space="preserve"><value>Move</value></data>
+  <data name="LauncherDragCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="LauncherDragInvalid" xml:space="preserve"><value>Invalid destination</value></data>
+  <data name="LauncherDragRunning" xml:space="preserve"><value>This launcher cannot be moved to another widget while a multistarter sequence is running.</value></data>
 </root>

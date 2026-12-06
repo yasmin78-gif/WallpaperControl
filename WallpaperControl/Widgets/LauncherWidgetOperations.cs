@@ -3,7 +3,7 @@ using System.Text;
 namespace WallpaperControl;
 internal sealed partial class LauncherAggregateContext
 {
-    internal static string WidgetFingerprint(LauncherWidgetSettings widget)=>LauncherBackupStore.Hash(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(widget)));
+    internal static string WidgetFingerprint(LauncherWidgetSettings widget)=>LauncherBackupStore.Hash(Encoding.UTF8.GetBytes(LauncherDocumentJson.Fingerprint(widget)));
     internal Task<LauncherCommitResult> CreateWidgetAsync(LauncherVersion? version,Guid id,Rectangle workArea)
         =>Enqueue(()=>Execute(version,d=>
         {

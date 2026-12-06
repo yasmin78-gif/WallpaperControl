@@ -2108,4 +2108,8 @@ Voulez-vous ouvrir la page de la version ?</value>
   <data name="LauncherConversionNoTarget" xml:space="preserve"><value>Aucun autre lanceur compatible disponible. Créez d’abord un autre lanceur.</value></data>
   <data name="LauncherConversionRunning" xml:space="preserve"><value>Conversion bloquée : un lanceur multiple est encore actif dans le widget source. Attendez la fin de la séquence. Les programmes déjà lancés ne seront pas arrêtés.</value></data>
   <data name="LauncherConversionPreview" xml:space="preserve"><value>Déplacer « {0} » et ses {1} entrées racines, sous-dossiers et lanceurs multiples compris, vers « {2} », sous « {3} », dans le dossier « {4} ». Le widget source n’est supprimé qu’après enregistrement réussi.</value></data>
+  <data name="LauncherDragMove" xml:space="preserve"><value>Déplacer</value></data>
+  <data name="LauncherDragCopy" xml:space="preserve"><value>Copier</value></data>
+  <data name="LauncherDragInvalid" xml:space="preserve"><value>Destination non valide</value></data>
+  <data name="LauncherDragRunning" xml:space="preserve"><value>Ce lanceur ne peut pas être déplacé vers un autre widget pendant une séquence de lancement.</value></data>
 </root>

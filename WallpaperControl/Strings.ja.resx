@@ -2080,4 +2080,8 @@
   <data name="LauncherConversionNoTarget" xml:space="preserve"><value>適切な移動先のランチャーがありません。先に別のランチャーを作成してください。</value></data>
   <data name="LauncherConversionRunning" xml:space="preserve"><value>変換できません：元のウィジェットでマルチランチャーが実行中です。処理の完了をお待ちください。起動済みのプログラムは終了されません。</value></data>
   <data name="LauncherConversionPreview" xml:space="preserve"><value>「{0}」のルート項目 {1} 件をサブフォルダーやマルチランチャーごと、「{2}」の「{3}」へフォルダー「{4}」として移動します。元のウィジェットは保存に成功した後で削除されます。</value></data>
+  <data name="LauncherDragMove" xml:space="preserve"><value>移動</value></data>
+  <data name="LauncherDragCopy" xml:space="preserve"><value>コピー</value></data>
+  <data name="LauncherDragInvalid" xml:space="preserve"><value>無効な移動先</value></data>
+  <data name="LauncherDragRunning" xml:space="preserve"><value>マルチランチャーの実行中は別のウィジェットに移動できません。</value></data>
 </root>

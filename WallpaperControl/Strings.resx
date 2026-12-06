@@ -2108,4 +2108,8 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="LauncherConversionNoTarget" xml:space="preserve"><value>Kein geeigneter anderer Schnellstarter vorhanden. Bitte zuerst einen weiteren Schnellstarter erstellen.</value></data>
   <data name="LauncherConversionRunning" xml:space="preserve"><value>Umwandlung gesperrt: Im Quell-Schnellstarter läuft noch ein Multistarter. Bitte das Ende der Folge abwarten. Bereits gestartete Programme werden nicht beendet.</value></data>
   <data name="LauncherConversionPreview" xml:space="preserve"><value>„{0}“ mit allen {1} Wurzeleinträgen einschließlich Unterordnern und Multistartern nach „{2}“ unter „{3}“ als Ordner „{4}“ verschieben. Das Quellwidget wird erst nach erfolgreicher Speicherung entfernt.</value></data>
+  <data name="LauncherDragMove" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="LauncherDragCopy" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="LauncherDragInvalid" xml:space="preserve"><value>Ungültiges Ziel</value></data>
+  <data name="LauncherDragRunning" xml:space="preserve"><value>Während einer laufenden Multistarter-Folge kann dieser Schnellstarter nicht in ein anderes Widget verschoben werden.</value></data>
 </root>

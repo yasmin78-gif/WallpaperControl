@@ -1,6 +1,6 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
-> Aktuell: Phase 04 produktiv abgeschlossen und als `afed9f5` gesichert. Phase 05.0 auf `feature/quicklauncher-20-phase-05` umgesetzt: regulärer V2-Start ohne private Aktivierungsdatei, isoliert geprüfte Debug-/Release-Startlogik und Erhalt der bisherigen Recovery-Bindung. Phase 05.0 persönlich mit 7/7 Punkten abgenommen. Phase 05A/B/C persönlich mit 14/14 Punkten abgeschlossen; Phase 06A/B/C/D ausdrücklich beauftragt; Statistikbefund offen, R20/R21 verbindlich.
+> Aktuell: Phase 05.0 persönlich 7/7 (aab8696), Phase 05A/B/C persönlich 14/14 abgeschlossen und als 39f56e0 gesichert. Phase 06A/B/C/D gemeinsam isoliert umgesetzt auf feature/quicklauncher-20-phase-06, persönliche F5-Abnahme offen. Regulärer Entwicklungsstart ohne Aktivierungsparameter; Phase 07 gesperrt, Statistikbefund offen, R20/R21 verpflichtend.
 >
 > [Phase-04-Bericht](QUICKLAUNCHER_20_PHASE_04_REPORT.md) · [Vorbereitungsbericht](QUICKLAUNCHER_20_PHASE_04_ACCEPTANCE_PREPARATION_REPORT.md) · [Wechselbericht](QUICKLAUNCHER_20_PHASE_04_ACTIVATION_REPORT.md) · [kompakter Abnahmeplan](QUICKLAUNCHER_20_PHASE_04_MANUAL_ACCEPTANCE.md).
 
@@ -131,7 +131,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Phase 06 – Widgetübergreifendes Drag & Drop und Feinschliff
 
-- **Status:** Ausschließlich verbindlich geplante Ergänzung vom 06.12.2026; noch nicht implementieren. Phase 06 bleibt bis ausdrücklicher Freigabe gesperrt; Phase 05A/B/C ist separat beauftragt.
+- **Status:** Phase 06A/B/C/D ausdrücklich beauftragt und gemeinsam isoliert umgesetzt; persönliche F5-Abnahme offen, Änderungen uncommittet/unstaged. Phase 05A/B/C ist persönlich mit 14/14 abgeschlossen.
 - **Ziel:** Einheitliches Verschieben/Kopieren innerhalb eines Schnellstarters, zwischen seinen Minis und zwischen unabhängigen Schnellstartern (R14–R16).
 - **Verbindlicher Bedienvertrag:** Drag & Drop ohne Modifikatortaste verschiebt, Strg + Drag & Drop kopiert, Esc bricht unverändert ab. Die Modifikatortaste darf während des Ziehens geändert werden; eindeutiges visuelles Feedback unterscheidet den jeweils aktuellen Kopier-/Verschiebemodus.
 - **Kopier-/Auflösungsvertrag:** Ordner und Multistarter vollständig tief kopieren, mit neuen IDs für alle kopierten Elemente und Startaufträge. Automatische Ordnerauflösung ausschließlich nach tatsächlicher Entfernung von Einträgen; Kopieren allein entfernt nichts und löst den Quellordner nicht auf.
@@ -162,7 +162,7 @@ Stand: 05.12.2026. Jede Teilphase endet mit prüfbarem Bericht und einem Freigab
 
 ## Abhängigkeitskette und Arbeitsreihenfolge
 
-`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → persönliche Abnahme (8/8, Phase 03 abgeschlossen) → eigener Gesamtauftrag Phase 04 → 04A/B/C samt Editor-Drops → persönliche produktive Abnahme (abgeschlossen) → 05.0 reguläre Startintegration → persönliche F5-Abnahme → gesonderte Freigabe → 05a/b/c → 06a/b/c → 07`.
+`00-Freigabe → 01A → 01B → 01C.1 → eigene Freigabe → 01C.2 → eigene Freigabe → 01C.3 → 02a/b/c → persönliche Abnahme (14 Punkte, abgeschlossen) → 02D → kontrollierter Wechsel → persönliche Kurzabnahme (4 Punkte, abgeschlossen) → eigener Gesamtauftrag Phase 03 → 03A → 03B → 03C → persönliche Teilabnahme (8/11, Gesamtfreigabe offen) → 03D → persönliche Abnahme (11/11, abgeschlossen) → 03E → persönliche Abnahme (12/12, abgeschlossen) → 03F → persönliche Abnahme (8/8, Phase 03 abgeschlossen) → eigener Gesamtauftrag Phase 04 → 04A/B/C samt Editor-Drops → persönliche produktive Abnahme (abgeschlossen) → 05.0 reguläre Startintegration → persönliche F5-Abnahme → gesonderte Freigabe → 05A/B/C → persönliche Abnahme (14/14, abgeschlossen) → 06A/B/C/D → persönliche F5-Abnahme → gesonderte Phase-07-Freigabe`.
 Innerhalb jeder Teilphase Datenoperationen vor UI anbinden und Fehlerfälle vor nächster Funktion abschließen. Phase 05 und 06 verwenden die in 01 eingeführte Transaktionslogik; keine jeweils neue Speicher-/Move-Architektur entwickeln. Aufwandszahlen erst nach Phase-01-Prototyp und Produktentscheidungen schätzen; hier wird keine unbelegte Kalenderzusage gemacht.
 
 ## Aktueller Ausführungsstand und Branch-Konvention (05.12.2026)
@@ -220,23 +220,22 @@ Historische Ausgangsbasis: 03A/B/C und damalige persönliche Teilrückmeldung (8
 - 04A: Multi-Typ, Vorschau, Editor/Jobeditor, Strukturaktionen und Dialogservice.
 - 04B: asynchroner snapshotbasierter Runner, D07/D08, Ressourcenleases, Fortschritt und Fehlerzusammenfassung.
 - 04C: Running/NotRunning/Unknown anhand tatsächlicher EXE-Pfade, kein Name-only-Skip und keine Unterdrückung bei Unknown.
-- Gemeinsam umgesetzt und produktiv persönlich abgenommen, einschließlich zusätzlicher Datei-/Startmenü-Drops und tatsächlicher Programmstarts. Phase-04-Abschlusscommit afed9f5, danach sauberer Branch feature/quicklauncher-20-phase-05 für ausschließlich Phase 05.0. Historischer Freigabestand: zunächst nur 05.0; inzwischen 05A/B/C separat beauftragt, Phase 06 bleibt gesperrt.
+- Gemeinsam umgesetzt und produktiv persönlich abgenommen, einschließlich zusätzlicher Datei-/Startmenü-Drops und tatsächlicher Programmstarts. Phase-04-Abschlusscommit afed9f5, danach sauberer Branch feature/quicklauncher-20-phase-05 für ausschließlich Phase 05.0. Historischer Freigabestand: zunächst nur 05.0; inzwischen 05A/B/C separat beauftragt, Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Phase 07 bleibt gesperrt.
 
 
 ## Abschluss Phase 04 und Auftrag Phase 05.0
 
-Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Die damalige Sperre der Umwandlungsfunktionen ist durch den anschließenden Auftrag 05A/B/C aufgehoben; Phase 06 bleibt gesperrt.
+Die persönliche produktive Gesamtfreigabe von Phase 04 ist erteilt. Externe Datei- und native Shell-/Startmenü-Drops im Jobeditor, Speichern/Abbrechen und tatsächliche Programmstarts sind durch den Benutzer bestätigt. Ergänzend enthalten: vollständige Sprachressourcen und isoliert geprüfter aktivierter Skip-Standard für neue Aufträge; bestehende Werte bleiben erhalten. Siehe QUICKLAUNCHER_20_PHASE_04_COMPLETION_REPORT.md. Phase 05.0 integriert V2 in den regulären parameterlosen Start einschließlich F5/Strg+F5, ohne private Aktivierungsdateien und unter Erhalt sämtlicher Schutzverträge. Die damalige Sperre der Umwandlungsfunktionen ist durch den anschließenden Auftrag 05A/B/C aufgehoben; Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Phase 07 bleibt gesperrt.
 
 
 ## Phase 05.0 – umgesetzte reguläre Startintegration
 
-Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Phase 05.0 persönlich vollständig abgenommen (7/7), Commit aab8696. Phase 05A/B/C anschließend separat beauftragt und isoliert umgesetzt; persönliche F5-Abnahme offen. Phase 06 bleibt gesperrt.
+Siehe [Phase-05.0-Bericht](QUICKLAUNCHER_20_PHASE_05_0_REPORT.md). Alle normalen Startwege verwenden V2 ohne manuelle Parameter. Vorhandene migrierte Profile: geschützter Originalplan, ursprünglicher Ressourcenpfadkontext und bestehende Format-2-Recovery-Bindung werden validiert; keine private Freigabedatei gelesen. Neuinstallation: native, profilgebundene Ursprungs-/Abschlussbelege ohne künstliche Migration. Echte Legacy-Erstübernahme erst nach genauer Vorschau und Bestätigung in der Anwendung. Fehlende/unklare V2-/Recovery-Belege bleiben gesperrt, kein Fallback/Reset/Remigration. Modell bleibt Schema 2; zentraler Writer, Backup, Ressourcenhaltung und Single-Instance-Gate erhalten. Testprofile und Testdiagnosen strikt isoliert. Phase 05.0 persönlich vollständig abgenommen (7/7), Commit aab8696. Phase 05A/B/C anschließend separat beauftragt und isoliert umgesetzt; persönliche F5-Abnahme offen. Die damalige Phase-06-Sperre ist durch den Folgeauftrag aufgehoben; Phase 07 bleibt gesperrt.
 
-## Phase 05A/B/C – bidirektionale Umwandlungen zur F5-Abnahme
+## Phase 05A/B/C – bidirektionale Umwandlungen, persönlich abgenommen
 
 Phase 05.0 ist persönlich mit 7/7 Punkten abgeschlossen und als `aab8696` gesichert.
-Beide Umwandlungen sind gemeinsam isoliert umgesetzt; die persönliche Abnahme
-steht aus. Regulärer Entwicklungsstart ohne Aktivierungsparameter, kein separater
+Beide Umwandlungen sind gemeinsam umgesetzt und persönlich mit 14/14 Punkten abgenommen. Regulärer Entwicklungsstart ohne Aktivierungsparameter, kein separater
 Kandidat. Siehe [Bericht](QUICKLAUNCHER_20_PHASE_05_REPORT.md) und
 [persönliche Checkliste](QUICKLAUNCHER_20_PHASE_05_MANUAL_ACCEPTANCE.md).
 
@@ -270,11 +269,62 @@ Bestätigte Publikation steuert Fenster-/Mini-Abgleich, unklare Speicherung blei
 gesperrt nach dem bestehenden Recovery-Vertrag. Beide betroffenen Fensterfamilien
 werden über LauncherDialogs behandelt, DE/EN/FR/ES/JA sowie Hell/Dunkel unterstützt.
 
-Phase-05-Implementierung, Dokumentation und synthetische Vorschauen verbleiben
-uncommittet und unstaged. Vor persönlicher F5-Prüfung lesende Bestandskompatibilität
-und unabhängig verifizierte ruhende Vollsicherung. Phase 06 nicht implementiert;
+Phase-05-Implementierung, Dokumentation und synthetische Vorschauen sind als 39f56e0 gesichert. Vor persönlicher F5-Prüfung lesende Bestandskompatibilität
+und unabhängig verifizierte ruhende Vollsicherung. Zum damaligen Übergabestand war Phase 06 noch nicht implementiert; inzwischen separater Auftrag und isolierte Umsetzung.
 Statistikbefund offen, R20/R21 unverändert verpflichtend für Phase 07.
 
 ## Persönlicher Abschluss Phase 05 und Auftrag Phase 06
 
 Phase 05A/B/C persönlich vollständig abgenommen (14/14). Die bisherigen Abnahmehalte und Phase-06-Sperren dokumentieren den vorherigen Stand und sind durch diesen Auftrag überholt. Phase 06A/B/C/D gemeinsam beauftragt, regulärer F5-Betrieb bleibt verbindlich. Phase 07 bleibt gesperrt; Statistikbefund und R20/R21 unverändert.
+
+## Phase 06A/B/C/D – einheitliches Drag & Drop
+
+R14 ist gemeinsam isoliert umgesetzt. Normales Drag verschiebt, Strg kopiert;
+Modifikatoren werden während des Ziehens und erneut beim tatsächlichen Drop
+berücksichtigt. Esc bricht die gesamte Sitzung ab. Hauptwidgets und eigene/fremde
+Minis sind gleichberechtigte Quellen/Ziele im selben Kontext. Nativer Windows-OLE-
+Pfad mit pro Geste zufälligem Sitzungsnachweis; fremde/abgelaufene interne Formate
+werden verworfen und nicht in externe Importe umgedeutet. Explorer-/Startmenü-
+Importe behalten ihren bestehenden getrennten Pfad. Der Klick-/Drag-Schwellwert
+bleibt erhalten, kein Drag führt einen Starter aus.
+
+Ein zentraler aggregatweiter Commit umfasst Quelle, Ziel, Ordnerbildung und
+gezielte Quellordnerauflösung. Aktuelle Revision, unveränderter Quellfingerprint,
+stabile Container-/Anker-IDs und gültige Zielposition werden im Writer erneut
+geprüft. Keine getrennten Writes und kein Rebase alter Listenindizes. Unverwandte
+Revisionen sind nur nach erneuter Identitätsprüfung zulässig. Keine No-op-Writes.
+Doppelte Drop-Ereignisse werden anhand der einmal verbrauchten Sitzung gesperrt.
+
+Move erhält Eintrags-/Job-IDs; Copy erzeugt unabhängige tiefe Inhalte mit global
+neuen aktiven IDs. D11-Herkunft bleibt unverändert, sichere unveränderliche Dateien
+werden weiter gemeinsam referenziert. Keine automatische Quellauflösung bei Copy.
+Selbst-/Nachfahrenziele sind für Ordner bei Move und Copy verboten. Bestehende
+JSON-/Objekt-/Tiefenbudgets werden vollständig validiert, niemals abgeschnitten.
+Fingerprints verwenden dieselben JSON-Tiefenlimits wie das Dokument.
+
+Die sichere Phase-05-Entscheidung wird fortgeführt: widgetübergreifendes Move ist
+während einer aktiven Folge des Quellwidgets gesperrt, mit verständlicher Meldung.
+Besitzerprüfung und Reservierung verwenden dasselbe Runner-Gate. Innerhalb eines
+Widgets ändert sich der Besitzer nicht. Copy ist auch während eines Laufs erlaubt,
+erhält neue IDs und keinerlei Fortschritts-/Resultatstatus. Kein Prozessabbruch,
+D08 unverändert. Laufende Zielfolgen bleiben erhalten.
+
+Native Move-/Copy-/Forbidden-Cursor, Plus-/Modusvorschau mit Eintragsnamen,
+Einfügelinie, Ordnerziel und Ordnerbildungsrahmen geben Feedback. Relevante Mini-
+Familien bleiben während des Drags erreichbar; Hover öffnet geschlossene Ordner,
+ohne einen bestehenden benötigten Zweig zu ersetzen. Rand und Zentrum behalten
+ihre unterschiedlichen Funktionen. Neue Ordner verwenden den bestehenden
+Namensdialog und LauncherDialogs für beide betroffenen Familien; gewöhnliche
+Move-/Copy-Operationen benötigen keinen Dialog. Nach Bestätigung erfolgt der
+bestehende Fensterabgleich; bei Abbruch werden Capture, Cursor und Markierungen
+entfernt. DE/EN/FR/ES/JA, Hell/Dunkel und vorhandene DPI-Mechanismen erhalten.
+
+Siehe [Phase-06-Bericht](QUICKLAUNCHER_20_PHASE_06_REPORT.md) und
+[persönliche Checkliste](QUICKLAUNCHER_20_PHASE_06_MANUAL_ACCEPTANCE.md).
+Vor F5 aktuelle lesende Kompatibilität und unabhängig verifizierte ruhende
+Vollsicherung. Phase-06-Änderungen uncommittet/unstaged, persönliche Abnahme offen.
+Phase 07 nicht begonnen; Statistikbefund offen, R20/R21 verpflichtend.
+
+## Folgeauftrag Phase 07A/B
+
+Phase 06 persönlich vollständig abgenommen: 19/19 Punkte erfolgreich. Phasen 01–06 funktional persönlich abgeschlossen. Anschließend R20 (einschließlich ursprünglicher Journal-Budget-Fortführung) und R21 gemeinsam beauftragt; früherer Phase-07-Halt insoweit aufgehoben. Vollständige Gesamtabnahme und Release-Vorbereitung erst nach persönlicher Abnahme von 07A/B. Phase 07C/D bleiben gesperrt, Statistikbefund offen. Regulärer F5-Betrieb verbindlich.

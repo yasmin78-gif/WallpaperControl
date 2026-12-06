@@ -65,6 +65,7 @@ internal static class LauncherDocumentJson
         if (!checkedResult.CanEdit) throw new LauncherDocumentException(checkedResult.Issues);
         return json;
     }
+    internal static string Fingerprint<T>(T value)=>JsonSerializer.Serialize(value,options);
     internal static LauncherDocument DeepCopy(LauncherDocument document) => Read(Write(document)).Document!;
     internal static LauncherWidgetSettings Duplicate(LauncherWidgetSettings widget)
     {
