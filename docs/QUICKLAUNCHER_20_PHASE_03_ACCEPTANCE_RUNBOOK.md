@@ -1,8 +1,6 @@
 # Schnellstarter 2.0 – gemeinsame persönliche Abnahme Phase 03A/B/C
 
-> Aktuell, 06.12.2026: Phase 03F freigegeben und als `fd5d099` gesichert. Nach vollständig verifizierter frischer ruhender privater Sicherung kontrolliert gestartet: genau eine primäre Instanz, Launcher-Rohdokument (Revision 46), alle 319 Launcher-Dateien und 133 native Werte sowie Installation/Autostart unverändert. Persönliche 03F-Abnahme zu Dialoghierarchie und einheitlicher Ordnerentfernung offen, 03E-Abnahme (12/12) abgeschlossen. Statistikdiskontinuität erneut beobachtet (drei Datensätze vor Start, zwei danach); Befund separat offen, keine Korrektur/Rücksetzung und keine uneingeschränkte technische Gesamtfreigabe. Keine Phase 04. R20/R21 unverändert verpflichtend.
->
-> [03F-Aktivierungsbericht](QUICKLAUNCHER_20_PHASE_03F_ACTIVATION_REPORT.md) · [kompakte persönliche Checkliste](QUICKLAUNCHER_20_PHASE_03F_MANUAL_ACCEPTANCE.md).
+> Aktuell, 06.12.2026: Phase 03 vollständig abgeschlossen und vom Benutzer freigegeben, persönliche Phase-03F-Abnahme acht von acht Punkten. [Abschlussbericht](QUICKLAUNCHER_20_PHASE_03_COMPLETION_REPORT.md). Phase 04A/B/C gemeinsam ausschließlich isoliert beauftragt. Statistikbefund separat offen; R20/R21 bleiben verpflichtende Phase-07-Release-Gates. Keine produktive Phase-04-Aktivierung, keine Phase 05/06.
 
 ## Rahmen
 
