@@ -9,7 +9,7 @@ The saved native Layout-A profiles and fictional notes/calendar fixtures in the 
 Run from the desktop repository in PowerShell:
 
 ```powershell
-$website = 'C:\Users\yasmi\OneDrive\Dokumente\ChatGPT\WallpaperControl Website'
+$website = 'C:\Users\<USER>\OneDrive\Dokumente\ChatGPT\WallpaperControl Website'
 dotnet build tools/MarketingWidgetExport/MarketingWidgetExport.csproj -p:MarketingExport=true --artifacts-path artifacts/marketing-widget-export -p:NuGetAudit=false
 dotnet artifacts/marketing-widget-export/bin/MarketingWidgetExport/debug/WallpaperControl.MarketingWidgetExport.dll $website "$website\marketing\hero-widget-export\NEW-REVIEW-NAME" tools/MarketingWidgetExport/demo-snapshot.json
 python "$website\marketing\hero-widget-export\build-review.py" NEW-REVIEW-NAME

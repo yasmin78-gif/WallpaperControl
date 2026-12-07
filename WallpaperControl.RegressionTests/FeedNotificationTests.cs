@@ -35,6 +35,7 @@ internal static class FeedNotificationTests
     }
     private static void Ui(Action<bool,string> check)
     {
+        using var isolatedRegistry=new NotificationRegistryIsolation();
         var tones = new App.NotificationSoundPreferences { Twitch = App.NotificationSoundKind.Off,Packages = App.NotificationSoundKind.Soft,Feeds = App.NotificationSoundKind.Bell,Notes = App.NotificationSoundKind.Triad };
         string keyPath = @"Software\WallpaperControl.ToneTests\"+Guid.NewGuid().ToString("N");
         try
@@ -54,7 +55,8 @@ internal static class FeedNotificationTests
                 check(combos.Select(c=>c.SelectedIndex).SequenceEqual([0,3,4,5]),"Language change preserves all four tones "+lang);
                 check(App.Localization.Get("FeedNotifications",lang)!="FeedNotifications" && App.Localization.Get("NotificationSoundTriad",lang)!="NotificationSoundTriad","Feed alert and tone translation "+lang);
             }
-            var previewPath = "C:/Users/yasmi/Documents/Codex/2026-09-30/v/outputs/notification-tones.png";
+            var previewRoot=Path.Combine(AppContext.BaseDirectory,"test-data","feed-notifications",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(previewRoot);
+            var previewPath=Path.Combine(previewRoot,"notification-tones.png");
             var tabs = (TabControl)typeof(App.SettingsForm).GetField("settingsTabControl",Fields)!.GetValue(dialog)!; tabs.SelectedTab = tabs.TabPages.Cast<TabPage>().Single(page=>(string?)page.Tag=="NotificationSettings");
             typeof(App.SettingsForm).GetMethod("ApplyPreviewLocalization",Fields)!.Invoke(dialog,["de"]);
             dialog.StartPosition=FormStartPosition.Manual; dialog.Location=new(-30000,-30000); dialog.Show(); Application.DoEvents();

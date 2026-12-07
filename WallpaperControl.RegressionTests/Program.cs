@@ -161,6 +161,9 @@ try
     if(args.Length==1&&args[0]=="--launcher-07-crash-checks") {LauncherRecoveryTests.Crashes(Check);LauncherRecoveryTests.FullBudget(Check);Console.WriteLine($"All {passed} recovery crash/budget checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-recovery-preview") {LauncherRecoveryTests.Preview();return 0;}
     if(args.Length==1&&args[0]=="--launcher-07-ui-checks") {LauncherRecoveryTests.Ui(Check);Console.WriteLine($"All {passed} recovery UI checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-07c-privacy-checks"){LauncherTechnicalAcceptanceTests.Privacy(Check);Console.WriteLine($"All {passed} privacy checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-07c-leak-checks"){LauncherTechnicalAcceptanceTests.Leak(Check);Console.WriteLine($"All {passed} retention checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-07c-checks"){LauncherTechnicalAcceptanceTests.Run(Check);Console.WriteLine($"All {passed} technical acceptance checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07-checks") {LauncherRecoveryTests.Run(Check);Console.WriteLine($"All {passed} phase07 recovery checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-06-checks") {LauncherConversionTests.RunDrag(Check);Console.WriteLine($"All {passed} phase06 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}

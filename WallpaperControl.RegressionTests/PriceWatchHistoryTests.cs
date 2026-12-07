@@ -135,6 +135,10 @@ internal static class PriceWatchHistoryTests
         host.Controls.Add(view); host.Show(); Application.DoEvents();
         var period = Descendants(view).OfType<ComboBox>().Single();
         check(period.SelectedIndex == 1 && calls.Count == 0, "History defaults to thirty days and stays unloaded until requested");
+        // The view requests a rolling window relative to UtcNow. Keep the fixed
+        // chart fixtures above, but anchor asynchronous UI replies to that window.
+        var uiNow=DateTimeOffset.UtcNow;
+        var livePoints=points.Select(p=>p with {Timestamp=uiNow+(p.Timestamp-End)}).ToArray();
         var old = view.LoadAsync(); period.SelectedIndex = 0; var newer = view.LoadAsync();
         var state = (Label)typeof(App.PriceWatchHistoryView).GetField("state", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(view)!;
         var summary = (Label)typeof(App.PriceWatchHistoryView).GetField("summary", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(view)!;
@@ -143,8 +147,8 @@ internal static class PriceWatchHistoryTests
         check(Current() == null && state.Text == "Preisverlauf wird geladen …" && summary.Text.EndsWith("—"),
             "Period reload clears prior prices and minimum while showing the dedicated loading hint");
         check(tokens[0].IsCancellationRequested, "History period change cancels its preceding operation");
-        calls[1].SetResult(new(End, points.Take(1).ToArray())); Pump(newer);
-        calls[0].SetResult(new(End, points)); Pump(old);
+        calls[1].SetResult(new(uiNow, livePoints.Take(1).ToArray())); Pump(newer);
+        calls[0].SetResult(new(uiNow, livePoints)); Pump(old);
         var current = (App.PriceWatchReply<App.PriceWatchHistory[]>?)typeof(App.PriceWatchHistoryView)
             .GetField("reply", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(view);
         check(current?.Data.Length == 1, "Late history response cannot overwrite a newer range");

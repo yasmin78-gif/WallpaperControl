@@ -1,8 +1,7 @@
 # Schnellstarter 2.0 – Bestandsaufnahme
 
-> Aktuell, 06.12.2026: Nach ausdrücklicher Wechsel-Freigabe wurde der vorbereitete Phase-03-Kandidat `d0ad147` nach frischer vollständiger verifizierter privater Sicherung gestartet. Launcher-Bestand, 270 Launcher-Dateien, alle 133 gespeicherten Werte, Herkunft, Installation und Autostart unverändert. Technische Gesamtabnahme **angehalten**: nicht sicher erklärte Diskontinuität der persistenten Wallpaper-Statistik; keine Rücksetzung oder weiteren produktiven Funktionsprüfungen. Persönliche Abnahme offen, keine Phase 04. R20/R21 bleiben Phase-07-Release-Gates.
->
-> [Aktivierungsbericht und Haltegrund](QUICKLAUNCHER_20_PHASE_03_ACTIVATION_REPORT.md).
+> Verbindlicher Stand 06.12.2026 – Phase 07C: Phasen 01–06 und 07A/B persönlich abgenommen (A 4/4, B 11/11). R20/R21 mit technischen und persönlichen Nachweisen geschlossen; Abschlusscommit `b2d8343`. Die technische Gesamtabnahme bewertet den Gesamtstand als **NO-GO für 07D**: ungeklärter produktiver Statistikbefund und langfristig überlinearer Archiv-/Validierungsaufwand. Begrenzte Launcher-Korrekturen und Testharness-Absicherung sind uncommittet/unstaged. Keine produktive Instanz durch den Agenten starten/beenden, keine produktive Recovery oder Bereinigung. [07C-Bericht](QUICKLAUNCHER_20_PHASE_07C_REPORT.md), [Nachweismatrix](QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Release-Entscheidung](QUICKLAUNCHER_20_RELEASE_READINESS.md), [verpflichtender späterer Git-Abschluss](QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md). Frühere zeitbezogene Statusangaben unten sind historische Phasenstände; aktuelle Freigaben werden ausschließlich hier und in den verlinkten Berichten geführt.
+
 
 ## Historische Planungs-/Bestandsbasis aus Phase 00
 

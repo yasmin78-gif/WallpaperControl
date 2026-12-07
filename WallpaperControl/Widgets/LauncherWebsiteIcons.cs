@@ -107,10 +107,10 @@ internal sealed class LauncherWebsiteIcons : IDisposable
             foreach(var icon in icons.Take(9))
             {
                 using var candidate=CancellationTokenSource.CreateLinkedTokenSource(linked.Token); candidate.CancelAfter(TimeSpan.FromSeconds(3));
-                try { var image=await GetAsync(icon,MaximumImageBytes,candidate.Token,allowForbiddenFallback:true); if(image!=null) { var file=await SaveImageAsync(image.Value.Bytes,candidate.Token); AppLogger.Info($"Launcher favicon saved: host={icon.Host}; path={icon.AbsolutePath}"); return file; } }
+                try { var image=await GetAsync(icon,MaximumImageBytes,candidate.Token,allowForbiddenFallback:true); if(image!=null) { var file=await SaveImageAsync(image.Value.Bytes,candidate.Token); AppLogger.Info($"Launcher favicon saved: "); return file; } }
                 catch(Exception ex) when(!linked.IsCancellationRequested) { Diagnose(icon,"candidate",ex); }
             }
-            AppLogger.Info($"Launcher favicon unavailable: host={basis.Host}; reason=no-valid-candidate; cached=false");
+            AppLogger.Info($"Launcher favicon unavailable: reason=no-valid-candidate; cached=false");
         }
         catch(Exception ex)
         { if(!disposed)AppLogger.Info($"Launcher favicon unavailable: type={ex.GetType().Name}"); }
@@ -142,7 +142,7 @@ internal sealed class LauncherWebsiteIcons : IDisposable
             if(!LauncherTargets.IsWebsite(url.AbsoluteUri)||!visited.Add(url))return null;
             using var response=await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,token);
             bool challenge=response.Headers.TryGetValues("cf-mitigated",out var mitigation)&&mitigation.Contains("challenge",StringComparer.OrdinalIgnoreCase);
-            AppLogger.Info($"Launcher favicon HTTP: host={url.Host}; path={url.AbsolutePath}; status={(int)response.StatusCode}; contentType={response.Content.Headers.ContentType?.MediaType}; bytes={response.Content.Headers.ContentLength}; challenge={challenge}");
+            AppLogger.Info($"Launcher favicon HTTP: status={(int)response.StatusCode}; contentType={response.Content.Headers.ContentType?.MediaType}; bytes={response.Content.Headers.ContentLength}; challenge={challenge}");
             using var fallback=response.StatusCode==HttpStatusCode.Forbidden&&response.Headers.WwwAuthenticate.Count==0&&allowForbiddenFallback&&forbiddenIconFallback!=null&&string.IsNullOrEmpty(url.UserInfo)
                 ?await forbiddenIconFallback(url,limit,token):null;
             var actual=fallback??response;
@@ -152,7 +152,7 @@ internal sealed class LauncherWebsiteIcons : IDisposable
         }
         return null;
     }
-    private static void Diagnose(Uri url,string stage,Exception error)=>AppLogger.Info($"Launcher favicon failure: stage={stage}; host={url.Host}; path={url.AbsolutePath}; type={error.GetType().Name}; hresult=0x{error.HResult:X8}");
+    private static void Diagnose(Uri url,string stage,Exception error)=>AppLogger.Info($"Launcher favicon failure: stage={stage}; type={error.GetType().Name}; hresult=0x{error.HResult:X8}");
     private static async Task<byte[]> LimitedBytes(Stream stream,int limit,CancellationToken token,bool prefix=false)
     {
         using var output=new MemoryStream(); var buffer=new byte[8192]; int count;

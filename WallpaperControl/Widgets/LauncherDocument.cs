@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace WallpaperControl;
 
-// Isolated V2 DTOs: no production persistence or UI integration in Phase 01A.
+// Versioned V2 DTOs shared by normal startup, persistence and launcher views.
 internal abstract class LauncherData
 {
     [JsonExtensionData] public Dictionary<string, JsonElement>? AdditionalData { get; set; }

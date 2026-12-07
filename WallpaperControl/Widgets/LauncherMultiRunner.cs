@@ -61,6 +61,16 @@ internal sealed class LauncherMultiRunner
     internal LauncherMultiStart Start(Func<(Guid Owner,MultiLauncherItem Item)> resolve)
     {lock(gate){var source=resolve();return Start(source.Owner,source.Item);}}
     private readonly Dictionary<Guid,LauncherMultiProgress> last=[];
+    private HashSet<Guid>? confirmedItems;
+    // Keep tooltips for existing entries, but never retain histories of deleted IDs.
+    // Completion checks the same set under gate, so removal cannot race with publication.
+    internal void RetainHistory(LauncherDocument document)
+    {
+        var ids=new HashSet<Guid>();var containers=new Stack<LauncherContainer>(document.Widgets.Select(w=>w.Root));
+        while(containers.TryPop(out var container))foreach(var item in container.Items)
+        {if(item is MultiLauncherItem)ids.Add(item.Id);else if(item is FolderLauncherItem folder)containers.Push(folder.Content);}
+        lock(gate){confirmedItems=ids;foreach(var id in last.Keys.Where(id=>!ids.Contains(id)).ToArray())last.Remove(id);}
+    }
     private readonly Func<LauncherLaunchTarget,CancellationToken,Task> dispatch;
     private readonly Func<LauncherLaunchTarget,CancellationToken,Task<LauncherRunningState>> probe;
     private readonly Func<int,CancellationToken,Task> delay;
@@ -118,7 +128,7 @@ internal sealed class LauncherMultiRunner
             foreach(var job in snapshot.Jobs.Skip(results.Count))results.Add(new(job.Id,job.Name??"",LauncherJobOutcome.NotRun));
             Update(run,results,false,canceled);
             run.Lease.Dispose();
-            lock(gate){run.Cancel.Dispose();active.Remove(snapshot.Id);last[snapshot.Id]=run.Progress;run.Done.TrySetResult(run.Progress);}
+            lock(gate){run.Cancel.Dispose();active.Remove(snapshot.Id);if(confirmedItems==null||confirmedItems.Contains(snapshot.Id))last[snapshot.Id]=run.Progress;run.Done.TrySetResult(run.Progress);}
             Notify(snapshot.Id);
         }
     }

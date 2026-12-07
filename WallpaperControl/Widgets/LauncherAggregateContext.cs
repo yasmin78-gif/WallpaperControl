@@ -126,6 +126,7 @@ internal sealed partial class LauncherAggregateContext : IDisposable
             if(snapshot.GetDocument()?.Widgets.FirstOrDefault(w=>w.Id==previous.Id) is not { } current||current.Enabled!=previous.Enabled)widgetGenerations.AddOrUpdate(previous.Id,1,(_,old)=>checked(old+1));
         Volatile.Write(ref state, snapshot); LastResult = result;
         MultiRunner.CancelMissingWidgets(snapshot.GetDocument()?.Widgets.Select(w=>w.Id)??[]);
+        if(snapshot.GetDocument() is {} confirmedDocument)MultiRunner.RetainHistory(confirmedDocument);
         if(snapshot.Status==LauncherLoadStatus.Valid)lock(previewLock)foreach(var id in previews.Keys.ToArray())
             if(!snapshot.GetDocument()!.Widgets.Any(w=>w.Id==id))CancelPresentation(id);
         string? key = result != null && !result.Confirmed && result.ErrorCode is not ("SupersededAsset" or "PreviewCanceled") ? ErrorKey(result) : null;

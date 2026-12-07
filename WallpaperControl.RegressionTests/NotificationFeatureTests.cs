@@ -97,6 +97,7 @@ internal static class NotificationFeatureTests
     }
     private static void Ui(Action<bool, string> check, string directory)
     {
+        using var isolatedRegistry=new NotificationRegistryIsolation();
         string registry = @"Software\WallpaperControl.NotificationFeatureTests\" + Guid.NewGuid().ToString("N");
         const string languageRegistry = @"Software\WallpaperControl";
         string originalLanguage = App.Localization.CurrentLanguage;

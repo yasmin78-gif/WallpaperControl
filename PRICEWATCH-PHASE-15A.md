@@ -14,7 +14,7 @@ Herkunft und Abdeckungsangabe, ohne neue Diagrammbibliothek.
 ## 1. Umfang und Beleglage
 
 Geprüft wurden der C#-Quellstand und die lokalen PHP-Dateien im separaten Verzeichnis
-`C:/Users/yasmi/source/repos/PriceWatch.ItadProxy`. Dieses Verzeichnis ist selbst kein
+`C:/Users/<USER>/source/repos/PriceWatch.ItadProxy`. Dieses Verzeichnis ist selbst kein
 Git-Repository. Daraus lässt sich der aktuell hochgeladene Serverstand nicht verifizieren.
 Keine privaten Konfigurationen oder Zugangsdaten wurden gelesen.
 

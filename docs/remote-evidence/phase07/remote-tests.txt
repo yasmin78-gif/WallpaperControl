@@ -60,7 +60,7 @@ PASS remote resume preserves independent fullscreen pause
 PASS fullscreen suppression remains enforced for remote navigation
 PASS real MainForm snapshot never exports media or resume paths
 PASS remote settings preview stays disabled without applying
-UI_RENDER C:\Users\yasmi\AppData\Local\Temp\WallpaperControl.Remote.Tests\334167aad6e24da3be37bd953e14a72c\remote-settings.png
+UI_RENDER C:\Users\<USER>\AppData\Local\Temp\WallpaperControl.Remote.Tests\334167aad6e24da3be37bd953e14a72c\remote-settings.png
 PASS widget cold process starts unknown and cannot disable
 PASS unknown widget explicitly activates, never toggles
 PASS all widget observers receive identical state transitions

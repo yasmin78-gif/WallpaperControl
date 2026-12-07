@@ -1,7 +1,7 @@
 namespace WallpaperControl;
 
 // All methods are synchronous so the OS mutex is released on its acquiring thread.
-// No production caller is connected in Phase 01B.
+// Regular V2 contexts and explicit recovery use this central writer.
 internal sealed partial class LauncherRepository : IDisposable
 {
     private readonly object sync = new();

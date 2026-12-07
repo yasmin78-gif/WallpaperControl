@@ -82,4 +82,4 @@ PASS: Uninstall removes its shortcut.
 PASS: Uninstall removes its Windows registration.
 PASS: Uninstall removes its own autostart command.
 PASS: Uninstall preserves autostart redirected to another copy.
-Installer tests passed. Logs: C:\Users\yasmi\source\repos\WallpaperControl\artifacts\installer\test-WCTest.93a9630f33ba49b591626188603f2e22
+Installer tests passed. Logs: C:\Users\<USER>\source\repos\WallpaperControl\artifacts\installer\test-WCTest.93a9630f33ba49b591626188603f2e22

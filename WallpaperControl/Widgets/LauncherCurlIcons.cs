@@ -29,7 +29,7 @@ internal static class LauncherCurlIcons
             while((count=await process.StandardOutput.BaseStream.ReadAsync(buffer,cancellation))>0)
             { if(output.Length+count>limit+64*1024)throw new InvalidDataException("Icon response too large."); await output.WriteAsync(buffer.AsMemory(0,count),cancellation); }
             await process.WaitForExitAsync(cancellation); await errors;
-            AppLogger.Info($"Launcher favicon curl: host={url.Host}; path={url.AbsolutePath}; exit={process.ExitCode}; bytes={output.Length}");
+            AppLogger.Info($"Launcher favicon curl: exit={process.ExitCode}; bytes={output.Length}");
             return process.ExitCode==0?ParseResponse(output.ToArray(),limit):null;
         }
         finally

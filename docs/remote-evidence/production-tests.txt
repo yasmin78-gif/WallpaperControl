@@ -60,5 +60,5 @@ PASS remote resume preserves independent fullscreen pause
 PASS fullscreen suppression remains enforced for remote navigation
 PASS real MainForm snapshot never exports media or resume paths
 PASS remote settings preview stays disabled without applying
-UI_RENDER C:\Users\yasmi\AppData\Local\Temp\WallpaperControl.Remote.Tests\80d085d8d3a24dcc99fc398a3fc39e90\remote-settings.png
+UI_RENDER C:\Users\<USER>\AppData\Local\Temp\WallpaperControl.Remote.Tests\80d085d8d3a24dcc99fc398a3fc39e90\remote-settings.png
 All 61 remote production checks passed.

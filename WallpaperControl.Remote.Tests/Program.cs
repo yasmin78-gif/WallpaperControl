@@ -21,6 +21,7 @@ internal static partial class Program
     private static void Set(object source, string name, object value) => source.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(source, value);
     [STAThread] private static void Main(string[] args)
     {
+        App.AppLogger.UseIsolatedDirectory(Path.Combine(Path.GetTempPath(),"WallpaperControl.RegressionLogs-"+Guid.NewGuid().ToString("N")));
         Directory.CreateDirectory(Root); ApplicationConfiguration.Initialize();
         using var form = new Form { ShowInTaskbar = false, Location = new(-20000, -20000) };
         form.Shown += async (_, _) =>

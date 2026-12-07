@@ -35,7 +35,7 @@ internal static class LauncherStorageGate
     }
 }
 
-// Explicit path only. Nothing constructs this adapter in the production launcher in Phase 01B.
+// Explicit canonical key only; regular startup validates the profile and ownership.
 internal sealed class LauncherRegistryDocumentStore : ILauncherDocumentStore
 {
     internal const string ValueName = "LauncherWidgetConfigurationV2";

@@ -1,0 +1,618 @@
+{
+  "SyntheticOnly": true,
+  "Runtime": "10.0.15",
+  "OS": "Microsoft Windows NT 10.0.26300.0",
+  "Processors": 28,
+  "Architecture": "X64",
+  "StopwatchFrequency": 10000000,
+  "Measurements": [
+    {
+      "Name": "DocumentDecode",
+      "Size": 20,
+      "Repeats": 5,
+      "Milliseconds": [
+        0.676,
+        0.6013,
+        0.5595,
+        0.5569,
+        0.5583
+      ],
+      "MedianMs": 0.5595,
+      "MaximumMs": 0.676
+    },
+    {
+      "Name": "RegularStartupValidation",
+      "Size": 20,
+      "Repeats": 5,
+      "Milliseconds": [
+        13.663,
+        9.5564,
+        11.018,
+        9.597,
+        10.1254
+      ],
+      "MedianMs": 10.1254,
+      "MaximumMs": 13.663
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        77.0337,
+        78.6456,
+        78.9599
+      ],
+      "MedianMs": 78.6456,
+      "MaximumMs": 78.9599
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        55.7883,
+        61.9902,
+        74.5714
+      ],
+      "MedianMs": 61.9902,
+      "MaximumMs": 74.5714
+    },
+    {
+      "Name": "RecoveryDiagnosis",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        58.6382,
+        52.789,
+        50.8305
+      ],
+      "MedianMs": 52.789,
+      "MaximumMs": 58.6382
+    },
+    {
+      "Name": "DeepCopyNewIds",
+      "Size": 20,
+      "Repeats": 5,
+      "Milliseconds": [
+        1.9931,
+        1.392,
+        1.3444,
+        1.4016,
+        1.4605
+      ],
+      "MedianMs": 1.4016,
+      "MaximumMs": 1.9931
+    },
+    {
+      "Name": "MoveWithBackup",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        83.7228,
+        98.1901,
+        139.52
+      ],
+      "MedianMs": 98.1901,
+      "MaximumMs": 139.52
+    },
+    {
+      "Name": "DocumentDecode",
+      "Size": 100,
+      "Repeats": 5,
+      "Milliseconds": [
+        1.7514,
+        1.9326,
+        1.9121,
+        1.3712,
+        1.1742
+      ],
+      "MedianMs": 1.7514,
+      "MaximumMs": 1.9326
+    },
+    {
+      "Name": "RegularStartupValidation",
+      "Size": 100,
+      "Repeats": 5,
+      "Milliseconds": [
+        17.7337,
+        17.1542,
+        16.9075,
+        21.1062,
+        23.5178
+      ],
+      "MedianMs": 17.7337,
+      "MaximumMs": 23.5178
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        111.8556,
+        109.7996,
+        94.2587
+      ],
+      "MedianMs": 109.7996,
+      "MaximumMs": 111.8556
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        82.8552,
+        88.6738,
+        103.7494
+      ],
+      "MedianMs": 88.6738,
+      "MaximumMs": 103.7494
+    },
+    {
+      "Name": "RecoveryDiagnosis",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        72.8475,
+        70.5257,
+        92.2696
+      ],
+      "MedianMs": 72.8475,
+      "MaximumMs": 92.2696
+    },
+    {
+      "Name": "DeepCopyNewIds",
+      "Size": 100,
+      "Repeats": 5,
+      "Milliseconds": [
+        2.4855,
+        2.4642,
+        2.1932,
+        2.4719,
+        2.2046
+      ],
+      "MedianMs": 2.4642,
+      "MaximumMs": 2.4855
+    },
+    {
+      "Name": "MoveWithBackup",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        119.3958,
+        134.9804,
+        160.7146
+      ],
+      "MedianMs": 134.9804,
+      "MaximumMs": 160.7146
+    },
+    {
+      "Name": "DocumentDecode",
+      "Size": 500,
+      "Repeats": 5,
+      "Milliseconds": [
+        6.5444,
+        6.2707,
+        6.1817,
+        6.3075,
+        4.2063
+      ],
+      "MedianMs": 6.2707,
+      "MaximumMs": 6.5444
+    },
+    {
+      "Name": "RegularStartupValidation",
+      "Size": 500,
+      "Repeats": 5,
+      "Milliseconds": [
+        49.8396,
+        48.9987,
+        56.0634,
+        47.9595,
+        50.639
+      ],
+      "MedianMs": 49.8396,
+      "MaximumMs": 56.0634
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        319.5245,
+        281.2373,
+        298.6959
+      ],
+      "MedianMs": 298.6959,
+      "MaximumMs": 319.5245
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        281.4696,
+        314.5166,
+        345.3373
+      ],
+      "MedianMs": 314.5166,
+      "MaximumMs": 345.3373
+    },
+    {
+      "Name": "RecoveryDiagnosis",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        196.4912,
+        157.9979,
+        222.2259
+      ],
+      "MedianMs": 196.4912,
+      "MaximumMs": 222.2259
+    },
+    {
+      "Name": "DeepCopyNewIds",
+      "Size": 500,
+      "Repeats": 5,
+      "Milliseconds": [
+        13.8552,
+        6.4121,
+        6.4903,
+        7.1829,
+        6.3924
+      ],
+      "MedianMs": 6.4903,
+      "MaximumMs": 13.8552
+    },
+    {
+      "Name": "MoveWithBackup",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        311.0668,
+        281.4051,
+        314.567
+      ],
+      "MedianMs": 311.0668,
+      "MaximumMs": 314.567
+    },
+    {
+      "Name": "DocumentDecode",
+      "Size": 1000,
+      "Repeats": 5,
+      "Milliseconds": [
+        3.8825,
+        2.6519,
+        2.537,
+        2.6674,
+        4.009
+      ],
+      "MedianMs": 2.6674,
+      "MaximumMs": 4.009
+    },
+    {
+      "Name": "RegularStartupValidation",
+      "Size": 1000,
+      "Repeats": 5,
+      "Milliseconds": [
+        44.0406,
+        55.1548,
+        59.423,
+        51.3245,
+        43.4718
+      ],
+      "MedianMs": 51.3245,
+      "MaximumMs": 59.423
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        268.3841,
+        266.3641,
+        263.1153
+      ],
+      "MedianMs": 266.3641,
+      "MaximumMs": 268.3841
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        236.9891,
+        292.9946,
+        333.2065
+      ],
+      "MedianMs": 292.9946,
+      "MaximumMs": 333.2065
+    },
+    {
+      "Name": "RecoveryDiagnosis",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        230.5773,
+        249.4029,
+        268.0072
+      ],
+      "MedianMs": 249.4029,
+      "MaximumMs": 268.0072
+    },
+    {
+      "Name": "DeepCopyNewIds",
+      "Size": 1000,
+      "Repeats": 5,
+      "Milliseconds": [
+        6.5125,
+        7.168,
+        18.2251,
+        7.076,
+        11.4232
+      ],
+      "MedianMs": 7.168,
+      "MaximumMs": 18.2251
+    },
+    {
+      "Name": "MoveWithBackup",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        405.2176,
+        463.0489,
+        490.968
+      ],
+      "MedianMs": 463.0489,
+      "MaximumMs": 490.968
+    },
+    {
+      "Name": "TwentyWidgetTenLevelStartup",
+      "Size": 401,
+      "Repeats": 3,
+      "Milliseconds": [
+        19.3034,
+        24.605,
+        31.9609
+      ],
+      "MedianMs": 24.605,
+      "MaximumMs": 31.9609
+    },
+    {
+      "Name": "TwentyWidgetHistoryDiagnosis",
+      "Size": 401,
+      "Repeats": 3,
+      "Milliseconds": [
+        41.2257,
+        41.3335,
+        34.5449
+      ],
+      "MedianMs": 41.2257,
+      "MaximumMs": 41.3335
+    },
+    {
+      "Name": "TwentyWidgetNativeWindows",
+      "Size": 401,
+      "Repeats": 3,
+      "Milliseconds": [
+        375.3605,
+        342.7364,
+        348.6266
+      ],
+      "MedianMs": 348.6266,
+      "MaximumMs": 375.3605
+    },
+    {
+      "Name": "ThousandJobAdapterRun",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        17.1698,
+        6.8896,
+        21.4911
+      ],
+      "MedianMs": 17.1698,
+      "MaximumMs": 21.4911
+    },
+    {
+      "Name": "MiniOpenClose",
+      "Size": 1,
+      "Repeats": 20,
+      "Milliseconds": [
+        20.6375,
+        15.4492,
+        15.8131,
+        13.5884,
+        15.8665,
+        15.4733,
+        22.2947,
+        17.3051,
+        15.5292,
+        15.3251,
+        15.165,
+        15.1557,
+        15.1433,
+        16.2139,
+        15.956,
+        16.2512,
+        14.8921,
+        18.5317,
+        15.7127,
+        15.9998
+      ],
+      "MedianMs": 15.8131,
+      "MaximumMs": 22.2947
+    },
+    {
+      "Name": "MiniEditorMultiSoak",
+      "Cycles": 250,
+      "SubscriptionsWhileOpen": 1,
+      "SubscriptionsAfterClose": 0,
+      "LeasesAfterStop": 0,
+      "TrackedTasksAfterStop": 0,
+      "RemainingFixtureFiles": 62,
+      "Samples": [
+        {
+          "Cycle": 0,
+          "PrivateBytes": 57716736,
+          "WorkingSet": 125014016,
+          "Handles": 433,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 29,
+          "ManagedBytes": 5535752
+        },
+        {
+          "Cycle": 25,
+          "PrivateBytes": 58261504,
+          "WorkingSet": 126685184,
+          "Handles": 436,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5567088
+        },
+        {
+          "Cycle": 50,
+          "PrivateBytes": 58564608,
+          "WorkingSet": 128266240,
+          "Handles": 436,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5575760
+        },
+        {
+          "Cycle": 75,
+          "PrivateBytes": 62238720,
+          "WorkingSet": 133259264,
+          "Handles": 436,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5575272
+        },
+        {
+          "Cycle": 100,
+          "PrivateBytes": 62238720,
+          "WorkingSet": 134025216,
+          "Handles": 436,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5586864
+        },
+        {
+          "Cycle": 125,
+          "PrivateBytes": 62234624,
+          "WorkingSet": 134000640,
+          "Handles": 436,
+          "Threads": 22,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5585544
+        },
+        {
+          "Cycle": 250,
+          "PrivateBytes": 59019264,
+          "WorkingSet": 131383296,
+          "Handles": 438,
+          "Threads": 20,
+          "Gdi": 32,
+          "User": 28,
+          "ManagedBytes": 5564664
+        },
+        {
+          "Cycle": 251,
+          "PrivateBytes": 58982400,
+          "WorkingSet": 130842624,
+          "Handles": 430,
+          "Threads": 19,
+          "Gdi": 24,
+          "User": 16,
+          "ManagedBytes": 5481992
+        }
+      ]
+    },
+    {
+      "Name": "ArchiveGrowth",
+      "Transactions": 1,
+      "SegmentBudget": 2,
+      "Files": 7,
+      "Bytes": 3171,
+      "CommitIncludingRotationMs": 14.9865
+    },
+    {
+      "Name": "HistoryDiagnosis",
+      "Size": 1,
+      "Repeats": 3,
+      "Milliseconds": [
+        5.9657,
+        5.6865,
+        5.7867
+      ],
+      "MedianMs": 5.7867,
+      "MaximumMs": 5.9657
+    },
+    {
+      "Name": "ArchiveGrowth",
+      "Transactions": 9,
+      "SegmentBudget": 2,
+      "Files": 173,
+      "Bytes": 104723,
+      "CommitIncludingRotationMs": 372.0156
+    },
+    {
+      "Name": "HistoryDiagnosis",
+      "Size": 9,
+      "Repeats": 3,
+      "Milliseconds": [
+        115.8978,
+        113.9769,
+        135.6818
+      ],
+      "MedianMs": 115.8978,
+      "MaximumMs": 135.6818
+    },
+    {
+      "Name": "ArchiveGrowth",
+      "Transactions": 17,
+      "SegmentBudget": 2,
+      "Files": 515,
+      "Bytes": 328091,
+      "CommitIncludingRotationMs": 971.6521
+    },
+    {
+      "Name": "HistoryDiagnosis",
+      "Size": 17,
+      "Repeats": 3,
+      "Milliseconds": [
+        369.4729,
+        334.5493,
+        333.9099
+      ],
+      "MedianMs": 334.5493,
+      "MaximumMs": 369.4729
+    },
+    {
+      "Name": "ArchiveGrowth",
+      "Transactions": 25,
+      "SegmentBudget": 2,
+      "Files": 1000,
+      "Bytes": 660566,
+      "CommitIncludingRotationMs": 1891.1
+    },
+    {
+      "Name": "HistoryDiagnosis",
+      "Size": 25,
+      "Repeats": 3,
+      "Milliseconds": [
+        681.103,
+        699.5668,
+        681.22
+      ],
+      "MedianMs": 681.22,
+      "MaximumMs": 699.5668
+    }
+  ]
+}

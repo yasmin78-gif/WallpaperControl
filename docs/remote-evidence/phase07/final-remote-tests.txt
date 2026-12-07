@@ -60,7 +60,7 @@ PASS remote resume preserves independent fullscreen pause
 PASS fullscreen suppression remains enforced for remote navigation
 PASS real MainForm snapshot never exports media or resume paths
 PASS remote settings preview stays disabled without applying
-UI_RENDER C:\Users\yasmi\AppData\Local\Temp\WallpaperControl.Remote.Tests\7654c0f743d546448dc572062bb9b70a\remote-settings.png
+UI_RENDER C:\Users\<USER>\AppData\Local\Temp\WallpaperControl.Remote.Tests\7654c0f743d546448dc572062bb9b70a\remote-settings.png
 PASS returning to launcher and intentional hub disposal preserve original widget confirmation
 PASS background session notifications never extend widget confirmation deadline
 PASS expired snapshot retains historical value without current confirmation or off permission

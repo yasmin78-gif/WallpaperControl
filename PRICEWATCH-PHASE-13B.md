@@ -32,7 +32,7 @@ Im Detailfenster erscheinen alle ausgewählten Händler in der gespeicherten Rei
 
 ## Proxy und WebFTP
 
-Das separate lokale Proxy-Projekt liegt unter C:/Users/yasmi/source/repos/PriceWatch.ItadProxy. Dieses Verzeichnis besitzt kein eigenes Git-Repository und gehört nicht zum WallpaperControl-Branch.
+Das separate lokale Proxy-Projekt liegt unter C:/Users/<USER>/source/repos/PriceWatch.ItadProxy. Dieses Verzeichnis besitzt kein eigenes Git-Repository und gehört nicht zum WallpaperControl-Branch.
 
 Geänderte Dateien im Proxy-Projekt:
 

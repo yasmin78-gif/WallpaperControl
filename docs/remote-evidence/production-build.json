@@ -2,7 +2,7 @@
   "Date": "2026-11-25",
   "Branch": "codex/remote-production",
   "RegressionChecks": 6302,
-  "RegressionResult": "All 6302 checks passed. Test data: C:\\Users\\yasmi\\source\\repos\\WallpaperControl\\WallpaperControl.RegressionTests\\bin\\Release\\net10.0-windows10.0.17763.0\\test-data\\92660fb8721d41b3b77312dae7dd744a",
+  "RegressionResult": "All 6302 checks passed. Test data: C:\\Users\\<USER>\\source\\repos\\WallpaperControl\\WallpaperControl.RegressionTests\\bin\\Release\\net10.0-windows10.0.17763.0\\test-data\\92660fb8721d41b3b77312dae7dd744a",
   "RegressionLogSHA256": "AE17425F6D393A528D03E5D5C2642EFBB2A766DF8BB761B626C3B37B52D6223B",
   "RemoteChecks": 61,
   "RemoteResult": "All 61 remote production checks passed.",

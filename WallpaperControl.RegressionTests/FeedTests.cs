@@ -108,7 +108,7 @@ internal static class FeedTests
             for (int i = 0; i < 60; i++) cacheWidget.CacheImage("later"+i,new Bitmap(2,2));
             check(cache.ContainsKey("visible-one") && cache.ContainsKey("visible-two") && cache.Count == 48, "Repeated image completions cannot evict visible covers or grow cache");
         }
-        string outputs = "C:/Users/yasmi/Documents/Codex/2026-09-30/v/outputs/feed-widget"; Directory.CreateDirectory(outputs);
+        string outputs=Path.Combine(AppContext.BaseDirectory,"test-data","feed-previews",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(outputs);
         foreach (var mode in Enum.GetValues<App.FeedDisplayMode>())
         {
             configuration.Display = mode; widget.Apply(configuration,"de"); using var bitmap = widget.RenderBitmap(); bitmap.Save(Path.Combine(outputs,mode+".png"));

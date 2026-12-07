@@ -80,7 +80,7 @@ Nachweise werden unter `docs/remote-evidence/phase07/` abgelegt. Für die neuen 
 
 APK im Repository: `artifacts/remote-production/WallpaperControl.Remote.apk`.
 
-Zusätzliche Kopie gemäß bestehender Benutzerpräferenz: `C:\Users\yasmi\Dropbox\WallpaperControl.Remote-1.1.0.apk`.
+Zusätzliche Kopie gemäß bestehender Benutzerpräferenz: `C:\Users\<USER>\Dropbox\WallpaperControl.Remote-1.1.0.apk`.
 
 1. APK **über die vorhandene App installieren**, nicht deinstallieren. Version 1.1.0 prüfen; bisherige QR-Kopplung muss ohne neuen Scan funktionieren. Keine neue Desktopversion erforderlich.
 2. Pixel-Homescreen lange drücken → **Widgets → WallpaperControl Remote**. Beide unabhängigen Varianten platzieren: Kompakt 1 × 1 und Schalter 2 × 1. Zusätzlich mehrere Instanzen platzieren. Rastergröße, Texte, Schalter, Kontrast und vergrößerte Systemschrift prüfen.
@@ -108,7 +108,7 @@ Benutzerrückmeldung: Die Widgets kennen den Besuchermodusstatus nicht. Bei der 
 
 Sechs neue Regressionen prüfen den Wechsel zum Launcher samt Hub-Disposal, unverlängerte Ablaufzeit, historische Anzeige ohne Ausschaltfreigabe, erneute App-Synchronisation, echten Verbindungsverlust und Entfernen der Kopplung. Insgesamt **100 Remote-Prüfungen**. Die frühere vollständige Desktop-Regressionsausführung mit 6302 Prüfungen bleibt gültig; diese Korrektur ändert ausschließlich Android-/Client-Lebenszyklus und dessen Tests. Native Packagingprüfungen werden für die neue APK erneut ausgeführt. Ein praktischer Nachweis, dass diese Ursache die konkrete Gerätebeobachtung vollständig erklärt, steht noch aus.
 
-Neue APK: `C:\Users\yasmi\Dropbox\WallpaperControl.Remote-1.1.1.apk`. App über die vorhandene Version installieren, verbunden öffnen und anschließend zum Homescreen wechseln: Der bestätigte Stand darf nicht sofort verschwinden. Nach 30 Sekunden ohne neue Bestätigung ist „veraltet“ weiterhin beabsichtigt. Zusätzlich Aktivierung direkt aus beiden Widgets und anschließenden bestätigten Zustand testen. Keine neue Kopplung, kein Commit/Merge/Push.
+Neue APK: `C:\Users\<USER>\Dropbox\WallpaperControl.Remote-1.1.1.apk`. App über die vorhandene Version installieren, verbunden öffnen und anschließend zum Homescreen wechseln: Der bestätigte Stand darf nicht sofort verschwinden. Nach 30 Sekunden ohne neue Bestätigung ist „veraltet“ weiterhin beabsichtigt. Zusätzlich Aktivierung direkt aus beiden Widgets und anschließenden bestätigten Zustand testen. Keine neue Kopplung, kein Commit/Merge/Push.
 
 ## Primärquellen
 
@@ -169,7 +169,7 @@ Die echten Kaltstarttests sind als wiederholbares Skript `build/Test-VisitorWidg
 
 Die tatsächlich getestete sichere Aktion ist die wiederholte Bestätigung/Aktivierung des bereits aktiven PC-Besuchermodus. Ein Live-Wechsel vom aktiven Schutz zu normalen Bildern wurde nicht durch den Agenten ausgeführt. Reale Deaktivierung, Berechtigungsentzug während des Dialogs, PC-/WLANverlust, DHCP/VPN, Doze/Neustart und längere Laufzeiten bleiben gesonderte Abnahmepunkte; die entsprechenden Logik-/Rechteprüfungen sind automatisiert getestet. Es wird keine permanente Aktualität im geschlossenen Hintergrund versprochen. Die Datums-/Uhrzeitangaben in Gerätebelegen stammen vom Gerät, nicht aus einer angenommenen Hostuhr.
 
-Aktuelle APK: `C:\Users\yasmi\Dropbox\WallpaperControl.Remote-1.1.6.apk`, zusätzlich `artifacts/remote-production/WallpaperControl.Remote.apk`. Auf dem Pixel bereits als Update installiert. Beide Widgetvarianten bleiben platziert, der Besuchermodus bleibt aktiv. Kein Commit, Merge, Push oder neuer Branch; alle Änderungen bleiben zur Benutzerabnahme uncommittet.
+Aktuelle APK: `C:\Users\<USER>\Dropbox\WallpaperControl.Remote-1.1.6.apk`, zusätzlich `artifacts/remote-production/WallpaperControl.Remote.apk`. Auf dem Pixel bereits als Update installiert. Beide Widgetvarianten bleiben platziert, der Besuchermodus bleibt aktiv. Kein Commit, Merge, Push oder neuer Branch; alle Änderungen bleiben zur Benutzerabnahme uncommittet.
 
 Primärquelle zum asynchronen Stopp und dem terminalen Listener-Rückruf: [Android NsdManager](https://developer.android.com/reference/android/net/nsd/NsdManager#stopServiceDiscovery(android.net.nsd.NsdManager.DiscoveryListener)). Die konkrete JNI-Rekursion ist durch den eigenen Gerätefehlernachweis belegt, keine aus der Dokumentation übernommene Vermutung.
 

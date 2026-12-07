@@ -6,7 +6,7 @@ Stand: 05.12.2026. Ergebnis: Bestandsaufnahme und Planung abgeschlossen, manuell
 
 ## Ausgangslage und Git
 
-- Repository: `C:\Users\yasmi\source\repos\WallpaperControl`.
+- Repository: `C:\Users\<USER>\source\repos\WallpaperControl`.
 - Ausgangsbranch: `codex/marketing-widget-export`.
 - Ausgangsstand: `a68f7ac72ab006b095b6d84aaaf4c82e092b519a`.
 - `git status --short` war vor Arbeitsbeginn leer; keine vorhandenen uncommitteten Änderungen zu übernehmen.
