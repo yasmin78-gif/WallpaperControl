@@ -2162,4 +2162,5 @@ Would you like to open the release page?</value>
   <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>New recovery basis confirmed. Release of old evidence is pending; required and unresolved data remain protected.</value></data>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>A new recovery basis exists. Its confirmed state needs review; no automatic reset or selection of an older generation.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Active journaled transactions: {0}.</value></data>
+  <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>The one-time recovery approval does not match the current profile, data or application build, or cannot be read. The transition has not started. Have the approval and backup checked again.</value></data>
 </root>

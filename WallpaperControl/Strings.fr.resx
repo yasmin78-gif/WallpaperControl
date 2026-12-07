@@ -2162,4 +2162,5 @@ Voulez-vous ouvrir la page de la version ?</value>
   <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>Nouvelle base confirmée. La libération des anciennes preuves reste en attente ; les données nécessaires ou non résolues restent protégées.</value></data>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Nouvelle base présente. Son état confirmé doit être vérifié ; aucune réinitialisation ni sélection automatique d’une ancienne génération.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Transactions actives journalisées : {0}.</value></data>
+  <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>L’autorisation de récupération ne correspond pas au profil, aux données ou à la version actuelle, ou est illisible. La transition n’a pas commencé. Faites vérifier l’autorisation et la sauvegarde.</value></data>
 </root>

@@ -45,13 +45,18 @@ internal static class LauncherRegularStartup
         if(File.Exists(Path.Combine(identity.ResourceRoot,LauncherNativeProfile.OriginFile))||File.Exists(Path.Combine(identity.ResourceRoot,LauncherNativeProfile.CompleteFile)))throw new LauncherRecoveryException("LauncherRecoveryForeign");
         return new(approval,null);
     }
-    internal static LauncherRegularSession Prepare(LauncherStartupIdentity identity,ILauncherDocumentStore store,ILauncherLegacySource legacy,string language,Func<LauncherMigrationPreview,bool> confirm)
+    internal static LauncherRegularSession Prepare(LauncherStartupIdentity identity,ILauncherDocumentStore store,ILauncherLegacySource legacy,string language,Func<LauncherMigrationPreview,bool> confirm,Func<bool>? confirmRecovery=null)
     {
         if(store.Identity!=identity.StoreIdentity||legacy.Identity!=new LauncherRegistryLegacySource(identity.RegistryPath).Identity)throw new ArgumentException("Startup stores must match profile identity");
         using var storeGate=store.Acquire();using var legacyGate=legacy.Acquire();
         var state=LauncherRepositoryState.Decode(store.Read());var source=legacy.Read();
         var assets=new LauncherManagedAssets(Path.Combine(identity.ResourceRoot,"Shortcuts"),Path.Combine(identity.ResourceRoot,"Icons"));
-        if(LauncherRecoveryBasis.Exists(identity.ResourceRoot)&&identity.Sid=="fixture-sid")
+        if(!LauncherRecoveryBasis.Exists(identity.ResourceRoot)&&LauncherRecoveryTransitionApproval.ReadApproved(identity)!=null)
+        {
+            if(confirmRecovery==null)throw new IOException("Explicit recovery transition confirmation is required");
+            LauncherRecoveryBasis.TransitionApproved(identity,store,legacy,confirmRecovery);
+        }
+        if(LauncherRecoveryBasis.Exists(identity.ResourceRoot))
         {
             LauncherAggregateContext.RequireRecoveryOwner(store.Identity);
             var recorded=LauncherRecoveryOrigin.Read(identity,source,assets);var basis=new LauncherRecoveryBasis(identity.ResourceRoot,recorded.Binding(identity.ResourceRoot));basis.Resume(store);basis.FinishPublication(store,true);
@@ -93,7 +98,7 @@ internal static class LauncherRegularStartup
 
 internal sealed partial class LauncherAggregateContext
 {
-    internal static LauncherAggregateContext CreateRegular(SingleInstanceGuard instance,string language,Func<LauncherMigrationPreview,bool> confirm)
+    internal static LauncherAggregateContext CreateRegular(SingleInstanceGuard instance,string language,Func<LauncherMigrationPreview,bool> confirm,Func<bool>? confirmRecovery=null)
     {
 #if MARKETING_EXPORT
         throw new InvalidOperationException("Marketing builds cannot activate the regular launcher");
@@ -102,7 +107,7 @@ internal sealed partial class LauncherAggregateContext
         using var user=WindowsIdentity.GetCurrent();
         var identity=new LauncherStartupIdentity(user.User!.Value,Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WallpaperControl","Launcher"),WidgetSettings.RegistryPath);
         var legacy=new LauncherRegistryLegacySource(identity.RegistryPath);var inner=new LauncherRegistryDocumentStore(identity.RegistryPath);
-        var session=LauncherRegularStartup.Prepare(identity,inner,legacy,language,confirm);
+        var session=LauncherRegularStartup.Prepare(identity,inner,legacy,language,confirm,confirmRecovery);
         if(session.Approval!=null)return CreateProduction(session.Approval,instance,language);
         var profile=session.Native!;var assets=new LauncherManagedAssets(Path.Combine(identity.ResourceRoot,"Shortcuts"),Path.Combine(identity.ResourceRoot,"Icons"));
         var store=new LauncherProductionStore(inner,legacy,null,instance,value=>profile.Verify(LauncherRepositoryState.Decode(value),legacy.Read(),assets,identity.ResourceRoot,true));
@@ -114,11 +119,11 @@ internal sealed partial class LauncherAggregateContext
         }
 #endif
     }
-    internal static LauncherAggregateContext CreateRegularFixture(string key,string root,string language,Func<LauncherMigrationPreview,bool> confirm)
+    internal static LauncherAggregateContext CreateRegularFixture(string key,string root,string language,Func<LauncherMigrationPreview,bool> confirm,Func<bool>? confirmRecovery=null)
     {
         ValidateIsolation(key,root);
         var store=new LauncherRegistryDocumentStore(key);var legacy=new LauncherRegistryLegacySource(key);
-        var session=LauncherRegularStartup.Prepare(new("fixture-sid",root,root,key),store,legacy,language,confirm);
+        var session=LauncherRegularStartup.Prepare(new("fixture-sid",root,root,key),store,legacy,language,confirm,confirmRecovery);
         var assets=new LauncherManagedAssets(Path.Combine(root,"Shortcuts"),Path.Combine(root,"Icons"));
         var guarded=new LauncherStartupFixtureStore(store,value=> {
             if(session.Approval!=null)session.Approval.VerifyState(LauncherRepositoryState.Decode(value),legacy.Read(),assets,language,root,true);

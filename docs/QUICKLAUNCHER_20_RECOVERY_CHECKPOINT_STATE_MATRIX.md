@@ -1,5 +1,7 @@
 # Recovery-Checkpoint-Zustandsmatrix – Phase 07C.2B
 
+> Aktueller technischer Stand 07.12.2026: Produktiver Recovery-Metadatenübergang erfolgreich, Launcher-Bestand unverändert; persönliche Kurzabnahme wegen Statistikbefund unterbrochen. C-H01 und C-B01 offen. Ältere Vorbereitungs-/Freigabeaussagen unten sind historische Stände. [Übergangsbericht](QUICKLAUNCHER_20_PHASE_07C2C_REPORT.md).
+
 > Folgeentscheidung 07C.2C am 07.12.2026: Persönliche 07C.2B-Abnahme 9/9 abgeschlossen. OLE-Automation bleibt fehlgeschlagen, nun akzeptierte Testeinschränkung. Fehlender VM-Neustart bleibt dokumentierte Nachweisgrenze, ist kein verpflichtendes Release-Kriterium mehr. Kein physischer Stromausfallnachweis behauptet. C-H01 noch nicht endgültig schließen; produktiven Übergang und verbleibende Performancefragen separat vorbereiten/bewerten. Nachfolgende Messungen/Abbruchnachweise bleiben unverändert gültig, frühere Abnahmeurteile dokumentieren ihren damaligen Stand.
 
 Stand 07.12.2026. Implementierter Detailvertrag für ausschließlich isolierte Profile. Recovery-Dateiformat 2, Dokument-Schema 2 und Format-2-Aktivierung sind drei unabhängige Verträge. Das reale Profil bleibt im bisherigen Backend.
@@ -65,3 +67,11 @@ Zwei tatsächliche ältere Assemblies (vorheriger Phase-04-Kandidat und exakter 
 Keine allgemeine Garantie für jede historische EXE oder unabhängige Legacy-Schreibfunktion. Ohne kompatiblen Reader keine destruktive Freigabe. Rückwechsel erfordert ausdrücklich freigegebene vollständige konsistente Profilsicherung; nach späteren Benutzeränderungen nicht allgemein verlustfrei. Keine automatische Rücksicherung, Remigration oder Reserveauswahl.
 
 Der reale F5-/Ctrl+F5-/Debug-/Release-Pfad konvertiert keine Altprofile; Übergang und Freigabe sind technisch auf synthetische Profile begrenzt. Persönliche Nachprüfung und produktive Übergangsfreigabe offen. [Ergebnisse und Grenzen](QUICKLAUNCHER_20_PHASE_07C2B_REPORT.md).
+
+## Ergänzung 07C.2C: regulärer einmaliger Übergang
+
+Private Einmalfreigabe (eigene Belegversion 1, Zweck `RecoveryCheckpointTransition.v1`) ist von Dokument-Schema 2, Recovery-Dateiformat 2/Unterformat `approved-transition-v1` und bisheriger Format-2-Aktivierung getrennt. Sie wird jetzt nicht im aktiven Startpfad platziert. Fehlend/unaktiviert: kein Übergang oder Dialog. Beschädigt/veraltet/fremd: verständlicher Abbruch vor Änderungen. Exakte Typ-/Rohwerthashes, vollständiges Quellinventar und Builds vor/nach Zustimmung prüfen.
+
+Persistierter Publishintent enthält eingefrorene Zustimmung; dauerhafter `transition-consent.json` wird vor Heads geschrieben/verifiziert. Beide Heads binden denselben Zustimmungshash. Fehlende/ausgetauschte Zustimmung sperrt; kein Rückfall auf unautorisierte Altbasis. Nach bestätigtem Übergang keine externe Freigabedatei für regulären Betrieb erforderlich. Gültiger eingefrorener Intent darf nach Prozessabbruch ohne erneute Zustimmung fortgesetzt werden; unbekannter oder korrupter Zustand bleibt geschützt. Drei echte Prozessabbrüche des freigabegebundenen Pfads zusätzlich zu bestehenden Prüfungen.
+
+Unbekannte Dateien in Snapshot-Wrappern sowie ungeprüfte alte Aktions-Wrapper sind geschützt, nicht allein über bekannte Payload legitimieren. Vollständige einmalige Quellhashprüfung streamt Dateien ohne neue aggregierte Begrenzung historischer Schutzkopien. Bestehende Schreib-/Snapshot-/Metadatenbudgets unverändert. Ältere tatsächliche Reader vor/nach Freigabe auf synthetischen Profilen sperren; positive Altformatkontrollen verpflichtend. Keine reale Umstellung dieser Phase.

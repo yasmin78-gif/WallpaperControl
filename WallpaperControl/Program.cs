@@ -73,12 +73,17 @@ namespace WallpaperControl
             try
             {
                 launcher=LauncherRegularStartup.Select(Environment.GetCommandLineArgs().Skip(1),
-                    ()=>LauncherAggregateContext.CreateRegular(instance,Localization.CurrentLanguage,ConfirmRegularMigration),
+                    ()=>LauncherAggregateContext.CreateRegular(instance,Localization.CurrentLanguage,ConfirmRegularMigration,ConfirmRecoveryTransition),
                     path=>LauncherAggregateContext.CreateProduction(LauncherProductionApproval.Read(path),instance,Localization.CurrentLanguage));
                 var ready=launcher.InitializeAsync().GetAwaiter().GetResult();
                 if(ready.Status!=LauncherLoadStatus.Valid||launcher.Widgets.Any(w=>!LauncherAggregateContext.CanPresentWidget(w)))throw new LauncherRecoveryException("LauncherRecoveryUnsupported");
             }
             catch(OperationCanceledException){return;}
+            catch(LauncherRecoveryTransitionApprovalException)
+            {
+                AppLogger.Info("Recovery transition approval refused; review required.");
+                LauncherDialogs.Message(null,Localization.Get("RecoveryTransitionApprovalBlocked"),Localization.Get("RecoveryBasisTransitionTitle"),MessageBoxButtons.OK,MessageBoxIcon.Warning);return;
+            }
             catch(Exception ex) when(ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or UnauthorizedAccessException or TimeoutException or System.Security.SecurityException)
             {
                 if(launcher!=null){launcher.StopAsync().GetAwaiter().GetResult();launcher.Dispose();launcher=null;}
@@ -125,6 +130,12 @@ namespace WallpaperControl
             var stop=launcher!.StopAsync();while(!stop.IsCompleted){Application.DoEvents();Thread.Sleep(1);}stop.GetAwaiter().GetResult();
             recoveryRequested=true;
             }
+        }
+
+        private static bool ConfirmRecoveryTransition()
+        {
+            using var dialog=new LauncherRecoveryTransitionForm(Localization.CurrentLanguage,NotesDialogStyle.ResolveDarkMode());
+            return LauncherDialogs.Show(dialog,null)==DialogResult.OK;
         }
 
         private static bool ConfirmRegularMigration(LauncherMigrationPreview preview)

@@ -12,4 +12,8 @@ object? Invoke(Type type,object? value,string name,params object?[] values)=>typ
 object Stored(string field)=>New("LauncherStoredValue",data.GetProperty(field).GetString(),true,"String");
 var state=Invoke(Type("LauncherRepositoryState"),null,"Decode",Stored("Raw"));var approval=JsonSerializer.Deserialize(data.GetProperty("Approval").GetRawText(),Type("LauncherProductionApproval"))!;
 try{Invoke(Type("LauncherProductionApproval"),approval,"VerifyState",state,Stored("Legacy"),New("LauncherManagedAssets",Path.Combine(root,"Shortcuts"),Path.Combine(root,"Icons")),"de",root,false);Console.WriteLine("ACCEPTED");return 0;}
-catch(TargetInvocationException ex) when(ex.InnerException?.GetType().Name=="LauncherRecoveryException"){Console.WriteLine("BLOCKED:"+ex.InnerException.Message);return 3;}
+// These are the inspected older Program.Main startup-refusal paths. The old
+// validator must return normally for positive controls; malformed new metadata
+// is not mistaken for acceptance merely because its exception has another type.
+catch(TargetInvocationException ex) when(ex.InnerException is IOException or JsonException or InvalidOperationException or ArgumentException or UnauthorizedAccessException or TimeoutException or System.Security.SecurityException)
+{Console.WriteLine("BLOCKED:"+ex.InnerException.GetType().Name);return 3;}

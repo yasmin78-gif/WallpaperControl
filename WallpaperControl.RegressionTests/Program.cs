@@ -164,11 +164,15 @@ try
     if(args.Length==1&&args[0]=="--launcher-checkpoint-budget-checks"){LauncherCheckpointTests.FullBudget(Check);Console.WriteLine($"All {passed} production checkpoint budget checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-ui-checks"){LauncherCheckpointTests.Ui(Check);Console.WriteLine($"All {passed} checkpoint UI checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-preview"){LauncherCheckpointTests.Preview();return 0;}
+    if(args.Length==4&&args[0]=="--launcher-transition-child")return LauncherTransitionPreparationTests.Child(args[1],args[2],args[3]);
     if(args.Length==4&&args[0]=="--launcher-checkpoint-child")return LauncherCheckpointTests.Child(args[1],args[2],args[3]);
     if(args.Length==1&&args[0]=="--launcher-checkpoint-performance-smoke"){LauncherCheckpointTests.Performance(Check,true);Console.WriteLine($"All {passed} final checkpoint smoke checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-performance"){LauncherCheckpointTests.Performance(Check);Console.WriteLine($"All {passed} checkpoint performance checks passed.");return 0;}
     if(args.Length==2&&args[0]=="--launcher-checkpoint-compatibility"){LauncherCheckpointTests.Compatibility(Check,args[1]);Console.WriteLine($"All {passed} old executable compatibility checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-continuation-checks"){LauncherCheckpointTests.Continuations(Check);Console.WriteLine($"All {passed} continuation checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--launcher-transition-comparable-checks"){LauncherTransitionPreparationTests.Comparable(args[1],Check);Console.WriteLine($"All {passed} comparable transition checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--launcher-transition-compatibility"){LauncherCheckpointTests.Compatibility(Check,args[1],true);Console.WriteLine($"All {passed} approved-transition compatibility checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-transition-preparation-checks"){LauncherTransitionPreparationTests.Run(Check);Console.WriteLine($"All {passed} transition preparation checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-checks"){LauncherCheckpointTests.Run(Check);Console.WriteLine($"All {passed} independent checkpoint checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-privacy-checks"){LauncherTechnicalAcceptanceTests.Privacy(Check);Console.WriteLine($"All {passed} privacy checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-leak-checks"){LauncherTechnicalAcceptanceTests.Leak(Check);Console.WriteLine($"All {passed} retention checks passed.");return 0;}

@@ -1,0 +1,201 @@
+{
+  "SyntheticOnly": true,
+  "AcceptedCommit": "a940e5b",
+  "PreparationCommitted": false,
+  "ProductiveTransitionPerformed": false,
+  "ProductiveApprovalPlaced": false,
+  "Personal07C2BPassed": 9,
+  "Personal07C2BTotal": 9,
+  "OLEAutomation": "Still failed; explicitly accepted test limitation; not rerun here",
+  "AbruptVMReboot": "Not performed; no longer mandatory release criterion; no physical power-loss guarantee",
+  "C_H01": "Not finally closed; productive transition and real performance evaluation outstanding",
+  "C_B01": "Separate and open",
+  "Assemblies": {
+    "Debug": "DDFA04AB8763E46ED2A7D178BE20708CEDB00F0CCFAD7CD83AF10C572C3011B7",
+    "Release": "DA1FB00C5B525B02CA0D47574BAD5731A16473C89CE88E550544796135374E80"
+  },
+  "PassedGroups": [
+    {
+      "Group": "launcher-transition-preparation-checks",
+      "Configuration": "debug",
+      "Passed": 31,
+      "LogSHA256": "AB9E7E8F8DF6E82A151EB195EE0A8FCC830DC1B183728CB6AFDB6558ED2D4704"
+    },
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Configuration": "debug",
+      "Passed": 109,
+      "LogSHA256": "1A4CAC9663CDC14F123BEFD398E568BAD5079D35DA49FF52D8E364018B3296C5"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Configuration": "debug",
+      "Passed": 15,
+      "LogSHA256": "33F02E534EAE929E02CF171324AA568243BEDD6C218DC7E698C34166475B0189"
+    },
+    {
+      "Group": "localization-checks",
+      "Configuration": "debug",
+      "Passed": 12,
+      "LogSHA256": "3D793468E859B98ABA04FF402DE2541A1E1A55AC87B29A337F489B9930979D1E"
+    },
+    {
+      "Group": "launcher-transition-preparation-checks",
+      "Configuration": "release",
+      "Passed": 31,
+      "LogSHA256": "AB9E7E8F8DF6E82A151EB195EE0A8FCC830DC1B183728CB6AFDB6558ED2D4704"
+    },
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Configuration": "release",
+      "Passed": 109,
+      "LogSHA256": "1A4CAC9663CDC14F123BEFD398E568BAD5079D35DA49FF52D8E364018B3296C5"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Configuration": "release",
+      "Passed": 15,
+      "LogSHA256": "33F02E534EAE929E02CF171324AA568243BEDD6C218DC7E698C34166475B0189"
+    },
+    {
+      "Group": "localization-checks",
+      "Configuration": "release",
+      "Passed": 12,
+      "LogSHA256": "3D793468E859B98ABA04FF402DE2541A1E1A55AC87B29A337F489B9930979D1E"
+    },
+    {
+      "Group": "launcher-05-startup-checks",
+      "Configuration": "release",
+      "Passed": 52,
+      "LogSHA256": "3C3E51F6796284C3D0BB39AFEACB05B98E736B459B3C169C09E682BB0BA49117"
+    },
+    {
+      "Group": "launcher-07-checks",
+      "Configuration": "release",
+      "Passed": 89,
+      "LogSHA256": "A5E8AD97295FF83C597C0101682F7F261991CE6339E0B355935234BDE9FFAC75"
+    },
+    {
+      "Group": "launcher-07-ui-checks",
+      "Configuration": "release",
+      "Passed": 92,
+      "LogSHA256": "C4A9462BDA94EB978383EB65BC6016DABD49D4CA3BB74B7B7BD33730354FBACA"
+    },
+    {
+      "Group": "launcher-07-crash-checks",
+      "Configuration": "release",
+      "Passed": 60,
+      "LogSHA256": "C1DFEC60AEB55CD07583DA2C5925C5F5EB593D719B8F380626861E08EB2C28E5"
+    },
+    {
+      "Group": "approved-transition-compatibility",
+      "Reader": "acceptedB",
+      "Passed": 5,
+      "LogSHA256": "7936503F585003A3C58CD7605975474794E10E6ACF240BFF6D5F6CF6E618B847"
+    },
+    {
+      "Group": "approved-transition-compatibility",
+      "Reader": "phase07AB",
+      "Passed": 5,
+      "LogSHA256": "9383750F311A12FCCE62BEA42A83E42414FFF4132DC5B6CCD9EDE950C79DEF6D"
+    },
+    {
+      "Group": "approved-transition-compatibility",
+      "Reader": "phase04",
+      "Passed": 5,
+      "LogSHA256": "9383750F311A12FCCE62BEA42A83E42414FFF4132DC5B6CCD9EDE950C79DEF6D"
+    },
+    {
+      "Group": "comparable-transition",
+      "Configuration": "release",
+      "Passed": 4,
+      "LogSHA256": "C4CD693A1A92A8E096598411C18290D72913A97F0ACAF44A70CF3F8396594973"
+    },
+    {
+      "Group": "solution",
+      "Configuration": "Debug",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "597BA74AF10BFA61B5EFC6B7BD578A0C0272673E2CFEEB0CA4340AE4ECB2CAC7"
+    },
+    {
+      "Group": "harness",
+      "Configuration": "Debug",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "4CFA931274E6B3F74C2645ABD164345DB4A931D01FF156AEC3FEE4FE50E36E67"
+    },
+    {
+      "Group": "solution",
+      "Configuration": "Release",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "56F7CF412987384BA8294CFF586BDE45D6C461754F758C838D878A66EED7628E"
+    },
+    {
+      "Group": "harness",
+      "Configuration": "Release",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "F0C0D4C535F5691A1EFDB89B8F29F3DC8AD8D05ED2E515DB57BCAA4D85816812"
+    }
+  ],
+  "SourceSnapshot": [
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherCheckpointTests.cs",
+      "SHA256": "7CC277F775AB6111A6021B80E8DDB2BE05E3CECC67A19ABE9ACEC80DCE1C18F7"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherTransitionPreparationTests.cs",
+      "SHA256": "09E73C09FBAC0DB2DE8273746EC86C3A20A07AD5F1BA3C49F693F2480508868D"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/Program.cs",
+      "SHA256": "0BD79E742D40041093E99FBA2543964C6CAC5FE374472BBE84F71ED8B2A1875C"
+    },
+    {
+      "Path": "WallpaperControl/Program.cs",
+      "SHA256": "0F4ED60C56A6AEF007F53034E64B181BB4644A602B52801EEBB3C2E9821174D4"
+    },
+    {
+      "Path": "WallpaperControl/Strings.en.resx",
+      "SHA256": "8B4D445E0D84E55F18BFB5E3280FF610EE52EE3C06B4A64EA2FE9E5D85B35131"
+    },
+    {
+      "Path": "WallpaperControl/Strings.es.resx",
+      "SHA256": "15F23C8E3DD8246FBB639C6A55C0AC130863C5DEF37FA9C5C5E6740C5093CBEB"
+    },
+    {
+      "Path": "WallpaperControl/Strings.fr.resx",
+      "SHA256": "FA77FC56ECC687ED7FB4589459767EE2F64B11BD3A5B1A75CC88EFB079400BED"
+    },
+    {
+      "Path": "WallpaperControl/Strings.ja.resx",
+      "SHA256": "BC1C112CAF268714AE8D7C120E2B77C0ABBF359A4474B8563A273344A17F0755"
+    },
+    {
+      "Path": "WallpaperControl/Strings.resx",
+      "SHA256": "AAC17C962C23CB6ABF3DD3D3F95994D29FF3D132C57225A265E59CB45A934E00"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryBasis.cs",
+      "SHA256": "598B50F57EC436686C09C455C033D7BF4FE748D5923187C13F8FB879366E9DF2"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryTransitionApproval.cs",
+      "SHA256": "87B9A1B877E7AA69059EA58B0A56ADC02A53E00948960450C0B0D82D5359FC32"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRegularStartup.cs",
+      "SHA256": "7C4E9B9C74E284FF58FACDAEDC3CC56C49A5565208FA6C0947173B9ED4A6A564"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherSafeFiles.cs",
+      "SHA256": "3AAA63DD510FEB62665EEC8F2234DBC0765C939A7BFBD05ED92A8DD1B1DD8CA5"
+    },
+    {
+      "Path": "tools/RecoveryCompatibilityProbe/Program.cs",
+      "SHA256": "7A81C19C61FA96B902C9D803CAE14FFE696FD50A3FB77656C2D75887C5FFA91D"
+    }
+  ]
+}

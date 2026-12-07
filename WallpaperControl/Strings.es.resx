@@ -2162,4 +2162,5 @@ Versión instalada: {0}
   <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>Nueva base confirmada. La liberación de pruebas antiguas está pendiente; los datos necesarios o sin resolver siguen protegidos.</value></data>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Existe una nueva base. Debe revisarse su estado confirmado; no se restablece ni se selecciona una generación anterior automáticamente.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Transacciones activas registradas: {0}.</value></data>
+  <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>La autorización de recuperación no coincide con el perfil, los datos o la versión actual, o no se puede leer. La transición no ha comenzado. Solicite revisar la autorización y la copia de seguridad.</value></data>
 </root>

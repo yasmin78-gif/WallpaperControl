@@ -2162,4 +2162,5 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>Neue Schutzbasis bestätigt. Die Freigabe alter Belege steht noch aus; benötigte und ungeklärte Daten bleiben geschützt.</value></data>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Neue Schutzbasis vorhanden. Ihr bestätigter Zustand muss geprüft werden; keine automatische Rücksetzung oder Auswahl einer älteren Generation.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Aktive protokollierte Transaktionen: {0}.</value></data>
+  <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>Die einmalige Recovery-Freigabe passt nicht zum aktuellen Profil, Bestand oder Programmstand oder ist nicht lesbar. Die Umstellung wurde nicht begonnen. Bitte die Freigabe und die Sicherung erneut prüfen lassen.</value></data>
 </root>

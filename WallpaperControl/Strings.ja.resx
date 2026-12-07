@@ -2134,4 +2134,5 @@
   <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>新しい復旧基盤を確認しました。古い証跡の解放は保留中です。必要なデータや未解決のデータは保護されます。</value></data>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>新しい復旧基盤があります。確認済み状態の検証が必要です。自動リセットや古い世代の選択は行いません。</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>記録されたアクティブなトランザクション：{0}。</value></data>
+  <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>一度限りの復旧許可が現在のプロファイル、データ、ビルドと一致しないか、読み取れません。移行は開始されていません。許可とバックアップを再確認してください。</value></data>
 </root>

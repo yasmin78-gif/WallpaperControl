@@ -1,5 +1,7 @@
 # Schnellstarter 2.0 – Git-Integrationsplan für Phase 07D
 
+> Aktueller technischer Stand 07.12.2026: Produktiver Recovery-Metadatenübergang erfolgreich, Launcher-Bestand unverändert; persönliche Kurzabnahme wegen Statistikbefund unterbrochen. C-H01 und C-B01 offen. Ältere Vorbereitungs-/Freigabeaussagen unten sind historische Stände. [Übergangsbericht](QUICKLAUNCHER_20_PHASE_07C2C_REPORT.md).
+
 > Aktualisierung 07.12.2026: Aktueller HEAD `b687486`; zusätzlich zu 07A/B sind 07C in `44be920` und 07C.2A in `b687486` gesichert. Persönliche 07C-Nachprüfung weiterhin offen. Neue 07C.2B-Umsetzung uncommittet/unstaged, keine Integration. Frühere HEAD-/Diff-/Commitzahlen unten sind ausdrücklich die historische 07C-Momentaufnahme. Aktuelle Prüfung vor tatsächlicher 07D-Freigabe erneut erforderlich; kein frischer Remote-Stand behauptet. Alle neun späteren Git-Abschlussschritte bleiben verpflichtend.
 
 
@@ -87,3 +89,7 @@ Keine privaten Aktivierungsdateien, Rohdaten, Vollsicherungen oder privaten Audi
 9. Veröffentlichung, Downloadbereitstellung und Website-Aktualisierung gesondert vorbereiten und freigeben lassen. Kein automatischer Upload/Deploy durch den Git-Abschluss.
 
 **Dieser spätere Git-Abschluss ist verpflichtend. Phase 07C führt keinen dieser Merge-/Push-/Release-/Veröffentlichungsschritte aus.** Siehe [aktuelle NO-GO-Bewertung](QUICKLAUNCHER_20_RELEASE_READINESS.md).
+
+## Aktualisierung 07C.2C
+
+07C.2B einschließlich persönlicher Abnahme und geänderter Nachweisgrenzen mit 45 Dateien als **a940e5b** gesichert; Branch feature/quicklauncher-20-phase-07. Aktuelle 07C.2C-Vorbereitung separat reviewbar uncommittet/unstaged. Keine Integration/Remoteaktion, kein neuer Remote-Stand behauptet. Alle späteren vollständigen Commit-/master-/Prüf-/Merge-/Push-/Tag-/Remote-Verifikationsschritte bleiben nach ausdrücklicher Freigabe verpflichtend. 07C.3/07D noch gesperrt.

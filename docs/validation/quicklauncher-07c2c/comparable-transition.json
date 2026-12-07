@@ -1,0 +1,52 @@
+{
+  "SyntheticOnly": true,
+  "AssemblySHA256": "DA1FB00C5B525B02CA0D47574BAD5731A16473C89CE88E550544796135374E80",
+  "Counts": {
+    "Widgets": 2,
+    "Singles": 16,
+    "Folders": 2,
+    "Multis": 0
+  },
+  "JournalTransactions": 89,
+  "ManagedReferences": 12,
+  "NormalBackups": 19,
+  "TransitionMs": 3838.0977,
+  "CheckpointMilliseconds": [
+    1511.4917,
+    1612.3364,
+    1520.4229,
+    1515.3281,
+    1600.2607,
+    1514.2603,
+    1505.2578,
+    1629.3,
+    1594.0552,
+    1555.9448
+  ],
+  "BeforeCheckpoints": {
+    "Files": 335,
+    "Directories": 27,
+    "Bytes": {
+      "PublicationAndFence": 3430,
+      "NormalBackupPool": 495176,
+      "Origin": 4196,
+      "ManagedResources": 13648,
+      "ReserveCheckpoint": 40059,
+      "CurrentCheckpoint": 40059
+    }
+  },
+  "AfterCheckpoints": {
+    "Files": 335,
+    "Directories": 27,
+    "Bytes": {
+      "PublicationAndFence": 3433,
+      "NormalBackupPool": 495176,
+      "Origin": 4196,
+      "ManagedResources": 13648,
+      "CurrentCheckpoint": 40060,
+      "ReserveCheckpoint": 40060
+    }
+  },
+  "RawAndResourcesExact": true,
+  "OtherWidgetCanaryExact": true
+}

@@ -79,6 +79,8 @@ internal sealed class LauncherSafeDirectory : IDisposable
         if (stream.Length > maximum) throw new IOException("File size budget exceeded.");
         var bytes = new byte[checked((int)stream.Length)]; stream.ReadExactly(bytes); return bytes;
     }
+    internal (long Length,string Hash) HashFile(string name)
+    {using var stream=OpenRead(name);return(stream.Length,Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)));}
     internal long Length(string name) { using var stream = OpenRead(name); return stream.Length; }
     internal void WriteNew(string name, byte[] bytes)
     {
