@@ -1,0 +1,152 @@
+[
+  {
+    "version": "5ffe617",
+    "sourceHashes": {
+      "WallpaperControl/Data/StatisticsStorage.cs": "1be2a522db3ddf7a59ade229932262a613e0374f2767807a19c02a305fc3ee8f",
+      "WallpaperControl/Services/WallpaperStatistics.cs": "f154ff7b854faa47989fdf3ebede73b118ed3631e4151ecb5da82adf1aa6950d"
+    },
+    "passed": [
+      "valid-load",
+      "load-first-start-exit-restart",
+      "case-insensitive-consecutive-dedup",
+      "path-rename-distinct-no-deletion",
+      "early-save-backup-still-old",
+      "BUG-save-before-load-loses-history",
+      "BUG-second-save-rotates-away-last-good-backup",
+      "exit-keeps-damaged-generation",
+      "BUG-repeated-early-starts-replace-history",
+      "corrupt-primary-backup-fallback-preservation",
+      "missing-empty",
+      "semantic-empty-json-accepted",
+      "locked-primary-valid-backup",
+      "BUG-unreadable-no-backup-empty",
+      "BUG-read-failure-later-overwrite",
+      "write-lock-keeps-primary",
+      "write-retry",
+      "BUG-independent-stale-writer-last-wins",
+      "explicit-remove",
+      "explicit-reset"
+    ],
+    "warnings": 4
+  },
+  {
+    "version": "d0ad147",
+    "sourceHashes": {
+      "WallpaperControl/Data/StatisticsStorage.cs": "1be2a522db3ddf7a59ade229932262a613e0374f2767807a19c02a305fc3ee8f",
+      "WallpaperControl/Services/WallpaperStatistics.cs": "f154ff7b854faa47989fdf3ebede73b118ed3631e4151ecb5da82adf1aa6950d"
+    },
+    "passed": [
+      "valid-load",
+      "load-first-start-exit-restart",
+      "case-insensitive-consecutive-dedup",
+      "path-rename-distinct-no-deletion",
+      "early-save-backup-still-old",
+      "BUG-save-before-load-loses-history",
+      "BUG-second-save-rotates-away-last-good-backup",
+      "exit-keeps-damaged-generation",
+      "BUG-repeated-early-starts-replace-history",
+      "corrupt-primary-backup-fallback-preservation",
+      "missing-empty",
+      "semantic-empty-json-accepted",
+      "locked-primary-valid-backup",
+      "BUG-unreadable-no-backup-empty",
+      "BUG-read-failure-later-overwrite",
+      "write-lock-keeps-primary",
+      "write-retry",
+      "BUG-independent-stale-writer-last-wins",
+      "explicit-remove",
+      "explicit-reset"
+    ],
+    "warnings": 4
+  },
+  {
+    "version": "b2d8343",
+    "sourceHashes": {
+      "WallpaperControl/Data/StatisticsStorage.cs": "1be2a522db3ddf7a59ade229932262a613e0374f2767807a19c02a305fc3ee8f",
+      "WallpaperControl/Services/WallpaperStatistics.cs": "f154ff7b854faa47989fdf3ebede73b118ed3631e4151ecb5da82adf1aa6950d"
+    },
+    "passed": [
+      "valid-load",
+      "load-first-start-exit-restart",
+      "case-insensitive-consecutive-dedup",
+      "path-rename-distinct-no-deletion",
+      "early-save-backup-still-old",
+      "BUG-save-before-load-loses-history",
+      "BUG-second-save-rotates-away-last-good-backup",
+      "exit-keeps-damaged-generation",
+      "BUG-repeated-early-starts-replace-history",
+      "corrupt-primary-backup-fallback-preservation",
+      "missing-empty",
+      "semantic-empty-json-accepted",
+      "locked-primary-valid-backup",
+      "BUG-unreadable-no-backup-empty",
+      "BUG-read-failure-later-overwrite",
+      "write-lock-keeps-primary",
+      "write-retry",
+      "BUG-independent-stale-writer-last-wins",
+      "explicit-remove",
+      "explicit-reset"
+    ],
+    "warnings": 4
+  },
+  {
+    "version": "a940e5b",
+    "sourceHashes": {
+      "WallpaperControl/Data/StatisticsStorage.cs": "1be2a522db3ddf7a59ade229932262a613e0374f2767807a19c02a305fc3ee8f",
+      "WallpaperControl/Services/WallpaperStatistics.cs": "f154ff7b854faa47989fdf3ebede73b118ed3631e4151ecb5da82adf1aa6950d"
+    },
+    "passed": [
+      "valid-load",
+      "load-first-start-exit-restart",
+      "case-insensitive-consecutive-dedup",
+      "path-rename-distinct-no-deletion",
+      "early-save-backup-still-old",
+      "BUG-save-before-load-loses-history",
+      "BUG-second-save-rotates-away-last-good-backup",
+      "exit-keeps-damaged-generation",
+      "BUG-repeated-early-starts-replace-history",
+      "corrupt-primary-backup-fallback-preservation",
+      "missing-empty",
+      "semantic-empty-json-accepted",
+      "locked-primary-valid-backup",
+      "BUG-unreadable-no-backup-empty",
+      "BUG-read-failure-later-overwrite",
+      "write-lock-keeps-primary",
+      "write-retry",
+      "BUG-independent-stale-writer-last-wins",
+      "explicit-remove",
+      "explicit-reset"
+    ],
+    "warnings": 4
+  },
+  {
+    "version": "WORKTREE",
+    "sourceHashes": {
+      "WallpaperControl/Data/StatisticsStorage.cs": "61ebd4bb88c24864decd0a2fbcb52c018005012cee4c53a64c3550516bdc8ebc",
+      "WallpaperControl/Services/WallpaperStatistics.cs": "d5fa170a1a1006113cfb7b2c4789eb9493c2788c4278f57f5a28a6dbc9e66865"
+    },
+    "passed": [
+      "valid-load",
+      "load-first-start-exit-restart",
+      "case-insensitive-consecutive-dedup",
+      "path-rename-distinct-no-deletion",
+      "early-save-backup-still-old",
+      "BUG-save-before-load-loses-history",
+      "BUG-second-save-rotates-away-last-good-backup",
+      "exit-keeps-damaged-generation",
+      "BUG-repeated-early-starts-replace-history",
+      "corrupt-primary-backup-fallback-preservation",
+      "missing-empty",
+      "semantic-empty-json-accepted",
+      "locked-primary-valid-backup",
+      "BUG-unreadable-no-backup-empty",
+      "BUG-read-failure-later-overwrite",
+      "write-lock-keeps-primary",
+      "write-retry",
+      "BUG-independent-stale-writer-last-wins",
+      "explicit-remove",
+      "explicit-reset"
+    ],
+    "warnings": 4
+  }
+]
