@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -11,16 +11,25 @@ namespace WallpaperControl
     {
         private readonly Func<DateTime> clock;
         private readonly Action? saveOverride;
+        private readonly string storagePath;
+        private string? expectedHash;
+        private bool dirty;
+        internal StatisticsLoadState LoadState { get; private set; }
+        internal bool CanWrite => LoadState is StatisticsLoadState.Primary or StatisticsLoadState.Backup or StatisticsLoadState.FirstProfile;
+        internal bool? LastSaveSucceeded { get; private set; }
+        internal event Action? PersistenceFailed;
+        internal string StoragePath => storagePath;
 
         /// <summary>
         /// Initializes in-memory tracking with optional clock and persistence substitutes for testing.
         /// </summary>
         /// <param name="clock">An optional clock used to make tracking timestamps deterministic.</param>
         /// <param name="saveOverride">An optional persistence callback used by tests.</param>
-        internal WallpaperStatistics(Func<DateTime>? clock = null, Action? saveOverride = null)
+        internal WallpaperStatistics(Func<DateTime>? clock = null, Action? saveOverride = null, string? storagePath = null)
         {
             this.clock = clock ?? (() => DateTime.Now);
             this.saveOverride = saveOverride;
+            this.storagePath = storagePath ?? StatisticsStorage.StatisticsFilePath;
         }
 
         internal event Action? Changed;
@@ -37,8 +46,7 @@ namespace WallpaperControl
             wallpaperViewCounts =
                 new(StringComparer.OrdinalIgnoreCase);
 
-        private DateTime statisticsStartedAt =
-            DateTime.Now;
+        private DateTime statisticsStartedAt;
 
         private readonly Dictionary<string, DateTime>
             wallpaperLastShown =
@@ -48,8 +56,7 @@ namespace WallpaperControl
             wallpaperDailyViewCounts =
                 new(StringComparer.OrdinalIgnoreCase);
 
-        private DateTime dailyStatisticsStartedAt =
-            DateTime.Now;
+        private DateTime dailyStatisticsStartedAt;
 
         private readonly Dictionary<string, int>
             wallpaperRecurrenceCounts =
@@ -59,8 +66,7 @@ namespace WallpaperControl
             wallpaperRecurrenceSeconds =
                 new(StringComparer.OrdinalIgnoreCase);
 
-        private DateTime recurrenceStatisticsStartedAt =
-            DateTime.Now;
+        private DateTime recurrenceStatisticsStartedAt;
 
         private string? lastCountedWallpaperPath;
 
@@ -70,9 +76,17 @@ namespace WallpaperControl
         /// <param name="loadedData">An optional snapshot to load instead of reading persistent storage.</param>
         internal void Load(PersistentStatisticsData? loadedData = null)
         {
-            PersistentStatisticsData data =
-                loadedData ?? StatisticsStorage.Load();
-
+            StatisticsLoadResult result;
+            if (loadedData == null) result = StatisticsStorage.LoadResult(storagePath);
+            else
+            {
+                try { StatisticsStorage.ValidateData(loadedData); result = new(StatisticsLoadState.Primary, loadedData, null); }
+                catch (System.Text.Json.JsonException) { result = new(StatisticsLoadState.Unavailable, null, null); }
+            }
+            LoadState = result.State; expectedHash = result.PrimaryHash; LastSaveSucceeded = null;
+            if (!result.CanWrite) { PersistenceFailed?.Invoke(); return; }
+            PersistentStatisticsData data = result.Data!;
+            dirty = result.State == StatisticsLoadState.FirstProfile;
             statisticsStartedAt =
                 data.StartedAt == default
                     ? clock()
@@ -152,24 +166,24 @@ namespace WallpaperControl
         /// <summary>
         /// Persists the current counters and duplicate-suppression state.
         /// </summary>
-        internal void Save()
+        internal bool Save()
         {
-            if (saveOverride != null)
+            if (!CanWrite) { LastSaveSucceeded = false; return false; }
+            if (!dirty) { LastSaveSucceeded = true; return true; }
+            try
             {
-                saveOverride();
-                return;
+                if (saveOverride != null) saveOverride();
+                else expectedHash = StatisticsStorage.SaveData(storagePath, StatisticsStorage.Snapshot(
+                    statisticsStartedAt, dailyStatisticsStartedAt, recurrenceStatisticsStartedAt, lastCountedWallpaperPath,
+                    wallpaperViewCounts, wallpaperLastShown, wallpaperDailyViewCounts, wallpaperRecurrenceCounts, wallpaperRecurrenceSeconds), expectedHash);
+                dirty = false; LastSaveSucceeded = true; return true;
             }
-
-            StatisticsStorage.Save(
-                statisticsStartedAt,
-                dailyStatisticsStartedAt,
-                wallpaperViewCounts,
-                wallpaperLastShown,
-                wallpaperDailyViewCounts,
-                wallpaperRecurrenceCounts,
-                wallpaperRecurrenceSeconds,
-                recurrenceStatisticsStartedAt,
-                lastCountedWallpaperPath);
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Security.SecurityException or System.Text.Json.JsonException)
+            {
+                LastSaveSucceeded = false;
+                AppLogger.Warning("Could not save persistent statistics; historical files retained.", ex);
+                PersistenceFailed?.Invoke(); return false;
+            }
         }
 
         /// <summary>
@@ -179,6 +193,9 @@ namespace WallpaperControl
         internal void Remove(
             string path)
         {
+            if (!CanWrite) return;
+            if (!wallpaperViewCounts.ContainsKey(path) && !string.Equals(lastCountedWallpaperPath, path, StringComparison.OrdinalIgnoreCase)) return;
+            dirty = true;
             wallpaperViewCounts.Remove(path);
             wallpaperLastShown.Remove(path);
             wallpaperDailyViewCounts.Remove(path);
@@ -203,6 +220,8 @@ namespace WallpaperControl
         /// <param name="currentWallpaperPath">The currently displayed wallpaper path, when known.</param>
         internal void Reset(string? currentWallpaperPath)
         {
+            if (!CanWrite) return;
+            dirty = true;
             wallpaperViewCounts.Clear();
             wallpaperLastShown.Clear();
             wallpaperDailyViewCounts.Clear();
@@ -235,6 +254,7 @@ namespace WallpaperControl
         internal void RecordView(
             string path)
         {
+            if (!CanWrite || string.IsNullOrWhiteSpace(path)) return;
             if (string.Equals(
                 path,
                 lastCountedWallpaperPath,
@@ -243,6 +263,7 @@ namespace WallpaperControl
                 return;
             }
 
+            dirty = true;
             DateTime now =
                 clock();
 

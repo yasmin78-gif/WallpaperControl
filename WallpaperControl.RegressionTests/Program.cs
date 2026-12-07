@@ -1,4 +1,4 @@
-﻿extern alias WallpaperApp;
+extern alias WallpaperApp;
 using System.Diagnostics;
 using System.Collections.Concurrent;
 using WallpaperControl;
@@ -8,6 +8,8 @@ using System.IO.Pipes;
 WallpaperApp::WallpaperControl.AppLogger.UseIsolatedDirectory(Path.Combine(Path.GetTempPath(),"WallpaperControl.RegressionLogs-"+Guid.NewGuid().ToString("N")));
 try
 {
+    using var statisticsIsolation = args.Contains("--statistics-isolated-group") || Environment.GetEnvironmentVariable(StatisticsRegressionIsolation.InheritedHiveVariable) != null ? new StatisticsRegressionIsolation() : null;
+    args = args.Where(a => a != "--statistics-isolated-group").ToArray();
     if(args.Length==3&&args[0]=="--launcher-05-startup-child")return LauncherRegularStartupTests.Child(args[1],args[2]);
     if(args.Length==5&&args[0]=="--launcher-completion-child")return LauncherCompletionTests.Child(args[1],args[2],args[3],args[4]);
     if(args.Length==2&&args[0]=="--launcher-private-render-compare") { LauncherMigrationVerificationCommand.Render(args[1]); return 0; }
@@ -102,6 +104,9 @@ try
 
     string instanceName = @"Local\WallpaperControl.Tests." + Guid.NewGuid().ToString("N");
     int passed = 0;
+    if(args.Length==1&&args[0]=="--statistics-consumer-checks") { using var profile = new StatisticsRegressionIsolation(); WallpaperInfoTests.Run(Check); Console.WriteLine($"All {passed} statistics consumer checks passed."); return 0; }
+    if(args.Length==2&&args[0]=="--statistics-270-compatibility") { using var profile = new StatisticsRegressionIsolation(); StatisticsVersionCompatibilityTests.Run(args[1],Check); Console.WriteLine($"All {passed} actual 2.7.0 statistics compatibility checks passed."); return 0; }
+    if(args.Length==1&&args[0]=="--statistics-safety-checks") { using var profile = new StatisticsRegressionIsolation(); StatisticsSafetyTests.Run(Check); StatisticsTests.Run(Check); StatisticsLegacyStorageTests.Run(Check); Console.WriteLine($"All {passed} statistics and active-startup safety checks passed."); return 0; }
     if (args.Contains("--recurrence-preview")) { ExtendedRecurrenceTests.Preview(); return 0; }
     if (args.Contains("--recurrence-core")) { ExtendedRecurrenceTests.Run(Check); Console.WriteLine($"All {passed} recurrence core checks passed."); return 0; }
     if (args.Contains("--extended-recurrence")) { ExtendedRecurrenceTests.Run(Check); NotesTests.Run(Check); DailyNotesTests.Run(Check); NoteReminderTests.Run(Check); Console.WriteLine($"All {passed} extended recurrence checks passed."); return 0; }
@@ -299,43 +304,7 @@ try
     WidgetNavigationTests.Run(Check);
     SlideshowStatusUiTests.Run(Check);
     WallpaperLayoutTests.Run(Check);
-    var root = Path.Combine(AppContext.BaseDirectory, "test-data", Guid.NewGuid().ToString("N"));
-    Directory.CreateDirectory(root);
-    var path = Path.Combine(root, "statistics.json");
-    // Creates a statistics fixture containing one wallpaper with the requested view count.
-    PersistentStatisticsData Data(int views) => new()
-    {
-        Wallpapers = new() { new() { Path = @"C:\wallpapers\test.jpg", Views = views } }
-    };
-    Check(StatisticsStorage.Load(path).Wallpapers.Count == 0, "Missing files start empty");
-    StatisticsStorage.SaveData(path, Data(1));
-    Check(StatisticsStorage.Load(path).Wallpapers.Single().Views == 1, "First save round-trips");
-    StatisticsStorage.SaveData(path, Data(2));
-    Check(StatisticsStorage.Load(path).Wallpapers.Single().Views == 2 &&
-          StatisticsStorage.Load(path + ".bak").Wallpapers.Single().Views == 1, "Replacement retains previous version");
-    File.WriteAllText(path, "broken json");
-    Check(StatisticsStorage.Load(path).Wallpapers.Single().Views == 1, "Corrupt primary recovers backup");
-    Check(Directory.GetFiles(root, "statistics.json.corrupt-*").Any(p => File.ReadAllText(p) == "broken json"), "Corrupt bytes preserved");
-    StatisticsStorage.SaveData(path, Data(3));
-    Check(StatisticsStorage.Load(path).Wallpapers.Single().Views == 3 &&
-          StatisticsStorage.Load(path + ".bak").Wallpapers.Single().Views == 1, "Save after recovery preserves good backup");
-    File.WriteAllText(path, "null");
-    StatisticsStorage.SaveData(path, Data(4));
-    Check(StatisticsStorage.Load(path + ".bak").Wallpapers.Single().Views == 1, "Save never backs up corrupt data");
-    File.WriteAllText(path, "{\"Wallpapers\":[null]}");
-    File.WriteAllText(path + ".bak", "invalid backup");
-    Check(StatisticsStorage.Load(path).Wallpapers.Count == 0 &&
-          Directory.GetFiles(root, "*.corrupt-*").Length == 4, "Both invalid files preserved before empty fallback");
-    StatisticsStorage.SaveData(path, Data(5));
-    using (var locked = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
-    {
-        bool failed = false;
-        try { StatisticsStorage.SaveData(path, Data(6)); }
-        catch (IOException) { failed = true; }
-        Check(failed, "Locked primary is not replaced");
-    }
-    Check(StatisticsStorage.Load(path).Wallpapers.Single().Views == 5 && Directory.GetFiles(root, "*.tmp").Length == 0,
-        "Failed save retains original and cleans temporary file");
+    StatisticsLegacyStorageTests.Run(Check);
     // Runs a child process to verify single-instance ownership and returns its exit code.
     int Probe()
     {
@@ -428,7 +397,7 @@ try
         }
     }
     }
-    Console.WriteLine($"All {passed} checks passed. Test data: {root}");
+    Console.WriteLine($"All {passed} checks passed. Test data: isolated test-data directories");
     return 0;
 }
 catch (Exception ex)

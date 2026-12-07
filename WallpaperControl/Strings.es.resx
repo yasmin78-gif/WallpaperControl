@@ -2163,4 +2163,6 @@ Versión instalada: {0}
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Existe una nueva base. Debe revisarse su estado confirmado; no se restablece ni se selecciona una generación anterior automáticamente.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Transacciones activas registradas: {0}.</value></data>
   <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>La autorización de recuperación no coincide con el perfil, los datos o la versión actual, o no se puede leer. La transición no ha comenzado. Solicite revisar la autorización y la copia de seguridad.</value></data>
+  <data name="StatisticsPersistenceUnavailable" xml:space="preserve"><value>No se han podido cargar o guardar las estadísticas de fondos de pantalla de forma fiable. Se conservan los archivos y las copias existentes. Cierre la aplicación normalmente y solicite la revisión del error. Las demás funciones siguen disponibles.</value></data>
+  <data name="StatisticsBackupLoaded" xml:space="preserve"><value>Las estadísticas se han cargado desde una copia válida. Se conserva el archivo principal anterior como evidencia. Revise las estadísticas; pueden faltar recuentos recientes.</value></data>
 </root>

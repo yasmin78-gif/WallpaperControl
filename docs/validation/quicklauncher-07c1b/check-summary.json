@@ -1,0 +1,230 @@
+{
+  "SyntheticOnly": true,
+  "ProductiveStart": false,
+  "DataRepair": false,
+  "SourceBaseCommit": "16c5a00",
+  "Phase07C2CCommit": "930c25a",
+  "NewChangesUncommitted": true,
+  "Builds": {
+    "Debug": {
+      "Errors": 0,
+      "Warnings": 0,
+      "LogSHA256": "f9d3ea018072e4e132399e57f575e8e2bcc0ae3dd7d56301014c3bd82304449c"
+    },
+    "Release": {
+      "Errors": 0,
+      "Warnings": 0,
+      "LogSHA256": "1ea35ad62c766fe255ef331c0312767c353497d047b3b0dac82569bbe69ebcc9"
+    }
+  },
+  "FinalAssertions": 4249,
+  "Results": [
+    {
+      "Group": "statistics-safety-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 153,
+      "Seconds": 6.031,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "b0e026c62374a777bfbcd64e9ad35274588294d9e7b1e20895ad5c80e5321fad"
+    },
+    {
+      "Group": "statistics-270-compatibility",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 5,
+      "Seconds": 0.132,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "acc93677b6083a47fc3d216c2896bbd0e8fef13450523efacec78054fdf0182e"
+    },
+    {
+      "Group": "statistics-consumer-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 140,
+      "Seconds": 4.217,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "9d157aed2e1f32d81e1ede722ff320dc2aa5b87f5eddf53552c408fefe6fa966"
+    },
+    {
+      "Group": "video",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 402,
+      "Seconds": 3.558,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "79dac9e3460de6c0222ea1d71d83c65714cebf6ad48b4949fdd5a8b08e29f0e2"
+    },
+    {
+      "Group": "visitor-regression-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 2797,
+      "Seconds": 165.817,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "d25fd30b851f8cd201ec3ef9a0c8fae33a4cf0899abe4aeb275d7d290cabcc63"
+    },
+    {
+      "Group": "localization-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 12,
+      "Seconds": 0.085,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "db535b2f19ceec1b141b4b5b38fde5347a4b89413b52ec9d1bce94ccabd2ac81"
+    },
+    {
+      "Group": "launcher-05-startup-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 52,
+      "Seconds": 1.894,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "f162191ab006d0cb2001df27a773cf2a5ce29a383a4a6a1dd7fb61350b3e9a92"
+    },
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 109,
+      "Seconds": 35.273,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "4a751c520d6965b22c5b5cdf8e40b1f7b072be2c9eac87ff2a90ffac02e114b3"
+    },
+    {
+      "Group": "launcher-checkpoint-continuation-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 8,
+      "Seconds": 2.534,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "8b64077944ce43a129eadf9988d08056bb47890fd92b14b9a48467dc25f74a1f"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 15,
+      "Seconds": 1.48,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "d061653cf28bb35d0372717a35cb6aaa8820c0d9fbe814691be352ce12eafa8a"
+    },
+    {
+      "Group": "launcher-transition-preparation-checks",
+      "Configuration": "Debug",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 31,
+      "Seconds": 4.938,
+      "AssemblySHA256": "61bdb4fea1d2cb2ce99684ea6cc7020d698edf17c1a03cf6759e2989a0c9933f",
+      "LogSHA256": "9c264e3ddd3ca9fc7486b11f1f6473c0efed95e06dcd3cf96d58e0a5863c6bfe"
+    },
+    {
+      "Group": "statistics-safety-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 153,
+      "Seconds": 5.829,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "b0e026c62374a777bfbcd64e9ad35274588294d9e7b1e20895ad5c80e5321fad"
+    },
+    {
+      "Group": "statistics-270-compatibility",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 5,
+      "Seconds": 0.132,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "acc93677b6083a47fc3d216c2896bbd0e8fef13450523efacec78054fdf0182e"
+    },
+    {
+      "Group": "statistics-consumer-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 140,
+      "Seconds": 4.177,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "9d157aed2e1f32d81e1ede722ff320dc2aa5b87f5eddf53552c408fefe6fa966"
+    },
+    {
+      "Group": "localization-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 12,
+      "Seconds": 0.086,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "db535b2f19ceec1b141b4b5b38fde5347a4b89413b52ec9d1bce94ccabd2ac81"
+    },
+    {
+      "Group": "launcher-05-startup-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 52,
+      "Seconds": 1.928,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "f162191ab006d0cb2001df27a773cf2a5ce29a383a4a6a1dd7fb61350b3e9a92"
+    },
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 109,
+      "Seconds": 34.487,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "4a751c520d6965b22c5b5cdf8e40b1f7b072be2c9eac87ff2a90ffac02e114b3"
+    },
+    {
+      "Group": "launcher-checkpoint-continuation-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 8,
+      "Seconds": 2.592,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "8b64077944ce43a129eadf9988d08056bb47890fd92b14b9a48467dc25f74a1f"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 15,
+      "Seconds": 1.529,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "d061653cf28bb35d0372717a35cb6aaa8820c0d9fbe814691be352ce12eafa8a"
+    },
+    {
+      "Group": "launcher-transition-preparation-checks",
+      "Configuration": "Release",
+      "Host": "apphost",
+      "ExitCode": 0,
+      "Passed": 31,
+      "Seconds": 5.223,
+      "AssemblySHA256": "ce4e6745e82ab17f061446813cb799fb386d66da146f5f4ee3d289c4cac6c00f",
+      "LogSHA256": "9c264e3ddd3ca9fc7486b11f1f6473c0efed95e06dcd3cf96d58e0a5863c6bfe"
+    }
+  ],
+  "HistoricalCharacterization": "Retained at 16c5a00; runner pins pre-fix 930c25a",
+  "EarlierAttempts": "Two initial dotnet-DLL invocations failed self-start fixtures; actual apphost retries passed. Earlier successful iterations are not added to final assertion total.",
+  "OLE": "Not rerun; accepted existing limitation",
+  "VM": "Not performed; existing documented limitation",
+  "C_B01": "Technically corrected; personal assessment pending; open",
+  "C_H01": "Open",
+  "Personal07C2C": "Interrupted/open"
+}

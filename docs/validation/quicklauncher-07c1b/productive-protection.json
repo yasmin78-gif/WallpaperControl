@@ -1,0 +1,17 @@
+{
+  "ProductiveFiles": 15610,
+  "FilesListsLengthsAndSHA256Exact": true,
+  "NativeValues": 133,
+  "NativeNamesTypesAndRawBytesExact": true,
+  "StatisticsAndBackupExactTo07C2CAfterExit": true,
+  "LauncherFiles": 347,
+  "LauncherRecoveryAndResourcesExact": true,
+  "UnchangedRecoverySourceFiles": 8,
+  "InstalledExeExact": true,
+  "InstalledVersion": "2.7.0.0",
+  "AutorunValuesExact": 44,
+  "AutorunValueSetsExact": true,
+  "ExistingStartupFilesExact": 3,
+  "NoProductiveStart": true,
+  "NoDataRepair": true
+}

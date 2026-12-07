@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -23,13 +23,24 @@ namespace WallpaperControl
             Func<string?>? currentWallpaper = null, VisitorModeSettings? visitorSettings = null)
             : this(isolatedWidgets, false, nativeStatus, visitorSettings) { readCurrentWallpaperForTests = currentWallpaper; }
 
+        // The integration fixture keeps the real startup/status/statistics services enabled;
+        // only native desktop, tray and unrelated external warm-up are substituted.
+        internal MainForm(WidgetManager widgets, MainFormStatisticsIsolation isolation)
+            : this(widgets, true, () => DesktopSlideshowState.Enabled | DesktopSlideshowState.Slideshow,
+                new VisitorModeSettings(), isolatedStatistics: isolation) { }
+
         private MainForm(WidgetManager? widgets, bool startServices, Func<DesktopSlideshowState>? nativeStatus = null,
-            VisitorModeSettings? visitorSettings = null, LauncherAggregateContext? launcherContext = null)
+            VisitorModeSettings? visitorSettings = null, LauncherAggregateContext? launcherContext = null, MainFormStatisticsIsolation? isolatedStatistics = null)
         {
+            isolatedStatistics?.Validate(widgets!);
+            statisticsIsolation = isolatedStatistics;
+            readCurrentWallpaperForTests = isolatedStatistics?.CurrentWallpaper;
             appSettings = new AppSettingsStore(widgets?.SettingsRegistryPath ?? WidgetSettings.RegistryPath);
             servicesEnabled = startServices;
             // Navigation-only UI fixtures must never save to the real statistics file.
-            statistics = new WallpaperStatistics(saveOverride: startServices ? null : () => {});
+            statistics = isolatedStatistics?.Statistics ?? new WallpaperStatistics(saveOverride: startServices ? null : () => {});
+            if (startServices) statistics.Load(); // Before any UI, visitor callback, timer or counting.
+            statistics.PersistenceFailed += StatisticsPersistenceFailed;
             readNativeSlideshowStatus = nativeStatus ?? ReadNativeSlideshowStatus;
             pauseOnFullscreen = appSettings.LoadPauseOnFullscreen();
             widgetManager = widgets ?? new WidgetManager(() =>
@@ -555,7 +566,7 @@ namespace WallpaperControl
                 Icon = Icon,
                 Text = "Wallpaper Control",
                 ContextMenuStrip = trayMenu,
-                Visible = startServices
+                Visible = startServices && statisticsIsolation == null
             };
 
             trayIcon.DoubleClick +=
@@ -589,7 +600,7 @@ namespace WallpaperControl
                     RefreshWallpaperUi();
                 };
 
-            if (startServices) wallpaperRefreshTimer.Start();
+            if (startServices && statisticsIsolation == null) wallpaperRefreshTimer.Start();
 
             // Coalesce file-copy notifications into one count refresh.
             wallpaperCountDebounceTimer =
@@ -653,12 +664,19 @@ namespace WallpaperControl
             Controls.Add(historyButton);
             Controls.Add(statisticsButton);
 
+            if (startServices && !statistics.CanWrite) statisticsButton.Enabled = false;
             InitializeMainNavigation();
             if (!startServices)
             {
                 loading = false; SetNormalLayout(); ApplyWindowsTheme(); return;
             }
 
+            if (statisticsIsolation != null)
+            {
+                loading = false;
+                statisticsIsolation.Initialized?.Invoke(this);
+                return;
+            }
             LoadSettings();
             LoadHotkeySettings();
             LoadRejectSettings();
@@ -666,7 +684,6 @@ namespace WallpaperControl
             LoadAutostartState();
             LoadCloseToTraySetting();
             LoadAutomaticUpdateCheckSetting();
-            statistics.Load();
             UpdateCurrentWallpaperDisplay();
             UpdateWallpaperCount();
             ConfigureWallpaperFolderWatcher();

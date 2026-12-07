@@ -11,7 +11,7 @@ internal static class StatisticsTests
         DateTime now = new(2026, 9, 15, 23, 59, 0);
         int saves = 0;
         var statistics = new WallpaperStatistics(() => now, () => saves++);
-        statistics.Load(new PersistentStatisticsData());
+        statistics.Load(new PersistentStatisticsData { StartedAt = now, DailyTrackingStartedAt = now, RecurrenceTrackingStartedAt = now });
         var liveCounts = statistics.ViewCounts;
         const string a = @"C:\Images\A.jpg";
         const string b = @"C:\Images\B.jpg";
@@ -60,6 +60,13 @@ internal static class StatisticsTests
                 new() { Path = b, Views = 0 }, new() { Path = "", Views = 2 }
             }
         };
+        int beforeInvalidLoad = saves;
+        statistics.Load(restored);
+        check(statistics.LoadState == StatisticsLoadState.Unavailable && !statistics.CanWrite && saves == beforeInvalidLoad,
+            "Invalid historical fields block the whole load instead of silently discarding partial history");
+        check(restored.Wallpapers[0].DailyViews.Count == 2, "Rejected load leaves the source history unchanged");
+        restored.Wallpapers[0].DailyViews.Remove("bad");
+        restored.Wallpapers.RemoveRange(1, 2);
         statistics.Load(restored);
         statistics.RecordView(a);
         check(liveCounts.Count == 1 && liveCounts[a] == 7 && statistics.DailyViewCounts[a].Count == 1 &&
@@ -69,7 +76,7 @@ internal static class StatisticsTests
         statistics.RecordView(a);
         check(statistics.ViewCounts[a] == 8 && statistics.RecurrenceCounts[a] == 2,
             "Views before recurrence tracking began do not create recurrence intervals");
-        check(restored.Wallpapers[0].DailyViews.Count == 2,
+        check(restored.Wallpapers[0].DailyViews.Count == 1,
             "Loaded daily counters do not mutate the storage input");
     }
 }

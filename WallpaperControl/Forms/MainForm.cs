@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -24,6 +24,8 @@ namespace WallpaperControl
             EventArgs e)
         {
             if (!servicesEnabled) return;
+            ShowStatisticsFailureIfNeeded();
+            if (statisticsIsolation != null) return;
             if (visitorMode?.Active == true)
             {
                 FitMainWindowToMonitor();
@@ -118,6 +120,7 @@ namespace WallpaperControl
         {
             if (disposing)
             {
+                statistics.PersistenceFailed -= StatisticsPersistenceFailed;
                 DisposeRemote();
                 visitorClosing = true; visitorTimer.Stop(); visitorTimer.Dispose(); visitorMode?.Close();
                 visitorCheckpointCancellation?.Cancel();
@@ -209,7 +212,7 @@ namespace WallpaperControl
             base.OnHandleCreated(e);
 
             ApplyTitleBarTheme();
-            if (servicesEnabled) RegisterHotKeys(showErrors: false);
+            if (servicesEnabled && statisticsIsolation == null) RegisterHotKeys(showErrors: false);
         }
 
         /// <summary>
@@ -353,7 +356,7 @@ namespace WallpaperControl
                 }
             }
 
-            statistics.Save();
+            if (!statistics.Save()) ShowStatisticsFailureIfNeeded();
 
             base.OnFormClosing(e);
         }

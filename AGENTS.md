@@ -1,10 +1,8 @@
 # Projektanweisungen
 
-> Neuester 07C.2C-Stand: Benutzerin hat den regulären VS-Start und die Dialogzustimmung bestätigt. Produktiver Recovery-Metadatenübergang technisch gültig: zwei Generationen, Rohwert/Revision 91 und Herkunft exakt, 19 Rückkehrpunkte/Ressourcen erhalten, 178 abgeschlossene alte Journaldateien freigegeben. **Technische Gesamtübergabe angehalten wegen unerwarteter Statistikänderung beim Start: Tracking-Startzeiten verändert, vorheriger Datensatz fehlt im aktuellen Bestand.** Frische Vollsicherung und Vorher-/Nachher-Einzelbelege privat erhalten. Keine Statistikreparatur, Rücksetzung, Remigration, produktiven Tests oder weiteren Neustarts; C-B01 separat offen, keine Kausalität behaupten, keine 07C.1/07C.3/07D-Arbeit. Benutzerin hat reguläres Tray-Beenden bestätigt; Prozessende (0) und unveränderte Launcher-Rohwerte/Dateien geprüft, ruhende Statistikbelege privat gesichert. Kein Neustart oder zwangsweises Beenden. Weitere persönliche Kurzabnahme nicht fingieren, C-H01 noch nicht endgültig schließen. Bericht: docs/QUICKLAUNCHER_20_PHASE_07C2C_REPORT.md.
+> Stand 07.12.2026: **07C.1B produktiv technisch und persönlich 5/5 abgenommen.** Beide normalen Benutzerstarts, reguläres Beenden, zusätzliche ruhende Aufnahme und Neustartvergleich erfolgreich. **C-B01 hinsichtlich des Programmfehlers und C-H01 hinsichtlich der freigegebenen neuen Recovery-Architektur/des regulären Betriebs geschlossen.** Unterbrochene persönliche 07C.2C-Restabnahme abgeschlossen. Keine historische Statistik repariert. OLE-Automationsfehlschlag bleibt akzeptierte Testeinschränkung, VM-Neustart fehlt weiterhin; keine physische Stromausfallsicherheit oder nicht vorhandene Hardware-/DPI-Abnahme behaupten. [Abnahmebericht](docs/QUICKLAUNCHER_20_PHASE_07C1B_PRODUCTION_ACCEPTANCE_REPORT.md).
 
-> Neueste ausdrückliche produktive Übergangsfreigabe 07C.2C, 07.12.2026: Metadatenübergang und kontrollierte Freigabe nachgewiesen entbehrlicher Altbelege sind genehmigt. Frische ruhende Vollsicherung unabhängig verifiziert; profil-/bestands-/buildgebundener Einmalbeleg ist jetzt aktiv und gültig. **Haltepunkt: Benutzerin startet selbst über VS F5/Ctrl+F5 und entscheidet im nicht vorangekreuzten Dialog. Agent startet/beendet keine produktive Instanz und bestätigt nichts automatisch.** Noch keine neue Schutzbasis/Altbeleglöschung; technische Prüfung und persönliche Abnahme erst nach tatsächlichem Start/Zustimmung. Vorherige Vorbereitungsverbote unten sind historische Stände, durch diese Freigabe ausschließlich im benannten Umfang aufgehoben. Neue 07C.2C-Änderungen uncommittet/unstaged; C-B01 separat offen, C-H01 noch nicht endgültig geschlossen; keine 07C.1/07C.3/07D-Arbeit. Aktueller Bericht: docs/QUICKLAUNCHER_20_PHASE_07C2C_REPORT.md.
-
-> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+Die persönlich gestartete korrigierte Anwendung läuft weiter; Agent nicht eigenständig starten/beenden. Neue Korrektur- und Abnahmeänderungen bleiben uncommittet/unstaged auf `feature/quicklauncher-20-phase-07`, HEAD `16c5a00`. Keine Datenreparatur/-zusammenführung, Remigration, automatische Rücksicherung, Ressourcenbereinigung, Installation, Versions-/Autostartänderung oder Git-Integration. 07C.1C, 07C.3 und 07D nicht beginnen. Vollständiger späterer Git-Abschluss bleibt nach ausdrücklicher Freigabe verpflichtend. Auf neuen Auftrag warten. Ältere offene Statusangaben unten sind historische Phasenstände; Schutzverträge bleiben gültig.
 
 ## Branch-Namen
 
@@ -73,7 +71,7 @@ Autostartänderung. 07D-Git-Abschluss einschließlich master/Remote-Prüfung, re
 Marketing-Abstammung, späterem Merge, Release-Commit und ausdrücklich freigegebenem
 Push/Tag/Remote-Verifikation ist verpflichtend; Veröffentlichung/Website separat.
 
-## Phase 07C – Ergebnis und Haltepunkt
+## Historischer 07C-Ausgangsbefund vor 07C.1A/1B und 07C.2B/2C
 
 Technische Gesamtabnahme: NO-GO für 07D. Statistikursache weiterhin ungeklärt;
 Archiv-/Checkpoint-Skalierung benötigt gesonderte Architekturentscheidung.
@@ -88,7 +86,7 @@ oder produktive Medien-/Geräteszenarien als vermeintlich isolierten Test verwen
 Frische ruhende Vollsicherung unabhängig verifiziert; keine produktive Instanz
 gestartet/beendet. Keine eigenständige Fortsetzung zu 07D.
 
-## Phase 07C.2B – freigegebene isolierte Umsetzung
+## Historischer Implementierungsstand 07C.2B
 
 Variante B und R20-N1 bis N3/R21-N1 bis N3 ausdrücklich freigegeben. Dauerhafte
 Vollhistorie wird durch begrenztes Journal, zwei unabhängige Checkpoints und
@@ -107,7 +105,7 @@ separat offen; historische AB-Abnahme nicht als neuen Architekturbeweis ausgeben
 Datei-/Registry-/Log-/Ausgabewege sämtlicher Testgruppen vorher isolieren; native
 UI/Fokus/OLE-Gruppen weiter sequenziell. Keine reale App durch Agent starten/stoppen.
 
-## Phase 07C.2C – vorbereiteter, nicht aktivierter Produktivübergang
+## Historischer Vorbereitungsstand 07C.2C
 
 07C.2B persönlich 9/9 abgenommen und mit allen 45 Dateien als **a940e5b** gesichert. Vier frühere persönliche 07C-Punkte abgeschlossen. OLE-Automation bleibt fehlgeschlagen, nun akzeptierte Testeinschränkung; VM-Neustart bleibt fehlender, nicht mehr verpflichtender Nachweis. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten.
 

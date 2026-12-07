@@ -2163,4 +2163,6 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Neue Schutzbasis vorhanden. Ihr bestätigter Zustand muss geprüft werden; keine automatische Rücksetzung oder Auswahl einer älteren Generation.</value></data>
   <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Aktive protokollierte Transaktionen: {0}.</value></data>
   <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>Die einmalige Recovery-Freigabe passt nicht zum aktuellen Profil, Bestand oder Programmstand oder ist nicht lesbar. Die Umstellung wurde nicht begonnen. Bitte die Freigabe und die Sicherung erneut prüfen lassen.</value></data>
+  <data name="StatisticsPersistenceUnavailable" xml:space="preserve"><value>Die Hintergrundbild-Statistik konnte nicht zuverlässig geladen oder gespeichert werden. Vorhandene Dateien und Sicherungen bleiben erhalten. Bitte beenden Sie die Anwendung regulär und lassen Sie den Statistikfehler prüfen. Andere Funktionen können weiter verwendet werden.</value></data>
+  <data name="StatisticsBackupLoaded" xml:space="preserve"><value>Die Hintergrundbild-Statistik wurde aus der gültigen Sicherung geladen. Die bisherige Hauptdatei bleibt als Beleg erhalten. Bitte prüfen Sie den Statistikbestand; möglicherweise fehlen neuere Zählungen.</value></data>
 </root>

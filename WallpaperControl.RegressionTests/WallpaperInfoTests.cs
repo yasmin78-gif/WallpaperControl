@@ -73,6 +73,7 @@ internal static class WallpaperInfoTests
     private static void Statistics(Action<bool, string> check)
     {
         App.WallpaperStatistics stats = new(saveOverride: () => { });
+        stats.Load(new App.PersistentStatisticsData { StartedAt = DateTime.Today, DailyTrackingStartedAt = DateTime.Today, RecurrenceTrackingStartedAt = DateTime.Today });
         const string path = @"C:\missing\A_3440x1440.png";
         int events = 0;
         App.WallpaperInfoSnapshot received = default;
@@ -98,7 +99,7 @@ internal static class WallpaperInfoTests
         check(received.Views == 0 && received.Summary == default, "Wallpaper info reset immediately clears all displayed counters");
         stats.RecordView(path);
         check(received.Views == 0, "Wallpaper info reset retains zero until a genuine change");
-        stats.Load(new App.PersistentStatisticsData());
+        stats.Load(new App.PersistentStatisticsData { StartedAt = DateTime.Today, DailyTrackingStartedAt = DateTime.Today, RecurrenceTrackingStartedAt = DateTime.Today });
         check(events == 6 && received.Summary == default, "Wallpaper info statistics reload raises one neutral snapshot event");
         check(App.WallpaperInfoSnapshot.Create(null, -1, stats.ViewCounts, true).WallpaperCount == 0,
             "Wallpaper info empty collection and absent wallpaper remain neutral");

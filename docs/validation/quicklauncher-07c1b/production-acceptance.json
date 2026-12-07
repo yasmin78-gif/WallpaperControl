@@ -1,0 +1,69 @@
+{
+  "Status": "Accepted",
+  "PersonalPassed": 5,
+  "PersonalTotal": 5,
+  "ActualUserStarts": 2,
+  "AgentProductiveStarts": 0,
+  "RegularUserExit": true,
+  "IndependentFullColdBackup": true,
+  "BackupFiles": 15686,
+  "BackupBytes": 2464922334,
+  "NativeValues": 133,
+  "IndependentAdditionalColdStatisticsCapture": true,
+  "StatisticsSnapshots": [
+    {
+      "Stage": "BeforeFirstStart",
+      "Records": 8,
+      "Views": 8,
+      "BackupRecords": 8
+    },
+    {
+      "Stage": "FirstTechnicalSample",
+      "Records": 10,
+      "Views": 10,
+      "BackupRecords": 9
+    },
+    {
+      "Stage": "ColdBeforeRestart",
+      "Records": 11,
+      "Views": 11,
+      "BackupRecords": 10
+    },
+    {
+      "Stage": "SecondTechnicalSample",
+      "Records": 12,
+      "Views": 12,
+      "BackupRecords": 11
+    }
+  ],
+  "AllPriorRecordsFieldExactAtComparisons": true,
+  "ThreeTrackingBeginningsExactAcrossAllSamples": true,
+  "AddedViewsExplainedByDisplayEvents": true,
+  "NoDuplicateOfPreviouslyLastCountedImage": true,
+  "MeaningfulBackupGenerationsPreserved": true,
+  "RecoveryHealthy": true,
+  "RecoveryGenerations": 2,
+  "RestorePoints": 19,
+  "LauncherInventoryExact": true,
+  "NativeConfigurationExact": true,
+  "InstallationAutostartUnchanged": true,
+  "InstalledVersion": "2.7.0.0",
+  "NewLogWarnings": 0,
+  "NewLogErrors": 0,
+  "Ordinary2MiBLogRotationChainVerified": true,
+  "C_B01": "Closed: confirmed program defect",
+  "C_H01": "Closed: authorized recovery architecture and regular operation",
+  "Personal07C2C": "Completed",
+  "HistoricalStatisticsRepaired": false,
+  "HistoricalMergePerformed": false,
+  "OLEAutomation": "Failed; accepted test limitation; not rerun",
+  "VMReboot": "Not performed; documented nonmandatory limit",
+  "PhysicalPowerLossSafetyClaimed": false,
+  "UnavailableMonitorDPIPersonalChecksClaimed": false,
+  "LaterPhasesStarted": false,
+  "Commit": "16c5a00",
+  "Branch": "feature/quicklauncher-20-phase-07",
+  "NewChangesUncommitted": true,
+  "IndexEmpty": true,
+  "AppLeftRunning": true
+}

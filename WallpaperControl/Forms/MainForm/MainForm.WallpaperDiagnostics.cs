@@ -1,10 +1,11 @@
-﻿namespace WallpaperControl;
+namespace WallpaperControl;
 
 public partial class MainForm
 {
     // Do not call GetCurrentWallpaperPath here: it can change renderer ownership.
     private void LogWallpaperSnapshot(string reason)
     {
+        if (statisticsIsolation != null) return;
         IDesktopWallpaper? desktop = null;
         try
         {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -30,7 +30,7 @@ namespace WallpaperControl
             UpdateSpanPositionCaption(Screen.AllScreens.Length);
             if (fullscreenPolicy.IsPaused) { UpdateVideoControls(); return; }
             CheckSlideshowStatus();
-            if (servicesEnabled) UpdateWallpaperPositionDisplay();
+            if (servicesEnabled && statisticsIsolation == null) UpdateWallpaperPositionDisplay();
             UpdateVideoControls();
         }
         private bool videoRecoveryFallback;

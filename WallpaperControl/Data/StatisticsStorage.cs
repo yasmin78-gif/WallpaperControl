@@ -33,261 +33,187 @@ namespace WallpaperControl
         public double TotalRecurrenceSeconds { get; set; }
     }
 
+    internal enum StatisticsLoadState { NotLoaded, Primary, Backup, FirstProfile, Unavailable }
+    internal sealed record StatisticsLoadResult(StatisticsLoadState State, PersistentStatisticsData? Data, string? PrimaryHash)
+    {
+        internal bool CanWrite => State is StatisticsLoadState.Primary or StatisticsLoadState.Backup or StatisticsLoadState.FirstProfile;
+    }
+
     internal static class StatisticsStorage
     {
-        private static readonly JsonSerializerOptions JsonOptions =
-            new()
-            {
-                WriteIndented = true
-            };
-
-        private static string StatisticsDirectory =>
-            Path.Combine(
-                Environment.GetFolderPath(
-                    Environment.SpecialFolder.ApplicationData),
-                "WallpaperControl");
-
-        internal static string StatisticsFilePath =>
-            Path.Combine(
-                StatisticsDirectory,
-                "statistics.json");
-
-        /// <summary>
-        /// Loads persistent statistics, recovering a valid backup when the primary file is damaged.
-        /// </summary>
-        /// <returns>The recovered or loaded statistics snapshot, or initialized empty data when no valid snapshot exists.</returns>
-        public static PersistentStatisticsData Load() => Load(StatisticsFilePath);
-
-        /// <summary>
-        /// Loads persistent statistics, recovering a valid backup when the primary file is damaged.
-        /// </summary>
-        /// <param name="path">The path to the persistent statistics file.</param>
-        /// <returns>The recovered or loaded statistics snapshot, or initialized empty data when no valid snapshot exists.</returns>
+        private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+        private static readonly object WriteGate = new();
+        internal static string StatisticsFilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WallpaperControl", "statistics.json");
+        internal static string Hash(byte[] bytes) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+        private static byte[]? ReadOptional(string path)
+        {
+            try { return File.ReadAllBytes(path); }
+            catch (FileNotFoundException) { return null; }
+            catch (DirectoryNotFoundException) { return null; }
+        }
         internal static PersistentStatisticsData Load(string path)
         {
-            foreach (string candidate in new[] { path, path + ".bak" })
+            var result = LoadResult(path);
+            return result.CanWrite ? result.Data! : throw new IOException("Statistics unavailable; writes are disabled.");
+        }
+        internal static StatisticsLoadResult LoadResult(string path)
+        {
+            bool primaryAbsent = false, backupAbsent = false;
+            string? primaryHash = null;
+            foreach (bool backup in new[] { false, true })
             {
-                if (!File.Exists(candidate)) continue;
-                try { return ReadData(candidate); }
-                catch (Exception ex)
+                string candidate = backup ? path + ".bak" : path;
+                try
                 {
-                    AppLogger.Warning("Could not load persistent statistics: " + candidate, ex);
-                    if (ex is JsonException)
+                    var bytes = ReadOptional(candidate);
+                    if (bytes == null) { if (backup) backupAbsent = true; else primaryAbsent = true; continue; }
+                    if (!backup) primaryHash = Hash(bytes);
+                    try { return new(backup ? (primaryAbsent || primaryHash != null ? StatisticsLoadState.Backup : StatisticsLoadState.Unavailable) : StatisticsLoadState.Primary, ReadData(bytes), primaryHash); }
+                    catch (JsonException)
                     {
-                        try { PreserveDamagedFile(candidate); }
-                        catch (Exception backupError)
+                        // Copy rather than move: failed loads must never look like a new profile on retry.
+                        PreserveDamagedFile(candidate, bytes);
+                        throw;
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or JsonException)
+                { AppLogger.Warning("Could not load persistent statistics.", ex); }
+            }
+            if (primaryAbsent && backupAbsent)
+            {
+                try
+                {
+                    string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+                    string ancestor = directory;
+                    bool originalDirectoryPresent;
+                    while (true)
+                    {
+                        try
                         {
-                            AppLogger.Warning("Could not preserve damaged statistics.", backupError);
+                            if ((File.GetAttributes(ancestor) & FileAttributes.Directory) == 0) throw new IOException("Statistics parent is not a directory.");
+                            using var entries = Directory.EnumerateFileSystemEntries(ancestor).GetEnumerator();
+                            entries.MoveNext(); // Verify access; Directory.Exists would hide access failures.
+                            originalDirectoryPresent = ancestor == directory;
+                            break;
                         }
+                        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+                        { ancestor = Path.GetDirectoryName(ancestor) ?? throw new IOException("No accessible statistics ancestor."); }
                     }
+                    if (!originalDirectoryPresent || !Directory.EnumerateFiles(directory, Path.GetFileName(path) + "*.corrupt-*").Any())
+                        return new(StatisticsLoadState.FirstProfile, CreateEmpty(), null);
                 }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+                { AppLogger.Warning("Could not establish an empty statistics profile.", ex); }
             }
-            return CreateEmpty();
+            return new(StatisticsLoadState.Unavailable, null, primaryHash);
         }
-
-        /// <summary>
-        /// Deserializes and validates one statistics file before it can become application state.
-        /// </summary>
-        /// <param name="path">The path to the persistent statistics file.</param>
-        /// <returns>The deserialized and validated statistics snapshot.</returns>
-        private static PersistentStatisticsData ReadData(string path)
+        // Match the old reader's supported BOM encodings without silently replacing invalid
+        // bytes inside a wallpaper identity. Malformed encoding is preserved like damaged JSON.
+        private static string DecodeText(byte[] bytes)
         {
-            var data = JsonSerializer.Deserialize<PersistentStatisticsData>(
-                File.ReadAllText(path), JsonOptions)
-                ?? throw new JsonException("Statistics contain null instead of an object.");
-            if (data.StartedAt == default) data.StartedAt = DateTime.Now;
-            if (data.DailyTrackingStartedAt == default) data.DailyTrackingStartedAt = DateTime.Now;
-            if (data.RecurrenceTrackingStartedAt == default) data.RecurrenceTrackingStartedAt = DateTime.Now;
-            data.Wallpapers ??= new();
-            foreach (var wallpaper in data.Wallpapers)
+            System.Text.Encoding encoding = new System.Text.UTF8Encoding(false, true);
+            int skip = 0;
+            if (bytes.AsSpan().StartsWith(new byte[] { 0xFF, 0xFE, 0, 0 })) { encoding = new System.Text.UTF32Encoding(false, true, true); skip = 4; }
+            else if (bytes.AsSpan().StartsWith(new byte[] { 0, 0, 0xFE, 0xFF })) { encoding = new System.Text.UTF32Encoding(true, true, true); skip = 4; }
+            else if (bytes.AsSpan().StartsWith(new byte[] { 0xFF, 0xFE })) { encoding = new System.Text.UnicodeEncoding(false, true, true); skip = 2; }
+            else if (bytes.AsSpan().StartsWith(new byte[] { 0xFE, 0xFF })) { encoding = new System.Text.UnicodeEncoding(true, true, true); skip = 2; }
+            else if (bytes.AsSpan().StartsWith(new byte[] { 0xEF, 0xBB, 0xBF })) skip = 3;
+            try { return encoding.GetString(bytes, skip, bytes.Length - skip); }
+            catch (System.Text.DecoderFallbackException ex) { throw new JsonException("Invalid statistics text encoding.", ex); }
+        }
+        private static PersistentStatisticsData ReadData(byte[] bytes)
+        {
+            using var json = JsonDocument.Parse(DecodeText(bytes));
+            void Require(JsonElement value, string[] fields)
             {
-                if (wallpaper == null) throw new JsonException("Statistics contain a null wallpaper.");
-                wallpaper.DailyViews ??= new();
+                if (value.ValueKind != JsonValueKind.Object) throw new JsonException("Statistics object required.");
+                var names = value.EnumerateObject().Select(p => p.Name).ToArray();
+                if (names.Length != fields.Length || !names.ToHashSet(StringComparer.Ordinal).SetEquals(fields))
+                    throw new JsonException("Incomplete, duplicate or unknown statistics fields.");
             }
-            return data;
-        }
-
-        /// <summary>
-        /// Keeps a timestamped copy of damaged statistics for recovery and diagnosis.
-        /// </summary>
-        /// <param name="path">The path to the persistent statistics file.</param>
-        private static void PreserveDamagedFile(string path)
-        {
-            File.Move(path, path + ".corrupt-" +
-                DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffff", System.Globalization.CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N"));
-        }
-
-        /// <summary>
-        /// Writes statistics through a temporary file and retains the last valid version as a backup.
-        /// </summary>
-        /// <param name="path">The path to the persistent statistics file.</param>
-        /// <param name="data">The statistics snapshot to persist.</param>
-        internal static void SaveData(string path, PersistentStatisticsData data)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-            string tempPath = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            try
+            Require(json.RootElement, ["StartedAt", "DailyTrackingStartedAt", "RecurrenceTrackingStartedAt", "LastCountedWallpaperPath", "Wallpapers"]);
+            if (json.RootElement.GetProperty("Wallpapers").ValueKind != JsonValueKind.Array) throw new JsonException("Statistics list required.");
+            foreach (var item in json.RootElement.GetProperty("Wallpapers").EnumerateArray())
             {
-                // Flush the complete new document before replacing the current file.
-                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                Require(item, ["Path", "Views", "LastShown", "DailyViews", "RecurrenceCount", "TotalRecurrenceSeconds"]);
+                var daily = item.GetProperty("DailyViews");
+                if (daily.ValueKind != JsonValueKind.Object || daily.EnumerateObject().Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != daily.EnumerateObject().Count()) throw new JsonException("Invalid daily statistics.");
+            }
+            var data = JsonSerializer.Deserialize<PersistentStatisticsData>(json.RootElement, JsonOptions) ?? throw new JsonException("Null statistics.");
+            ValidateData(data); return data;
+        }
+        internal static void ValidateData(PersistentStatisticsData data)
+        {
+            if (data.StartedAt == default || data.DailyTrackingStartedAt == default || data.RecurrenceTrackingStartedAt == default || data.Wallpapers == null || data.LastCountedWallpaperPath != null && string.IsNullOrWhiteSpace(data.LastCountedWallpaperPath)) throw new JsonException("Invalid tracking metadata.");
+            var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in data.Wallpapers)
+            {
+                if (item == null || string.IsNullOrWhiteSpace(item.Path) || !paths.Add(item.Path) || item.Views <= 0 || item.LastShown == default || item.DailyViews == null || item.RecurrenceCount < 0 || !double.IsFinite(item.TotalRecurrenceSeconds) || item.TotalRecurrenceSeconds < 0 || (item.RecurrenceCount == 0) != (item.TotalRecurrenceSeconds == 0)) throw new JsonException("Invalid historical statistics; no partial import.");
+                foreach (var day in item.DailyViews)
+                    if (day.Value <= 0 || !DateTime.TryParseExact(day.Key, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _)) throw new JsonException("Invalid daily count; no partial import.");
+            }
+        }
+        private static void PreserveDamagedFile(string path, byte[] bytes)
+        {
+            string hash = Hash(bytes);
+            string? existing = Directory.EnumerateFiles(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileName(path) + ".corrupt-*-" + hash).FirstOrDefault();
+            if (existing != null) { if (!File.ReadAllBytes(existing).SequenceEqual(bytes)) throw new IOException("Statistics evidence differs."); return; }
+            string evidence = path + ".corrupt-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffff", System.Globalization.CultureInfo.InvariantCulture) + "-" + hash;
+            using var file = new FileStream(evidence, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            file.Write(bytes); file.Flush(true);
+        }
+        internal static void SaveData(string path, PersistentStatisticsData data) => WriteData(path, data, null, false);
+        internal static string SaveData(string path, PersistentStatisticsData data, string? expectedHash) => WriteData(path, data, expectedHash, true);
+        private static string WriteData(string path, PersistentStatisticsData data, string? expectedHash, bool compare)
+        {
+            ValidateData(data);
+            lock (WriteGate)
+            {
+                // The normal application has a single process owner. This additionally rejects
+                // stale independent in-process snapshots without changing the JSON schema.
+                var previous = ReadOptional(path);
+                if (compare && (previous == null ? null : Hash(previous)) != expectedHash) throw new IOException("Statistics changed since load; refusing stale write.");
+                var bytes = JsonSerializer.SerializeToUtf8Bytes(data, JsonOptions);
+                if (previous != null && previous.SequenceEqual(bytes)) return Hash(bytes);
+                bool previousValid = false;
+                if (previous != null)
                 {
-                    JsonSerializer.Serialize(stream, data, JsonOptions);
-                    stream.Flush(true);
+                    try { ReadData(previous); previousValid = true; }
+                    catch (JsonException) { PreserveDamagedFile(path, previous); }
                 }
-                if (File.Exists(path))
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+                string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                string backupTemporary = temporary + ".bak";
+                try
                 {
-                    try { ReadData(path); }
-                    catch (JsonException) { PreserveDamagedFile(path); }
-                }
-                if (File.Exists(path))
-                {
-                    // Stage the backup as well, so interruption cannot leave a
-                    // partially overwritten backup file.
-                    string backupTemp = tempPath + ".bak";
-                    try
+                    using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { file.Write(bytes); file.Flush(true); }
+                    if (previousValid)
                     {
-                        File.Copy(path, backupTemp);
-                        File.Move(backupTemp, path + ".bak", true);
+                        var oldBackup = ReadOptional(path + ".bak");
+                        if (oldBackup != null)
+                            try { ReadData(oldBackup); }
+                            catch (JsonException) { PreserveDamagedFile(path + ".bak", oldBackup); }
+                        using (var file = new FileStream(backupTemporary, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { file.Write(previous!); file.Flush(true); }
+                        File.Move(backupTemporary, path + ".bak", true);
                     }
-                    finally
-                    {
-                        if (File.Exists(backupTemp)) File.Delete(backupTemp);
-                    }
-                    File.Move(tempPath, path, true);
+                    File.Move(temporary, path, true);
+                    return Hash(bytes);
                 }
-                else
-                    File.Move(tempPath, path);
-            }
-            finally
-            {
-                if (File.Exists(tempPath)) File.Delete(tempPath);
+                finally { if (File.Exists(temporary)) File.Delete(temporary); if (File.Exists(backupTemporary)) File.Delete(backupTemporary); }
             }
         }
-        /// <summary>
-        /// Builds and persists a statistics snapshot without interrupting wallpaper operations on failure.
-        /// </summary>
-        /// <param name="startedAt">The start of the overall tracking period.</param>
-        /// <param name="dailyTrackingStartedAt">The start of per-day tracking.</param>
-        /// <param name="viewCounts">The wallpaper display counts used by the calculation or snapshot.</param>
-        /// <param name="lastShown">The most recent display timestamp for each tracked wallpaper.</param>
-        /// <param name="dailyViews">The per-day display counts for each wallpaper.</param>
-        /// <param name="recurrenceCounts">The recurrence count for each wallpaper.</param>
-        /// <param name="recurrenceSeconds">The accumulated recurrence duration for each wallpaper, in seconds.</param>
-        /// <param name="recurrenceTrackingStartedAt">The start of recurrence tracking.</param>
-        /// <param name="lastCountedWallpaperPath">The image already counted most recently, used to suppress duplicate views.</param>
-        public static void Save(
-            DateTime startedAt,
-            DateTime dailyTrackingStartedAt,
-            IReadOnlyDictionary<string, int> viewCounts,
-            IReadOnlyDictionary<string, DateTime> lastShown,
-            IReadOnlyDictionary<string, Dictionary<string, int>> dailyViews,
-            IReadOnlyDictionary<string, int> recurrenceCounts,
-            IReadOnlyDictionary<string, double> recurrenceSeconds,
-            DateTime recurrenceTrackingStartedAt,
-            string? lastCountedWallpaperPath)
+        internal static PersistentStatisticsData Snapshot(DateTime started, DateTime dailyStarted, DateTime recurrenceStarted, string? last,
+            IReadOnlyDictionary<string, int> counts, IReadOnlyDictionary<string, DateTime> shown,
+            IReadOnlyDictionary<string, Dictionary<string, int>> daily, IReadOnlyDictionary<string, int> recurrences, IReadOnlyDictionary<string, double> seconds) => new()
         {
-            try
+            StartedAt = started, DailyTrackingStartedAt = dailyStarted, RecurrenceTrackingStartedAt = recurrenceStarted, LastCountedWallpaperPath = last,
+            Wallpapers = counts.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase).Select(p => new PersistentWallpaperStatistics
             {
-                Directory.CreateDirectory(
-                    StatisticsDirectory);
-
-                PersistentStatisticsData data =
-                    new()
-                    {
-                        StartedAt =
-                            startedAt == default
-                                ? DateTime.Now
-                                : startedAt,
-                        DailyTrackingStartedAt =
-                            dailyTrackingStartedAt == default
-                                ? DateTime.Now
-                                : dailyTrackingStartedAt,
-                        RecurrenceTrackingStartedAt =
-                            recurrenceTrackingStartedAt == default
-                                ? DateTime.Now
-                                : recurrenceTrackingStartedAt,
-                        LastCountedWallpaperPath =
-                            lastCountedWallpaperPath,
-                        Wallpapers =
-                            viewCounts
-                                .Where(
-                                    item =>
-                                        !string.IsNullOrWhiteSpace(
-                                            item.Key) &&
-                                        item.Value > 0)
-                                .Select(
-                                    item =>
-                                    {
-                                        lastShown.TryGetValue(
-                                            item.Key,
-                                            out DateTime shown);
-
-                                        return new PersistentWallpaperStatistics
-                                        {
-                                            Path = item.Key,
-                                            Views = item.Value,
-                                            LastShown = shown,
-                                            DailyViews =
-                                                dailyViews.TryGetValue(
-                                                    item.Key,
-                                                    out Dictionary<string, int>? days)
-                                                    ? days
-                                                        .Where(
-                                                            entry =>
-                                                                !string.IsNullOrWhiteSpace(
-                                                                    entry.Key) &&
-                                                                entry.Value > 0)
-                                                        .OrderBy(
-                                                            entry => entry.Key,
-                                                            StringComparer.Ordinal)
-                                                        .ToDictionary(
-                                                            entry => entry.Key,
-                                                            entry => entry.Value,
-                                                            StringComparer.Ordinal)
-                                                    : new Dictionary<string, int>(
-                                                        StringComparer.Ordinal),
-                                            RecurrenceCount =
-                                                recurrenceCounts.TryGetValue(
-                                                    item.Key,
-                                                    out int recurrenceCount)
-                                                    ? Math.Max(0, recurrenceCount)
-                                                    : 0,
-                                            TotalRecurrenceSeconds =
-                                                recurrenceSeconds.TryGetValue(
-                                                    item.Key,
-                                                    out double totalSeconds)
-                                                    ? Math.Max(0, totalSeconds)
-                                                    : 0
-                                        };
-                                    })
-                                .OrderBy(
-                                    item => item.Path,
-                                    StringComparer.OrdinalIgnoreCase)
-                                .ToList()
-                    };
-
-                SaveData(StatisticsFilePath, data);
-            }
-            catch (Exception ex)
-            {
-                // Statistics are useful, but they must never be able
-                // to break wallpaper switching or application exit.
-                AppLogger.Warning("Could not save persistent statistics.", ex);
-            }
-        }
-
-        /// <summary>
-        /// Creates an empty statistics snapshot with initialized tracking timestamps and collections.
-        /// </summary>
-        /// <returns>A new empty statistics snapshot.</returns>
-        private static PersistentStatisticsData CreateEmpty()
-        {
-            return new PersistentStatisticsData
-            {
-                StartedAt = DateTime.Now,
-                DailyTrackingStartedAt = DateTime.Now,
-                RecurrenceTrackingStartedAt = DateTime.Now
-            };
-        }
+                Path = p.Key, Views = p.Value, LastShown = shown.GetValueOrDefault(p.Key),
+                DailyViews = daily.TryGetValue(p.Key, out var days) ? days.OrderBy(day => day.Key, StringComparer.Ordinal).ToDictionary(day => day.Key, day => day.Value, StringComparer.Ordinal) : new(),
+                RecurrenceCount = recurrences.GetValueOrDefault(p.Key), TotalRecurrenceSeconds = seconds.GetValueOrDefault(p.Key)
+            }).ToList()
+        };
+        private static PersistentStatisticsData CreateEmpty() => new() { StartedAt = DateTime.Now, DailyTrackingStartedAt = DateTime.Now, RecurrenceTrackingStartedAt = DateTime.Now };
     }
 }

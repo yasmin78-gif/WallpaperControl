@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -2795,6 +2795,11 @@ namespace WallpaperControl
         /// <summary>
         /// Removes the selected wallpaper&apos;s tracking data and refreshes the dashboard.
         /// </summary>
+        internal Func<string, string, DialogResult>? ConfirmStatisticsChangeForTests = null;
+        private DialogResult ConfirmStatisticsChange(string message, string title) =>
+            ConfirmStatisticsChangeForTests?.Invoke(message, title) ?? MessageBox.Show(this, message, title,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+
         private void RemoveSelectedWallpaperFromStatistics()
         {
             RowData? row =
@@ -2815,14 +2820,7 @@ namespace WallpaperControl
                         row.Path));
 
             DialogResult result =
-                MessageBox.Show(
-                    this,
-                    message,
-                    Localization.Get(
-                        "StatisticsRemove"),
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning,
-                    MessageBoxDefaultButton.Button2);
+                ConfirmStatisticsChange(message, Localization.Get("StatisticsRemove"));
 
             if (result != DialogResult.Yes)
                 return;
@@ -2857,14 +2855,7 @@ namespace WallpaperControl
                     "StatisticsResetConfirm");
 
             DialogResult result =
-                MessageBox.Show(
-                    this,
-                    message,
-                    Localization.Get(
-                        "StatisticsResetTitle"),
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning,
-                    MessageBoxDefaultButton.Button2);
+                ConfirmStatisticsChange(message, Localization.Get("StatisticsResetTitle"));
 
             if (result != DialogResult.Yes)
                 return;

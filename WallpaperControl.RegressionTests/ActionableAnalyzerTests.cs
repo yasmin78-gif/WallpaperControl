@@ -175,7 +175,7 @@ internal static class ActionableAnalyzerTests
                 string path = Path.Combine(directory, culture + ".json");
                 File.WriteAllText(path, "damaged");
                 typeof(App.StatisticsStorage).GetMethod("PreserveDamagedFile", BindingFlags.Static | BindingFlags.NonPublic)!
-                    .Invoke(null, new object[] { path });
+                    .Invoke(null, new object[] { path, File.ReadAllBytes(path) });
                 string backup = Directory.GetFiles(directory, culture + ".json.corrupt-*").Single();
                 check(Path.GetFileName(backup).StartsWith(culture + ".json.corrupt-" +
                     DateTime.UtcNow.ToString("yyyy", CultureInfo.InvariantCulture), StringComparison.Ordinal),
