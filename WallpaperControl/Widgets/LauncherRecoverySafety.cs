@@ -30,18 +30,18 @@ internal static class LauncherRecoverySafety
         if(Path.IsPathFullyQualified(relative))throw new IOException("Absolute snapshot member");foreach(var part in relative.Split([Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar]))LauncherSafeDirectory.FileName(part);
         string path=Path.Combine(root,relative);using var directory=new LauncherSafeDirectory(Path.GetDirectoryName(path)!,false);return directory.Read(Path.GetFileName(path),64L*1024*1024);
     }
-    internal static LauncherRecoveryFile[] Inventory(string root)
+    internal static LauncherRecoveryFile[] Inventory(string root,Func<string,bool>? include=null)
     {
         var files=new List<LauncherRecoveryFile>();long total=0;
-        void Walk(string relative){using var directory=new LauncherSafeDirectory(Path.Combine(root,relative),false);foreach(var name in directory.Files()){var data=directory.Read(name,64L*1024*1024);total=checked(total+data.LongLength);if(total>1024L*1024*1024||files.Count>=200000)throw new IOException("Recovery snapshot budget");files.Add(new(Path.Combine(relative,name),data.LongLength,LauncherBackupStore.Hash(data)));}foreach(var name in directory.Directories()){if(relative.Length==0&&name==Folder)continue;Walk(Path.Combine(relative,name));}}
+        void Walk(string relative){using var directory=new LauncherSafeDirectory(Path.Combine(root,relative),false);foreach(var name in directory.Files()){if(include!=null&&!include(Path.Combine(relative,name)))continue;var data=directory.Read(name,64L*1024*1024);total=checked(total+data.LongLength);if(total>1024L*1024*1024||files.Count>=200000)throw new IOException("Recovery snapshot budget");files.Add(new(Path.Combine(relative,name),data.LongLength,LauncherBackupStore.Hash(data)));}foreach(var name in directory.Directories()){if(relative.Length==0&&name==Folder||include!=null&&!include(Path.Combine(relative,name)))continue;Walk(Path.Combine(relative,name));}}
         if(Directory.Exists(root))Walk("");else if(File.Exists(root))throw new IOException("Invalid profile root");return files.OrderBy(f=>f.Path,StringComparer.Ordinal).ToArray();
     }
-    internal static Guid Capture(string root,string binding,LauncherStoredValue? current,LauncherStoredValue? legacy=null,Action<string>? checkpoint=null)
+    internal static Guid Capture(string root,string binding,LauncherStoredValue? current,LauncherStoredValue? legacy=null,Action<string>? checkpoint=null,Func<string,bool>? include=null)
     {
-        var files=Inventory(root);Guid id=Guid.NewGuid();string location=Location(root,id);using var directory=new LauncherSafeDirectory(location,true);
+        var files=Inventory(root,include);Guid id=Guid.NewGuid();string location=Location(root,id);using var directory=new LauncherSafeDirectory(location,true);
         foreach(var file in files){var bytes=ReadFile(root,file.Path);if(LauncherBackupStore.Hash(bytes)!=file.Hash)throw new IOException("Snapshot source changed");string path=Path.Combine(location,"payload",file.Path);using var dest=new LauncherSafeDirectory(Path.GetDirectoryName(path)!,true);dest.WriteNew(Path.GetFileName(path),bytes);if(!dest.Read(Path.GetFileName(path),64L*1024*1024).SequenceEqual(bytes))throw new IOException("Snapshot copy differs");}
         if(current!=null)directory.WriteNew("current.raw",LauncherMigrationEncoding.Encode(current.Raw));if(legacy!=null)directory.WriteNew("legacy.raw",LauncherMigrationEncoding.Encode(legacy.Raw));
-        if(Signature(Inventory(root))!=Signature(files))throw new IOException("Snapshot inventory changed");
+        if(Signature(Inventory(root,include))!=Signature(files))throw new IOException("Snapshot inventory changed");
         var manifest=new LauncherRecoverySnapshot(1,id,binding,DateTimeOffset.UtcNow,current!=null,current?.NativeKind,current?.IsJsonString??false,current?.Hash,legacy!=null,legacy?.NativeKind,legacy?.IsJsonString??false,legacy?.Hash,files);
         directory.WriteNew("snapshot.json",LauncherRecoveryCodec.Encode(manifest));Read(root,id,binding);checkpoint?.Invoke("RecoverySafetyVerified");return id;
     }

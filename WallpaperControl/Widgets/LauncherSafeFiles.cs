@@ -25,10 +25,19 @@ internal sealed class LauncherSafeDirectory : IDisposable
         }
         catch { Dispose(); throw; }
     }
+    private static string NativePath(string path)=>@"\\?\"+Path.GetFullPath(path);
+    internal static string CanonicalResourcePath(string path)
+    {
+        if(path.StartsWith(@"\\?\",StringComparison.Ordinal))path=path[4..];path=Path.GetFullPath(path);
+        if(path.StartsWith(@"\\",StringComparison.Ordinal))throw new IOException("Unresolved remote resource alias protects cleanup");
+        using var handle=CreateFile(NativePath(path),0,7,IntPtr.Zero,3,0x02000000,IntPtr.Zero);
+        if(handle.IsInvalid){int error=Marshal.GetLastWin32Error();if(error is 2 or 3)return path;throw new IOException("Cannot establish resource identity",new Win32Exception(error));}
+        var buffer=new System.Text.StringBuilder(512);uint length=GetFinalPathNameByHandle(handle,buffer,(uint)buffer.Capacity,0);if(length>=buffer.Capacity&&length<32768){buffer=new System.Text.StringBuilder(checked((int)length+1));length=GetFinalPathNameByHandle(handle,buffer,(uint)buffer.Capacity,0);}if(length==0||length>=buffer.Capacity)throw new IOException("Cannot normalize resource identity");string value=buffer.ToString();return value.StartsWith(@"\\?\",StringComparison.Ordinal)?value[4..]:value;
+    }
     private void Pin(string directory, bool create)
     {
         if (create && !Directory.Exists(directory)) Directory.CreateDirectory(directory);
-        var handle = CreateFile(directory, 0, 3, IntPtr.Zero, 3, 0x02200000, IntPtr.Zero);
+        var handle = CreateFile(NativePath(directory), 0, 3, IntPtr.Zero, 3, 0x02200000, IntPtr.Zero);
         try
         {
             Verify(handle, true); parents.Add(handle);
@@ -49,7 +58,7 @@ internal sealed class LauncherSafeDirectory : IDisposable
     }
     private FileStream OpenRead(string name)
     {
-        var handle = CreateFile(Child(name), 0x80000000, 1, IntPtr.Zero, 3, 0x08200000, IntPtr.Zero);
+        var handle = CreateFile(NativePath(Child(name)), 0x80000000, 1, IntPtr.Zero, 3, 0x08200000, IntPtr.Zero);
         try { Verify(handle, false); return new FileStream(handle, FileAccess.Read); }
         catch { handle.Dispose(); throw; }
     }
@@ -89,6 +98,8 @@ internal sealed class LauncherSafeDirectory : IDisposable
     public void Dispose() { for (int i = parents.Count - 1; i >= 0; i--) parents[i].Dispose(); parents.Clear(); }
     [DllImport("kernel32.dll", EntryPoint = "CreateFileW", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern SafeFileHandle CreateFile(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
+    [DllImport("kernel32.dll",EntryPoint="GetFinalPathNameByHandleW",CharSet=CharSet.Unicode,SetLastError=true)]
+    private static extern uint GetFinalPathNameByHandle(SafeFileHandle file,System.Text.StringBuilder path,uint size,uint flags);
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInfoNative info);
     [StructLayout(LayoutKind.Sequential)]

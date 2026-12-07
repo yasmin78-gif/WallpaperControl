@@ -34,6 +34,8 @@ internal sealed class LauncherRecoveryForm:Form
     {
         options.Items.Clear();backups.Items.Clear();confirmation.Checked=false;
         summary.Text=L(diagnosis.Status)+"\n\n"+L(diagnosis.Readable?"RecoveryReadable":"RecoveryUnreadable")+"\n"+Counts(diagnosis.Counts)+"\n\n"+L(diagnosis.ResourcesComplete?"RecoveryResourcesOk":"RecoveryResourcesUnknown")+"\n"+string.Format(L("RecoveryExcluded"),diagnosis.Backups.Count,diagnosis.InvalidBackups);
+        if(diagnosis.BasisStatus is {} basisStatus)summary.Text+="\n\n"+L(basisStatus);
+        if(diagnosis.ActiveTransactions is {} transactions)summary.Text+="\n"+string.Format(L("RecoveryCheckpointJournalCount"),transactions);
         if(diagnosis.ContinueKind!=null)options.Items.Add(new Choice("Continue",L(diagnosis.PendingAction!=null?"RecoveryResume":"RecoveryContinue")));
         if(diagnosis.CanRestore)options.Items.Add(new Choice("Restore",L("RecoveryRestore")));
         if(options.Items.Count==0&&!diagnosis.Healthy)summary.Text+="\n\n"+L("RecoveryNoOptions");

@@ -50,6 +50,7 @@ internal static class LauncherRecoveryCheckpoint
     internal static LauncherStoredValue Target(string root,Guid id){using var directory=new LauncherSafeDirectory(LauncherRecoverySafety.Location(root,id),false);return new(System.Text.Encoding.UTF8.GetString(directory.Read("target.json",LauncherDocumentLimits.MaximumJsonBytes)));}
     internal static void RequireFinished(string root,string? binding=null)
     {
+        if(LauncherRecoveryBasis.Exists(root)){if(binding!=null)new LauncherRecoveryBasis(root,binding).Current();string actionPath=Path.Combine(root,LauncherRecoveryBasis.Folder,"Action");if(Directory.Exists(actionPath)){using var actions=new LauncherSafeDirectory(actionPath,false);if(actions.Files().Length!=0||actions.Directories().Length!=0)throw new LauncherRecoveryException("LauncherRecoveryUnresolved");}return;}
         string path=Path.Combine(root,LauncherRecoverySafety.Folder);if(!Directory.Exists(path)){if(File.Exists(path))throw new LauncherRecoveryException("LauncherRecoveryStorage");return;}using var directory=new LauncherSafeDirectory(path,false);
         foreach(var name in directory.Directories())
         {

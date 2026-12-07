@@ -1,15 +1,20 @@
 # Schnellstarter 2.0 – technische Release-Fähigkeit 07C
 
+> Entscheidung 07C.2C / 07.12.2026: Persönliche 07C.2B-Abnahme 9/9 einschließlich vier alter Prüfpunkte abgeschlossen. C-H03 ist weiterhin ein automatisierter Fehlschlag, nun ausdrücklich akzeptierte Testeinschränkung, kein eigenständiger Release-Blocker. Fehlender abrupter VM-Neustart ist dokumentierte Einschränkung, kein verpflichtendes Release-Kriterium mehr. Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise bleiben verbindlich. Keine vollständige automatisierte Gesamtabnahme oder Stromausfallsicherheit. C-B01 separat offen, C-H01 wegen noch ausstehendem Produktivübergang/Performancebewertung nicht endgültig geschlossen. Gesamt-NO-GO/07C.3-/07D-Sperre bleibt; ausschließlich Übergangsvorbereitung freigegeben.
+
 **Entscheidung: NO-GO. Technische Freigabe für Phase 07D wird noch nicht erteilt.** Kein Merge, Push, Release-Tag, Installer oder Veröffentlichung.
 
 Die persönliche Abnahme 07A/B (A 4/4, B 11/11) bleibt gültig. R20/R21 sind als damalige technische/persönliche Recovery-Gates geschlossen. Das ersetzt keine technische Gesamtfreigabe. Die folgenden Gesamtbefunde sind weder durch hohe Testzahlen noch durch diese persönliche Abnahme erledigt.
+
+> Aktualisierung 07.12.2026 / 07C.2B: Variante B isoliert implementiert; neue Verträge und persönliche Abnahme separat offen. 07C-Korrekturen/Analyse in 44be920/b687486 gesichert. Neue Umsetzung uncommittet/unstaged. Historische Prüfzahlen unten sind keine neue vollständige Gesamtabnahme. [Aktueller Bericht](QUICKLAUNCHER_20_PHASE_07C2B_REPORT.md).
 
 ## Befunde
 
 | ID | Schwere | Befund / Nachweis | Stand / notwendiger nächster Schritt |
 |---|---|---|---|
 | C-B01 | Blocker | Historisch produktiv verlorener Statistikdatensatz und neu gesetzte Tracking-Zeitpunkte, in Phase-03-Aktivierung dokumentiert; konkrete Ursache weiterhin nicht sicher belegt | Offen. Isoliert Ursache/Reproduzierbarkeit und Release-Auswirkung klären oder eine konkrete begründete Ausnahme ausdrücklich freigeben. Keine realen Statistikdaten ändern. Fixture-Absicherung ist keine produktive Reparatur. |
-| C-H01 | Hoch | Überlinear wachsender Speicher-/Validierungsaufwand durch vollständige wiederholte Journal-Schutzkopien; Messreihe mit zwölf Archiven und Quellcodebezug im Performancebericht | Offen. Separate Architekturentscheidung/Freigabe erforderlich, keine automatische Beleglöschung oder spontane Kompaktierung. R20-Funktion an 4096/4097 ist nachgewiesen; langfristige Skalierbarkeit damit nicht automatisch. |
+| C-H01 | Hoch | Überlinear wachsender Speicher-/Validierungsaufwand durch vollständige wiederholte Journal-Schutzkopien; Messreihe mit zwölf Archiven und Quellcodebezug im Performancebericht | Offen, technisch teilweise nachgewiesen. Variante B ausdrücklich freigegeben und isoliert umgesetzt: 20/100/500/1000 Einträge × 1000 Checkpoints mit vollem Normalpool zeigen Plateau, beide 4096er-Wechsel bestehen. Keine Abhängigkeit von entbehrlicher Altgeschichte. Absolute Validierungs-/Commitkosten, erfolgreicher finaler Kurzabgleich, dokumentierte nicht verpflichtende VM-Nachweisgrenze und ausstehender produktiver Übergang getrennt bewerten; noch keine vollständige Schließung oder produktive Übergangsfreigabe. |
+| C-H03 | Hoch, Prüfblocker | Native Phase-06-OLE-Gruppe hängt vor erstem QueryContinue-Callback, unverändertes 240-Sekunden-Limit überschritten; auch exakter unveränderter b2d8343-Stand reproduziert dies | Als Testeinschränkung ausdrücklich akzeptiert (07C.2C), kein eigenständiger Release-Blocker. Kein neuer Recovery-Produktfehler belegt, Ursache ungeklärt; keine weitere OLE-Suche dieser Phase. Defaultlauf weiterhin fehlgeschlagen; 8.452 nachfolgende Checks als ausdrücklich separater Teillauf erfolgreich. Native Assertions und Zeitlimit unverändert, Experimente verworfen. |
 | C-M01 | Mittel | Ergebnisablage gelöschter Multistarter hielt Auftragsresultate bis zum Kontextende | Eng begrenzt korrigiert: bestätigte IDs unter Runner-Gate; Abschlussrennen und 100 Wiederholungen geprüft. Persönliche kurze Nachprüfung noch offen. |
 | C-M02 | Mittel | Favicon-Diagnostik enthielt identifizierenden Website-Host/-Pfad | Korrigiert. Offline-Pipeline-Test reproduziert vorher den Fehler und besteht nach Reduktion auf Status/Typ/Mengen. Kein Netzwerk gegen reale Ziele. |
 | C-H02 | Hoch, Testharness | Nicht vollständig isolierte Altprüfungen: globaler Sprach-Speicherweg, fünf synthetische Bilder im alten festen Ausgabeordner, Remote-Testlog im realen Profil | Zugriffswege korrigiert und gezielt erneut geprüft. Tatsächlicher Vorfall ausdrücklich im 07C-Bericht; keine Behauptung, der erste Lauf sei vollständig folgenlos gewesen. Benutzerbestand/Registry bytegleich, reale Logdatei um zwei Zeilen ergänzt, kein automatisches Zurückschreiben. |
@@ -27,7 +32,7 @@ Migration erfolgt nur anhand überprüfter Herkunft/Rohdaten und bestehender Ver
 ## Bedingungen vor einer erneuten GO-Bewertung
 
 1. C-B01 nachvollziehbar klären und Entscheidung zur Statistik-Relevanz festhalten.
-2. C-H01 gesondert entscheiden und unter realistischer wachsender Archivhistorie nachweisen; keine vorhandenen Herkunfts-/Backup-/Ressourcenverträge schwächen.
+2. Neue Recovery-Verträge und verbliebene C-H01-Grenzen anhand 07C.2B abschließend prüfen; C-H03 in geeigneter isolierter nativer Umgebung klären. Keine vorhandenen Herkunfts-/Backup-/Ressourcenverträge schwächen.
 3. Die eng begrenzten Produktkorrekturen gezielt persönlich nachprüfen; [Kurzcheck](QUICKLAUNCHER_20_PHASE_07C_MANUAL_ACCEPTANCE.md).
 4. Nicht verfügbare native Hardware-/Zwischenablagevarianten in geeigneter isolierter Umgebung prüfen oder konkrete verbleibende Einschränkungen ausdrücklich entscheiden; nichts stillschweigend als bestanden verbuchen.
 5. Aktuelles Paket inklusive Runtime-Provenienz/PDB/Dokumentation datensparsam prüfen und 07D erst gesondert freigeben.

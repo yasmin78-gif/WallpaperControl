@@ -1,5 +1,7 @@
 # Projektanweisungen
 
+> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+
 ## Branch-Namen
 
 Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
@@ -26,7 +28,7 @@ Folgeauftrag autorisiert 07A R20 und 07B R21. Beide persönlich vollständig abg
 und persönlichen Nachweisen geschlossen. Phase 07A/B mit b2d8343 gesichert.
 07C zur kritischen technischen Gesamtabnahme beauftragt; 07D und Veröffentlichung gesperrt. Kein Merge/Rebase/Push.
 
-R20: 4096 ist das aktive Segmentbudget, keine permanente Gesamtsperre. Vollständige
+Historischer AB-Vertrag, ausschließlich Altbackend: R20: 4096 ist das aktive Segmentbudget, keine permanente Gesamtsperre. Vollständige
 append-only Archivkette mit Vorgängerhash, Herkunft, Revision, Rücklesesicherung.
 R21: Diagnose ohne normalen Writer; nur belegte explizite Recovery-Aktionen nach
 Vorschau/Bestätigung. Rohwerte und Belege vor Writes geschützt sichern; nur exakt
@@ -72,7 +74,8 @@ Push/Tag/Remote-Verifikation ist verpflichtend; Veröffentlichung/Website separa
 Technische Gesamtabnahme: NO-GO für 07D. Statistikursache weiterhin ungeklärt;
 Archiv-/Checkpoint-Skalierung benötigt gesonderte Architekturentscheidung.
 R20/R21 bleiben persönlich und technisch abgenommen; Gesamtfreigabe getrennt.
-07C-Korrekturen und Nachweise uncommittet/unstaged lassen. Bericht und Befunde:
+Historische 07C-Korrekturen/Nachweise jetzt in 44be920 gesichert; persönliche
+Nachprüfung offen. Bericht und Befunde:
 docs/QUICKLAUNCHER_20_PHASE_07C_REPORT.md und
 docs/QUICKLAUNCHER_20_RELEASE_READINESS.md.
 Alle Testharness-Ausgaben/Logs in eigene isolierte Verzeichnisse; native HKCU-
@@ -80,3 +83,22 @@ Settings-Tests nur mit prozesslokaler Registry-Isolation. Kein echtes Clipboard
 oder produktive Medien-/Geräteszenarien als vermeintlich isolierten Test verwenden.
 Frische ruhende Vollsicherung unabhängig verifiziert; keine produktive Instanz
 gestartet/beendet. Keine eigenständige Fortsetzung zu 07D.
+
+## Phase 07C.2B – freigegebene isolierte Umsetzung
+
+Variante B und R20-N1 bis N3/R21-N1 bis N3 ausdrücklich freigegeben. Dauerhafte
+Vollhistorie wird durch begrenztes Journal, zwei unabhängige Checkpoints und
+profilgebundene rollierende Backups ersetzt. D01–D12/Schema 2 unverändert.
+07C-Korrekturen in 44be920, Analyse in b687486 gesichert; persönliche vier
+07C-Nachprüfungen weiterhin offen. Neue Umsetzung uncommittet/unstaged lassen.
+Keine produktive Umstellung, Beleg-/Ressourcenfreigabe oder Änderung realer
+Daten. Altprofile im regulären Start bis separater produktiver Übergangsfreigabe
+auf bisherigem sicheren Pfad belassen. Nur synthetische Profile umstellen.
+C-B01 bleibt offen, C-H01 erst nach vollständigem Nachweis schließen.
+07C.3/07D gesperrt; kein Merge/Rebase/Push/Installation/Versions-/Autostartwechsel.
+
+07C.2B-Detailvertrag: docs/QUICKLAUNCHER_20_RECOVERY_CHECKPOINT_STATE_MATRIX.md.
+Bericht: docs/QUICKLAUNCHER_20_PHASE_07C2B_REPORT.md. Neue R20-N-/R21-N-Abnahme
+separat offen; historische AB-Abnahme nicht als neuen Architekturbeweis ausgeben.
+Datei-/Registry-/Log-/Ausgabewege sämtlicher Testgruppen vorher isolieren; native
+UI/Fokus/OLE-Gruppen weiter sequenziell. Keine reale App durch Agent starten/stoppen.

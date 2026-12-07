@@ -1,0 +1,68 @@
+{
+  "SyntheticOnly": true,
+  "Outcome": "OldConfirmed",
+  "Samples": [
+    {
+      "Cycle": 1,
+      "Transactions": 4096,
+      "Before": {
+        "Files": 8209,
+        "Directories": 8,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 1641,
+          "ReserveCheckpoint": 1922,
+          "CurrentCheckpoint": 1922,
+          "ActiveJournal": 4329472
+        }
+      },
+      "After": {
+        "Files": 17,
+        "Directories": 7,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 1641,
+          "CurrentCheckpoint": 1922,
+          "ReserveCheckpoint": 1922
+        }
+      },
+      "StartValidationMs": 381.9871,
+      "DiagnosisMs": 997.2195,
+      "CheckpointAndReleaseMs": 20330.1753
+    },
+    {
+      "Cycle": 2,
+      "Transactions": 4096,
+      "Before": {
+        "Files": 8209,
+        "Directories": 8,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 1641,
+          "CurrentCheckpoint": 1922,
+          "ReserveCheckpoint": 1922,
+          "ActiveJournal": 4329472
+        }
+      },
+      "After": {
+        "Files": 17,
+        "Directories": 7,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 1641,
+          "ReserveCheckpoint": 1922,
+          "CurrentCheckpoint": 1922
+        }
+      },
+      "StartValidationMs": 325.1431,
+      "DiagnosisMs": 877.3303,
+      "CheckpointAndReleaseMs": 19754.2982
+    }
+  ],
+  "AssemblySHA256": "6F8BA68A59831F1B8BEBC1A71DBE1B375D9B14E8224553169181CC8A7F3D0A05",
+  "FinalNormalRelease": true
+}

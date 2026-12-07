@@ -1,5 +1,10 @@
 # Schnellstarter 2.0 – Anforderungen und Entscheidungen
 
+> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+
+> 07.12.2026 – Phase 07C.2B: Variante B und R20-N1–N3/R21-N1–N3 sind ausdrücklich zur isolierten Umsetzung freigegeben: begrenztes Journal, zwei selbstständige Checkpoints, profilgebundene Sicherungen und kontrollierte wiederaufnehmbare Belegfreigabe ersetzen die Pflicht zur ewigen Vollhistorie. D01–D12 und Dokument-Schema 2 bleiben unverändert. Historische R20/R21-Abnahme bleibt gültig, neue Architektur technisch/persönlich separat nachweisen. Keine produktive Umstellung; 07C.3/07D gesperrt, C-B01 offen. [Verträge und Vorschlag](QUICKLAUNCHER_20_RECOVERY_SIMPLIFICATION_PROPOSAL.md#6-konkrete-anforderungsänderungen-zur-ausdrücklichen-freigabe).
+
+
 > Verbindlicher Stand 06.12.2026 – Phase 07C: Phasen 01–06 und 07A/B persönlich abgenommen (A 4/4, B 11/11). R20/R21 mit technischen und persönlichen Nachweisen geschlossen; Abschlusscommit `b2d8343`. Die technische Gesamtabnahme bewertet den Gesamtstand als **NO-GO für 07D**: ungeklärter produktiver Statistikbefund und langfristig überlinearer Archiv-/Validierungsaufwand. Begrenzte Launcher-Korrekturen und Testharness-Absicherung sind uncommittet/unstaged. Keine produktive Instanz durch den Agenten starten/beenden, keine produktive Recovery oder Bereinigung. [07C-Bericht](QUICKLAUNCHER_20_PHASE_07C_REPORT.md), [Nachweismatrix](QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Release-Entscheidung](QUICKLAUNCHER_20_RELEASE_READINESS.md), [verpflichtender späterer Git-Abschluss](QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md). Frühere zeitbezogene Statusangaben unten sind historische Phasenstände; aktuelle Freigaben werden ausschließlich hier und in den verlinkten Berichten geführt.
 
 
@@ -230,3 +235,16 @@ Nachweise und Grenzen: [Bericht](QUICKLAUNCHER_20_PHASE_07AB_REPORT.md), [Entsch
 ## Persönlicher Abschluss Phase 07A/B und Auftrag 07C
 
 Phase 07A/B persönlich vollständig abgenommen: Bereich A 4/4, Bereich B 11/11. R20 und R21 sind mit 4.504 technischen Release-Checks, 305 Debug-Checks und persönlicher Abnahme als Recovery-Release-Gates geschlossen. Dies ist keine öffentliche Release-Freigabe; Phase 07C ist zur kritischen technischen Gesamtabnahme beauftragt, 07D und Veröffentlichung bleiben gesperrt. Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
+
+## Verbindlicher Ersatzvertrag R20/R21 ab Freigabe 07C.2B
+
+Die Freigabe vom 07.12.2026 ersetzt die Pflicht zur dauerhaften vollständigen Historie ausschließlich durch folgende Schutzverträge. Frühere Abschnitte mit Vollarchivpflicht sind historischer Altpfad. Umsetzung und persönliche Abnahme sind getrennt zu bewerten.
+
+- **R20-N1:** Sichere Fortführung durch eigenständig validierten Checkpoint und begrenztes aktives Journal. Nur vollständig abgeschlossene, unabhängig übernommene Belege kontrolliert freigeben. Offene/unklare/widersprüchliche Belege schützen; keine permanente 4096-Gesamtsperre.
+- **R20-N2:** Zwei vollständige selbstständige Generationen, unveränderlicher Ursprung, begrenzter gebundener Backupkatalog statt ewiger Vorgängerkette. Publish und Freigabe unterbrechbar und wiederaufnehmbar, keine Strukturtransaktion erneut ausführen.
+- **R20-N3:** 20/256 MiB ausschließlich normaler rollierender Pool. Ursprung, Checkpointreserve und offene/unklare Daten separat erfassen/schützen. Letzten geprüften Rückkehrpunkt und benötigte Ressourcen/Leases erhalten; sichere vollständige Vorabsicherung, Quotenfehler ohne Datenlöschung behandeln.
+- **R21-N1:** Restore-Zulässigkeit über aktuelle profilgebundene Basis/Katalog und vollständige Ressourcen belegen, unabhängig entbehrlicher Altquellen. Offene Writes ausschließlich exakt alt/neu abschließen.
+- **R21-N2:** Verständlicher Assistent für Basis, aktive Transaktion, angebotene Backups, Übergang/Publish/Freigabe und Speicher-/Fremdzustand; Routinefälle ohne Codex oder manuelle Registry-/Journalbearbeitung. Keine unnötigen Dialoge im gesunden Betrieb.
+- **R21-N3:** Abgeschlossene Recovery-Belege erst nach unabhängiger Übernahme entbehrlich; unbekannte Inhalte schützen. Restore bleibt ausdrücklich bestätigt, Ziel eingefroren, Revision monoton, Rohwerte/Quellen vor Write sichern und vor Bestätigung erneut prüfen.
+
+D01–D12, V2-Dokumentschema und Format-2-Aktivierung unverändert. Konkrete technische Budgets und Zustände: [Checkpoint-Matrix](QUICKLAUNCHER_20_RECOVERY_CHECKPOINT_STATE_MATRIX.md). Persönliche Abnahme der neuen Verträge offen; historische AB-Abnahme nicht nachträglich umdeuten. Keine produktive Übergangsfreigabe.

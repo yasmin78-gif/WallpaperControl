@@ -12,7 +12,7 @@ internal sealed record LauncherRecoveryOrigin(LauncherRegularSession Session,Lau
         if(legacy==null)throw new LauncherRecoveryException("LauncherRecoveryMissing");
         var catalog=new LauncherBackupStore(Path.Combine(root,"Backups"),assets);var candidates=new List<(LauncherBackupPackage Package,bool Pending)>();using(var directory=new LauncherSafeDirectory(Path.Combine(root,"Backups"),false))
         {
-            if(directory.Files().Length!=0)throw new IOException("Unrecognized backup catalog");
+            if(directory.Files().Any(n=>!LauncherRecoveryBasis.Exists(root)||n!="recovery-format2.guard"))throw new IOException("Unrecognized backup catalog");
             foreach(var name in directory.Directories())
             {
                 bool pending=name.StartsWith(".pending-",StringComparison.Ordinal);if(!Guid.TryParseExact(pending?name[9..]:name,"N",out var id))throw new IOException("Unknown backup directory");

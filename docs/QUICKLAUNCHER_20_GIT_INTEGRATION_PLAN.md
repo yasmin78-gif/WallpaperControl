@@ -1,5 +1,8 @@
 # Schnellstarter 2.0 – Git-Integrationsplan für Phase 07D
 
+> Aktualisierung 07.12.2026: Aktueller HEAD `b687486`; zusätzlich zu 07A/B sind 07C in `44be920` und 07C.2A in `b687486` gesichert. Persönliche 07C-Nachprüfung weiterhin offen. Neue 07C.2B-Umsetzung uncommittet/unstaged, keine Integration. Frühere HEAD-/Diff-/Commitzahlen unten sind ausdrücklich die historische 07C-Momentaufnahme. Aktuelle Prüfung vor tatsächlicher 07D-Freigabe erneut erforderlich; kein frischer Remote-Stand behauptet. Alle neun späteren Git-Abschlussschritte bleiben verpflichtend.
+
+
 Stand 06.12.2026. **Nur Bestandsaufnahme/Plan, keine Integration ausgeführt.** Aktiver Branch `feature/quicklauncher-20-phase-07`, HEAD `b2d834370f613ad94f9e2330de0af7896117ded1`. Phase 07A/B mit genau 46 Dateien als b2d8343 gesichert. Änderungen aus 07C bleiben uncommittet/unstaged. Ein Worktree; keine anderen lokalen Checkouts berührt.
 
 ## Hauptbranch und Abstammung

@@ -83,6 +83,7 @@ internal sealed class LauncherNativeProfile
         if(legacy!=null||state.Status!=LauncherLoadStatus.Valid||state.GetDocument()!.Migration!=null)throw new LauncherRecoveryException("LauncherRecoveryForeign");
         if(state.Version!.Revision==0&&state.Stored!.Hash!=initialHash)throw new LauncherRecoveryException("LauncherRecoveryForeign");
         var evidence=new LauncherRecoveryJournal(root,RecoveryBinding,allowNativeLineage:true).Inspect(state,allowPending);
+        if(LauncherRecoveryBasis.Exists(root))return;
         var packages=new List<LauncherBackupPackage>();string path=Path.Combine(root,"Backups");
         if(Directory.Exists(path))
         {

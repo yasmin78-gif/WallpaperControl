@@ -8,8 +8,8 @@ internal sealed record LauncherRecoveryCounts(int Widgets,int Singles,int Folder
 }
 internal sealed record LauncherRecoveryBackup(Guid Id,DateTimeOffset Created,long Revision,LauncherRecoveryCounts Counts,int Resources,bool External);
 internal sealed record LauncherRecoveryDifference(int RemovedWidgets,int AddedWidgets,int RemovedItems,int AddedItems,int ChangedItems,int ChangedPresentation);
-internal sealed record LauncherRecoveryDiagnosis(string Signature,string Status,bool Healthy,bool Readable,bool ResourcesComplete,LauncherRecoveryCounts? Counts,IReadOnlyList<LauncherRecoveryBackup> Backups,string? ContinueKind,Guid? PendingAction,int InvalidBackups,bool CanRestore,LauncherRecoveryCounts? FrozenCounts=null,bool ResumingRestore=false);
-internal sealed class LauncherRecoveryService
+internal sealed record LauncherRecoveryDiagnosis(string Signature,string Status,bool Healthy,bool Readable,bool ResourcesComplete,LauncherRecoveryCounts? Counts,IReadOnlyList<LauncherRecoveryBackup> Backups,string? ContinueKind,Guid? PendingAction,int InvalidBackups,bool CanRestore,LauncherRecoveryCounts? FrozenCounts=null,bool ResumingRestore=false,string? BasisStatus=null,int? ActiveTransactions=null);
+internal sealed partial class LauncherRecoveryService
 {
     private readonly LauncherStartupIdentity identity;private readonly ILauncherDocumentStore store;private readonly ILauncherLegacySource legacy;private readonly Action owner;private readonly string language;private readonly Action<string>? checkpoint;
     private string Root=>identity.ResourceRoot;
@@ -24,7 +24,12 @@ internal sealed class LauncherRecoveryService
         return new(identity,new LauncherRegistryDocumentStore(identity.RegistryPath),new LauncherRegistryLegacySource(identity.RegistryPath),()=>{if(!instance.HoldsProductionInstance)throw new IOException("Primary ownership lost");LauncherAggregateContext.RequireRecoveryOwner(identity.StoreIdentity);},language);
 #endif
     }
-    private string Signature(LauncherStoredValue? current,LauncherStoredValue? old)=>LauncherBackupStore.Hash(Encoding.UTF8.GetBytes((current?.Hash??"missing")+"\n"+(old?.Hash??"missing")+"\n"+LauncherRecoverySafety.Signature(LauncherRecoverySafety.Inventory(Root))));
+    private string Signature(LauncherStoredValue? current,LauncherStoredValue? old)
+    {
+        if(LauncherRecoveryBasis.Exists(Root)){var origin=LauncherRecoveryOrigin.Read(identity,old,Assets);return new LauncherRecoveryBasis(Root,origin.Binding(Root)).RelevantSignature(current,old);}
+        return LauncherBackupStore.Hash(Encoding.UTF8.GetBytes((current?.Hash??"missing")+"\n"+(old?.Hash??"missing")+"\n"+LauncherRecoverySafety.Signature(LauncherRecoverySafety.Inventory(Root))));
+    }
+
     private static bool Resources(LauncherDocument d,LauncherManagedAssets assets,IEnumerable<LauncherBackupPackage>? witnesses=null)
     {
         foreach(var reference in LauncherDocumentResources.Collect(d))if(assets.Owns(reference.Path,reference.Kind))
@@ -45,11 +50,23 @@ internal sealed class LauncherRecoveryService
     }
     internal LauncherRecoveryDiagnosis Diagnose()
     {
-        owner();try{return DiagnoseCore();}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException or TimeoutException or System.Security.SecurityException){return new("unavailable","LauncherRecoveryStorage",false,false,false,null,[],null,null,0,false);}
+        owner();try{return ExplainBasis(DiagnoseCore());}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException or TimeoutException or System.Security.SecurityException){return ExplainBasis(new("unavailable",ex is LauncherRecoveryException recoveryError?recoveryError.MessageKey:"LauncherRecoveryStorage",false,false,false,null,[],null,null,0,false));}
+    }
+    private LauncherRecoveryDiagnosis ExplainBasis(LauncherRecoveryDiagnosis diagnosis)
+    {
+        try
+        {
+            if(!LauncherRecoveryBasis.Exists(Root))return diagnosis;
+            using var directory=new LauncherSafeDirectory(Path.Combine(Root,LauncherRecoveryBasis.Folder),false);
+            string key=directory.Exists("publish.json")?"RecoveryCheckpointPublishing":directory.Exists("release.json")&&diagnosis.Healthy?"RecoveryCheckpointReleasePending":diagnosis.Healthy?"RecoveryCheckpointConfirmed":"RecoveryCheckpointReview";
+            return diagnosis with{BasisStatus=key};
+        }
+        catch(IOException){return diagnosis;}
+        catch(UnauthorizedAccessException){return diagnosis;}
     }
     private LauncherRecoveryDiagnosis DiagnoseCore()
     {
-        owner();using var gate=store.Acquire();using var legacyGate=legacy.Acquire();var raw=store.Read();var old=legacy.Read();var state=LauncherRepositoryState.Decode(raw);string signature=Signature(raw,old);var counts=LauncherRecoveryCounts.Of(state.GetDocument());
+        owner();using var gate=store.Acquire();using var legacyGate=legacy.Acquire();if(LauncherRecoveryBasis.Exists(Root))return DiagnoseBasis();var raw=store.Read();var old=legacy.Read();var state=LauncherRepositoryState.Decode(raw);string signature=Signature(raw,old);var counts=LauncherRecoveryCounts.Of(state.GetDocument());
         try
         {
             var origin=LauncherRecoveryOrigin.Read(identity,old,Assets);string binding=origin.Binding(Root);var journal=new LauncherRecoveryJournal(Root,binding,allowNativeLineage:origin.Session.Native!=null);var evidence=journal.ReadEvidence();ValidateRelations(evidence);var allEvidence=journal.ReadAllBoundEvidence();
@@ -81,7 +98,7 @@ internal sealed class LauncherRecoveryService
     }
     internal LauncherCommitResult Execute(LauncherRecoveryDiagnosis ticket,Guid? backupId=null)
     {
-        owner();using var gate=store.Acquire();using var sourceGate=legacy.Acquire();var fresh=Diagnose();if(fresh.Signature!=ticket.Signature)return new(LauncherCommitStatus.Conflict);
+        owner();using var gate=store.Acquire();using var sourceGate=legacy.Acquire();if(LauncherRecoveryBasis.Exists(Root))return ExecuteBasis(ticket,backupId);var fresh=Diagnose();if(fresh.Signature!=ticket.Signature)return new(LauncherCommitStatus.Conflict);
         var raw=store.Read();var old=legacy.Read();var origin=LauncherRecoveryOrigin.Read(identity,old,Assets);string binding=origin.Binding(Root);LauncherRecoveryAction action;
         if(fresh.PendingAction is {} pending)action=LauncherRecoveryCheckpoint.Action(Root,pending,binding);
         else

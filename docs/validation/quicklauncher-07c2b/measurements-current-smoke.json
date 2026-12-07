@@ -1,0 +1,311 @@
+{
+  "SyntheticOnly": true,
+  "FinalSmokeOnly": true,
+  "Cycles": 10,
+  "Implementation": "separate-document-raw-with-legacy-fence",
+  "WarmupCommits": 21,
+  "NormalBackupPool": 20,
+  "AssemblySHA256": "6F8BA68A59831F1B8BEBC1A71DBE1B375D9B14E8224553169181CC8A7F3D0A05",
+  "Runtime": "10.0.15",
+  "OS": "Microsoft Windows NT 10.0.26300.0",
+  "Samples": [
+    {
+      "Size": 20,
+      "Cycle": 1,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 131182,
+          "ReserveCheckpoint": 18598,
+          "CurrentCheckpoint": 18598
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 171517,
+      "PeakBytes": 192843,
+      "TemporaryExtraBytes": 21326,
+      "CheckpointAndReleaseMs": 155.1573,
+      "CheckpointReadyMs": 73.5896,
+      "ReleaseMs": 1.451599999999985,
+      "StartValidationMs": 36.2024,
+      "DiagnosisMs": 117.0141
+    },
+    {
+      "Size": 20,
+      "Cycle": 10,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1850,
+          "NormalBackupPool": 131182,
+          "CurrentCheckpoint": 18599,
+          "ReserveCheckpoint": 18599
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 171522,
+      "PeakBytes": 198333,
+      "TemporaryExtraBytes": 26811,
+      "CheckpointAndReleaseMs": 135.2621,
+      "CheckpointReadyMs": 63.8998,
+      "ReleaseMs": 1.3085000000000093,
+      "StartValidationMs": 30.0523,
+      "DiagnosisMs": 95.9675
+    },
+    {
+      "Size": 100,
+      "Cycle": 1,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 591980,
+          "CurrentCheckpoint": 64678,
+          "ReserveCheckpoint": 64678
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 724475,
+      "PeakBytes": 791881,
+      "TemporaryExtraBytes": 67406,
+      "CheckpointAndReleaseMs": 208.1798,
+      "CheckpointReadyMs": 101.1258,
+      "ReleaseMs": 1.3590000000000089,
+      "StartValidationMs": 51.7428,
+      "DiagnosisMs": 164.4856
+    },
+    {
+      "Size": 100,
+      "Cycle": 10,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1850,
+          "NormalBackupPool": 591980,
+          "CurrentCheckpoint": 64679,
+          "ReserveCheckpoint": 64679
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 724480,
+      "PeakBytes": 797371,
+      "TemporaryExtraBytes": 72891,
+      "CheckpointAndReleaseMs": 210.8154,
+      "CheckpointReadyMs": 102.9101,
+      "ReleaseMs": 1.2262000000000057,
+      "StartValidationMs": 52.4964,
+      "DiagnosisMs": 166.8017
+    },
+    {
+      "Size": 500,
+      "Cycle": 1,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 2911984,
+          "CurrentCheckpoint": 296678,
+          "ReserveCheckpoint": 296678
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 3508479,
+      "PeakBytes": 3807886,
+      "TemporaryExtraBytes": 299407,
+      "CheckpointAndReleaseMs": 682.05,
+      "CheckpointReadyMs": 346.097,
+      "ReleaseMs": 1.7136999999999034,
+      "StartValidationMs": 186.1858,
+      "DiagnosisMs": 628.4241
+    },
+    {
+      "Size": 500,
+      "Cycle": 10,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1850,
+          "NormalBackupPool": 2911984,
+          "ReserveCheckpoint": 296679,
+          "CurrentCheckpoint": 296679
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 3508484,
+      "PeakBytes": 3813376,
+      "TemporaryExtraBytes": 304892,
+      "CheckpointAndReleaseMs": 742.1809,
+      "CheckpointReadyMs": 396.2296,
+      "ReleaseMs": 1.524499999999989,
+      "StartValidationMs": 175.1304,
+      "DiagnosisMs": 569.0387
+    },
+    {
+      "Size": 1000,
+      "Cycle": 1,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1847,
+          "NormalBackupPool": 5811983,
+          "CurrentCheckpoint": 586678,
+          "ReserveCheckpoint": 586678
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 6988478,
+      "PeakBytes": 7577885,
+      "TemporaryExtraBytes": 589407,
+      "CheckpointAndReleaseMs": 1184.1815,
+      "CheckpointReadyMs": 603.1101,
+      "ReleaseMs": 1.7142999999998665,
+      "StartValidationMs": 334.8353,
+      "DiagnosisMs": 1026.5288
+    },
+    {
+      "Size": 1000,
+      "Cycle": 10,
+      "Storage": {
+        "Files": 71,
+        "Directories": 25,
+        "Bytes": {
+          "Origin": 1292,
+          "PublicationAndFence": 1850,
+          "NormalBackupPool": 5811983,
+          "ReserveCheckpoint": 586679,
+          "CurrentCheckpoint": 586679
+        }
+      },
+      "Files": 71,
+      "Directories": 25,
+      "Bytes": 6988483,
+      "PeakBytes": 7583375,
+      "TemporaryExtraBytes": 594892,
+      "CheckpointAndReleaseMs": 1170.0888,
+      "CheckpointReadyMs": 616.7531,
+      "ReleaseMs": 1.7014999999998963,
+      "StartValidationMs": 339.2345,
+      "DiagnosisMs": 1040.5294
+    }
+  ],
+  "Timings": [
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        193.5714,
+        185.0608,
+        182.6722
+      ],
+      "MedianMs": 185.0608,
+      "MaximumMs": 193.5714
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 20,
+      "Repeats": 3,
+      "Milliseconds": [
+        143.6804,
+        158.6264,
+        155.2485
+      ],
+      "MedianMs": 155.2485,
+      "MaximumMs": 158.6264
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        313.5629,
+        312.7914,
+        319.4146
+      ],
+      "MedianMs": 313.5629,
+      "MaximumMs": 319.4146
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 100,
+      "Repeats": 3,
+      "Milliseconds": [
+        244.6744,
+        264.4196,
+        259.267
+      ],
+      "MedianMs": 259.267,
+      "MaximumMs": 264.4196
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        1203.9216,
+        1167.1525,
+        1117.9644
+      ],
+      "MedianMs": 1167.1525,
+      "MaximumMs": 1203.9216
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 500,
+      "Repeats": 3,
+      "Milliseconds": [
+        932.1477,
+        969.6549,
+        990.4403
+      ],
+      "MedianMs": 969.6549,
+      "MaximumMs": 990.4403
+    },
+    {
+      "Name": "RegularContextInitialization",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        1965.9601,
+        1958.52,
+        1969.2036
+      ],
+      "MedianMs": 1965.9601,
+      "MaximumMs": 1969.2036
+    },
+    {
+      "Name": "CommitWithBackup",
+      "Size": 1000,
+      "Repeats": 3,
+      "Milliseconds": [
+        1583.9953,
+        1590.65,
+        1515.7204
+      ],
+      "MedianMs": 1583.9953,
+      "MaximumMs": 1590.65
+    }
+  ]
+}

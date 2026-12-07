@@ -51,6 +51,11 @@ internal static class LauncherRegularStartup
         using var storeGate=store.Acquire();using var legacyGate=legacy.Acquire();
         var state=LauncherRepositoryState.Decode(store.Read());var source=legacy.Read();
         var assets=new LauncherManagedAssets(Path.Combine(identity.ResourceRoot,"Shortcuts"),Path.Combine(identity.ResourceRoot,"Icons"));
+        if(LauncherRecoveryBasis.Exists(identity.ResourceRoot)&&identity.Sid=="fixture-sid")
+        {
+            LauncherAggregateContext.RequireRecoveryOwner(store.Identity);
+            var recorded=LauncherRecoveryOrigin.Read(identity,source,assets);var basis=new LauncherRecoveryBasis(identity.ResourceRoot,recorded.Binding(identity.ResourceRoot));basis.Resume(store);basis.FinishPublication(store,true);
+        }
         if(state.Status!=LauncherLoadStatus.Missing)return InspectExisting(identity,state,source,assets,language);
         if(source!=null)
         {

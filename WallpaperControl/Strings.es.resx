@@ -2153,4 +2153,13 @@ Versión instalada: {0}
   <data name="RecoveryOpenConfirm" xml:space="preserve"><value>Se cerrará el funcionamiento normal antes de recuperar. Se cancelan las tareas pendientes, pero los programas ya iniciados siguen abiertos. ¿Continuar?</value></data>
   <data name="RecoveryResourceCount" xml:space="preserve"><value>Recursos administrados verificados: {0}</value></data>
   <data name="RecoveryDifferences" xml:space="preserve"><value>Widgets eliminados/añadidos: {0}/{1}. Elementos eliminados/añadidos: {2}/{3}. Elementos cambiados: {4}. Ajustes cambiados: {5}.</value></data>
+  <data name="RecoveryBasisTransitionTitle" xml:space="preserve"><value>Simplificar el almacenamiento de recuperación</value></data>
+  <data name="RecoveryBasisTransitionBody" xml:space="preserve"><value>Se conservan los lanzadores y la prueba de origen. Los registros antiguos terminados se sustituyen por puntos de control solo tras una verificación independiente. Después no se garantiza volver a versiones anteriores sin pérdida. Sin consentimiento, la estructura no cambia.</value></data>
+  <data name="RecoveryBasisTransitionConfirm" xml:space="preserve"><value>Confirmo la conversión y la eliminación controlada de registros antiguos terminados.</value></data>
+  <data name="RecoveryBasisTransitionExecute" xml:space="preserve"><value>Convertir almacenamiento</value></data>
+  <data name="RecoveryCheckpointConfirmed" xml:space="preserve"><value>Nueva base de recuperación: dos generaciones de puntos de control confirmadas de forma independiente.</value></data>
+  <data name="RecoveryCheckpointPublishing" xml:space="preserve"><value>Nueva base: una publicación preparada requiere verificación y finalización. No repetir operaciones del usuario.</value></data>
+  <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>Nueva base confirmada. La liberación de pruebas antiguas está pendiente; los datos necesarios o sin resolver siguen protegidos.</value></data>
+  <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Existe una nueva base. Debe revisarse su estado confirmado; no se restablece ni se selecciona una generación anterior automáticamente.</value></data>
+  <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Transacciones activas registradas: {0}.</value></data>
 </root>

@@ -1,5 +1,10 @@
 # Schnellstarter 2.0 – Anforderungs- und Nachweismatrix
 
+> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+
+> 07.12.2026 – Phase 07C.2B: Variante B und R20-N1–N3/R21-N1–N3 sind ausdrücklich zur isolierten Umsetzung freigegeben: begrenztes Journal, zwei selbstständige Checkpoints, profilgebundene Sicherungen und kontrollierte wiederaufnehmbare Belegfreigabe ersetzen die Pflicht zur ewigen Vollhistorie. D01–D12 und Dokument-Schema 2 bleiben unverändert. Historische R20/R21-Abnahme bleibt gültig, neue Architektur technisch/persönlich separat nachweisen. Keine produktive Umstellung; 07C.3/07D gesperrt, C-B01 offen. [Verträge und Vorschlag](QUICKLAUNCHER_20_RECOVERY_SIMPLIFICATION_PROPOSAL.md#6-konkrete-anforderungsänderungen-zur-ausdrücklichen-freigabe).
+
+
 Stand 06.12.2026, Basis b2d8343 plus uncommittete 07C-Korrekturen. Aktive R01–R21 und D01–D12, nicht nur Recovery. „Vollständig“ gilt innerhalb der freigegebenen Verträge und ausdrücklich dokumentierten Grenzen; keine formale Fehlerfreiheit oder universelle Hardwaregarantie. „Teilweise“ kennzeichnet konkrete Nachweislücken. Das Gesamtergebnis bleibt getrennt in [Release-Fähigkeit](QUICKLAUNCHER_20_RELEASE_READINESS.md).
 
 Persönliche Nachweise stammen aus den jeweiligen Abschluss-/Abnahmeberichten und den ausdrücklichen Benutzerfreigaben: 01 9/9, 02 14/14, 02D abgeschlossen, 03D 11/11, 03E 12/12, 03F 8/8, 04 produktiv vollständig, 05.0 7/7, 05 14/14, 06 19/19, 07AB A 4/4 und B 11/11. Keine neuen persönlichen Prüfungen durch den Agenten behauptet.
@@ -120,3 +125,16 @@ Die Quellfassungen und Hashes des Reviewbestands sind privat protokolliert. Hist
 - [QUICKLAUNCHER_20_RECOVERY_STATE_MATRIX.md](QUICKLAUNCHER_20_RECOVERY_STATE_MATRIX.md)
 - [QUICKLAUNCHER_20_REQUIREMENTS.md](QUICKLAUNCHER_20_REQUIREMENTS.md)
 - [QUICKLAUNCHER_20_TEST_CONCEPT.md](QUICKLAUNCHER_20_TEST_CONCEPT.md)
+
+## Nachweise für den freigegebenen Ersatzvertrag 07C.2B
+
+| Vertrag | Implementierung | Gezielter Nachweis | Persönlich |
+|---|---|---|---|
+| R20-N1 | LauncherRecoveryBasis; Journal.RequireWritable/Basis-Auswahl | echte 4096-Abschlüsse über zwei vollständige Wechsel; gleiche Revision, kein Replay; wiederholte Checkpoints | 07C.2B persönlich 9/9; Produktivübergang offen |
+| R20-N2 | BasisWire + document.raw; zwei Slots + published; Publish-/Releaseintents | zwei vollständige Generationen; verweigerter Zugriff auf alle Altquellen; reale Prozessabbrüche und wiederholter Abbruch mit eingefrorener Generation | 07C.2B persönlich 9/9; Produktivübergang offen |
+| R20-N3 | BackupStore getrennte Normalquote; ResourceGuard; MeasureStorage | 20 Normalpakete plus geschütztes Migrationsoriginal; letzte gute Sicherung, Leases/Aliase, unbekannte Ausnahmen, vollständig gezähltes Inventar | 07C.2B persönlich 9/9; Produktivübergang offen |
+| R21-N1 | RecoveryService.Basis + Catalogue/Exact-Recovery | attestierter Restore nach Daten-/Ressourcenbeschädigung und bei unzugänglichen Altquellen; vorbereitete gleichrevisionige Sicherung nur explizit attestieren | 07C.2B persönlich 9/9; Produktivübergang offen |
+| R21-N2 | bestehende RecoveryForm; neue Übergangszustimmung | 15 UI-Prüfungen; deutsch/englisch hell/dunkel; nicht vorangekreuzte Zustimmung; bestätigte Basis/Journalanzahl und ungeklärten Status verständlich anzeigen; gesunder regulärer Fixturestart, fremde/fehlende/widersprüchliche Köpfe sperren | 07C.2B persönlich 9/9; Produktivübergang offen |
+| R21-N3 | eingefrorene BasisAction + Safety; Quell-/Ressourcenvergleich; CompletedSafetyFiles | 109 Kernprüfungen; unterbrochener Restore exakt fortsetzen, Alt-/Neu-Abschluss bei ausstehender Freigabe ohne Replay; unbekannte gültig aussehende Schreibausgänge sperren Freigabe; unbekannte/quarantänisierte Daten erhalten; nur bekannte abgeschlossene Belege freigeben | 07C.2B persönlich 9/9; Produktivübergang offen |
+
+Exakte finale Gruppenzahlen, Messgrenzen und offene VM-/physische Nachweise im [07C.2B-Bericht](QUICKLAUNCHER_20_PHASE_07C2B_REPORT.md). Frühere R20/R21-Zeilen dokumentieren die gültige historische AB-Abnahme; sie sind kein persönlicher Nachweis dieser neuen Architektur. C-B01 und Release-NO-GO bleiben davon getrennt.

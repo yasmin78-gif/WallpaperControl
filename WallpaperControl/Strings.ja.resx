@@ -2125,4 +2125,13 @@
   <data name="RecoveryOpenConfirm" xml:space="preserve"><value>復元前に通常動作を終了します。未実行のタスクは中止しますが、起動済みプログラムは終了しません。続行しますか？</value></data>
   <data name="RecoveryResourceCount" xml:space="preserve"><value>確認済み管理対象リソース: {0}</value></data>
   <data name="RecoveryDifferences" xml:space="preserve"><value>削除／追加ウィジェット: {0}/{1}。削除／追加項目: {2}/{3}。変更項目: {4}。変更設定: {5}。</value></data>
+  <data name="RecoveryBasisTransitionTitle" xml:space="preserve"><value>復旧用ストレージの簡素化</value></data>
+  <data name="RecoveryBasisTransitionBody" xml:space="preserve"><value>ランチャーと元の由来証拠は保持されます。完了済みの古い取引記録は独立検証後にのみ新しいチェックポイントへ置き換えられます。その後、旧バージョンへの無損失の復帰は一般にはできません。同意しなければ現在の構造は変わりません。</value></data>
+  <data name="RecoveryBasisTransitionConfirm" xml:space="preserve"><value>移行および完了済みの古い証拠の管理された削除に同意します。</value></data>
+  <data name="RecoveryBasisTransitionExecute" xml:space="preserve"><value>復旧用ストレージを移行</value></data>
+  <data name="RecoveryCheckpointConfirmed" xml:space="preserve"><value>新しい復旧基盤：独立して確認された2世代のチェックポイント。</value></data>
+  <data name="RecoveryCheckpointPublishing" xml:space="preserve"><value>準備済みのチェックポイント公開を確認し、完了する必要があります。操作を再実行しないでください。</value></data>
+  <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>新しい復旧基盤を確認しました。古い証跡の解放は保留中です。必要なデータや未解決のデータは保護されます。</value></data>
+  <data name="RecoveryCheckpointReview" xml:space="preserve"><value>新しい復旧基盤があります。確認済み状態の検証が必要です。自動リセットや古い世代の選択は行いません。</value></data>
+  <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>記録されたアクティブなトランザクション：{0}。</value></data>
 </root>

@@ -2153,4 +2153,13 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="RecoveryOpenConfirm" xml:space="preserve"><value>Für die Wiederherstellung wird der normale Betrieb zuerst regulär beendet. Noch ausstehende Multistarter-Aufträge werden abgebrochen; bereits gestartete Programme bleiben geöffnet. Fortfahren?</value></data>
   <data name="RecoveryResourceCount" xml:space="preserve"><value>Überprüfte verwaltete Ressourcen: {0}</value></data>
   <data name="RecoveryDifferences" xml:space="preserve"><value>Widgets entfallen/kommen hinzu: {0}/{1}. Einträge entfallen/kommen hinzu: {2}/{3}. Geänderte Einträge: {4}. Geänderte Widget-Einstellungen: {5}.</value></data>
+  <data name="RecoveryBasisTransitionTitle" xml:space="preserve"><value>Sicherungsstruktur vereinfachen</value></data>
+  <data name="RecoveryBasisTransitionBody" xml:space="preserve"><value>Der Schnellstarter-Bestand und der ursprüngliche Herkunftsnachweis bleiben erhalten. Abgeschlossene alte Transaktionsbelege werden erst nach unabhängiger Prüfung durch neue Sicherungspunkte ersetzt. Danach ist kein allgemein verlustfreier Rückwechsel zu älteren Programmständen möglich. Ohne Zustimmung bleibt die bisherige Struktur unverändert.</value></data>
+  <data name="RecoveryBasisTransitionConfirm" xml:space="preserve"><value>Ich bestätige die Umstellung und die kontrollierte Freigabe abgeschlossener Altbelege.</value></data>
+  <data name="RecoveryBasisTransitionExecute" xml:space="preserve"><value>Sicherungsstruktur umstellen</value></data>
+  <data name="RecoveryCheckpointConfirmed" xml:space="preserve"><value>Neue Schutzbasis: zwei unabhängig bestätigte Checkpoint-Generationen.</value></data>
+  <data name="RecoveryCheckpointPublishing" xml:space="preserve"><value>Neue Schutzbasis: Eine vorbereitete Checkpoint-Veröffentlichung muss noch geprüft und abgeschlossen werden. Keine Benutzervorgänge erneut ausführen.</value></data>
+  <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>Neue Schutzbasis bestätigt. Die Freigabe alter Belege steht noch aus; benötigte und ungeklärte Daten bleiben geschützt.</value></data>
+  <data name="RecoveryCheckpointReview" xml:space="preserve"><value>Neue Schutzbasis vorhanden. Ihr bestätigter Zustand muss geprüft werden; keine automatische Rücksetzung oder Auswahl einer älteren Generation.</value></data>
+  <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Aktive protokollierte Transaktionen: {0}.</value></data>
 </root>

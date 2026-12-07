@@ -2153,4 +2153,13 @@ Would you like to open the release page?</value>
   <data name="RecoveryOpenConfirm" xml:space="preserve"><value>Normal operation must close before recovery. Pending multistarter jobs are canceled; already started programs remain open. Continue?</value></data>
   <data name="RecoveryResourceCount" xml:space="preserve"><value>Verified managed resources: {0}</value></data>
   <data name="RecoveryDifferences" xml:space="preserve"><value>Widgets removed/added: {0}/{1}. Entries removed/added: {2}/{3}. Changed entries: {4}. Changed widget settings: {5}.</value></data>
+  <data name="RecoveryBasisTransitionTitle" xml:space="preserve"><value>Simplify recovery storage</value></data>
+  <data name="RecoveryBasisTransitionBody" xml:space="preserve"><value>Your launchers and original origin evidence remain intact. Completed old transaction records are replaced by new checkpoints only after independent verification. A lossless downgrade to older versions is no longer generally possible afterwards. Without consent the existing structure remains unchanged.</value></data>
+  <data name="RecoveryBasisTransitionConfirm" xml:space="preserve"><value>I confirm the transition and controlled release of completed old records.</value></data>
+  <data name="RecoveryBasisTransitionExecute" xml:space="preserve"><value>Convert recovery storage</value></data>
+  <data name="RecoveryCheckpointConfirmed" xml:space="preserve"><value>New recovery basis: two independently confirmed checkpoint generations.</value></data>
+  <data name="RecoveryCheckpointPublishing" xml:space="preserve"><value>New recovery basis: a prepared checkpoint publication still needs verification and completion. Do not replay user operations.</value></data>
+  <data name="RecoveryCheckpointReleasePending" xml:space="preserve"><value>New recovery basis confirmed. Release of old evidence is pending; required and unresolved data remain protected.</value></data>
+  <data name="RecoveryCheckpointReview" xml:space="preserve"><value>A new recovery basis exists. Its confirmed state needs review; no automatic reset or selection of an older generation.</value></data>
+  <data name="RecoveryCheckpointJournalCount" xml:space="preserve"><value>Active journaled transactions: {0}.</value></data>
 </root>

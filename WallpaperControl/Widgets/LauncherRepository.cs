@@ -92,7 +92,7 @@ internal sealed partial class LauncherRepository : IDisposable
                 }
                 else if (current.Stored?.Hash != recoveryHash) return new(LauncherCommitStatus.Conflict, current, "RestoreSourceChanged");
 
-                if(recovery!=null)try {recovery.RequireWritable(current);}catch(LauncherRecoveryException error) {return new(LauncherCommitStatus.BackupFailed,current,error.MessageKey);}
+                if(recovery!=null)try {recovery.RequireWritable(current,store,protection.Inspect());}catch(LauncherRecoveryException error) {return new(LauncherCommitStatus.BackupFailed,current,error.MessageKey);}
                 LauncherDocument candidate; Guid? backupId = null;
                 try
                 {
@@ -140,9 +140,10 @@ internal sealed partial class LauncherRepository : IDisposable
                 // Freeze caller-retained candidates into an independent serialized value before I/O.
                 var frozen = LauncherDocumentJson.Read(serialized).Document!;
                 using var inFlight = protection.Hold(frozen);
+                using var backupResources=(backups as LauncherBackupStore)?.ProtectResources(protection.Inspect);
                 try
                 {
-                    recovery?.RequireWritable(current);
+                    recovery?.RequireWritable(current,store,protection.Inspect());
                     if (current.Stored != null && backupId == null) backupId = backups.Create(current.Stored);
                     checkpoint?.Invoke("BackupComplete");
                 }

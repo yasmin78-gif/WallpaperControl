@@ -46,6 +46,18 @@ internal sealed partial class LauncherBackupStore : ILauncherBackupStore
         if (this.retention.MaximumCount < 2 || this.retention.MaximumBytes < 1024) throw new ArgumentOutOfRangeException(nameof(retention));
     }
     internal static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+    private readonly Dictionary<Guid,Func<LauncherResourceProof>> resourceGuards=[];
+    internal IDisposable ProtectResources(Func<LauncherResourceProof> inspect)
+    {using var gate=Acquire();Guid id=Guid.NewGuid();resourceGuards.Add(id,inspect);return new ResourceGuard(this,id);}
+    private sealed class ResourceGuard(LauncherBackupStore owner,Guid id):IDisposable
+    {public void Dispose(){using var gate=owner.Acquire();owner.resourceGuards.Remove(id);}}
+    private bool Referenced(Guid id)
+    {
+        if(!LauncherRecoveryBasis.Exists(Path.GetDirectoryName(root)!))return false;
+        string path=LauncherSafeDirectory.CanonicalResourcePath(Path.Combine(root,id.ToString("N")));
+        foreach(var inspect in resourceGuards.Values){var proof=inspect();if(!proof.CanConsiderCleanup)return true;foreach(var held in proof.RetainedPaths){string canonical;try{canonical=LauncherSafeDirectory.CanonicalResourcePath(held);}catch(Exception error) when(error is ArgumentException or NotSupportedException or PathTooLongException){return true;}if(canonical.Equals(path,StringComparison.OrdinalIgnoreCase)||canonical.StartsWith(path+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))return true;}}
+        return false;
+    }
     private IDisposable Acquire() => LauncherStorageGate.Acquire("backup:" + root.ToUpperInvariant());
     public Guid Create(LauncherStoredValue value, bool protect = false, IReadOnlyList<LauncherResourceReference>? knownResources = null)
         => CreateCore(value, protect, knownResources, null, null);
@@ -227,28 +239,30 @@ internal sealed partial class LauncherBackupStore : ILauncherBackupStore
         }
         return bytes;
     }
+    private long PackageBytes(Guid id){using var directory=new LauncherSafeDirectory(Path.Combine(root,id.ToString("N")),false);return directory.Files().Sum(directory.Length);}
     private void MakeRoom(LauncherSafeDirectory directory, List<LauncherBackupPackage> valid, long needed)
     {
         // Protected, malformed and incomplete packages are never automatically deleted.
-        while (checked(TotalBytes(directory) + needed) > retention.MaximumBytes || directory.Directories().Length >= retention.MaximumCount + 1)
+        while (LauncherRecoveryBasis.Exists(Path.GetDirectoryName(root)!) ? checked(valid.Where(p=>!p.Manifest.Protected).Sum(p=>PackageBytes(p.Manifest.Id))+needed)>retention.MaximumBytes||valid.Count(p=>!p.Manifest.Protected)>=retention.MaximumCount : checked(TotalBytes(directory) + needed) > retention.MaximumBytes || directory.Directories().Length >= retention.MaximumCount + 1)
         {
-            var remove = valid.Take(Math.Max(0, valid.Count - 1)).FirstOrDefault(p => !p.Manifest.Protected && p.Manifest.ResourcesComplete);
+            var normal=valid.Where(p=>!p.Manifest.Protected&&p.Manifest.ResourcesComplete).ToList();
+            var remove = LauncherRecoveryBasis.Exists(Path.GetDirectoryName(root)!) ? normal.Take(Math.Max(0,normal.Count-1)).FirstOrDefault(p=>!Referenced(p.Manifest.Id)) : valid.Take(Math.Max(0, valid.Count - 1)).FirstOrDefault(p => !p.Manifest.Protected && p.Manifest.ResourcesComplete&&!Referenced(p.Manifest.Id));
             if (remove == null) throw new IOException("Backup quota exceeded; last/protected/unknown restore points retained.");
             DeletePackage(directory, remove); valid.Remove(remove);
         }
     }
     private void PruneCount(LauncherSafeDirectory directory, List<LauncherBackupPackage> valid, Guid latest)
     {
-        while (valid.Count > retention.MaximumCount)
+        while ((LauncherRecoveryBasis.Exists(Path.GetDirectoryName(root)!)?valid.Count(p=>!p.Manifest.Protected):valid.Count) > retention.MaximumCount)
         {
-            var remove = valid.FirstOrDefault(p => p.Manifest.Id != latest && !p.Manifest.Protected && p.Manifest.ResourcesComplete);
+            var remove = valid.FirstOrDefault(p => p.Manifest.Id != latest && !p.Manifest.Protected && p.Manifest.ResourcesComplete&&!Referenced(p.Manifest.Id));
             if (remove == null) throw new IOException("Protected backup count quota exceeded.");
             DeletePackage(directory, remove); valid.Remove(remove);
         }
     }
     private void DeletePackage(LauncherSafeDirectory rootDirectory, LauncherBackupPackage package)
     {
-        var id = package.Manifest.Id; ReadDirectory(id.ToString("N"), id);
+        var id = package.Manifest.Id;if(Referenced(id))throw new IOException("Backup still has live resource references."); ReadDirectory(id.ToString("N"), id);
         using (var directory = new LauncherSafeDirectory(Path.Combine(root, id.ToString("N")), false))
             foreach (var file in directory.Files()) directory.DeleteFile(file);
         rootDirectory.DeleteEmptyDirectory(id.ToString("N"));

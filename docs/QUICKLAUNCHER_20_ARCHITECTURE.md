@@ -1,5 +1,10 @@
 # Schnellstarter 2.0 – Zielarchitektur
 
+> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+
+> 07.12.2026 – Phase 07C.2B: Variante B und R20-N1–N3/R21-N1–N3 sind ausdrücklich zur isolierten Umsetzung freigegeben: begrenztes Journal, zwei selbstständige Checkpoints, profilgebundene Sicherungen und kontrollierte wiederaufnehmbare Belegfreigabe ersetzen die Pflicht zur ewigen Vollhistorie. D01–D12 und Dokument-Schema 2 bleiben unverändert. Historische R20/R21-Abnahme bleibt gültig, neue Architektur technisch/persönlich separat nachweisen. Keine produktive Umstellung; 07C.3/07D gesperrt, C-B01 offen. [Verträge und Vorschlag](QUICKLAUNCHER_20_RECOVERY_SIMPLIFICATION_PROPOSAL.md#6-konkrete-anforderungsänderungen-zur-ausdrücklichen-freigabe).
+
+
 > Verbindlicher Stand 06.12.2026 – Phase 07C: Phasen 01–06 und 07A/B persönlich abgenommen (A 4/4, B 11/11). R20/R21 mit technischen und persönlichen Nachweisen geschlossen; Abschlusscommit `b2d8343`. Die technische Gesamtabnahme bewertet den Gesamtstand als **NO-GO für 07D**: ungeklärter produktiver Statistikbefund und langfristig überlinearer Archiv-/Validierungsaufwand. Begrenzte Launcher-Korrekturen und Testharness-Absicherung sind uncommittet/unstaged. Keine produktive Instanz durch den Agenten starten/beenden, keine produktive Recovery oder Bereinigung. [07C-Bericht](QUICKLAUNCHER_20_PHASE_07C_REPORT.md), [Nachweismatrix](QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Release-Entscheidung](QUICKLAUNCHER_20_RELEASE_READINESS.md), [verpflichtender späterer Git-Abschluss](QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md). Frühere zeitbezogene Statusangaben unten sind historische Phasenstände; aktuelle Freigaben werden ausschließlich hier und in den verlinkten Berichten geführt.
 
 
@@ -309,3 +314,11 @@ Nachweise und Grenzen: [Bericht](QUICKLAUNCHER_20_PHASE_07AB_REPORT.md), [Entsch
 ## Persönlicher Abschluss Phase 07A/B und Auftrag 07C
 
 Phase 07A/B persönlich vollständig abgenommen: Bereich A 4/4, Bereich B 11/11. R20 und R21 sind mit 4.504 technischen Release-Checks, 305 Debug-Checks und persönlicher Abnahme als Recovery-Release-Gates geschlossen. Dies ist keine öffentliche Release-Freigabe; Phase 07C ist zur kritischen technischen Gesamtabnahme beauftragt, 07D und Veröffentlichung bleiben gesperrt. Keine persönliche Prüfung nicht vorhandener Monitor-/DPI-Konfigurationen behaupten.
+
+## Freigegebener Recovery-Neupfad 07C.2B
+
+Der zentrale Writer bleibt unverändert zuständig für Revision, Kandidat, Vorabbackup, Intent, Quellvergleich, Write, Readback und Abschluss. Der Recovery-Neupfad ersetzt Segmentarchive durch zwei selbstständige Generationen mit separatem Dokumentrohwert und Ressourcen. Zwischen ihnen ist ausschließlich das begrenzte aktuelle Journal relevant. Historische Segmente/Heads sind kein normaler Start-/Write-/Restore-Eingang eines umgestellten Profils.
+
+Publikation und Belegfreigabe sind getrennte Zustandsautomaten; ein ausstehender geschützter Freigaberest darf nicht zum erneuten Anwenden einer Benutzeroperation führen. Rollierende Backups werden profilgebunden attestiert und benötigen nach Übernahme keine alten Intents mehr. Getrennte Speicherklassen statt gemeinsamer pauschaler Löschquote; Ressourcenreferenzen und Live-Leases einschließlich kanonischer Aliase schützen die betroffenen Dateien/Pakete. Unbekannte Snapshotdaten und Quarantänen sind geschützte Ausnahmen.
+
+Altleser für gesunde noch nicht umgestellte Profile, Übergang und Diagnose erhalten; kein pauschales Entfernen alter Kompatibilitätswege. Produktionsübergang in dieser Phase technisch gesperrt. [Zustandsmatrix](QUICKLAUNCHER_20_RECOVERY_CHECKPOINT_STATE_MATRIX.md), [Implementierungsbericht](QUICKLAUNCHER_20_PHASE_07C2B_REPORT.md). Schema 2 und D01–D12 unverändert.

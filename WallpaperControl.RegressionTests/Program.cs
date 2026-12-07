@@ -1,4 +1,4 @@
-extern alias WallpaperApp;
+﻿extern alias WallpaperApp;
 using System.Diagnostics;
 using System.Collections.Concurrent;
 using WallpaperControl;
@@ -161,6 +161,15 @@ try
     if(args.Length==1&&args[0]=="--launcher-07-crash-checks") {LauncherRecoveryTests.Crashes(Check);LauncherRecoveryTests.FullBudget(Check);Console.WriteLine($"All {passed} recovery crash/budget checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-recovery-preview") {LauncherRecoveryTests.Preview();return 0;}
     if(args.Length==1&&args[0]=="--launcher-07-ui-checks") {LauncherRecoveryTests.Ui(Check);Console.WriteLine($"All {passed} recovery UI checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-budget-checks"){LauncherCheckpointTests.FullBudget(Check);Console.WriteLine($"All {passed} production checkpoint budget checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-ui-checks"){LauncherCheckpointTests.Ui(Check);Console.WriteLine($"All {passed} checkpoint UI checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-preview"){LauncherCheckpointTests.Preview();return 0;}
+    if(args.Length==4&&args[0]=="--launcher-checkpoint-child")return LauncherCheckpointTests.Child(args[1],args[2],args[3]);
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-performance-smoke"){LauncherCheckpointTests.Performance(Check,true);Console.WriteLine($"All {passed} final checkpoint smoke checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-performance"){LauncherCheckpointTests.Performance(Check);Console.WriteLine($"All {passed} checkpoint performance checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--launcher-checkpoint-compatibility"){LauncherCheckpointTests.Compatibility(Check,args[1]);Console.WriteLine($"All {passed} old executable compatibility checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-continuation-checks"){LauncherCheckpointTests.Continuations(Check);Console.WriteLine($"All {passed} continuation checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-checkpoint-checks"){LauncherCheckpointTests.Run(Check);Console.WriteLine($"All {passed} independent checkpoint checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-privacy-checks"){LauncherTechnicalAcceptanceTests.Privacy(Check);Console.WriteLine($"All {passed} privacy checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-leak-checks"){LauncherTechnicalAcceptanceTests.Leak(Check);Console.WriteLine($"All {passed} retention checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-checks"){LauncherTechnicalAcceptanceTests.Run(Check);Console.WriteLine($"All {passed} technical acceptance checks passed.");return 0;}
@@ -200,6 +209,10 @@ try
     { NotificationFeatureTests.Run(Check); Console.WriteLine($"All {passed} focused sound/package notification checks passed."); return 0; }
     if (args.Length is 1 or 2 && args[0] == "--twitch-checks")
     { TwitchTests.Run(Check, args.Length == 2 ? args[1] : null); Console.WriteLine("All focused Twitch checks passed."); return 0; }
+    bool recoveryTailOnly=args.Length==1&&args[0]=="--regression-after-phase06";
+    if(recoveryTailOnly)Console.WriteLine("PARTIAL RUN: only default groups after Phase06; native OLE and preceding groups are NOT included.");
+    if(!recoveryTailOnly)
+    {
     LoopAudioProbeTests.Run(Check);
     MpvControllerIntegrationTests.Run(Check);
     VideoAudioTests.Run(Check);
@@ -237,6 +250,7 @@ try
     LauncherRecoveryTests.FullBudget(Check);
     LauncherConversionTests.Run(Check);
     LauncherConversionTests.RunDrag(Check);
+    }
     LauncherRegularStartupTests.Run(Check);
     LocalizationResourceTests.Run(Check);
     LauncherPhase03DTests.Run(Check);

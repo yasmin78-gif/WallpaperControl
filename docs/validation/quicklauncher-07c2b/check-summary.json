@@ -1,0 +1,277 @@
+{
+  "SyntheticOnly": true,
+  "BaseCommit": "b687486",
+  "NewImplementationCommitted": false,
+  "NewImplementationStaged": false,
+  "Overall": "07C2B automated OLE test remains failed; accepted test limitation under explicit 07C2C user decision. No complete automated overall pass.",
+  "C_H01": "Bounded storage demonstrated; not fully closed",
+  "Assemblies": {
+    "Debug": "DB3283EB514C058111DC1F7F47F6630A042FD7FDAF3ADFA4D18BEE838F4EE0B4",
+    "Release": "6F8BA68A59831F1B8BEBC1A71DBE1B375D9B14E8224553169181CC8A7F3D0A05"
+  },
+  "PassedGroups": [
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Run": "freeze-debug",
+      "Passed": 109,
+      "LogSHA256": "1A4CAC9663CDC14F123BEFD398E568BAD5079D35DA49FF52D8E364018B3296C5"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Run": "freeze-debug",
+      "Passed": 15,
+      "LogSHA256": "33F02E534EAE929E02CF171324AA568243BEDD6C218DC7E698C34166475B0189"
+    },
+    {
+      "Group": "localization-checks",
+      "Run": "freeze-debug",
+      "Passed": 12,
+      "LogSHA256": "3D793468E859B98ABA04FF402DE2541A1E1A55AC87B29A337F489B9930979D1E"
+    },
+    {
+      "Group": "launcher-checkpoint-checks",
+      "Run": "freeze-release",
+      "Passed": 109,
+      "LogSHA256": "1A4CAC9663CDC14F123BEFD398E568BAD5079D35DA49FF52D8E364018B3296C5"
+    },
+    {
+      "Group": "launcher-checkpoint-ui-checks",
+      "Run": "freeze-release",
+      "Passed": 15,
+      "LogSHA256": "33F02E534EAE929E02CF171324AA568243BEDD6C218DC7E698C34166475B0189"
+    },
+    {
+      "Group": "localization-checks",
+      "Run": "freeze-release",
+      "Passed": 12,
+      "LogSHA256": "3D793468E859B98ABA04FF402DE2541A1E1A55AC87B29A337F489B9930979D1E"
+    },
+    {
+      "Group": "launcher-checkpoint-performance-smoke",
+      "Run": "freeze-release",
+      "Passed": 12,
+      "LogSHA256": "C495CE33F6C5ECE2EB7A3B2F472CDEA175395E9B47A0CA48245D743A1969AA8D"
+    },
+    {
+      "Group": "launcher-07c-checks",
+      "Run": "reviewed-release",
+      "Passed": 19,
+      "LogSHA256": "6D8DF8E2C49FDCE0ACF74DB2E3BBBC7B52B737E5B003C7B4CCC6990B55B46FDC"
+    },
+    {
+      "Group": "launcher-07c-leak-checks",
+      "Run": "reviewed-release",
+      "Passed": 3,
+      "LogSHA256": "20CB93E7FCC1806E8772BB75DE56B3EF13083BEE706F7054C8275A3D464F9F1E"
+    },
+    {
+      "Group": "launcher-07c-privacy-checks",
+      "Run": "reviewed-release",
+      "Passed": 1,
+      "LogSHA256": "FF6EE0057BD14128A0FFEA03293872F0834D8F84AA24AD42AD03FD24499FD9E3"
+    },
+    {
+      "Group": "final-debug--regression-after-phase06",
+      "Passed": 8452,
+      "LogSHA256": "3521EE977BE0EB42C3C5AE38DEEFDB5B85A0A37FD68369C0615E69E04BC7903D",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "budget-release-final",
+      "Passed": 4,
+      "LogSHA256": "6FEBB69C6E04BF752960B80A68DEDE68C4FE44C1A4B861985C5D6FC21B57F0C5",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "final-compat-phase04",
+      "Passed": 5,
+      "LogSHA256": "B312C2CBFDA3F09FBF2437470A00DFE7E44B700219EB5DFFA25D203EC8599A55",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "final-compat-b2d8343",
+      "Passed": 5,
+      "LogSHA256": "B312C2CBFDA3F09FBF2437470A00DFE7E44B700219EB5DFFA25D203EC8599A55",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "remote-release",
+      "Passed": 102,
+      "LogSHA256": "DEAFD0636F34DBCC1FFB2C5D73DD981EB8309A970D283898A09F8FA2F29A9670",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "performance-full-pool-final",
+      "Passed": 20,
+      "LogSHA256": "1F3133AC60208BEF3EDBE79233FA216A5E339B65F5EB295918D3E0DB8B6F2825",
+      "Scope": "Separate group; no aggregate full-pass claim"
+    },
+    {
+      "Group": "solution",
+      "Configuration": "Debug",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "6575C486E28135B809B464627FBEE7C78C700603D107059AF15A9A6FFD64EC3F"
+    },
+    {
+      "Group": "harness",
+      "Configuration": "Debug",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "82111966940CF2EB7779140FC794D109A371A2E4CA1ED35ECB8CAFEC7498FDF8"
+    },
+    {
+      "Group": "solution",
+      "Configuration": "Release",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "0F3F2B160CFEA6E031DD64D614C66FA2A747CDB25CFB84B76912F74328FA8998"
+    },
+    {
+      "Group": "harness",
+      "Configuration": "Release",
+      "Warnings": 0,
+      "Errors": 0,
+      "LogSHA256": "481C86E632E573CE7910DF3A56DC25D72344F9F7CE2761025607E3DE5BD70730"
+    }
+  ],
+  "FailedGroups": [
+    {
+      "Group": "phase07c2b-full-release-final.log",
+      "Outcome": "Failed: native OLE timeout, 240 seconds",
+      "LogSHA256": "87B8C66C79F539D67AEE1CEAE0B73880664A8FB26EC986D339BB7DC055207B76"
+    },
+    {
+      "Group": "phase07c2b-phase06-baseline-b2d8343.log",
+      "Outcome": "Failed: native OLE timeout, 240 seconds",
+      "LogSHA256": "22253D4EC4A10BDD721E05DFD5C8D87BA790A67DB11130D40B78F301271D4181"
+    }
+  ],
+  "OpenEvidence": [
+    "Abrupt VM reboot: not performed, no longer mandatory release criterion by user decision",
+    "Productive recovery transition: not authorized yet",
+    "C-H01 not finally closed; C-B01 separate and open"
+  ],
+  "SourceSnapshot": [
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherCheckpointFaultTests.cs",
+      "SHA256": "E4ECC8249CA01C50BE22D08182FC03DA2D046858A463AD4E997DC59D0E57FCFF"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherCheckpointPerformanceTests.cs",
+      "SHA256": "B72A3FB9E10211ABED0F4E0CCC24834ABD72F7C1D87BF372ABB390C191082C74"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherCheckpointTests.cs",
+      "SHA256": "36FB51DE8E146740FBF0721C5607CF50FE8B909346B8CBBC73897AF5D7C9AA3D"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/LauncherCheckpointUiTests.cs",
+      "SHA256": "E068E7E636CB57DBE29D2078699EFB5DE1320128ABEC6825EA4848BCEC150F41"
+    },
+    {
+      "Path": "WallpaperControl.RegressionTests/Program.cs",
+      "SHA256": "8BDDD710F1005CF2FBCFFCF07D9D0FF6FA778E4886B3D18C5080084D9EE22D49"
+    },
+    {
+      "Path": "WallpaperControl/Forms/LauncherRecoveryForm.cs",
+      "SHA256": "2990ACEE4A483ADAC7CAD2F9C4C60ABAACFB2CB11D2669A6D7960B5D20685418"
+    },
+    {
+      "Path": "WallpaperControl/Forms/LauncherRecoveryTransitionForm.cs",
+      "SHA256": "4E77C80158E3712765D38303F39253B868D7D734397422CE2D9EDC5DD96627EB"
+    },
+    {
+      "Path": "WallpaperControl/Strings.en.resx",
+      "SHA256": "A11BE7FD223ED9502D561ECFCFE60F44A1D6873D816DD43D9D881D96A33D1990"
+    },
+    {
+      "Path": "WallpaperControl/Strings.es.resx",
+      "SHA256": "CBA599B619514BC14E9D10B2BB0C97973950E6C515C2053301535D2BC518F886"
+    },
+    {
+      "Path": "WallpaperControl/Strings.fr.resx",
+      "SHA256": "7CB4BA5BA2CB51E3025ACB8004D4C77DA4DB7BDE93456EEDD546B0BBC0A16DCD"
+    },
+    {
+      "Path": "WallpaperControl/Strings.ja.resx",
+      "SHA256": "8F0CE72053CA6A0A3752D82410826EE92A6137363917778CFC189995085AF293"
+    },
+    {
+      "Path": "WallpaperControl/Strings.resx",
+      "SHA256": "43E62096CC673BEBE1F6A9944A801DB6AF580F161A2A24B33006CED384383526"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherBackupStore.cs",
+      "SHA256": "F028F96B7F9D961D4DE612FDBE30A5311ED4E3492F69A7F2336BB6568DF48445"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherNativeProfile.cs",
+      "SHA256": "B42641221F4ED92292BEBD533B74F73AC58449FA966BC2AD7444D20D48D0FEE5"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherProductionActivation.cs",
+      "SHA256": "DE8C9B08BFEF1DA3D42A2136C76241E7729797B93643BF40A4322FC1B30397E7"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryBasis.cs",
+      "SHA256": "C1FD583169171777ECC73083644A19D23330E48E81F6EB33999EB312407F5D84"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryCheckpoint.cs",
+      "SHA256": "BF86B57D22620777E5B918943E2D974DF3750E72457B5FF20DDEC443D69DB952"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryJournal.cs",
+      "SHA256": "96238ABF1664C996AE715B1819440D495AE4BAA3793DAFA0ECB79344491EA5FC"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryOrigin.cs",
+      "SHA256": "D866650929513C543C0DE7C86509FF048E28B3AC03551EF72D627428AAA6A191"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoverySafety.cs",
+      "SHA256": "E3C8628DB3463DD69EF94F79797460F214AF11C1C9DB533B4AC8907426F2E2EF"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryService.Basis.cs",
+      "SHA256": "88E1B2A2BF5456DD13880BBC687C594440C9FAE0A4FD8DB507A6340369E4FAAE"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRecoveryService.cs",
+      "SHA256": "6CB6F4305966A2D717AE796ECF33448CCC4A19E54614D04F00B4C6EDBEF5D87D"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRegularStartup.cs",
+      "SHA256": "C17A6526A0046C1729BFD77E260FDF977FAD6825F811158A05AD3770497555C0"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherRepository.cs",
+      "SHA256": "A614EE65CB065C640ACA49FBE025006FC87E34535CB1D6DD136A787ECE30181F"
+    },
+    {
+      "Path": "WallpaperControl/Widgets/LauncherSafeFiles.cs",
+      "SHA256": "C06BE88B540844C08A191859A2745FFCDBC669542C4BD326F5B237FD49602890"
+    },
+    {
+      "Path": "tools/RecoveryCompatibilityProbe/Program.cs",
+      "SHA256": "F60017835A1E8B013933DAA4D18E86C768810EC3630E69C9180A212FFDA9444D"
+    },
+    {
+      "Path": "tools/RecoveryCompatibilityProbe/RecoveryCompatibilityProbe.csproj",
+      "SHA256": "B1DC4A438F0AE9624F8F35B6056695FD5500A6687559258A9434C48A7C2149DA"
+    }
+  ],
+  "HistoricalAutomatedAssessment": "NO-GO: native OLE, VM evidence, personal acceptance and separate C-B01 open",
+  "HistoricalOpenEvidence": [
+    "Abrupt VM reboot: no verified laboratory",
+    "Personal acceptance 07C and 07C2B"
+  ],
+  "PersonalAcceptance": {
+    "ConfirmedByUser": true,
+    "Passed": 9,
+    "Total": 9,
+    "Previous07CPersonalChecksClosed": 4,
+    "Date": "2026-12-07"
+  }
+}

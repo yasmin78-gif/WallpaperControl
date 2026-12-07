@@ -1,5 +1,10 @@
 # Schnellstarter 2.0 – Recovery-Zustands- und Entscheidungsmatrix
 
+> Verbindlicher Folgeauftrag 07C.2C, 07.12.2026: 07C.2B persönlich 9/9 einschließlich nativer Drag&Drop-Praxis und vier alter 07C-Punkte abgenommen. Automatisierter OLE-Timeout bleibt fehlgeschlagen, als Testeinschränkung akzeptiert; keine weitere OLE-Suche. Abrupter VM-Neustart bleibt fehlender Nachweis, ist kein verpflichtendes Release-Kriterium mehr. Bestehende Tests/Assertions und Prozessabbruch-/Integritäts-/Persistenz-/Recovery-Nachweise erhalten. Keine vollständige automatisierte Gesamtabnahme oder physische Stromausfallsicherheit behaupten. Autorisiert sind Sicherung des abgenommenen Stands und Vorbereitung des regulären einmaligen Produktivübergangs, **keine reale Umstellung oder Altbeleglöschung**. C-H01 noch nicht endgültig schließen; C-B01 separat offen; 07C.3/07D gesperrt. Frühere offene persönliche Kriterien unten sind historische Vorabstände.
+
+> 07.12.2026: Für den freigegebenen neuen Pfad gilt die [Checkpoint-Zustandsmatrix](QUICKLAUNCHER_20_RECOVERY_CHECKPOINT_STATE_MATRIX.md). Die nachstehenden Archiv-/Vorgängerkettenregeln beschreiben weiterhin verbindlich den **Altleser und Übergang**, keine dauerhafte Vollhistorienpflicht eines erfolgreich umgestellten Profils. Historische R20/R21-Abnahme unverändert; neue Verträge separat nachweisen. Keine produktive Umstellung freigegeben.
+
+
 ## Vertragsbasis und Bestandsaufnahme
 
 R20 verlangt seit Phase 02C ausdrücklich sichere Kompaktierung/Archivierung/Checkpoint-Fortführung jenseits von 4096 Transaktionen. R21 verlangt gewöhnliche Recovery-Fälle ohne Codex, Registry- oder Journalmanipulation. Grundlage: REQUIREMENTS R20/R21 und D01/D02/D08/D11/D12, ARCHITECTURE Abschnitte 3/4/9, PHASE_02C_REPORT (Format-2, Retention, Crashgrenzen), PHASE_05_0_REPORT (regulärer/native Start), Repository, Journal, BackupStore/MigrationArchive, ProductionApproval, NativeProfile und RegularStartup.

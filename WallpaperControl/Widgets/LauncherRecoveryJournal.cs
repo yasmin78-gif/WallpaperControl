@@ -8,7 +8,8 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
 {
     internal const int MaximumTransactions=4096;
     private int Budget {get;}=maximumTransactions is >=1 and <=MaximumTransactions?maximumTransactions:throw new ArgumentOutOfRangeException(nameof(maximumTransactions));
-    private string DirectoryPath=>Path.Combine(root,LauncherRecoveryCheckpoint.Active(root,binding)?.DirectoryName??"Recovery");
+    private LauncherRecoveryBasis? Basis=>LauncherRecoveryBasis.Exists(root)?new(root,binding,checkpoint):null;
+    private string DirectoryPath=>Basis?.ActiveDirectory??Path.Combine(root,LauncherRecoveryCheckpoint.Active(root,binding)?.DirectoryName??"Recovery");
     private static readonly JsonSerializerOptions Options=new() {UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow};
     internal sealed record Intent(int FormatVersion,Guid TransactionId,string Binding,long OldRevision,string OldHash,long NewRevision,string NewHash,Guid BackupId,string Operation);
     internal sealed record Completion(Guid TransactionId,string IntentHash,string Outcome,string ObservedHash);
@@ -79,12 +80,24 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
     }
     internal IReadOnlyList<Evidence> ReadEvidence()
     {
+        if(Basis!=null)return ReadSegment(DirectoryPath,true);
         if(File.Exists(Path.Combine(DirectoryPath,"segment.json"))){ReadSeal(DirectoryPath);if(ReadSegment(DirectoryPath,true).Any(e=>e.Completion==null))throw Error();}
         var result=new List<Evidence>();foreach(var segment in ArchivedSegments())result.AddRange(ReadSegment(segment.Path,false));result.AddRange(ReadSegment(DirectoryPath,true));
         if(result.Select(e=>e.Intent.TransactionId).Distinct().Count()!=result.Count)throw Error();return result;
     }
+    internal IReadOnlySet<string> ConfirmedTransitionDirectories()
+    {
+        if(Basis!=null)throw new IOException("Transition source is already converted");
+        var names=ArchivedSegments().Select(s=>Path.GetFileName(s.Path)).Append(Path.GetFileName(DirectoryPath)).Concat(LauncherRecoveryCheckpoint.Active(root,binding)?.PriorDirectories??[]).ToHashSet(StringComparer.Ordinal);
+        foreach(var name in names)
+        {
+            string path=Path.Combine(root,name);if(!Directory.Exists(path))continue;
+            ReadSegment(path,false);if(File.Exists(Path.Combine(path,"segment.json")))ReadSeal(path);
+        }
+        return names;
+    }
     internal IReadOnlyList<Evidence> ReadAllBoundEvidence()
-    {if(!Directory.Exists(root))return [];using var directory=new LauncherSafeDirectory(root,false);return directory.Directories().Where(LauncherRecoveryCheckpoint.IsJournalDirectory).SelectMany(n=>ReadSegment(Path.Combine(root,n),true)).ToArray();}
+    {if(Basis!=null)return ReadEvidence();if(!Directory.Exists(root))return [];using var directory=new LauncherSafeDirectory(root,false);return directory.Directories().Where(LauncherRecoveryCheckpoint.IsJournalDirectory).SelectMany(n=>ReadSegment(Path.Combine(root,n),true)).ToArray();}
     internal static IReadOnlyList<Evidence> FrozenEvidence(string root,LauncherRecoverySnapshot snapshot,string binding)
     {
         string payload=Path.Combine(LauncherRecoverySafety.Location(root,snapshot.Id),"payload");var intents=new Dictionary<Guid,(Intent Intent,string Hash)>();var completions=new Dictionary<Guid,Completion>();
@@ -98,6 +111,7 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
     }
     internal IReadOnlyList<Evidence> Inspect(LauncherRepositoryState state,bool allowPending=false)
     {
+        if(Basis is {} basis){var active=ReadEvidence();basis.Validate(state,active,allowPending);return active;}
         var head=LauncherRecoveryCheckpoint.Active(root,binding);var result=ReadEvidence();
         if(File.Exists(Path.Combine(DirectoryPath,"segment.json"))){var seal=ReadSeal(DirectoryPath);if(seal.Generation!=Generation||seal.StateHash!=state.Stored?.Hash||seal.Revision!=state.Version?.Revision)throw Error();}
         if(head!=null&&(state.Version==null||state.Version.Revision<head.Revision||state.Version.Revision==head.Revision&&state.Stored!.Hash!=head.TargetHash))throw Error("LauncherRecoveryForeign");
@@ -105,8 +119,9 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
         if(result.Count>0&&!result.Any(e=>e.Completion is {} done&&done.ObservedHash==state.Stored?.Hash&&(done.Outcome=="NewConfirmed"?e.Intent.NewRevision:e.Intent.OldRevision)==state.Version?.Revision||allowPending&&e.Completion==null&&(e.Intent.OldHash==state.Stored?.Hash||e.Intent.NewHash==state.Stored?.Hash)))throw Error("LauncherRecoveryForeign");
         return result;
     }
-    internal void RequireWritable(LauncherRepositoryState state)
+    internal void RequireWritable(LauncherRepositoryState state,ILauncherDocumentStore? store=null,LauncherResourceProof? leases=null)
     {
+        if(Basis is {} basis){Inspect(state);long bytes=0;if(Directory.Exists(DirectoryPath))using(var directory=new LauncherSafeDirectory(DirectoryPath,false))foreach(var name in directory.Files())bytes=checked(bytes+directory.Length(name));if(ReadSegment(DirectoryPath,false).Count>=Budget||bytes+32*1024>LauncherRecoveryBasis.JournalBytes)basis.Rotate(store??throw new IOException("Checkpoint requires exclusive store"),state,ReadEvidence(),leases);return;}
         Inspect(state);if(ReadSegment(DirectoryPath,false).Count>=Budget||File.Exists(Path.Combine(DirectoryPath,"segment.json")))Archive(state);
     }
     internal Intent Begin(LauncherRepositoryState old,LauncherStoredValue next,Guid backupId,bool restore)

@@ -53,6 +53,7 @@ internal sealed class LauncherProductionApproval
                 var lineage=state.GetDocument()!.Migration;
                 if(MigrationAnchor==null||MigrationAnchor==Guid.Empty||lineage==null||lineage.MigrationId!=MigrationAnchor||lineage.SourceHash!=LegacyHash||lineage.Status!="Completed"||lineage.PlanReference!=MigrationAnchor.Value.ToString("N")+"/plan.json")throw new LauncherRecoveryException("LauncherRecoveryForeign");
                 if(state.Version!.Revision<MinimumRevision)throw new LauncherRecoveryException("LauncherRecoveryForeign");
+                if(LauncherRecoveryBasis.Exists(root)){var original=new LauncherBackupStore(Path.Combine(root,"Backups"),assets).Read(MigrationAnchor!.Value);using var plan0=JsonDocument.Parse(original.MigrationPlanJson!);if(!original.Manifest.Protected||original.Stored!=legacy||plan0.RootElement.GetProperty("ContextHash").GetString()!=MigrationContextHash)throw new LauncherRecoveryException("LauncherRecoveryForeign");new LauncherRecoveryJournal(root,RecoveryBinding(root)).Inspect(state,allowPreparedBackup);return;}
                 string catalogRoot=Path.Combine(root,"Backups");
                 if(!Directory.Exists(catalogRoot))throw new LauncherRecoveryException("LauncherRecoveryMissing");
                 bool anchorVerified=false;
