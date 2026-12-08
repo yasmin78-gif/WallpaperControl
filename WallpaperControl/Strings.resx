@@ -2165,4 +2165,37 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>Die einmalige Recovery-Freigabe passt nicht zum aktuellen Profil, Bestand oder Programmstand oder ist nicht lesbar. Die Umstellung wurde nicht begonnen. Bitte die Freigabe und die Sicherung erneut prüfen lassen.</value></data>
   <data name="StatisticsPersistenceUnavailable" xml:space="preserve"><value>Die Hintergrundbild-Statistik konnte nicht zuverlässig geladen oder gespeichert werden. Vorhandene Dateien und Sicherungen bleiben erhalten. Bitte beenden Sie die Anwendung regulär und lassen Sie den Statistikfehler prüfen. Andere Funktionen können weiter verwendet werden.</value></data>
   <data name="StatisticsBackupLoaded" xml:space="preserve"><value>Die Hintergrundbild-Statistik wurde aus der gültigen Sicherung geladen. Die bisherige Hauptdatei bleibt als Beleg erhalten. Bitte prüfen Sie den Statistikbestand; möglicherweise fehlen neuere Zählungen.</value></data>
+  <data name="PowerTitle" xml:space="preserve"><value>Power-Widget</value></data>
+  <data name="PowerShutdown" xml:space="preserve"><value>Herunterfahren</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Energie sparen</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Ruhezustand</value></data>
+  <data name="PowerRestart" xml:space="preserve"><value>Neustart</value></data>
+  <data name="PowerLock" xml:space="preserve"><value>Computer sperren</value></data>
+  <data name="PowerSignOut" xml:space="preserve"><value>Abmelden</value></data>
+  <data name="PowerActionLabel" xml:space="preserve"><value>Systemaktion</value></data>
+  <data name="PowerTitleLabel" xml:space="preserve"><value>Eigener Titel (leer = Aktionsname)</value></data>
+  <data name="PowerShowTitle" xml:space="preserve"><value>Titel anzeigen</value></data>
+  <data name="PowerConfirmation" xml:space="preserve"><value>Vor Ausführung nachfragen (empfohlen)</value></data>
+  <data name="PowerEnabled" xml:space="preserve"><value>Instanz aktivieren</value></data>
+  <data name="PowerDisabled" xml:space="preserve"><value>Deaktiviert</value></data>
+  <data name="PowerIconSize" xml:space="preserve"><value>Symbolgröße</value></data>
+  <data name="PowerButtonSize" xml:space="preserve"><value>Knopfgröße</value></data>
+  <data name="PowerIconColor" xml:space="preserve"><value>Symbolfarbe</value></data>
+  <data name="PowerAdd" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="PowerDuplicate" xml:space="preserve"><value>Duplizieren</value></data>
+  <data name="PowerDelete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="PowerDeactivate" xml:space="preserve"><value>Deaktivieren</value></data>
+  <data name="PowerConfigure" xml:space="preserve"><value>Konfigurieren …</value></data>
+  <data name="PowerPreviewSafe" xml:space="preserve"><value>Live-Vorschau – ohne Ausführung einer Systemaktion. Zum Positionieren ziehen; dabei wird keine Aktion ausgeführt.</value></data>
+  <data name="PowerAvailable" xml:space="preserve"><value>Auf diesem System verfügbar. Windows prüft die Anforderung erneut.</value></data>
+  <data name="PowerUnavailable" xml:space="preserve"><value>Diese Aktion ist auf diesem System derzeit nicht verfügbar.</value></data>
+  <data name="PowerPolicy" xml:space="preserve"><value>Diese Aktion ist durch eine Windows-Richtlinie gesperrt.</value></data>
+  <data name="PowerPrivilege" xml:space="preserve"><value>Das erforderliche Windows-Benutzerrecht ist nicht verfügbar.</value></data>
+  <data name="PowerFailed" xml:space="preserve"><value>Windows konnte die Anforderung nicht ausführen. Es wurde keine Ersatzaktion angefordert.</value></data>
+  <data name="PowerConfirmMessage" xml:space="preserve"><value>Systemaktion „{0}“ jetzt ausführen?</value></data>
+  <data name="PowerExecute" xml:space="preserve"><value>Jetzt ausführen</value></data>
+  <data name="PowerCancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="PowerClose" xml:space="preserve"><value>Schließen</value></data>
+  <data name="PowerDeleteConfirm" xml:space="preserve"><value>Power-Widget „{0}“ löschen?</value></data>
+  <data name="PowerEmpty" xml:space="preserve"><value>Noch kein Power-Widget vorhanden. Klicke auf „Hinzufügen“, um eine Instanz anzulegen.</value></data>
 </root>

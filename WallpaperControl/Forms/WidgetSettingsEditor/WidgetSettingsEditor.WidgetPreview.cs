@@ -30,6 +30,7 @@ namespace WallpaperControl
         {
             WidgetSettings preview = initialWidgetSettings.Clone();
             preview.Visitor = ReadVisitorControls();
+            preview.PowerWidgets = ReadPowerControls();
             preview.EmailWatcher=ReadEmailControls();
             if(initialWidgetSettings.LauncherContext is { } launcherContext)preview.Launcher=launcherContext.ProjectWidget(launcherSelection);
             if(initialWidgetSettings.LauncherContext!=null) {preview.Launcher.DisplayTitle=launcherTitle.Text;preview.Launcher.ShowTitle=launcherShowTitle.Checked;preview.Launcher.IconSize=launcherIconSize.SelectedItem is int size?size:32;preview.Launcher.LegacyLayout=launcherAutoLayout.Checked;if(!launcherAutoLayout.Checked)preview.Launcher.LogicalSize=new((int)launcherWidth.Value,(int)launcherFixedHeight.Value);}

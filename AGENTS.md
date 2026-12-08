@@ -3,6 +3,17 @@
 > **Aktueller Stand 07D.3, 08.12.2026:** [WallpaperControl 2.8.0 – Schnellstarter 2.0](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) stabil auf GitHub veröffentlicht und anonym unabhängig heruntergeladen/verifiziert. Unveränderlicher Release-Commit `30c4f5da73302fef329fdd106aa4310cf72411f0`, annotierter Tag `v2.8.0`; fünf öffentliche Originalassets bytegenau bestätigt. D2-B01/D2-B02 geschlossen. Nachgelagerte Dokumentation darf separat regulär committed/gepusht werden; Tag nicht verschieben. **Website separat beauftragt, keine Website-Dateien oder Deployments.** Produktive Instanz und Benutzerdaten unverändert lassen. Frühere Freigabehalte/NO-GOs unten sind historische Stände.
 
 
+## Power-Widget – persönlich freigegeben, lokaler Git-Abschluss
+
+Ausdrückliche Freigabe vom 08.12.2026: manuelle Abnahme des Power-Widgets
+erfolgreich abgeschlossen; Funktionalität und Darstellung freigegeben. Alle
+projektbezogenen Änderungen committen und `feature/power-widget` in `master`
+mergen; Entwicklungsbranch erhalten. Endgültigen Commit und sauberen Git-Status
+im Abschluss dokumentieren. Keine weiteren funktionalen/optischen Änderungen,
+keine zusätzlichen Builds oder Tests. **Kein Push ohne ausdrückliche Freigabe.**
+Keine reale Windows-Systemaktion durch den Agenten. Produktive Instanz und
+Benutzerdaten unverändert lassen. Bericht: `docs/POWER_WIDGET_REPORT.md`.
+
 ## Aktueller verbindlicher Stand – Phase 07D.1/07D.2
 
 Ausdrücklicher Auftrag vom 08.12.2026: lokale Integration und vollständige lokale

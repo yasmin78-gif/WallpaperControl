@@ -59,6 +59,13 @@ namespace WallpaperControl
             widgetEditor.ConfigureLauncher(()=>widgetManager.LauncherEntries,widgetManager.SaveLauncherEntries,widgetManager.LauncherContext,widgetManager.SelectLauncherWidget);
             widgetManager.LauncherEntriesChanged=widgetEditor.RefreshLauncherEntries;
             widgetManager.LauncherSelectionRequested=widgetEditor.SelectLauncherWidget;
+            widgetManager.PowerEditRequested = async (id, command) =>
+            {
+                Show(); WindowState = FormWindowState.Normal; Activate();
+                await SelectMainSectionAsync(true);
+                widgetEditor.SelectWidget("PowerTitle");
+                widgetEditor.PowerCommand(id, command);
+            };
             widgetEditor.ConfigureFeeds(() => widgetManager.ShowFeeds(this, Localization.CurrentLanguage));
             widgetEditor.ConfigureNotesManager(widgetManager.ShowNotesManager);
             widgetEditor.ConfigurePinnedMessage(() => widgetManager.EditPinnedMessage(this));

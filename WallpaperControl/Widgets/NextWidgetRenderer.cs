@@ -26,12 +26,7 @@ namespace WallpaperControl
             using GraphicsPath path = WidgetDrawing.RoundedRectangle(rect, 12f);
             var palette = WidgetDrawing.GetPalette(style);
             bool minimal = style == SystemWidgetStyle.Minimal;
-            Color fillColor = minimal
-                ? (hover ? Color.FromArgb(210, 55, 55, 55) : Color.FromArgb(150, 20, 20, 20))
-                : (hover ? Color.FromArgb(Math.Min(255, palette.panel.A + 45), palette.panel) : palette.panel);
-            Color borderColor = minimal
-                ? (hover ? Color.FromArgb(100, 255, 255, 255) : Color.FromArgb(45, 255, 255, 255))
-                : (hover ? Color.FromArgb(230, palette.accent) : palette.border);
+            var (fillColor, borderColor) = GetButtonColors(style, hover);
 
             using SolidBrush fill = new(fillColor);
             using Pen border = new(borderColor, 1f);
@@ -59,6 +54,20 @@ namespace WallpaperControl
             }
             using SolidBrush text = new(minimal ? Color.FromArgb(230, 235, 235, 235) : palette.title);
             graphics.DrawString("❯", font, text, textBounds, format);
+        }
+
+        internal static (Color fill, Color border) GetButtonColors(SystemWidgetStyle style, bool hover)
+        {
+            var palette = WidgetDrawing.GetPalette(style);
+            bool minimal = style == SystemWidgetStyle.Minimal;
+            Color fillColor = minimal
+                ? (hover ? Color.FromArgb(210, 55, 55, 55) : Color.FromArgb(150, 20, 20, 20))
+                : (hover ? Color.FromArgb(Math.Min(255, palette.panel.A + 45), palette.panel) : palette.panel);
+            Color borderColor = minimal
+                ? (hover ? Color.FromArgb(100, 255, 255, 255) : Color.FromArgb(45, 255, 255, 255))
+                : (hover ? Color.FromArgb(230, palette.accent) : palette.border);
+
+            return (fillColor, borderColor);
         }
     }
 }

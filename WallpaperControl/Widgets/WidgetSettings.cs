@@ -47,6 +47,7 @@ namespace WallpaperControl
         public SystemWidgetStyle NotesStyle { get; set; } = SystemWidgetStyle.Minimal;
         public Point NotesLocation { get; set; } = new(740, 40);
         public int WallpaperInfoFontSize { get; set; } = 13;
+        public List<PowerWidgetSettings> PowerWidgets { get; set; } = new();
         public VisitorWidgetSettings Visitor { get; set; } = new();
         public bool ClockEnabled { get; set; }
         public bool ClockLocked { get; set; }
@@ -201,6 +202,8 @@ namespace WallpaperControl
                 result.CalendarRefreshMinutes = Math.Clamp(ReadInt(key, "CalendarWidgetRefreshMinutes", 30), 15, 120);
                 result.CalendarSources = CalendarSourceStore.Load(key, registryPath);
                 result.CalendarLocation = new Point(ReadInt(key, "CalendarWidgetX", 740), ReadInt(key, "CalendarWidgetY", 400));
+                // Parse the new collection last so damaged Power data cannot hide existing widgets.
+                result.PowerWidgets = PowerWidgetSettings.Parse(key.GetValue("PowerWidgetConfigurations") as string ?? "[]");
             }
             catch (Exception ex)
             {
@@ -345,6 +348,7 @@ namespace WallpaperControl
                 key.SetValue("WeatherWidgetY", WeatherLocation.Y, RegistryValueKind.DWord);
                 key.SetValue("CalendarWidgetEnabled", CalendarEnabled ? 1 : 0, RegistryValueKind.DWord);
                 key.SetValue("CalendarWidgetLocked", CalendarLocked ? 1 : 0, RegistryValueKind.DWord);
+                key.SetValue("PowerWidgetConfigurations", System.Text.Json.JsonSerializer.Serialize(PowerWidgets), RegistryValueKind.String);
                 key.SetValue("VisitorWidgetConfiguration", System.Text.Json.JsonSerializer.Serialize(Visitor), RegistryValueKind.String);
                 key.SetValue("CalendarWidgetStyle", (int)CalendarStyle, RegistryValueKind.DWord);
                 key.SetValue("CalendarWidgetMaximumHeight", CalendarViewport.NormalizeMaximum(CalendarMaximumHeight), RegistryValueKind.DWord);
@@ -371,6 +375,7 @@ namespace WallpaperControl
             PinnedNotes = PinnedNotes.ToList(),
             PinnedComposerEnabled = PinnedComposerEnabled, PinnedComposerLocked = PinnedComposerLocked,
             PinnedComposerStyle = PinnedComposerStyle, PinnedComposerLocation = PinnedComposerLocation,
+            PowerWidgets = PowerWidgets.Select(w => w.Clone()).ToList(),
             Visitor = Visitor.Clone(),
             Web = Web.Clone(),
             PriceWatch = PriceWatch.Clone(),

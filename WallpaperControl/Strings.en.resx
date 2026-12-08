@@ -2165,4 +2165,37 @@ Would you like to open the release page?</value>
   <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>The one-time recovery approval does not match the current profile, data or application build, or cannot be read. The transition has not started. Have the approval and backup checked again.</value></data>
   <data name="StatisticsPersistenceUnavailable" xml:space="preserve"><value>Wallpaper statistics could not be loaded or saved reliably. Existing files and backups have been retained. Please exit the application normally and have the statistics error checked. Other features remain available.</value></data>
   <data name="StatisticsBackupLoaded" xml:space="preserve"><value>Wallpaper statistics were loaded from a valid backup. The previous primary file is retained as evidence. Please check the statistics; newer counts may be missing.</value></data>
+  <data name="PowerTitle" xml:space="preserve"><value>Power-Widget</value></data>
+  <data name="PowerShutdown" xml:space="preserve"><value>Shut down</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Sleep</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Hibernate</value></data>
+  <data name="PowerRestart" xml:space="preserve"><value>Restart</value></data>
+  <data name="PowerLock" xml:space="preserve"><value>Lock computer</value></data>
+  <data name="PowerSignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="PowerActionLabel" xml:space="preserve"><value>System action</value></data>
+  <data name="PowerTitleLabel" xml:space="preserve"><value>Custom title (empty = action name)</value></data>
+  <data name="PowerShowTitle" xml:space="preserve"><value>Show title</value></data>
+  <data name="PowerConfirmation" xml:space="preserve"><value>Ask before executing (recommended)</value></data>
+  <data name="PowerEnabled" xml:space="preserve"><value>Enable instance</value></data>
+  <data name="PowerDisabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="PowerIconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="PowerButtonSize" xml:space="preserve"><value>Button size</value></data>
+  <data name="PowerIconColor" xml:space="preserve"><value>Icon color</value></data>
+  <data name="PowerAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="PowerDuplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="PowerDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="PowerDeactivate" xml:space="preserve"><value>Disable</value></data>
+  <data name="PowerConfigure" xml:space="preserve"><value>Configure …</value></data>
+  <data name="PowerPreviewSafe" xml:space="preserve"><value>Live preview – no system actions. Drag to position; dragging never executes an action.</value></data>
+  <data name="PowerAvailable" xml:space="preserve"><value>Available on this system. Windows validates the request again.</value></data>
+  <data name="PowerUnavailable" xml:space="preserve"><value>This action is currently unavailable on this system.</value></data>
+  <data name="PowerPolicy" xml:space="preserve"><value>This action is blocked by a Windows policy.</value></data>
+  <data name="PowerPrivilege" xml:space="preserve"><value>The required Windows user privilege is unavailable.</value></data>
+  <data name="PowerFailed" xml:space="preserve"><value>Windows could not execute the request. No alternative action was requested.</value></data>
+  <data name="PowerConfirmMessage" xml:space="preserve"><value>Execute system action “{0}” now?</value></data>
+  <data name="PowerExecute" xml:space="preserve"><value>Execute now</value></data>
+  <data name="PowerCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PowerClose" xml:space="preserve"><value>Close</value></data>
+  <data name="PowerDeleteConfirm" xml:space="preserve"><value>Delete Power-Widget “{0}”?</value></data>
+  <data name="PowerEmpty" xml:space="preserve"><value>No Power-Widget yet. Click “Add” to create an instance.</value></data>
 </root>
