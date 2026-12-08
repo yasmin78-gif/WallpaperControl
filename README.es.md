@@ -1,7 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
-
+> **Versión 2.8.0 publicada:** [Lanzamiento en GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 🌐 **Idioma:** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
@@ -20,14 +19,23 @@ restaura la gestión nativa de fondos al cerrar la aplicación.
 
 **Versión actual: v2.8.0 · Android Remote: v1.1.7**
 
-[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifiesto](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notas de versión EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
 
+## ✨ Novedades de la versión 2.8.0 — Lanzador rápido 2.0
 
+- **Varios widgets independientes:** cada uno tiene su propio título, posición, tamaño, contenido y apariencia. Puedes ocultar el título o mostrar solo iconos o iconos con nombres.
+- **Carpetas y subcarpetas:** organiza programas, accesos directos de Windows, archivos, carpetas y sitios HTTP/HTTPS. Los minilanzadores se abren en cascada para navegar por las carpetas anidadas.
+- **Lanzamientos múltiples:** ejecuta varias tareas en el orden elegido, con esperas individuales y, para ejecutables directos, argumentos y directorio de trabajo opcionales. En las tareas nuevas se omiten de forma predeterminada los programas que ya están en ejecución; si su estado es desconocido, se inicia el destino.
+- **Arrastrar y soltar entre lanzadores:** mueve elementos dentro de un widget, entre sus minilanzadores o entre widgets independientes. Arrastra para mover, mantén **Ctrl** para copiar y pulsa **Esc** para cancelar. Puedes cambiar Ctrl durante el arrastre; las carpetas y los lanzamientos múltiples se copian completos.
+- **Conversión en ambos sentidos:** convierte una carpeta en un widget independiente o mueve un widget a otro lanzador como carpeta.
+- **Conservación y recuperación de datos:** la configuración existente se incorpora mediante el proceso integrado de actualización, con originales protegidos, copias de seguridad y un asistente de recuperación. Revisa y confirma la incorporación cuando se solicite; los datos dudosos no se descartan silenciosamente.
+- **Corrección importante de las estadísticas:** se cargan antes de que los componentes de inicio puedan guardarlas. Se conservan los contadores existentes y las fechas de inicio del seguimiento; el historial que ya se perdió **no** se reconstruye.
 
-2.8.0: Quick Launcher 2.0 / Schnellstarter 2.0. [English](README.md) · [Deutsch](README.de.md) · [Release notes EN/DE](docs/release-notes-2.8.0.md). Previous public 2.7.0 downloads and other widget features remain documented below.
+**Antes de actualizar:** cierra la aplicación desde su icono de la bandeja del sistema y conserva una copia completa del perfil. Las versiones antiguas no pueden representar sin pérdida las nuevas carpetas, los lanzamientos múltiples, los widgets y los puntos de recuperación. Iniciar 2.7.0 no es una vuelta atrás sin pérdida; se necesita una copia completa compatible y un procedimiento aparte. Android Remote sigue en **1.1.7**; no hace falta actualizar Android.
 
+La versión 2.8.0 está publicada y sus descargas se han verificado de forma independiente. El instalador de Windows **no está firmado**; las sumas SHA-256 no sustituyen una firma del editor. [Notas de versión completas en inglés y alemán](docs/release-notes-2.8.0.md). Las descargas de 2.7.0 que aparecen a continuación se conservan como referencia histórica.
 
-## ✨ Novedades de la versión 2.7.0
+## Versión anterior: 2.7.0
 
 - **Notas fijadas:** deja varios mensajes independientes en papel amarillo mantequilla, con una esquina curvada, letra manuscrita y chinchetas de color asignado al azar.
 - **Escribir desde el escritorio:** activa el widget de mensajes en **Widgets → Nota fijada** y selecciona **Dejar un mensaje …**. El diálogo utiliza Minimal, Clean o Glow y el tema de la aplicación.
@@ -384,7 +392,6 @@ la respuesta de la aplicación.
 
 Se pueden mostrar varias unidades locales seleccionadas por separado. El umbral de alerta de espacio libre es configurable (10 % por defecto) y el indicador se vuelve rojo por debajo del umbral.
 
-
 ### 🌦️ Tiempo
 
 El widget Tiempo muestra información meteorológica actual directamente
@@ -561,7 +568,6 @@ Cuando está activo el modo **Fondo de vídeo**, los widgets **Información del 
 
 Los envíos entregados pasan a la sección « Entregados » **a partir de la medianoche del día siguiente**. Los diagnósticos de actualización incluyen más detalles sobre las respuestas de Ship24 y los resultados guardados.
 
-
 ### 📺 Twitch
 
 El widget de Twitch muestra qué canales que sigues están emitiendo en
@@ -663,6 +669,8 @@ existentes siguen siendo compatibles. Admite **Minimal**, **Clean** y
 
 ### 🚀 Lanzador rápido
 
+La sección de novedades de 2.8.0 describe los widgets independientes, las carpetas anidadas y los minilanzadores, los lanzamientos múltiples, el movimiento y la copia entre widgets y la conversión entre carpetas y widgets.
+
 - Abrir programas, archivos, carpetas y URL con iconos automáticos
 - Argumentos EXE opcionales; editar, eliminar y reordenar entradas
 - Solo iconos o iconos con nombres, en 2–6 columnas
@@ -708,7 +716,6 @@ principal.
 ## 🔔 Notificaciones
 
 Los sonidos de notificación se configuran **por separado para Twitch, seguimiento de paquetes, fuentes y notas y recordatorios**. Incluyen sonidos adicionales, el sonido predeterminado de Windows y Desactivado. Las notificaciones de Twitch mencionan directamente el canal, por ejemplo « Gronkh está en directo ».
-
 
 Wallpaper Control utiliza un sistema de notificaciones compartido para
 Notas y recordatorios, seguimiento de paquetes, fuentes y Twitch.
@@ -922,7 +929,6 @@ Windows puede mostrar una advertencia de seguridad al ejecutarlo.
 Los **textos** del portapapeles permanecen en RAM y se borran al desactivar el widget o salir. Las **capturas se guardan localmente**, con conservación opcional tras reiniciar (activada por defecto). Captura, duración y límite son configurables. Se respetan los indicadores de privacidad compatibles de Windows, pero no es posible identificar contraseñas de forma fiable.
 
 El Lanzador rápido guarda destinos, accesos importados e iconos web localmente. Obtener iconos y nombres automáticos requiere solicitudes a los sitios introducidos; las imágenes propias se copian localmente. La vigilancia del correo se conecta a tu servidor IMAP, protege las contraseñas para el usuario de Windows y no modifica los mensajes del servidor. No crea un archivo local de correos.
-
 
 Wallpaper Control almacena localmente en tu equipo la configuración, las estadísticas de fondos, las notas y los recordatorios.
 

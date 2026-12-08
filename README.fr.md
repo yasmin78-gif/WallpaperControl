@@ -1,7 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
-
+> **Version 2.8.0 publiée :** [Version sur GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 🌐 **Langue :** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
@@ -20,14 +19,23 @@ gestion native des fonds d'écran lorsque l'application se ferme.
 
 **Version actuelle : v2.8.0 · Android Remote : v1.1.7**
 
-[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notes de version EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
 
+## ✨ Nouveautés de la version 2.8.0 — Lanceur rapide 2.0
 
+- **Plusieurs widgets indépendants :** chacun possède son titre, sa position, sa taille, son contenu et son apparence. Masquez le titre ou affichez les icônes seules ou avec les noms.
+- **Dossiers et sous-dossiers :** organisez programmes, raccourcis Windows, fichiers, dossiers et sites HTTP/HTTPS. Les mini-lanceurs s’ouvrent en cascade pour naviguer dans les dossiers imbriqués.
+- **Lancements multiples :** exécutez plusieurs tâches dans l’ordre choisi, avec des délais individuels et, pour les exécutables directs, des arguments et un répertoire de travail facultatifs. Pour les nouvelles tâches, les programmes déjà en cours sont ignorés par défaut ; si leur état est inconnu, la cible est lancée.
+- **Glisser-déposer entre lanceurs :** déplacez des éléments dans un widget, entre ses mini-lanceurs ou entre widgets indépendants. Glissez pour déplacer, maintenez **Ctrl** pour copier et appuyez sur **Échap** pour annuler. Ctrl peut être modifié pendant le déplacement ; les dossiers et lancements multiples sont copiés intégralement.
+- **Conversion dans les deux sens :** transformez un dossier en widget indépendant ou déplacez un widget dans un autre lanceur sous forme de dossier.
+- **Reprise protégée et restauration :** la configuration existante est reprise par le parcours de mise à niveau intégré, avec originaux protégés, sauvegardes et assistant de récupération. Vérifiez et confirmez la reprise si elle est demandée ; les données incertaines ne sont pas supprimées silencieusement.
+- **Correction importante des statistiques :** les statistiques sont chargées avant que les composants de démarrage puissent les enregistrer. Les compteurs existants et les dates de début du suivi sont conservés ; l’historique déjà perdu n’est **pas** reconstitué.
 
-2.8.0: Quick Launcher 2.0 / Schnellstarter 2.0. [English](README.md) · [Deutsch](README.de.md) · [Release notes EN/DE](docs/release-notes-2.8.0.md). Previous public 2.7.0 downloads and other widget features remain documented below.
+**Avant la mise à niveau :** quittez l’application depuis son icône de notification et conservez une sauvegarde complète du profil. Les anciennes versions ne peuvent pas représenter sans perte les nouveaux dossiers, lancements multiples, widgets et points de récupération. Démarrer la version 2.7.0 ne constitue donc pas un retour arrière sans perte ; celui-ci exige une sauvegarde complète correspondante et une procédure distincte. Android Remote reste en version **1.1.7**, sans mise à jour Android nécessaire.
 
+La version 2.8.0 est publiée et ses téléchargements ont été vérifiés indépendamment. L’installateur Windows est **non signé** ; les sommes SHA-256 ne remplacent pas une signature de l’éditeur. [Notes de version complètes en anglais et en allemand](docs/release-notes-2.8.0.md). Les téléchargements de la version 2.7.0 ci-dessous sont conservés à titre historique.
 
-## ✨ Nouveautés de la version 2.7.0
+## Version précédente : 2.7.0
 
 - **Petits mots :** laissez plusieurs messages indépendants sur du papier jaune beurre, avec un coin recourbé, une écriture manuscrite et des punaises de couleur attribuée au hasard.
 - **Écrire depuis le bureau :** activez le widget de message dans **Widgets → Petit mot**, puis choisissez **Laisser un message …**. Le dialogue reprend Minimal, Clean ou Glow et le thème de l’application.
@@ -393,7 +401,6 @@ réactivité de l'application principale.
 
 Plusieurs lecteurs locaux sélectionnés peuvent être affichés séparément. Le seuil d’alerte d’espace libre est réglable (10 % par défaut) et l’indicateur devient rouge en dessous de ce seuil.
 
-
 ### 🌦️ Météo
 
 Le widget Météo affiche les informations météorologiques actuelles
@@ -576,7 +583,6 @@ Lorsque le mode **Fond d'écran vidéo** est actif, les widgets **Informations s
 
 Les colis livrés ne passent dans la rubrique « Livrés » **qu’à partir de minuit le lendemain**. Les diagnostics d’actualisation détaillent davantage les réponses Ship24 et les résultats enregistrés.
 
-
 ### 📺 Twitch
 
 Le widget Twitch affiche les chaînes que vous suivez et qui sont
@@ -679,6 +685,8 @@ restent compatibles. Le widget prend en charge **Minimal**, **Clean** et
 
 ### 🚀 Lanceur rapide
 
+Plusieurs widgets indépendants, dossiers imbriqués et mini-lanceurs, lancements multiples, déplacement/copie entre widgets et conversion dossier/widget : consultez les nouveautés de la version 2.8.0 ci-dessus.
+
 - Lancer programmes, fichiers, dossiers et URL avec détection automatique des icônes
 - Arguments EXE facultatifs ; modifier, supprimer et réorganiser les entrées
 - Icônes seules ou accompagnées des noms, sur 2 à 6 colonnes
@@ -724,7 +732,6 @@ l'application principale.
 ## 🔔 Notifications
 
 Les sons de notification sont réglables **séparément pour Twitch, le suivi des colis, les flux et les notes et rappels**. Des sons supplémentaires, le son Windows par défaut et l’option Désactivé sont proposés. Les notifications Twitch indiquent directement le nom de la chaîne, par exemple « Gronkh est en direct ».
-
 
 Wallpaper Control utilise un système de notifications commun pour Notes
 et rappels, le suivi des colis, les flux et Twitch.
@@ -942,7 +949,6 @@ peut donc afficher un avertissement de sécurité lors de son lancement.
 Les **textes** du presse-papiers restent en RAM et sont effacés à la désactivation ou à la fermeture. Les **captures sont enregistrées localement**, avec conservation facultative après redémarrage (activée par défaut). Capture, durée et nombre sont configurables. Les indicateurs de confidentialité Windows pris en charge sont respectés, mais les mots de passe ne peuvent pas être identifiés de façon fiable.
 
 Le Lanceur rapide conserve localement les cibles, raccourcis importés et icônes web. La découverte des icônes et noms nécessite des requêtes aux sites saisis ; les images personnalisées sont copiées localement. La surveillance des e-mails se connecte à votre serveur IMAP, protège les mots de passe pour l’utilisateur Windows et ne modifie pas les messages du serveur. Elle ne crée pas d’archive locale des e-mails.
-
 
 Wallpaper Control stocke localement sur votre ordinateur ses paramètres, les statistiques de fonds d'écran, les notes et les rappels.
 

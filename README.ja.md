@@ -1,7 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
-
+> **バージョン 2.8.0 を公開しました：** [GitHub のリリース](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)。
 
 🌐 **言語:** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
@@ -18,14 +17,23 @@ Windows
 
 **現在のバージョン: v2.8.0 · Android Remote: v1.1.7**
 
-[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [マニフェスト](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [リリースノート（英語・ドイツ語）](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
 
+## ✨ 2.8.0 の新機能 — クイックランチャー 2.0
 
+- **独立した複数のウィジェット：** タイトル、位置、サイズ、内容、外観を個別に設定できます。タイトルを非表示にしたり、アイコンのみ、またはアイコンと名前の表示を選んだりできます。
+- **フォルダーとサブフォルダー：** プログラム、Windows ショートカット、ファイル、フォルダー、HTTP/HTTPS のウェブサイトを整理できます。ミニランチャーが連なるように開き、入れ子のフォルダーを移動できます。
+- **複数の起動タスク：** 指定した順序で複数の対象を起動し、タスクごとに待ち時間を設定できます。直接実行するプログラムには引数と作業フォルダーも指定できます。新しいタスクでは、実行中のプログラムをスキップする設定が標準で有効です。実行状態を判定できない場合は起動します。
+- **ランチャー間のドラッグ＆ドロップ：** 同じウィジェット内、ミニランチャー間、独立したウィジェット間で項目を移動できます。通常のドラッグで移動、**Ctrl** を押しながらドラッグするとコピー、**Esc** で中止します。ドラッグ中に Ctrl の状態を変更できます。フォルダーと複数起動の設定は、内容も含めてコピーされます。
+- **フォルダーとウィジェットの相互変換：** フォルダーを独立したウィジェットにしたり、ウィジェットを別のランチャー内のフォルダーとして移動したりできます。
+- **既存データの引き継ぎと復旧：** 組み込みの更新手順で既存のランチャー設定を引き継ぎます。元のデータを保護し、バックアップと復旧アシスタントを利用できます。確認を求められた場合は内容を確認して承認してください。状態が不明なデータを通知せずに破棄することはありません。
+- **起動時の統計消失を修正：** 起動処理の各機能が統計を保存する前に、既存の統計を読み込みます。既存のカウントと記録開始日時を保持しますが、すでに失われた履歴を復元するものでは**ありません**。
 
-2.8.0: Quick Launcher 2.0 / Schnellstarter 2.0. [English](README.md) · [Deutsch](README.de.md) · [Release notes EN/DE](docs/release-notes-2.8.0.md). Previous public 2.7.0 downloads and other widget features remain documented below.
+**更新前の注意：** 通知領域のアイコンからアプリを終了し、プロファイル全体のバックアップを保管してください。以前のバージョンでは、新しいフォルダー、複数起動、ウィジェット、復旧チェックポイントを損失なく扱えません。2.7.0 を起動するだけでは安全に元へ戻せません。戻すには、対応する完全なバックアップと別途計画した手順が必要です。Android Remote は **1.1.7** のままで、Android アプリの更新は不要です。
 
+2.8.0 は公開済みで、ダウンロードしたファイルの一致も別途検証しています。Windows インストーラーは**未署名**です。SHA-256 チェックサムは発行元の署名の代わりにはなりません。[英語・ドイツ語の完全なリリースノート](docs/release-notes-2.8.0.md)。以下の 2.7.0 のダウンロードリンクは、過去のリリースとして残しています。
 
-## ✨ 2.7.0 の新機能
+## 以前のリリース：2.7.0
 
 - **伝言メモ：** バター色の紙、丸まった角、手書き風文字とランダムに選ばれるピンの色で、複数の独立したメッセージを残せます。
 - **デスクトップから作成：** **ウィジェット → 伝言メモ** でメッセージウィジェットを有効にし、**メッセージを残す …** を選びます。入力画面は Minimal、Clean、Glow とアプリのテーマに合わせて表示されます。
@@ -319,7 +327,6 @@ Wallpaper Control には Windows
 
 選択した複数のローカルドライブを個別に表示できます。空き容量の警告しきい値は変更可能（初期値 10%）で、下回ると赤色で表示されます。
 
-
 ### 🌦️ 天気
 
 天気ウィジェットは現在の気象情報をデスクトップ上に直接表示します。
@@ -458,7 +465,6 @@ Wallpaper Control 2.1.0
 
 配達済みの荷物は、**配達日の翌日午前 0 時以降** に「配達済み」グループへ移動します。更新診断には Ship24 の応答と保存結果の詳細が追加されました。
 
-
 ### 📺 Twitch
 
 Twitch
@@ -545,6 +551,8 @@ JSON
 
 ### 🚀 クイックランチャー
 
+独立した複数のウィジェット、入れ子のフォルダーとミニランチャー、複数起動、ウィジェット間の移動・コピー、フォルダーとウィジェットの相互変換については、上の 2.8.0 の新機能をご覧ください。
+
 - 自動取得したアイコンでアプリ、ファイル、フォルダー、URL を起動
 - EXE の起動引数を任意指定。項目の編集・削除・並べ替え
 - アイコンのみ、または名前付きアイコンを 2～6 列で表示
@@ -586,7 +594,6 @@ JSON
 ## 🔔 通知
 
 通知音は **Twitch、荷物追跡、フィード、メモ＆リマインダーごとに個別設定** できます。追加の通知音、Windows の既定音、オフから選べます。Twitch の通知タイトルには「Gronkh がライブ配信を開始」などチャンネル名が直接表示されます。
-
 
 Wallpaper Control は、メモ＆リマインダー、荷物追跡、フィード、Twitch
 で共通の通知システムを使用します。
@@ -761,7 +768,6 @@ Windows がセキュリティ警告を表示する場合があります。
 クリップボードの**テキスト**は RAM のみで保持され、無効化または終了時に消去されます。**スクリーンショットはローカル保存**され、再起動後の保持は任意です（既定では有効）。記録、期間、件数を設定できます。対応する Windows プライバシーフラグを尊重しますが、パスワードを確実に判別することはできません。
 
 クイックランチャーは起動先、取り込んだショートカット、Web アイコンをローカルに保存します。アイコンとサイト名の自動取得では入力したサイトにアクセスし、独自画像はローカルにコピーします。メール監視は設定した IMAP サーバーに接続し、Windows ユーザー向けにパスワードを保護します。サーバーのメールは変更せず、ローカルのメールアーカイブも作成しません。
-
 
 Wallpaper Control は、アプリケーション設定、壁紙統計、メモ、リマインダーをコンピューター上にローカル保存します。
 
