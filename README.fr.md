@@ -1,272 +1,89 @@
-# 🖼️ Wallpaper Control
+# WallpaperControl
 
-> **Version 2.8.0 publiée :** [Version sur GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
+**WallpaperControl est une application Windows gratuite et open source** : fonds d’écran fixes ou vidéo, transitions animées, mode Visiteur, widgets personnalisables, organisation des programmes, informations, notifications et productivité. Une application Android facultative commande le PC sur le réseau local.
 
-🌐 **Langue :** [English](README.md) · [Deutsch](README.de.md) ·
-[Français](README.fr.md) · [Español](README.es.md) ·
-[日本語](README.ja.md)
+**Site officiel :** [https://wallpapercontrol.nightmahr.de/](https://wallpapercontrol.nightmahr.de/)
 
-**Wallpaper Control** est un utilitaire Windows léger permettant de
-gérer et d'afficher des diaporamas de fonds d'écran avec une
-planification précise, des transitions animées, des statistiques, des
-widgets de bureau natifs et diverses fonctions pratiques.
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md)
 
-Il enrichit la gestion standard des fonds d'écran de Windows grâce à son
-propre moteur de diaporama synchronisé sur l'horloge, à des effets de
-transition rendus directement sur le bureau et à des widgets de bureau
-optionnels. Il s'intègre proprement au bureau Windows et restaure la
-gestion native des fonds d'écran lorsque l'application se ferme.
+<a id="downloads"></a>
 
-**Version actuelle : v2.8.0 · Android Remote : v1.1.7**
+## Versions actuelles et téléchargements
 
-[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notes de version EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+**Windows : 2.8.0 · Android Remote : 1.1.7**
 
-## ✨ Nouveautés de la version 2.8.0 — Lanceur rapide 2.0
+[Version GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notes de version](docs/release-notes-2.8.0.md)
 
-- **Plusieurs widgets indépendants :** chacun possède son titre, sa position, sa taille, son contenu et son apparence. Masquez le titre ou affichez les icônes seules ou avec les noms.
-- **Dossiers et sous-dossiers :** organisez programmes, raccourcis Windows, fichiers, dossiers et sites HTTP/HTTPS. Les mini-lanceurs s’ouvrent en cascade pour naviguer dans les dossiers imbriqués.
-- **Lancements multiples :** exécutez plusieurs tâches dans l’ordre choisi, avec des délais individuels et, pour les exécutables directs, des arguments et un répertoire de travail facultatifs. Pour les nouvelles tâches, les programmes déjà en cours sont ignorés par défaut ; si leur état est inconnu, la cible est lancée.
-- **Glisser-déposer entre lanceurs :** déplacez des éléments dans un widget, entre ses mini-lanceurs ou entre widgets indépendants. Glissez pour déplacer, maintenez **Ctrl** pour copier et appuyez sur **Échap** pour annuler. Ctrl peut être modifié pendant le déplacement ; les dossiers et lancements multiples sont copiés intégralement.
-- **Conversion dans les deux sens :** transformez un dossier en widget indépendant ou déplacez un widget dans un autre lanceur sous forme de dossier.
-- **Reprise protégée et restauration :** la configuration existante est reprise par le parcours de mise à niveau intégré, avec originaux protégés, sauvegardes et assistant de récupération. Vérifiez et confirmez la reprise si elle est demandée ; les données incertaines ne sont pas supprimées silencieusement.
-- **Correction importante des statistiques :** les statistiques sont chargées avant que les composants de démarrage puissent les enregistrer. Les compteurs existants et les dates de début du suivi sont conservés ; l’historique déjà perdu n’est **pas** reconstitué.
+L’installateur Windows est **non signé** : Windows peut afficher un avertissement d’éditeur ou SmartScreen. Les sommes SHA-256 vérifient l’intégrité, sans remplacer une signature de l’éditeur. Android 1.1.7 est inchangé ; son APK reste hébergé dans la version précédente, car aucune nouvelle compilation Android n’est nécessaire.
 
-**Avant la mise à niveau :** quittez l’application depuis son icône de notification et conservez une sauvegarde complète du profil. Les anciennes versions ne peuvent pas représenter sans perte les nouveaux dossiers, lancements multiples, widgets et points de récupération. Démarrer la version 2.7.0 ne constitue donc pas un retour arrière sans perte ; celui-ci exige une sauvegarde complète correspondante et une procédure distincte. Android Remote reste en version **1.1.7**, sans mise à jour Android nécessaire.
+<a id="new"></a>
 
-La version 2.8.0 est publiée et ses téléchargements ont été vérifiés indépendamment. L’installateur Windows est **non signé** ; les sommes SHA-256 ne remplacent pas une signature de l’éditeur. [Notes de version complètes en anglais et en allemand](docs/release-notes-2.8.0.md). Les téléchargements de la version 2.7.0 ci-dessous sont conservés à titre historique.
+## Nouveautés de 2.8.0
 
-## Version précédente : 2.7.0
+- Lanceurs indépendants, dossiers, mini-lanceurs, lancements multiples et glisser-déposer entre widgets : [Lanceur rapide 2.0](#launcher).
+- Reprise protégée, sauvegardes et assistant de récupération : [Protection des données](#recovery).
+- Chargement des statistiques avant toute sauvegarde au démarrage, conservation des compteurs et dates de suivi : [Statistiques](#statistics). L’historique déjà perdu n’est pas reconstitué.
 
-- **Petits mots :** laissez plusieurs messages indépendants sur du papier jaune beurre, avec un coin recourbé, une écriture manuscrite et des punaises de couleur attribuée au hasard.
-- **Écrire depuis le bureau :** activez le widget de message dans **Widgets → Petit mot**, puis choisissez **Laisser un message …**. Le dialogue reprend Minimal, Clean ou Glow et le thème de l’application.
-- **Lisible et durable :** retour à la ligne et réduction automatique jusqu’à une taille minimale lisible. Entrée épingle ; Maj+Entrée insère un saut de ligne. Messages, positions et couleurs restent enregistrés après redémarrage.
-- **Commandes indépendantes :** déplacez chaque note, double-cliquez sur le papier pour la modifier ou cliquez sur sa punaise pour la retirer. Le maximum dépend de la zone de travail des moniteurs et de la mise à l’échelle Windows ; réduire cet espace ne supprime aucune note.
-- Android Remote reste en version **1.1.7** ; le même APK déjà validé est inclus.
+<a id="contents"></a>
 
-**Validation de 2.7.0 :** 6 317 contrôles de régression bureau, 109 contrôles des petits mots, 102 contrôles Remote et 84 contrôles isolés de l’installateur réussis.
+## Sommaire
 
-[Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [Notes de version](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+- [Versions actuelles et téléchargements](#downloads)
+- [Nouveautés de 2.8.0](#new)
+- [Diaporama et transitions](#wallpaper)
+- [Fonds d’écran vidéo](#video)
+- [Mode Visiteur](#visitor)
+- [Widgets de bureau](#widgets)
+- [Lanceur rapide 2.0](#launcher)
+- [Android Remote](#android)
+- [Statistiques](#statistics)
+- [Intégration Windows et raccourcis](#windows)
+- [Notifications](#notifications)
+- [Configuration requise](#requirements)
+- [Installation et mise à niveau](#install)
+- [Protection des données et restauration du lanceur](#recovery)
+- [Confidentialité](#privacy)
+- [Langues](#languages)
+- [Développement et documentation](#development)
+- [Licence](#license)
 
-**Installation Android :** Android 12 ou ultérieur, ARM64 ; l'interface de l'application est actuellement en allemand. Installez l'APK comme mise à jour, sans désinstallation. Sur le PC, ouvrez **Paramètres → Général → WallpaperControl Remote**, activez l'adaptateur du réseau privé et scannez le code QR. Ajoutez ensuite un widget depuis le sélecteur du téléphone. Android peut retarder les mises à jour en arrière-plan ; l'état est horodaté. Un toucher sur un état inconnu ou périmé tente uniquement l'activation, jamais une désactivation aveugle. [Guide de configuration (allemand)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md).
+<a id="wallpaper"></a>
 
-## 📱 WallpaperControl Remote pour Android
+## Diaporama et transitions
 
-Serveur HTTPS intégré, désactivé par défaut, avec sélection explicite d’un adaptateur réseau physique privé et règle de pare-feu Windows facultative et limitée. Association par QR, comparaison des codes et confirmation sur le PC. Renommage des appareils, modification et révocation des droits ; droit distinct pour désactiver le mode Visiteur.
+Choisissez un dossier d’images local, l’intervalle, l’ordre aléatoire et le mode d’affichage Windows. Le diaporama suit une programmation alignée sur l’horloge ; changer manuellement d’image ne la réinitialise pas. Mettez en pause/reprenez ou épinglez le fond actuel. Ouvrez l’image ou son dossier avec l’application ou le gestionnaire de fichiers par défaut. Les changements externes sont détectés.
 
-Interface sombre à cartes : mode Visiteur, pause/reprise, image suivante (pas de bouton Précédent), intervalle, ordre aléatoire, affichage et vidéo configurée. Synchronisation en direct avec le PC et les appareils, association conservée après redémarrage, reconnexion automatique après redémarrage du serveur ou interruption Wi-Fi. Découverte locale, aide à la saisie manuelle de l’adresse, diagnostic et licences.
+Les transitions s’affichent derrière les icônes : balayage, glissement, fondu, zoom, séparation, rideau ou aléatoire. Réglez la durée et les directions ou le zoom avant/arrière applicables. Le mode aléatoire sélectionne l’effet et ses variantes à chaque changement. Les images peuvent être centrées, répétées, étirées, ajustées, remplies ou étendues sur plusieurs écrans. Historique et exclusion : [Intégration Windows](#windows).
 
-### Widgets Android du mode Visiteur
+<a id="fullscreen"></a>
 
-Compact **1×1** et interrupteur **2×1**, indépendants. Un toucher active explicitement le mode même si le processus de l’application est arrêté. La désactivation exige un état actif récent confirmé, le droit et une confirmation dans un dialogue séparé ; droits et état du serveur sont revérifiés ensuite. Toutes les instances sont actualisées ensemble et affichent chargement, erreur, hors ligne et état périmé. Les commandes parallèles sont bloquées et les échecs hors ligne ne sont pas rejoués. Un message confirme l’activation et invite à toucher de nouveau pour désactiver. Le passage en arrière-plan conserve l’état sans prolonger sa validité. Correction du plantage du listener NSD à l’arrêt de la recherche ; petits formats et horodatages adaptés aux tailles Pixel.
+### Pause en plein écran
 
-### Sécurité et validation
+Wallpaper Control peut réduire automatiquement l'activité en
+arrière-plan lorsqu'une application est en plein écran.
 
-Épinglage TLS SPKI pour HTTPS et WebSocket, authentification individuelle, stockage protégé par Windows DPAPI et Android SecureStorage/Keystore. Limites de requêtes, délais et déduplication ; aucune répétition automatique des commandes à exécution incertaine. APK signée avec clé de mise à jour permanente ; installateur Windows et APK publiés avec sommes SHA-256 individuelles et communes.
+-   Détecte les applications en plein écran sur tous les moniteurs
+    connectés
+-   Met en pause les changements automatiques de fond d'écran et les
+    animations de transition
+-   Suspend les actualisations régulières des widgets de bureau
+-   Reporte les vérifications automatiques de mises à jour
+-   Utilise une détection de sortie du plein écran stabilisée et replace les widgets correctement dans l'ordre du
+    bureau après la reprise
+-   Un bref Alt-Tab ne relance donc pas immédiatement l'activité
+    suspendue
+-   Un diaporama mis en pause manuellement reste en pause à la fin du
+    mode plein écran
+-   La détection du plein écran est activée par défaut et peut être
+    désactivée dans les paramètres
 
-Validation de la version précédente 2.6.1 : **6 302 tests de régression bureau, 102 contrôles Remote, 15 contrôles de packaging Android et 84 contrôles de l’installateur** réussis. Tests réels sur Pixel : démarrage à froid, retour d’état des deux widgets et cycle complet d’activation/désactivation. Les cinq README, guides et rapports techniques ont été actualisés.
+La collecte du presse-papiers et la surveillance des e-mails continuent pendant la pause automatique en plein écran. Le presse-papiers peut être suspendu séparément et les notifications e-mail différées jusqu’à la sortie du plein écran.
 
-## ✨ Fonctionnalités
+<a id="video"></a>
 
--   🛡️ **Mode Visiteur**
-    -   Choisir une image, une vidéo MP4 ou un dossier de médias distinct
-    -   Commander le diaporama visiteurs : pause/reprise, intervalle, ordre aléatoire, épinglage et actions Suivant/Précédent
-    -   Conserver le widget de passage au fond suivant lorsqu’il est activé et qu’un dossier visiteurs est utilisé
-    -   Utiliser les réglages existants d’affichage et de transition sans modifier l’état normal à restaurer
-    -   Garder le rejet d’images et l’historique normal des fonds indisponibles en mode Visiteur
-    -   Copier l’image normale actuelle uniquement si un dossier visiteurs existant est configuré ; conserver les originaux et numéroter les fichiers en cas de conflit de nom
-    -   Empêcher les changements habituels et la planification de remplacer les médias visiteurs
-    -   Conserver le mode actif après le redémarrage de l’application
-    -   Restaurer l’état de lecture normal précédent à la désactivation, selon les données disponibles
-    -   Conserver la dernière image sûre ou une image vidéo comme fond Windows à la fermeture
-    -   Enregistrer un instantané vidéo toutes les 15 secondes ; un arrêt forcé conserve le dernier instantané réussi
-    -   Utiliser un raccourci configurable et un widget de bureau personnalisable
-    -   Masquer le titre du widget pour afficher uniquement un interrupteur compact
+## Fonds d’écran vidéo
 
--   🖼️ **Contrôle du diaporama de fonds d'écran**
-    -   Sélection du dossier de fonds d'écran
-    -   Modification de l'intervalle du diaporama
-    -   Activation ou désactivation de l'ordre aléatoire
-    -   Passage immédiat au fond d'écran suivant
-    -   Action **Fond d'écran suivant** mise en évidence pour un accès
-        plus rapide
-    -   Section dédiée au fond d'écran actuel avec actions rapides et
-        info-bulle affichant le chemin complet
-    -   Mise en pause et reprise du diaporama
-    -   Pause automatique lorsqu'une application est en plein écran, y
-        compris sur des moniteurs supplémentaires
-    -   Les pauses manuelles du diaporama restent conservées
-        indépendamment
-    -   Épinglage du fond d'écran actuel
--   🎬 **Effets de transition des fonds d'écran**
-    -   Transitions fluides rendues directement sur le bureau Windows
-    -   Wipe avec direction sélectionnable : gauche, droite, haut, bas
-        ou aléatoire
-    -   Slide avec direction sélectionnable : gauche, droite, haut, bas
-        ou aléatoire
-    -   Fade
-    -   Zoom avec variantes avant et arrière
-    -   Split
-    -   Curtain
-    -   Le mode aléatoire choisit un effet différent à chaque changement
-        de fond d'écran et varie également la direction ou le mode de
-        zoom lorsque cela s'applique
-    -   Durée de transition configurable
-    -   Les icônes et outils du bureau restent visibles au-dessus de la
-        couche de transition
--   🕐 **Widgets de bureau natifs**
-    -   Widget Flux RSS/Atom avec aperçus et notifications par source
-    -   Widget Lecture en cours pour contrôler les sessions multimédias Windows
-    -   Widget Presse-papiers avec textes en RAM et historique local configurable des captures
-    -   ✉️ Surveillance des e-mails IMAP avec règles et ouverture facultative dans une messagerie locale
-    -   Lanceur rapide pour programmes, fichiers, dossiers et URL
-    -   Widget Horloge avec 5 thèmes sélectionnables
-    -   Widget de surveillance du système
-    -   Widget Météo avec prévisions optionnelles sur 3 jours
-    -   Widget Calendrier avec prise en charge d'iCalendar / ICS
-    -   Widget compact d'informations sur le fond d'écran avec statistiques du fond actuel
-    -   Widget Notes et rappels avec gestion locale et répétition quotidienne, mensuelle, annuelle ou personnalisée
-    -   Widget PriceWatch pour les prix des jeux, alertes et historique
-    -   Widget de suivi des colis avec prise en charge de Ship24, actualisation automatique, notifications d'état et gestion locale d'Amazon Logistics
-    -   Widget Twitch affichant les chaînes suivies actuellement en direct, les images de profil, les catégories, le nombre de spectateurs, la durée du direct et des notifications facultatives
-    -   Widget Web redimensionnable et repliable basé sur Microsoft WebView2
-    -   Bouton optionnel Fond d'écran suivant
-    -   Positionnement indépendant des widgets n'importe où sur le bureau
-    -   Verrouillage indépendant de la position de chaque widget
-    -   Mémorisation des positions et paramètres des widgets
-    -   Aperçu en direct des widgets pendant la modification des paramètres
-    -   Les widgets restent intégrés au bureau et ne demeurent pas au-dessus des fenêtres d'applications normales
--   🖥️ **Intégration Windows**
-    -   Utilise les API natives de fonds d'écran de Windows tout en
-        fournissant son propre moteur de planification et de transitions
-    -   Planification du diaporama synchronisée sur l'horloge pour des
-        changements précis
-    -   Les changements manuels de fond d'écran ne réinitialisent pas la
-        planification automatique
-    -   Prise en charge de différents modes d'affichage
-    -   Détection des changements de fond d'écran externes
-    -   Ouverture des dossiers avec le gestionnaire de fichiers par
-        défaut configuré
-    -   Démarrage automatique optionnel avec Windows
-    -   Restauration de la gestion native des fonds d'écran de Windows à
-        la fermeture
-    -   Une seule instance par utilisateur Windows
-    -   Un nouveau lancement de Wallpaper Control ramène la fenêtre
-        existante au premier plan
-    -   Changement externe de fond d'écran via l'argument de ligne de
-        commande `--next`
-    -   Les commandes `--next` sont transmises de manière sécurisée à
-        l'instance en cours de l'utilisateur Windows actuel
-    -   Expose l'état d'activation du widget Horloge natif aux
-        applications et scripts externes
--   📊 **Tableau de bord des statistiques**
-    -   Statistiques persistantes des fonds d'écran, même après le
-        redémarrage de l'application
-    -   Suivi du nombre d'affichages et de la dernière date d'affichage
-        de chaque fond d'écran
-    -   Statistiques par période : aujourd'hui, hier, 7 derniers jours
-        et 30 derniers jours
-    -   Vues Top 10, Top 25 et statistiques complètes
-    -   Indicateurs pour les fonds d'écran les plus affichés, les moins
-        affichés et la moyenne des affichages
-    -   Indicateur de régularité de la distribution
-    -   Graphique Top 10 des fonds d'écran
-    -   Temps moyen de réapparition des fonds d'écran
-    -   Analyse des fonds d'écran rarement affichés
-    -   Détection des fonds d'écran qui n'ont jamais été affichés
-    -   Recherche et colonnes triables
-    -   Miniatures des fonds d'écran et aperçu au survol
-    -   Définition d'un fond d'écran directement depuis la fenêtre des
-        statistiques
-    -   Ouverture des fonds d'écran ou de leurs dossiers depuis le menu
-        contextuel
-    -   Suppression d'entrées individuelles ou réinitialisation de
-        toutes les statistiques
-    -   Sauvegarde et récupération automatiques si le fichier principal
-        des statistiques ne peut pas être chargé
-    -   Conservation des fichiers de statistiques endommagés en vue
-        d'une éventuelle récupération
--   🗑️ **Écartement rapide des fonds d'écran**
-    -   Déplacement des fonds d'écran indésirables vers un dossier
-        `Aussortiert` en un clic
-    -   L'écartement est temporairement désactivé pendant une transition
-    -   Le fond d'écran suivant est entièrement affiché avant le
-        déplacement du fond écarté
-    -   Dossier global d'écartement optionnel
-    -   Sous-dossiers optionnels pour les différentes collections de
-        fonds d'écran
-    -   Annulation du dernier écartement
--   📜 **Historique des fonds d'écran**
-    -   Suivi des fonds d'écran récemment affichés pendant la session
-        actuelle
-    -   Ouverture directe des fonds d'écran dans la visionneuse d'images
-        par défaut
-    -   Aperçu au survol pour une identification rapide
--   ⌨️ **Raccourcis clavier globaux**
-    -   Fond d'écran suivant
-    -   Pause / Reprise
-    -   Afficher le fond d'écran actuel dans le gestionnaire de fichiers
-    -   Écarter le fond d'écran actuel
-    -   Les raccourcis peuvent être personnalisés ou désactivés
-    -   Détection des raccourcis attribués en double
-    -   Avertissement lorsque Windows ne peut pas enregistrer un
-        raccourci sélectionné
-    -   Les raccourcis peuvent être échangés entre les actions sans
-        conflit avec les attributions précédentes
-    -   Les raccourcis inchangés restent enregistrés lorsque d'autres
-        sont modifiés
-    -   Raccourci d'écartement par défaut : `Ctrl+Alt+Shift+R`
--   🔔 **Prise en charge de la zone de notification**
-    -   Wallpaper Control peut continuer à fonctionner dans la zone de
-        notification
-    -   Double-cliquez sur l'icône de la zone de notification pour
-        restaurer la fenêtre
-    -   Comportement optionnel **Fermer dans la zone de notification**
-        lors d'un clic sur le bouton X de la fenêtre
-    -   Fermeture directe de l'application depuis le menu de la zone de
-        notification
--   🎨 **Interface et apparence**
-    -   Navigation principale permanente à gauche avec **Fond d'écran**
-        et **Widgets** comme sections de même niveau, plus Paramètres et
-        À propos
-    -   Espace Widgets dédié ; la configuration des widgets est séparée
-        des paramètres généraux
-    -   Navigation des widgets triée alphabétiquement selon leur nom
-        localisé
-    -   Aperçu commun avec **Enregistrer**, **Ignorer** et **Restaurer
-        les valeurs par défaut**
-    -   Confirmation pour les modifications non enregistrées ; Ignorer
-        restaure aussi les positions et dimensions prévisualisées
-    -   Espace Fond d'écran repensé avec **Diaporama** et **Affichage**
-        côte à côte
-    -   Fenêtre principale fixe de 1260 × 800 pixels logiques ;
-        réduction autorisée, redimensionnement manuel et agrandissement
-        désactivés
-    -   Interface des paramètres repensée
-    -   Application principale repensée pour correspondre à l'interface
-        des paramètres
-    -   Apparence moderne et cohérente dans toute l'application
-    -   Sélection des thèmes Système, Sombre et Clair
-    -   Le thème Système suit automatiquement le thème des applications
-        Windows
-    -   Opacité de la fenêtre réglable
-    -   Mémorisation de la position de la fenêtre
-    -   Prise en charge du glisser-déposer
-    -   Interface des paramètres réorganisée
-    -   Les paramètres des widgets sont triés selon leurs noms localisés
-        et commencent repliés
-    -   Les paramètres s'ouvrent toujours sur l'onglet **Général**
-    -   Fenêtre principale actualisée avec des groupes plus clairs et
-        une meilleure hiérarchie visuelle
-    -   Listes déroulantes sombres et meilleure lisibilité des contrôles
-        désactivés
-    -   Ordre de tabulation au clavier amélioré et espacement cohérent
-    -   Réinitialisation séparée de l'apparence
-    -   Interface localisée
-
-## 🎬 Fonds d'écran vidéo
-
-Wallpaper Control 2.1.0 ajoute un mode dédié aux vidéos locales
-MP4/H.264 utilisées comme fond d'écran.
+Utilisez une vidéo locale MP4/H.264 comme fond de bureau.
 
 -   **libmpv avec D3D11** est le moteur Standard et offre des boucles
     presque transparentes
@@ -293,72 +110,68 @@ Le moteur Standard utilise le runtime minimal libmpv fourni. Ses
 bibliothèques natives sont installées séparément de l'exécutable
 single-file.
 
-## 🎮 Pause en plein écran
+En mode vidéo, les widgets d’information sur le fond et de passage au fond suivant sont masqués temporairement, car ils concernent les images. Les widgets activés réapparaissent au retour au diaporama ; réglages et positions sont conservés.
 
-Wallpaper Control peut réduire automatiquement l'activité en
-arrière-plan lorsqu'une application est en plein écran.
+<a id="visitor"></a>
 
--   Détecte les applications en plein écran sur tous les moniteurs
-    connectés
--   Met en pause les changements automatiques de fond d'écran et les
-    animations de transition
--   Suspend les actualisations régulières des widgets de bureau
--   Reporte les vérifications automatiques de mises à jour
--   Utilise une détection de sortie du plein écran plus rapide et
-    stabilisée et replace les widgets correctement dans l'ordre du
-    bureau après la reprise
--   Un bref Alt-Tab ne relance donc pas immédiatement l'activité
-    suspendue
--   Un diaporama mis en pause manuellement reste en pause à la fin du
-    mode plein écran
--   La détection du plein écran est activée par défaut et peut être
-    désactivée dans les paramètres
+## Mode Visiteur
 
-La collecte du presse-papiers et la surveillance des e-mails continuent pendant la pause automatique en plein écran. Le presse-papiers peut être suspendu séparément et les notifications e-mail différées jusqu’à la sortie du plein écran.
+Choisissez une image, une vidéo MP4 ou un dossier de médias réservé aux visiteurs. Le mode Visiteur empêche le diaporama normal de remplacer ce contenu et propose son propre widget d’activation.
 
-## 🔄 Vérification des mises à jour
+-   Choisir une image, une vidéo MP4 ou un dossier de médias distinct
+-   Commander le diaporama visiteurs : pause/reprise, intervalle, ordre aléatoire, épinglage et actions Suivant/Précédent
+-   Conserver le widget de passage au fond suivant lorsqu’il est activé et qu’un dossier visiteurs est utilisé
+-   Utiliser les réglages existants d’affichage et de transition sans modifier l’état normal à restaurer
+-   Garder le rejet d’images et l’historique normal des fonds indisponibles en mode Visiteur
+-   Copier l’image normale actuelle uniquement si un dossier visiteurs existant est configuré ; conserver les originaux et numéroter les fichiers en cas de conflit de nom
+-   Empêcher les changements habituels et la planification de remplacer les médias visiteurs
+-   Conserver le mode actif après le redémarrage de l’application
+-   Restaurer l’état de lecture normal précédent à la désactivation, selon les données disponibles
+-   Conserver la dernière image sûre ou une image vidéo comme fond Windows à la fermeture
+-   Enregistrer un instantané vidéo toutes les 15 secondes ; un arrêt forcé conserve le dernier instantané réussi
+-   Utiliser un raccourci configurable et un widget de bureau personnalisable
+-   Masquer le titre du widget pour afficher uniquement un interrupteur compact
 
-Wallpaper Control peut rechercher de nouvelles versions dans GitHub
-Releases tout en laissant à l'utilisateur le contrôle des mises à jour.
+<a id="widgets"></a>
 
--   Vérification manuelle disponible dans les paramètres
--   Vérification automatique optionnelle à chaque démarrage de Wallpaper
-    Control
--   Tant que l'application reste ouverte, les vérifications automatiques
-    se répètent toutes les 24 heures
--   Des boîtes de dialogue dédiées affichent la version installée et la
-    dernière version disponible
--   La page de la version peut être ouverte directement lorsqu'une
-    nouvelle version est disponible
--   Les vérifications automatiques peuvent être désactivées dans les
-    paramètres
--   Wallpaper Control **ne télécharge ni n'installe jamais les mises à
-    jour automatiquement**
+## Widgets de bureau
 
-Si la version installée est déjà à jour, les vérifications automatiques
-restent silencieuses. Les vérifications manuelles donnent toujours un
-retour.
+Activez et configurez les widgets dans **Widgets**. Ils font partie du bureau, disposent d’un placement/verrouillage indépendant et conservent leurs réglages. Beaucoup proposent Minimal, Clean et Glow.
 
-## 🕐 Widgets de bureau
+L’apparence est prévisualisée immédiatement. **Enregistrer** la confirme ; **Abandonner** rétablit l’apparence, la position et la taille non confirmées. **Réinitialiser** réinitialise les réglages affichés. **Les opérations sur les données ont leurs propres règles :** création, activation, suppression, ordre, déplacements de dossiers et conversions du lanceur sont enregistrés dès leur réussite. Le bouton Abandonner externe ne les annule pas. Les autres gestionnaires enregistrent également leurs actions explicites sur les données. L’apparence du lanceur reste une prévisualisation propre au widget jusqu’à l’enregistrement.
 
-Wallpaper Control comprend des widgets natifs qui s'intègrent
-directement au bureau Windows.
+| Widget — lien vers la description |
+|---|
+| [Horloge](#clock) |
+| [Système](#system) |
+| [Météo](#weather) |
+| [Calendrier](#calendar) |
+| [Site web](#web) |
+| [Info du fond d’écran](#wallpaper-info) |
+| [Suivi des colis](#packages) |
+| [Twitch](#twitch) |
+| [Notes et rappels](#notes) |
+| [Petit mot](#pinned-notes) |
+| [PriceWatch](#pricewatch) |
+| [Flux](#feeds) |
+| [Lecture en cours](#now-playing) |
+| [Presse-papiers](#clipboard) |
+| [Lanceur rapide](#launcher) |
+| [Veille des e-mails](#email) |
+| [Fond suivant](#next-wallpaper) |
+| [Mode visiteurs](#visitor) |
 
-Les widgets peuvent être positionnés indépendamment et verrouillés.
-Leurs positions et paramètres sont conservés entre les sessions.
+<a id="snapping"></a>
 
-Les modifications des widgets sont prévisualisées immédiatement dans
-l'espace Widgets dédié pendant leur configuration. Elles sont appliquées
-définitivement lors de l'enregistrement des paramètres. L'annulation
-restaure l'état et la position précédents.
-
-### 🧲 Alignement magnétique des widgets
+### Alignement magnétique
 
 - Alignement des bords et des axes centraux, ou espacement constant de 10 pixels
 - Alignement horizontal et vertical indépendants
 - Tolérance adaptée au DPI, hystérésis et guides visuels
 - Maintenir **Alt** pendant le déplacement pour désactiver temporairement l’aimantation
 - Activation ou désactivation globale dans les paramètres
+
+<a id="clock"></a>
 
 ### Horloge
 
@@ -375,7 +188,9 @@ L'horloge de bureau propose :
 L'horloge utilise automatiquement la langue sélectionnée dans Wallpaper
 Control.
 
-### 🖥️ Moniteur système
+<a id="system"></a>
+
+### Système
 
 Le widget Système offre directement sur le bureau un aperçu des
 principales informations matérielles et système.
@@ -401,7 +216,9 @@ réactivité de l'application principale.
 
 Plusieurs lecteurs locaux sélectionnés peuvent être affichés séparément. Le seuil d’alerte d’espace libre est réglable (10 % par défaut) et l’indicateur devient rouge en dessous de ce seuil.
 
-### 🌦️ Météo
+<a id="weather"></a>
+
+### Météo
 
 Le widget Météo affiche les informations météorologiques actuelles
 directement sur le bureau.
@@ -426,7 +243,9 @@ sélectionnables.
 Le widget Météo propose les styles **Minimal**, **Clean** et **Glow** et
 peut être positionné et verrouillé indépendamment.
 
-### 📅 Calendrier
+<a id="calendar"></a>
+
+### Calendrier
 
 Le widget Calendrier offre un aperçu compact des rendez-vous à venir
 directement sur le bureau.
@@ -494,7 +313,9 @@ peuvent être obsolètes et supprime l'avertissement dès que toutes les
 sources configurées ont été actualisées avec succès. Les événements en
 cache sont conservés pendant la session actuelle.
 
-### 🌐 Web
+<a id="web"></a>
+
+### Site web
 
 Le widget Web intègre directement sur le bureau un site configuré grâce
 à **Microsoft WebView2**.
@@ -515,12 +336,11 @@ Le widget Web intègre directement sur le bureau un site configuré grâce
 -   États de chargement/erreur localisés ; fenêtres contextuelles et
     téléchargements bloqués
 
-Wallpaper Control ne lit ni ne stocke **aucun mot de passe de site
-Web**. Les identifiants et sessions sont gérés par le profil WebView2.
-Le widget Web reste intégré à la gestion existante d'Afficher le bureau
-et du plein écran.
+WebView2 conserve cookies et sessions dans un profil de navigateur persistant ; des identifiants peuvent également y rester. WallpaperControl ne fournit pas son propre coffre de mots de passe. Le widget prend en charge Afficher le bureau et la gestion du plein écran.
 
-### ℹ️ Informations sur le fond d'écran
+<a id="wallpaper-info"></a>
+
+### Info du fond d’écran
 
 Le widget compact Informations sur le fond d'écran peut afficher le nom
 du fond actuel, son nombre d'affichages et le nombre total de fonds
@@ -531,10 +351,9 @@ virgules peuvent être masqués uniquement dans le nom affiché. Les noms
 longs sont automatiquement raccourcis. Le widget prend en charge
 **Minimal**, **Clean** et **Glow**.
 
-### 📦 Suivi des colis
+<a id="packages"></a>
 
-Wallpaper Control 2.1.0 ajoute un widget de bureau natif pour le suivi
-des envois.
+### Suivi des colis
 
 -   Suivi via **Ship24**
 -   Ajout, renommage, modification et suppression des envois
@@ -573,17 +392,11 @@ reconnus localement et ne consomment pas de requêtes Ship24. Les détails
 en direct restent disponibles sur Amazon. Ces envois peuvent être
 marqués manuellement comme livrés et ce marquage peut être annulé.
 
-Lorsque le mode **Fond d'écran vidéo** est actif, les widgets
-**Informations sur le fond d'écran** et **Fond d'écran suivant** sont
-temporairement masqués, car ils concernent les fonds d'écran fixes. Ils
-réapparaissent automatiquement lors du retour au diaporama d'images
-s'ils sont activés. Leurs paramètres et positions sont conservés.
+Un colis livré rejoint le groupe des colis livrés après minuit au début du jour suivant ; il y reste consultable.
 
-Lorsque le mode **Fond d'écran vidéo** est actif, les widgets **Informations sur le fond d'écran** et **Fond d'écran suivant** sont temporairement masqués, car ils concernent les fonds d'écran fixes. Ils réapparaissent automatiquement lors du retour au diaporama d'images s'ils sont activés. Leurs paramètres et positions sont conservés.
+<a id="twitch"></a>
 
-Les colis livrés ne passent dans la rubrique « Livrés » **qu’à partir de minuit le lendemain**. Les diagnostics d’actualisation détaillent davantage les réponses Ship24 et les résultats enregistrés.
-
-### 📺 Twitch
+### Twitch
 
 Le widget Twitch affiche les chaînes que vous suivez et qui sont
 actuellement en direct.
@@ -609,37 +422,23 @@ actuellement en direct.
 L'authentification Twitch utilise le flux public par code d'appareil et
 ne demande que l'autorisation nécessaire pour lire les chaînes suivies.
 
-### 📝 Notes et rappels
+<a id="notes"></a>
 
-Le widget Notes et rappels permet de gérer localement des tâches et
-rappels directement sur le bureau. Les entrées peuvent contenir un
-titre, une description ainsi qu'une date et une heure facultatives, et
-peuvent être créées, modifiées, terminées, supprimées et rouvertes.
+### Notes et rappels
 
-Choisissez aucune répétition, quotidienne, mensuelle, annuelle ou personnalisée, avec un nombre positif de jours, semaines, mois ou années. Les échéances sont calculées depuis la date de référence initiale pour éviter les décalages dus aux fins de mois et années bissextiles. L’heure locale est conservée lors des changements d’heure ; les intervalles invalides et dépassements de date sont refusés.
+Créez, modifiez, terminez, rouvrez ou supprimez des tâches avec titre, description et date/heure facultative. Répétition : aucune, quotidienne, mensuelle, annuelle ou intervalle positif en jours, semaines, mois ou années. Le calcul conserve la référence initiale pour éviter une dérive aux fins de mois et années bissextiles ; dates/intervalles invalides refusés.
 
-Les tâches récurrentes ne sont affichées et comptées qu’à partir de leur échéance. Les tâches en retard restent visibles jusqu’à leur achèvement ; la prochaine échéance future reste ensuite masquée. Les tâches terminées aujourd’hui sont regroupées avec leur heure dans **Terminées aujourd'hui**. Les suffixes et l’icône de répétition quotidienne sont supprimés des lignes. Le gestionnaire et l’éditeur prennent en charge ces options ; le contraste des cases désactivées en thème sombre, la disposition DPI et les textes des cinq langues sont améliorés.
+Les tâches récurrentes apparaissent à échéance, les tâches en retard restent jusqu’à leur achèvement. Celui-ci programme la prochaine occurrence future. Les tâches terminées aujourd’hui sont regroupées avec leur heure. Les rappels s’affichent à l’échéance ou 5/10 minutes avant, sans prendre le focus ; le plein écran les diffère. Terminer, Fermer et Plus tard/report sont disponibles ; états de rappel/report conservés au redémarrage. Le contenu défile sous un en-tête fixe, avec hauteur maximale réglable. Les données JSON locales disposent de sauvegardes et d’une protection des fichiers endommagés. Ce gestionnaire est distinct du [Petit mot](#pinned-notes).
 
-Des rappels contextuels peuvent être déclenchés **à l'échéance** ou **5
-/ 10 minutes avant**, y compris pour les tâches récurrentes. Ils
-s'affichent au-dessus des fenêtres normales sans prendre le focus. En
-plein écran, les rappels sont différés jusqu'à la fin du mode plein
-écran. Le texte complet de la note est affiché et les contenus longs
-peuvent défiler.
+<a id="pinned-notes"></a>
 
-Les rappels proposent **Terminé**, **Fermer** et l'action contextuelle
-**Plus tard**. Si plusieurs options sont disponibles, Plus tard ouvre un
-menu de sélection ; s'il n'en reste qu'une, elle est appliquée
-directement. L'état des rappels et des reports est conservé après un
-redémarrage.
+### Petit mot
 
-La présentation compacte réduit l'espace nécessaire aux entrées courtes.
-Les données sont stockées localement en JSON avec écriture atomique,
-sauvegarde et protection des fichiers endommagés. Les notes existantes
-restent compatibles. Le widget prend en charge **Minimal**, **Clean** et
-**Glow**.
+Activez la création de messages dans **Widgets → Petit mot**, puis **Laisser un message …**. Plusieurs notes indépendantes imitent du papier manuscrit à coin replié avec une punaise de couleur aléatoire. Déplacez chaque note ; double-cliquez sur le papier pour la modifier, cliquez sur la punaise pour la retirer. Entrée enregistre/épingle ; Maj+Entrée insère un saut de ligne. Le texte revient à la ligne et rétrécit jusqu’à un minimum lisible ; un texte trop long est refusé plutôt que coupé. Messages, positions et couleurs persistent. La capacité dépend des zones de travail et du DPI Windows ; moins d’espace ne supprime pas les notes existantes. Ce sont des messages persistants, sans échéance.
 
-### 🎮 PriceWatch
+<a id="pricewatch"></a>
+
+### PriceWatch
 
 - Rechercher des jeux, les ajouter ou les retirer d’une liste persistante ; pochettes et défilement des titres longs.
 - Détails redimensionnables avec développeur, éditeur et date de sortie ; taille mémorisée et verrouillable.
@@ -649,10 +448,12 @@ restent compatibles. Le widget prend en charge **Minimal**, **Clean** et
 - Actualisation manuelle avec conservation des prix en cas d’échec ; contrôle automatique à **08:00 et 20:00** lorsque le programme et le widget fonctionnent, rattrapage au démarrage si nécessaire.
 - Notifications Windows au prix cible, suppression persistante des doublons ; surveillance et notifications configurables séparément.
 - Historique sur **7, 30 et 90 jours**, filtres de boutiques propres au graphique, courbes lissées, couleurs, légende, ligne de prix cible et détails des points par infobulle ou clavier.
-- Distinction des prix historiques fournis, observations locales et dernier prix relevé ; stockage supplémentaire des observations dans SQLite et mode de test hors ligne séparé.
+- Distinction des prix historiques fournis, observations locales et dernier prix relevé ; stockage supplémentaire des observations dans SQLite.
 - Styles **Minimal**, **Clean**, **Glow** et adaptation DPI.
 
-### 📰 Flux RSS/Atom
+<a id="feeds"></a>
+
+### Flux
 
 - Flux RSS et Atom avec images et aperçu des articles
 - Gestion de plusieurs sources ; affichage d’un flux ou de tous les flux
@@ -660,16 +461,20 @@ restent compatibles. Le widget prend en charge **Minimal**, **Clean** et
 - Filtres : jour, semaine, mois ou toutes les entrées
 - Intervalles d’actualisation réglables et notifications facultatives par flux, signalées par une cloche dans la gestion
 
-### 🎵 Lecture en cours
+<a id="now-playing"></a>
+
+### Lecture en cours
 
 - Pochette, titre, artiste, album et progression des sessions multimédias Windows compatibles
 - Précédent, lecture/pause et suivant ; sélection automatique ou manuelle de la source
 - Réglage facultatif du volume système avec la molette
-- Meilleure détection des pochettes et noms d’applications lisibles au lieu d’identifiants techniques
+- Détection des pochettes et noms d’applications lisibles au lieu d’identifiants techniques
 - Affichage stable lors des changements de piste ; délai de cinq secondes avant masquage après disparition d’une session
 - Si le masquage sans session est activé, les erreurs multimédias disparaissent aussi après cinq secondes ; une nouvelle session réaffiche le widget
 
-### 📋 Presse-papiers
+<a id="clipboard"></a>
+
+### Presse-papiers
 
 - Conserver 5, 10, 20 ou 50 textes **uniquement en RAM** ; l’historique de texte est effacé à la désactivation ou à la fermeture
 - Capturer les images compatibles du presse-papiers, notamment les captures avec Impr. écran ou Win + Maj + S
@@ -683,22 +488,9 @@ restent compatibles. Le widget prend en charge **Minimal**, **Clean** et
 - La collecte continue pendant la pause automatique en plein écran ; le widget reste utilisable lorsque d’autres dialogues sont ouverts
 - Respect des indicateurs de confidentialité Windows pris en charge, sans détection fiable des mots de passe
 
-### 🚀 Lanceur rapide
+<a id="email"></a>
 
-Plusieurs widgets indépendants, dossiers imbriqués et mini-lanceurs, lancements multiples, déplacement/copie entre widgets et conversion dossier/widget : consultez les nouveautés de la version 2.8.0 ci-dessus.
-
-- Lancer programmes, fichiers, dossiers et URL avec détection automatique des icônes
-- Arguments EXE facultatifs ; modifier, supprimer et réorganiser les entrées
-- Icônes seules ou accompagnées des noms, sur 2 à 6 colonnes
-- Glisser-déposer depuis le bureau et le menu Démarrer, même si la position du widget est verrouillée
-- Les raccourcis Windows importés sont gérés comme des copies distinctes ; les originaux peuvent être supprimés
-
-- Découvrir les icônes des sites et les conserver localement pour une utilisation hors ligne ; afficher un globe si aucune icône n’est disponible
-- Choisir une image PNG, JPG, ICO ou WEBP, ou rétablir l’icône du site ; l’image est copiée localement et reste disponible si l’original est déplacé
-- Prévisualiser les icônes pendant la modification et utiliser les noms suggérés sans écraser les noms personnalisés
-- Un petit globe distingue les sites web des applications
-
-### ✉️ Surveillance des e-mails
+### Veille des e-mails
 
 Activez le widget, configurez un compte IMAP, ajoutez des règles et enregistrez. Le test de connexion permet de vérifier les paramètres avant la surveillance.
 
@@ -715,33 +507,68 @@ Activez le widget, configurez un compte IMAP, ajoutez des règles et enregistrez
 
 L’accès est en lecture seule : aucun message n’est marqué comme lu, déplacé ou supprimé. Utilisez le nom de serveur officiel du fournisseur et un certificat valide. Les identifiants sont protégés pour votre utilisateur Windows ; aucune archive locale des e-mails n’est créée.
 
-### Fond d'écran suivant
+<a id="next-wallpaper"></a>
+
+### Fond suivant
 
 Le widget Fond d'écran suivant fournit un bouton compact permettant de
 passer immédiatement au fond d'écran suivant.
 
 Il propose les styles **Minimal**, **Clean** et **Glow**. Les
 changements sont immédiatement visibles dans l'aperçu en direct et le
-style choisi est mémorisé entre les sessions. Les configurations
-existantes continuent d'utiliser l'apparence **Minimal** par défaut.
+style choisi est mémorisé entre les sessions. Le style par défaut est **Minimal**.
 
 Il peut être positionné et verrouillé indépendamment des autres widgets
 et utilise la même logique de changement et de transition que
 l'application principale.
 
-## 🔔 Notifications
+<a id="launcher"></a>
 
-Les sons de notification sont réglables **séparément pour Twitch, le suivi des colis, les flux et les notes et rappels**. Des sons supplémentaires, le son Windows par défaut et l’option Désactivé sont proposés. Les notifications Twitch indiquent directement le nom de la chaîne, par exemple « Gronkh est en direct ».
+## Lanceur rapide 2.0
 
-Wallpaper Control utilise un système de notifications commun pour Notes
-et rappels, le suivi des colis, les flux et Twitch.
+### Cibles et importation
 
-Lorsque plusieurs notifications Twitch ou de colis
-arrivent ensemble, elles sont affichées successivement avec l'action de
-clic appropriée. Les notifications en attente devenues obsolètes
-expirent après deux minutes.
+Lancez programmes, raccourcis Windows, fichiers, dossiers et sites HTTP/HTTPS. Les programmes directs acceptent arguments et répertoire de travail facultatifs ; les raccourcis conservent leurs paramètres intégrés. Importez depuis le bureau, l’Explorateur ou le menu Démarrer par glisser-déposer. Modifiez, dupliquez, supprimez et réorganisez les entrées.
 
-## 📊 Statistiques
+### Widgets indépendants et apparence
+
+Créez, activez/désactivez, renommez, dupliquez et supprimez des lanceurs dans la gestion des widgets. Désactiver masque sans supprimer les entrées. Chaque widget possède titre, position, dimensions, apparence et verrouillage. Masquez le titre, affichez seulement les icônes ou aussi les noms ; tailles d’icônes 24/32/48/64. Disposition automatique et dimensions indépendantes sont possibles. Le réglage reste **2–6 colonnes** ; un widget étroit peut en afficher moins, avec défilement si nécessaire. L’ancienne limite de 100 entrées ne s’applique plus au document 2.0 actif, mais les validations et budgets de ressources restent en vigueur : pas de capacité illimitée. La suppression de tout le widget et de ses entrées demande une confirmation portant son nom ; les autres widgets restent intacts.
+
+### Dossiers et mini-lanceurs
+
+Créez des dossiers imbriqués explicitement ou maintenez un lanceur simple sur le centre d’un autre pour les regrouper ; le bord sert à réordonner. Les dossiers ouvrent une cascade de mini-fenêtres reliées ; revenez au parent et glissez entre niveaux. Modifiez, dupliquez ou supprimez un dossier, en conservant éventuellement son contenu dans le parent. **Seul un dossier réduit de deux entrées à une par une suppression ou un déplacement réel est dissous**, en remontant l’entrée restante. Les dossiers vides ou déjà à une entrée ne sont pas dissous au chargement, à l’ajout ou à la copie.
+
+### Lancements multiples
+
+Un clic exécute une liste ordonnée de façon asynchrone, sans bloquer l’interface. Ajoutez des cibles par glisser-déposer ; modifiez, dupliquez, retirez ou réordonnez les tâches dans l’éditeur. Chaque tâche peut attendre après son traitement, sauf la dernière ; échecs et sauts utilisent aussi ce délai si la séquence continue. Continuer après erreur est le défaut ; arrêter sur erreur est facultatif. Progression, infobulles et bilan indiquent les tâches lancées, ignorées, échouées ou non exécutées. Des clics répétés ne lancent pas deux fois la même séquence ; des séquences indépendantes peuvent fonctionner simultanément. Les modifications valent pour l’exécution suivante. Supprimer le widget propriétaire ou quitter annule les lancements/attentes restants, **sans arrêter les programmes déjà lancés**.
+
+Ignorer les programmes en cours est activé pour les nouvelles tâches. Le contrôle fiable se limite aux chemins d’exécutables directs ; arguments/profils ne sont pas comparés et l’identité des processus des raccourcis n’est pas déduite. Si l’état est inaccessible/inconnu, la cible est lancée.
+
+### Glisser-déposer et conversions
+
+Déplacez dans un widget, entre dossiers/mini-lanceurs ou entre widgets indépendants. Sans touche : déplacer ; **Ctrl** : copier ; **Échap** : annuler. Changez Ctrl pendant le geste ; le retour visuel distingue les modes. Les dossiers imbriqués et lancements multiples sont copiés intégralement avec des identités indépendantes ; les ressources immuables d’icônes/raccourcis peuvent être partagées. Le déplacement sortant entre widgets et la conversion d’un propriétaire occupé sont bloqués pendant sa séquence ; une copie est une autre opération et ne doit pas l’arrêter.
+
+Transformez un dossier en lanceur indépendant ou déplacez un lanceur dans un autre sous forme de dossier. Contenu et apparence pertinente sont conservés ; la position cible peut être adaptée. Les dossiers/widgets vides ou à une entrée sont des conversions valides, sans aplatissement automatique. La source n’est retirée qu’après réussite.
+
+### Icônes et noms
+
+Les icônes de programme sont détectées automatiquement. Celles des sites sont téléchargées et mises en cache localement, avec une icône de remplacement si nécessaire. Choisissez PNG, JPG, ICO ou WEBP ; images et raccourcis importés deviennent des copies locales gérées. Prévisualisez les icônes et acceptez éventuellement les noms suggérés sans écraser vos propres noms. Les icônes/noms automatiques utilisent le réseau ; voir [Confidentialité](#privacy).
+
+<a id="android"></a>
+
+## Android Remote
+
+WallpaperControl Remote **1.1.7** nécessite Android 12+ ARM64 ; son interface est actuellement allemande. Installez l’APK en mise à jour sans désinstallation pour conserver l’association.
+
+Sur le PC, activez WallpaperControl Remote dans les réglages généraux et choisissez un adaptateur physique privé ; le serveur HTTPS local est désactivé par défaut. Associez par QR, comparez les codes et confirmez sur le PC. Une règle de pare-feu Windows limitée est facultative. Renommez/révoquez les appareils et leurs droits, dont le droit distinct de désactiver le mode Visiteur.
+
+Commandez mode Visiteur, pause/reprise, image suivante, intervalle, aléatoire, affichage et vidéo configurée. L’état est synchronisé ; association et reconnexion résistent aux interruptions réseau/hôte. Recherche locale, aide à l’adresse manuelle, diagnostic et licences sont inclus. Les widgets Android 1×1 et 2×1 activent le mode Visiteur ; désactiver exige état récent, droit et confirmation. États hors ligne/inconnus/périmés visibles ; pas de rejeu aveugle des échecs.
+
+Épinglage du certificat TLS et accès propres à chaque appareil protègent la liaison. Secrets Windows sous DPAPI, identifiants Android sous SecureStorage/Keystore. Il s’agit du réseau local, pas d’un bureau distant dans le cloud.
+
+<a id="statistics"></a>
+
+## Statistiques
 
 Wallpaper Control conserve des statistiques persistantes sur les fonds
 d'écran affichés par son diaporama.
@@ -763,21 +590,21 @@ Le tableau de bord des statistiques peut afficher :
 Les statistiques sont stockées localement et conservées après le
 redémarrage de l'application.
 
-Wallpaper Control conserve le fichier de statistiques précédent comme
-sauvegarde. Si le fichier principal ne peut pas être chargé,
-l'application peut automatiquement utiliser la sauvegarde tout en
-conservant les fichiers endommagés en vue d'une éventuelle récupération.
-Les statistiques sont écrites via des fichiers temporaires uniques afin
-de réduire le risque de collisions ou de remplacements incomplets.
+Les statistiques sont chargées avant les composants qui peuvent les enregistrer au démarrage. Les dates initiales de suivi sont conservées, sans inventer des périodes antérieures. Une sauvegarde valide peut remplacer une lecture principale endommagée, avec avertissement sur les comptes récents éventuellement absents. Les originaux endommagés sont protégés. Si aucune source n’est lisible/valide, les statistiques restent indisponibles et les écritures sont bloquées au lieu d’enregistrer un état vide. Les échecs de sauvegarde sont signalés ; des changements récents peuvent rester en mémoire. Suppression individuelle/réinitialisation avec confirmation. L’historique perdu n’est pas reconstitué automatiquement ; aucune récupération universelle n’est garantie.
 
-Les statistiques temporelles et le suivi des réapparitions commencent
-lors de la première initialisation des données correspondantes. Les
-données historiques antérieures ne sont pas reconstruites.
+<a id="windows"></a>
 
-L'historique récent des fonds d'écran reste lié à la session et est
-effacé lorsque Wallpaper Control est complètement fermé.
+## Intégration Windows et raccourcis
 
-## 🗑️ Écarter des fonds d'écran
+La fenêtre sépare fond d’écran, widgets, paramètres et informations sur l’application. Choisissez thème système, clair ou sombre, opacité et position mémorisée. Taille fixe adaptée au DPI, avec réduction. Le fonctionnement dans la zone de notification laisse l’application active ; la fermeture vers cette zone fait que X masque seulement. Double-clic sur l’icône pour restaurer, Quitter pour arrêter complètement.
+
+Démarrage Windows facultatif et gestionnaire de fichiers par défaut sont pris en charge. Une instance principale par utilisateur Windows. À la sortie, la gestion native du fond d’écran est rétablie.
+
+Les raccourcis globaux commandent fond suivant, pause/reprise, ouverture de l’emplacement du fichier et exclusion. Ils sont personnalisables/désactivables ; doublons et refus Windows sont signalés. Exclusion par défaut : Ctrl+Alt+Maj+R. L’historique récent est limité à la session, permet ouverture et aperçu et s’efface à la sortie complète.
+
+<a id="reject-history"></a>
+
+### Écarter des fonds d’écran
 
 Le fond d'écran actuel ne vous plaît pas ?
 
@@ -793,13 +620,15 @@ ou être configurée comme dossier global d'écartement.
 Vous avez écarté la mauvaise image par erreur ? La dernière action peut
 être annulée pendant la session actuelle.
 
-## 🕹️ Contrôle externe
+<a id="external-control"></a>
+
+### Contrôle externe
 
 Wallpaper Control peut recevoir des commandes d'applications externes,
 de scripts, de raccourcis ou d'outils de bureau pendant son
 fonctionnement.
 
-### Fond d'écran suivant
+#### Fond d'écran suivant
 
 La commande suivante est prise en charge :
 
@@ -825,7 +654,7 @@ Cela permet d'intégrer Wallpaper Control à des scripts personnalisés,
 lanceurs, outils d'automatisation ou autres applications de bureau sans
 ouvrir la fenêtre principale.
 
-### État du widget Horloge
+#### État du widget Horloge
 
 Les applications externes peuvent déterminer si l'horloge native de
 Wallpaper Control est activée en lisant :
@@ -855,142 +684,122 @@ La valeur du Registre représente le paramètre enregistré du widget. Les
 modifications d'aperçu effectuées lorsque la fenêtre des paramètres est
 ouverte ne sont appliquées définitivement qu'après enregistrement.
 
-## 🩺 Diagnostic
+<a id="updates"></a>
 
-Wallpaper Control comprend une journalisation légère destinée aux
-erreurs et défaillances inattendues.
+### Recherche de mises à jour
 
--   Le **widget de suivi des colis** se connecte à Ship24 pour les
-    envois pris en charge. La clé API Ship24 est protégée pour
-    l'utilisateur Windows actuel via DPAPI. Les envois Amazon Logistics
-    DE/TBA pris en charge sont gérés localement et n'utilisent pas de
-    requêtes Ship24.
--   Le **widget Twitch** se connecte directement à Twitch pour
-    authentifier l'utilisateur et récupérer les chaînes suivies
-    actuellement en direct ainsi que leurs images de profil. Les jetons
-    OAuth sont protégés pour l'utilisateur Windows actuel via DPAPI.
+Wallpaper Control peut rechercher de nouvelles versions dans GitHub
+Releases tout en laissant à l'utilisateur le contrôle des mises à jour.
 
-Les journaux ne sont créés qu'en cas de besoin et sont stockés dans :
+-   Vérification manuelle disponible dans les paramètres
+-   Vérification automatique optionnelle à chaque démarrage de Wallpaper
+    Control
+-   Tant que l'application reste ouverte, les vérifications automatiques
+    se répètent toutes les 24 heures
+-   Des boîtes de dialogue dédiées affichent la version installée et la
+    dernière version disponible
+-   La page de la version peut être ouverte directement lorsqu'une
+    nouvelle version est disponible
+-   Les vérifications automatiques peuvent être désactivées dans les
+    paramètres
+-   Wallpaper Control **ne télécharge ni n'installe jamais les mises à
+    jour automatiquement**
 
-``` text
-%APPDATA%\WallpaperControl\Logs
-```
+Si la version installée est déjà à jour, les vérifications automatiques
+restent silencieuses. Les vérifications manuelles donnent toujours un
+retour.
 
-Le fichier journal principal est :
+<a id="notifications"></a>
 
-``` text
-wallpaper-control.log
-```
+## Notifications
 
-La journalisation est destinée au dépannage et ne nécessite aucune
-configuration supplémentaire en utilisation normale.
+Les sons de notification sont réglables **séparément pour Twitch, le suivi des colis, les flux et les notes et rappels**. Des sons supplémentaires, le son Windows par défaut et l’option Désactivé sont proposés. Les notifications Twitch indiquent directement le nom de la chaîne, par exemple « Gronkh est en direct ».
 
-## 🌍 Langues
+Wallpaper Control utilise un système de notifications commun pour Notes
+et rappels, le suivi des colis, les flux et Twitch.
 
-Wallpaper Control comprend actuellement :
+Lorsque plusieurs notifications Twitch ou de colis
+arrivent ensemble, elles sont affichées successivement avec l'action de
+clic appropriée. Les notifications en attente devenues obsolètes
+expirent après deux minutes.
 
--   🇩🇪 Allemand
--   🇬🇧 Anglais
--   🇫🇷 Français
--   🇪🇸 Espagnol
--   🇯🇵 Japonais
+<a id="requirements"></a>
 
-La langue de l'interface peut être modifiée directement dans les
-paramètres de l'application.
+## Configuration requise
 
-Les textes et le format des dates des widgets suivent la langue
-sélectionnée.
+- **Windows x64 :** minimum de l’installateur Windows 10 version 1809 (build 17763). Windows 11 testé ; compatibilité Windows 10 visée mais non testée personnellement pour cette version. Pas de garantie universelle matériel/moniteurs/DPI.
+- .NET 10 inclus, sans installation séparée de sa runtime.
+- Le widget Web nécessite Microsoft Edge WebView2 Runtime ; une absence est signalée. Elle est distincte de .NET.
+- Le moteur vidéo Standard utilise la runtime native fournie et figée ; pilotes, codecs et matériel influencent vidéo et capteurs.
+- Installation pour l’utilisateur actuel sans droits administrateur. Certains capteurs ou la configuration facultative du pare-feu peuvent exiger des droits supplémentaires.
+- Android Remote : Android 12+ (API 31), ARM64, PC accessible sur le réseau local.
 
-## 💻 Configuration requise
+<a id="install"></a>
 
--   **Windows 11 :** pris en charge et testé
--   **Windows 10 :** devrait être compatible, actuellement non testé
--   Windows 64 bits
--   Aucune installation séparée de .NET requise
+## Installation et mise à niveau
 
-## 🚀 Installation
+1. Téléchargez l’**installateur Windows x64 de la version actuelle** ci-dessus ; comparez éventuellement SHA-256.
+2. Quittez toutes les copies depuis la zone de notification. X peut ne faire que masquer.
+3. Lancez l’installation pour votre utilisateur ; raccourci bureau facultatif.
+4. Démarrez depuis le menu Démarrer ou le raccourci. Lancement en fin d’installation facultatif et décoché par défaut.
 
-La **méthode d'installation officielle** de Wallpaper Control est
-l'installateur Windows x64 fourni avec chaque version.
+Dossier : `%LOCALAPPDATA%\Programs\Wallpaper Control`. L’identité stable de l’installateur conserve la continuité des mises à niveau. Réglages/statistiques sont conservés ; un démarrage automatique activé est redirigé vers l’EXE installé, une entrée absente/vide reste désactivée. Les nouveaux utilisateurs l’activent dans l’application. La désinstallation enlève programme/raccourcis et uniquement son propre démarrage automatique, mais conserve réglages/statistiques. Les dossiers portables restent intacts. Sauvegardez le profil complet avant une mise à niveau ; voir [Restauration](#recovery).
 
-1.  Téléchargez `WallpaperControl-2.0.2-Setup-x64.exe` depuis la
-    dernière version GitHub.
-2.  Fermez complètement toute instance existante de Wallpaper Control
-    depuis la zone de notification avant l'installation ou la mise à
-    niveau.
-3.  Lancez l'installateur.
-4.  Sélectionnez éventuellement un raccourci sur le Bureau pendant
-    l'installation.
-5.  Lancez Wallpaper Control depuis le menu Démarrer ou le raccourci du
-    Bureau.
+<a id="recovery"></a>
 
-Wallpaper Control est installé pour l'utilisateur Windows actuel et **ne
-nécessite pas de droits d'administrateur**.
+## Protection des données et restauration du lanceur
 
-L'installateur contient le **runtime .NET** requis, aucune installation
-séparée de .NET n'est donc nécessaire. Un raccourci dans le menu
-Démarrer est créé automatiquement, tandis que celui du Bureau est
-optionnel.
+Les données 2.0 saines s’ouvrent sans remigration. La reprise des anciennes données demande examen/confirmation et conserve originaux protégés et sauvegardes locales. Les structures sont enregistrées immédiatement après confirmation du succès par l’application. Ne supprimez ni preuves de récupération ni ressources gérées pour contourner un avertissement.
 
-Lors de la mise à niveau d'une installation existante, les paramètres et
-statistiques sont conservés. Si le démarrage automatique était déjà
-activé, son entrée est mise à jour avec le chemin de l'application
-installée.
+L’assistant diagnostique les incohérences et propose des points vérifiés adaptés, s’ils existent. Examinez l’état cible et confirmez explicitement ; les preuves inconnues/étrangères restent bloquées. Conservez une sauvegarde complète des réglages, ressources et fichiers de récupération. Aucune absence absolue de perte ni récupération universelle n’est promise.
 
-La désinstallation supprime l'application et ses raccourcis tout en
-conservant les paramètres et statistiques de l'utilisateur pour une
-réutilisation ultérieure.
+Les anciennes versions ne représentent pas toujours dossiers, lancements multiples, widgets indépendants et points de récupération. Démarrer un ancien EXE **n’est pas un retour sans perte**. Il faut une sauvegarde complète correspondante et une procédure distincte ; des modifications ultérieures peuvent être perdues. Ne mélangez pas anciens programmes et nouvelles données et ne les réinitialisez pas automatiquement.
 
-L'installateur n'est actuellement **pas signé numériquement**. Windows
-peut donc afficher un avertissement de sécurité lors de son lancement.
+<a id="privacy"></a>
 
-## 🔒 Confidentialité
+## Confidentialité
 
-Les **textes** du presse-papiers restent en RAM et sont effacés à la désactivation ou à la fermeture. Les **captures sont enregistrées localement**, avec conservation facultative après redémarrage (activée par défaut). Capture, durée et nombre sont configurables. Les indicateurs de confidentialité Windows pris en charge sont respectés, mais les mots de passe ne peuvent pas être identifiés de façon fiable.
+Aucun compte central WallpaperControl n’est nécessaire pour les fonctions locales. Les services facultatifs ont leurs propres conditions d’accès. Les données appartiennent à l’utilisateur Windows actuel ; stockage local ne signifie **ni chiffrement intégral, ni absence de réseau**.
 
-Le Lanceur rapide conserve localement les cibles, raccourcis importés et icônes web. La découverte des icônes et noms nécessite des requêtes aux sites saisis ; les images personnalisées sont copiées localement. La surveillance des e-mails se connecte à votre serveur IMAP, protège les mots de passe pour l’utilisateur Windows et ne modifie pas les messages du serveur. Elle ne crée pas d’archive locale des e-mails.
+- **Réglages et contenu :** Registre/dossiers applicatifs contiennent widgets, cibles du lanceur, icônes/raccourcis, sauvegardes, petits mots, notes/rappels, statistiques, suivi/prix et historique de notifications. Les sauvegardes peuvent être sensibles. Petits mots et tâches ont des stockages distincts.
+- **Presse-papiers :** texte en RAM uniquement ; captures PNG locales avec durée/conservation réglables. Capture et conservation au redémarrage actives par défaut (20 images, 24 heures). Indicateurs de confidentialité Windows pris en compte si disponibles ; mots de passe non détectables avec fiabilité. Supprimer une capture enlève son fichier.
+- **PriceWatch :** requêtes authentifiées vers `https://api.nightmahr.de/`, avec IsThereAnyDeal comme source déclarée. Titres recherchés, identifiants de jeux et choix de boutiques/historique y sont envoyés ; illustrations depuis les hôtes retournés. Le bureau n’interroge pas directement les sept boutiques pour leurs prix. Identifiants protégés pour l’utilisateur Windows ; observations/historique locaux, notamment SQLite.
+- **Flux :** requêtes vers URL RSS/Atom et hôtes d’images d’articles. Vignettes en mémoire, historique de notifications local. Un widget local ne rend pas les articles privés.
+- **Météo :** Open-Meteo reçoit la localisation configurée/recherchée, sans clé API.
+- **Calendrier :** lecture des URL ICS configurées ; adresses privées protégées par DPAPI, événements pouvant rester en cache de session. Les fournisseurs reçoivent les requêtes.
+- **Twitch :** autorisation OAuth/appareil, API et images Twitch pour les chaînes suivies en direct. Jetons protégés pour l’utilisateur ; déconnectez/révoquez si nécessaire.
+- **Colis :** Ship24 reçoit les demandes prises en charge et l’identifiant API configuré/protégé. Les numéros Amazon Logistics DE/TBA reconnus sont classés localement, sans Ship24 ; ouvrir les détails en direct contacte Amazon dans le navigateur.
+- **Web :** WebView2 contacte site et ressources tierces et conserve cookies/sessions dans un profil local persistant. Ne supposez pas l’anonymat ni l’absence d’identifiants. L’application n’implémente pas son propre coffre de mots de passe. Popups, téléchargements et demandes d’autorisations bloqués.
+- **Mises à jour et lanceur :** recherche facultative sur GitHub, sans téléchargement/installation automatique. Icônes et noms automatiques contactent les sites saisis et les hôtes d’images candidats ; images importées copiées localement.
+- **E-mails :** connexion IMAP avec mot de passe/mot de passe d’application protégé pour l’utilisateur. Affichage/notifications des correspondances, sans modifier les messages du serveur ni créer d’archive locale de courriels. Règles et points de synchronisation locaux. Pas d’OAuth ni de comptes multiples annoncés.
+- **Android Remote :** serveur HTTPS activé explicitement, découverte locale et appareils associés échangent commandes/état. DPAPI Windows et SecureStorage/Keystore Android protègent les secrets stockés ; réseau et pare-feu restent à configurer avec soin.
+- **Diagnostic :** journaux/exports locaux peuvent contenir chemins, état technique et erreurs malgré des masquages ciblés. Vérifiez avant partage ; aucun envoi public automatique n’est impliqué.
 
-Wallpaper Control stocke localement sur votre ordinateur ses paramètres, les statistiques de fonds d'écran, les notes et les rappels.
+<a id="languages"></a>
 
-Aucun compte Wallpaper Control n'est requis.
+## Langues
 
-La plupart des fonctions, notamment la gestion des fonds d'écran, le diaporama, les transitions, la détection du plein écran et les statistiques, fonctionnent entièrement en local.
+Interface et widgets : **allemand, anglais, français, espagnol et japonais**. Choisissez la langue dans les paramètres ; textes et dates la suivent lorsqu’ils le permettent. L’application Android 1.1.7 reste en allemand.
 
-Certaines fonctions optionnelles nécessitent une connexion Internet :
+<a id="development"></a>
 
--   Le **widget Météo** se connecte à Open-Meteo pour récupérer les informations météorologiques.
--   Le **widget Calendrier** se connecte aux adresses iCalendar / ICS configurées. Les adresses ICS privées sont protégées pour l'utilisateur Windows actuel via DPAPI. L'accès au calendrier est en lecture seule.
--   La **vérification des mises à jour** optionnelle se connecte à GitHub Releases. Les vérifications automatiques peuvent être désactivées et Wallpaper Control ne télécharge ni n'installe jamais de mise à jour automatiquement.
--   Le **widget Web** se connecte au site configuré et utilise un profil Microsoft WebView2 persistant pour les cookies et les sessions. Wallpaper Control ne lit ni ne stocke les mots de passe des sites.
--   Le **widget de suivi des colis** se connecte à Ship24 pour les envois pris en charge. La clé API Ship24 est protégée pour l'utilisateur Windows actuel via DPAPI. Les envois Amazon Logistics DE/TBA pris en charge sont gérés localement et n'utilisent pas de requêtes Ship24.
--   Le **widget Twitch** se connecte directement à Twitch pour authentifier l'utilisateur et récupérer les chaînes suivies actuellement en direct ainsi que leurs images de profil. Les jetons OAuth sont protégés pour l'utilisateur Windows actuel via DPAPI.
+## Développement et documentation
 
-Les journaux de diagnostic sont stockés localement et ne sont créés qu'en cas de besoin pour le dépannage.
+C# / .NET 10 / Windows Forms, Windows/COM natif et WebView2. Code source et contributions sont bienvenus.
 
-## 🛠️ Développé avec
+- [Tests et analyseurs](TESTING.md), [outil de régression](WallpaperControl.RegressionTests/README.md).
+- [Construction de l’installateur et tests isolés](installer/README.md).
+- [Exigences/preuves du lanceur](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validation de version](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+- [Historique](CHANGELOG.md), [notes de version](docs/release-notes-2.8.0.md), [audit des README](docs/README_2_8_0_AUDIT_REPORT.md). Les rapports historiques gardent leur portée initiale et ne définissent pas les fonctions actuelles.
 
--   C#
--   .NET 10
--   Windows Forms
--   Microsoft WebView2
--   API Windows natives / intégration COM
--   Open-Meteo
--   iCalendar / ICS
+<a id="diagnostics"></a>
 
-## 📄 Licence
+### Diagnostic
 
-Copyright (c) 2026 Yasmin Mahr
+Journaux dans `%APPDATA%\WallpaperControl\Logs` (`wallpaper-control.log`, avec rotation). Les diagnostics du fond d’écran peuvent être exportés depuis l’application pour dépanner. Ils peuvent contenir des chemins personnels ; vérifiez avant partage. La journalisation ne remplace pas un examen de confidentialité.
 
-Wallpaper Control est un logiciel libre et open source distribué sous la
-**GNU General Public License v3.0 (GPL-3.0)**.
+<a id="license"></a>
 
-Vous êtes libre d'utiliser, d'étudier, de modifier et de redistribuer
-Wallpaper Control selon les termes de la GNU General Public License
-v3.0.
+## Licence
 
-Consultez le fichier `LICENSE` pour le texte complet de la licence.
-
-------------------------------------------------------------------------
-
-**Wallpaper Control**\
-Un peu plus de contrôle sur ce que Windows affiche sur votre bureau. 🖼️
+Copyright © 2026 Yasmin Mahr. Gratuit et open source sous **GNU GPL v3.0 uniquement** ; voir [LICENSE](LICENSE). Bibliothèques tierces et runtime vidéo possèdent leurs propres licences, mentions et sources correspondantes incluses.

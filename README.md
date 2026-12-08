@@ -1,253 +1,86 @@
-# 🖼️ Wallpaper Control
+# WallpaperControl
 
-> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
+**WallpaperControl is a free, open-source Windows desktop application** for image and video wallpapers, animated transitions, Visitor Mode, configurable widgets, application organization, information, notifications and productivity. An optional Android app controls the PC over your local network.
 
+**Official website:** [https://wallpapercontrol.nightmahr.de/](https://wallpapercontrol.nightmahr.de/)
 
-🌐 **Language:** [English](README.md) · [Deutsch](README.de.md) ·
-[Français](README.fr.md) · [Español](README.es.md) ·
-[日本語](README.ja.md)
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md)
 
-**Wallpaper Control** is a lightweight Windows utility for managing and
-displaying desktop wallpaper slideshows with precise scheduling,
-animated transitions, statistics, native desktop widgets and additional
-quality-of-life controls.
+<a id="downloads"></a>
 
-It extends the standard Windows wallpaper experience with its own
-clock-aligned slideshow engine, desktop-rendered transition effects and
-optional desktop widgets, while integrating cleanly with the Windows
-desktop and restoring native wallpaper handling when the application
-exits.
+## Current versions and downloads
 
-**Current release: v2.8.0 · Android Remote app: v1.1.7**
+**Windows: 2.8.0 · Android Remote: 1.1.7**
 
-[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+[GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Release manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release notes](docs/release-notes-2.8.0.md)
 
+The Windows installer is **unsigned**. Windows may show a publisher or SmartScreen warning. SHA-256 checksums verify file integrity; they are not a publisher signature. Android 1.1.7 is unchanged; its APK is hosted in the earlier release because no new Android build is needed.
 
+<a id="new"></a>
 
-## ✨ New in 2.8.0 — Quick Launcher 2.0
+## New in 2.8.0
 
-- Create multiple independent launcher widgets with their own titles, positions, sizes and appearance. Hide a title or choose icons only / icons with names.
-- Organize programs, Windows shortcuts, files, folders and HTTP/HTTPS websites in folders and subfolders. Mini launchers open as a connected navigation cascade.
-- Create multistarters with ordered launch jobs, individual delays, optional executable arguments and working directories. Already-running programs are skipped by default for new jobs; unknown status still starts the target.
-- Drag entries within a launcher, through its minis or between independent widgets: drag to move, **Ctrl+drag** to copy, **Esc** to cancel. Change Ctrl during the drag; folders and multistarters are copied in full.
-- Turn a folder into an independent widget, or move a widget into another launcher as a folder.
-- Existing launcher configurations are taken over through the built-in upgrade flow, with protected originals, backups and a recovery assistant. Review and confirm the migration when requested; uncertain data is protected instead of silently discarded.
-- **Important fix:** statistics are loaded before startup consumers can save them. Existing statistics and tracking start dates are preserved; previously lost history is **not** reconstructed.
+- Independent launchers, folders and mini launchers, multistarters and cross-widget drag & drop: [Quick Launcher 2.0](#launcher).
+- Protected configuration takeover, backups and a recovery assistant: [Data safety](#recovery).
+- Statistics are loaded before startup components can save them, preserving existing counts and tracking dates: [Statistics](#statistics). Already lost history is not reconstructed.
 
-**Before upgrading:** exit from the tray and keep a complete backup of your profile. An older application cannot safely represent new folders, multistarters, widgets or recovery checkpoints; launching 2.7.0 is not a lossless downgrade. Restore a matching full backup only through a separately planned return procedure. Android Remote remains **1.1.7**; no Android update is required.
+<a id="contents"></a>
 
-Version 2.8.0 is published and independently download-verified. [Prepared English/German release notes](docs/release-notes-2.8.0.md). The 2.7.0 links below are retained as historical release downloads.
+## Contents
 
-## Previous release: 2.7.0
+- [Current versions and downloads](#downloads)
+- [New in 2.8.0](#new)
+- [Wallpaper slideshow and transitions](#wallpaper)
+- [Video wallpapers](#video)
+- [Visitor Mode](#visitor)
+- [Desktop widgets](#widgets)
+- [Quick Launcher 2.0](#launcher)
+- [Android Remote](#android)
+- [Statistics](#statistics)
+- [Windows integration and hotkeys](#windows)
+- [Notifications](#notifications)
+- [Requirements](#requirements)
+- [Installation and upgrade](#install)
+- [Data safety and launcher recovery](#recovery)
+- [Privacy](#privacy)
+- [Languages](#languages)
+- [Development and further documentation](#development)
+- [License](#license)
 
-- **Pinned notes:** Leave multiple independent messages on butter-yellow paper with curled corners, handwriting and randomly assigned pin colors.
-- **Write from the desktop:** Enable the message widget under **Widgets → Pinned note** and choose **Leave a message …**. The editor follows Minimal, Clean or Glow and the app theme.
-- **Readable and persistent:** Text wraps and automatically shrinks to a readable minimum. Enter pins; Shift+Enter adds a line break. Messages, positions and colors survive restarts.
-- **Independent control:** Move each note, double-click the paper to edit or click its pin to take it down. The maximum number of notes follows the connected monitors’ working areas and Windows scaling; existing notes remain when screen space decreases.
-- Android Remote remains **1.1.7**; the unchanged, previously accepted APK is included.
+<a id="wallpaper"></a>
 
-**2.7.0 validation:** 6,317 desktop regression checks, 109 pinned-note checks, 102 Remote checks and 84 isolated installer checks passed.
+## Wallpaper slideshow and transitions
 
-[Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl-2.7.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/SHA256SUMS.txt) · [Release notes](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.7.0)
+Choose a local image folder, interval, shuffle and Windows display mode. The slideshow follows a clock-aligned schedule; manually advancing does not restart that schedule. Pause/resume or pin the current wallpaper. Open the image or its folder in the default application/file manager. External wallpaper changes are detected.
 
-**Android setup:** Android 12 or newer, ARM64; the app currently uses a German interface. Install the APK as an update without uninstalling. On the PC, open **Settings → General → WallpaperControl Remote**, enable the private network adapter, and pair using the QR code. Add either widget from the phone's widget picker. Background widget status can be delayed by Android and is timestamped; an unknown or stale tap only activates, never blindly toggles off. [Setup guide (German)](https://github.com/yasmin78-gif/WallpaperControl/blob/v2.7.0/docs/REMOTE_PRODUCTION_GUIDE.md).
+Transitions run behind desktop icons: Wipe, Slide, Fade, Zoom, Split, Curtain or Random. Choose duration and, where applicable, direction or zoom in/out. Random selects effects and relevant variants per change. Image display modes include center, tile, stretch, fit, fill and span. Recent history and rejecting images are described under [Windows integration](#windows).
 
-## 📱 WallpaperControl Remote for Android
+<a id="fullscreen"></a>
 
-The integrated HTTPS server is disabled by default and requires explicit selection of a private physical network adapter. An optional narrowly scoped Windows firewall rule is available during setup. Pair via QR code, compare codes and confirm on the PC. Rename devices, change permissions or revoke access on the PC; disabling Visitor Mode requires a separate permission.
+### Fullscreen pause
 
-The dark card interface controls Visitor Mode, pause/resume, next image, interval, shuffle, display layout and configured video. There is no Previous Image button. Live state is synchronized with the PC and connected devices. Pairing survives restarts; automatic reconnection follows host restarts or Wi-Fi interruptions. Local PC discovery and manual address assistance, diagnostics and license information are included.
+Wallpaper Control can automatically reduce background activity while a
+fullscreen application is active.
 
-### Android Visitor Mode widgets
+-   Detects fullscreen applications on all connected monitors
+-   Pauses automatic wallpaper changes and transition animations
+-   Suspends regular desktop widget refreshes
+-   Postpones automatic update checks
+-   Uses faster stabilized fullscreen-exit detection and restores
+    widgets to the desktop Z-order after resume
+-   Brief Alt-Tab switches therefore do not immediately restart paused
+    activity
+-   A slideshow paused manually remains paused when fullscreen mode ends
+-   Fullscreen detection is enabled by default and can be disabled in
+    Settings
 
-Choose Compact **1×1** or Switch **2×1** independently. One tap explicitly activates Visitor Mode even when the app process is stopped. Deactivation requires a fresh confirmed active state, permission and a safety confirmation in a separate dialog; permission and server state are checked again afterward. All widget instances update together and show loading, error, offline and stale states. Repeated taps cannot execute commands in parallel; failed offline commands are not replayed. Activation feedback says Visitor Mode is active and to tap again to deactivate. Moving the app to the background preserves status without extending its validity. The NSD listener crash on stopping discovery was fixed, and small layouts and timestamps were adapted to actual Pixel widget sizes.
+Clipboard capture and E-Mail Watcher monitoring continue during automatic fullscreen pauses. Clipboard recording can be paused separately, and mail notifications can be held until fullscreen activity ends.
 
-### Security and release validation
+<a id="video"></a>
 
-HTTPS and WebSocket use TLS SPKI pinning and individual device authentication. Credentials are protected by Windows DPAPI and Android SecureStorage/Keystore. Request limits, timeouts and command deduplication are enforced; commands with uncertain execution are not automatically retried. The signed APK uses a persistent update key. The Windows installer and APK are published with individual and combined SHA-256 checksums.
+## Video wallpapers
 
-Validation of the previous 2.6.1 release: **6,302 desktop regression tests, 102 remote checks, 15 Android packaging checks and 84 installer checks** passed. Physical Pixel tests covered cold start, both widgets' status feedback and the full activation/deactivation flow. All five desktop README languages, setup guides and technical reports were updated.
-
-## ✨ Features
-
--   🛡️ **Visitor Mode**
-    -   Choose a separate visitor image, MP4 video, or media folder
-    -   Control visitor-folder playback with pause/resume, interval, shuffle, pinning, and Next/Previous actions
-    -   Keep the enabled Next Wallpaper widget available for visitor folders
-    -   Use the existing layout and transition settings without changing the normal playback snapshot
-    -   Keep rejecting images and normal wallpaper history unavailable in Visitor Mode
-    -   Copy the current normal image to the visitor folder only when an existing folder source is configured; retain originals and use numbered names on collisions
-    -   Keep normal wallpaper changes and scheduling from replacing visitor media
-    -   Retain the active mode across application restarts
-    -   Restore the previous normal playback state when the mode is switched off, where available
-    -   Keep the last safe image or a video still as native Windows wallpaper on exit
-    -   Save video checkpoints every 15 seconds; a forced exit retains the last successful safe snapshot
-    -   Use a configurable hotkey and a styled desktop toggle widget
-    -   Hide the widget title for a compact toggle-only layout
-
--   🖼️ **Wallpaper slideshow control**
-    -   Select your wallpaper folder
-    -   Change the slideshow interval
-    -   Enable or disable shuffle
-    -   Switch to the next wallpaper instantly
-    -   Highlighted **Next Wallpaper** action for easier access
-    -   Dedicated current-wallpaper section with quick actions and
-        full-path tooltip
-    -   Pause and resume the slideshow
-    -   Automatic pause while fullscreen applications are active,
-        including on additional monitors
-    -   Manual slideshow pauses remain preserved independently
-    -   Pin the current wallpaper
--   🎬 **Wallpaper transition effects**
-    -   Smooth transitions rendered directly on the Windows desktop
-    -   Wipe with selectable direction: Left, Right, Up, Down or Random
-    -   Slide with selectable direction: Left, Right, Up, Down or Random
-    -   Fade
-    -   Zoom with In and Out variants
-    -   Split
-    -   Curtain
-    -   Random mode selects a different effect for each wallpaper change
-        and randomizes direction or zoom mode where applicable
-    -   Configurable transition duration
-    -   Desktop icons and desktop tools remain visible above the
-        transition layer
--   🕐 **Native desktop widgets**
-    -   Feeds widget for RSS/Atom articles, previews and per-feed notifications
-    -   Now Playing widget for Windows media-session controls
-    -   Clipboard widget with RAM-only text history and configurable local screenshot history
-    -   ✉️ E-Mail Watcher for rule-based IMAP notifications, with optional local mail application opening
-    -   Quick Launcher widget for applications, files, folders and URLs
-    -   Clock widget with 5 selectable themes
-    -   System monitoring widget
-    -   Weather widget with optional 3-day forecast
-    -   Calendar widget with iCalendar / ICS support
-    -   Compact Wallpaper Info widget with current wallpaper statistics
-    -   Notes & Reminders widget with local task management and daily, monthly, yearly and custom recurrence
-    -   PriceWatch widget for game prices, target-price alerts and price history
-    -   Package Tracking widget with Ship24 support, automatic refresh, status notifications, and local Amazon Logistics handling
-    -   Twitch widget showing currently live followed channels, profile pictures, categories, viewer counts, stream duration, and optional live notifications
-    -   Resizable and collapsible Web widget powered by Microsoft WebView2
-    -   Optional Next Wallpaper button
-    -   Widgets can be positioned independently anywhere on the desktop
-    -   Independent position locking for each widget
-    -   Widget positions and settings are remembered
-    -   Live widget preview while changing settings
-    -   Widgets remain part of the desktop and do not stay above normal application windows
--   🖥️ **Windows integration**
-    -   Integrates with native Windows wallpaper APIs while providing
-        its own slideshow timing and transition engine
-    -   Custom clock-aligned slideshow timing for precise wallpaper
-        changes
-    -   Manual wallpaper changes do not reset the automatic slideshow
-        schedule
-    -   Supports different wallpaper display modes
-    -   Detects external wallpaper changes
-    -   Opens folders using your configured default file manager
-    -   Optional automatic startup with Windows
-    -   Restores native Windows wallpaper handling when Wallpaper
-        Control exits
-    -   Runs as a single instance per Windows user
-    -   Starting Wallpaper Control again brings the existing window to
-        the foreground
-    -   Supports external wallpaper switching with the `--next`
-        command-line argument
-    -   `--next` commands are forwarded securely to the running instance
-        for the current Windows user
-    -   Exposes the enabled state of the native clock widget for
-        external applications and scripts
--   📊 **Statistics dashboard**
-    -   Persistent wallpaper statistics across application restarts
-    -   Tracks views and when each wallpaper was last displayed
-    -   Time-based statistics for Today, Yesterday, Last 7 Days and Last
-        30 Days
-    -   Top 10, Top 25 and complete statistics views
-    -   Dashboard metrics for most viewed, least viewed and average
-        views
-    -   Distribution fairness metric
-    -   Top 10 wallpaper chart
-    -   Average wallpaper recurrence time
-    -   Neglected wallpaper analysis
-    -   Detects wallpapers that have never been displayed
-    -   Search and sortable columns
-    -   Wallpaper thumbnails and hover previews
-    -   Set a wallpaper directly from the statistics window
-    -   Open wallpapers or their folders from the context menu
-    -   Remove individual entries or reset all statistics
-    -   Automatic backup and recovery if the main statistics file cannot
-        be loaded
-    -   Damaged statistics files are preserved for possible recovery
--   🗑️ **Quick wallpaper rejection**
-    -   Move unwanted wallpapers to an `Aussortiert` folder with one
-        click
-    -   Wallpaper rejection is temporarily disabled while a wallpaper
-        transition is running
-    -   The next wallpaper is fully displayed before the rejected
-        wallpaper is moved
-    -   Optional global rejection folder
-    -   Optional subfolders for individual wallpaper collections
-    -   Undo the last rejection
--   📜 **Wallpaper history**
-    -   Keeps track of recently displayed wallpapers during the current
-        session
-    -   Open wallpapers directly in your default image viewer
-    -   Hover previews for quick identification
--   ⌨️ **Global hotkeys**
-    -   Next wallpaper
-    -   Pause / Resume
-    -   Show current wallpaper in your file manager
-    -   Reject current wallpaper
-    -   Hotkeys can be customized or disabled
-    -   Detects duplicate hotkey assignments
-    -   Warns when Windows cannot register a selected hotkey
-    -   Hotkeys can be swapped between actions without conflicts from
-        previous assignments
-    -   Unchanged hotkeys remain registered when other shortcuts are
-        modified
-    -   Default Reject hotkey: `Ctrl+Alt+Shift+R`
--   🔔 **System tray support**
-    -   Wallpaper Control can continue running in the notification area
-    -   Double-click the tray icon to restore the window
-    -   Optional **Close to Tray** behavior when clicking the window's X
-        button
-    -   Exit the application directly from the tray menu
--   🎨 **Interface & appearance**
-    -   Permanent left-side main navigation with equal **Wallpaper** and
-        **Widgets** areas, plus Settings and About
-    -   Dedicated Widgets workspace; widget configuration is no longer
-        mixed into general Settings
-    -   Widget navigation sorted alphabetically by localized display
-        name
-    -   Shared widget live preview with **Save**, **Discard** and
-        **Restore Defaults**
-    -   Confirmation before leaving with unsaved widget changes; Discard
-        also restores previewed positions and sizes
-    -   Redesigned Wallpaper workspace with side-by-side **Slideshow**
-        and **Display** groups
-    -   Fixed 1260 × 800 logical-pixel main window; minimizing remains
-        available while manual resizing and maximizing are disabled
-    -   Redesigned Settings interface
-    -   Main application redesigned to match the Settings interface
-    -   Consistent modern appearance across the application
-    -   System, Dark and Light theme selection
-    -   System theme automatically follows the Windows app theme
-    -   Adjustable window opacity
-    -   Remembers window position
-    -   Drag & drop support
-    -   Reorganized settings interface
-    -   Widget settings are alphabetically sorted by their localized
-        names and start collapsed
-    -   Settings always open on the **General** tab
-    -   Refreshed main window with clearer grouping and improved visual
-        hierarchy
-    -   Dark dropdowns and improved readability for disabled controls
-    -   Improved keyboard tab order and consistent spacing
-    -   Separate appearance reset
-    -   Localized interface
-
-## 🎬 Video Wallpapers
-
-Wallpaper Control 2.1.0 adds a dedicated mode for local MP4/H.264 video
-wallpapers.
+Use a local MP4/H.264 video as your desktop background.
 
 -   **libmpv with D3D11** is the Standard video engine and provides
     nearly seamless loops
@@ -278,65 +111,68 @@ libraries are installed separately from the application's single-file
 executable because they must remain available as native files at
 runtime.
 
-## 🎮 Fullscreen Pause
+In video mode, Wallpaper Info and Next Wallpaper are temporarily hidden because they refer to image wallpapers. Enabled widgets return when switching back to the image slideshow; their settings and positions remain saved.
 
-Wallpaper Control can automatically reduce background activity while a
-fullscreen application is active.
+<a id="visitor"></a>
 
--   Detects fullscreen applications on all connected monitors
--   Pauses automatic wallpaper changes and transition animations
--   Suspends regular desktop widget refreshes
--   Postpones automatic update checks
--   Uses faster stabilized fullscreen-exit detection and restores
-    widgets to the desktop Z-order after resume
--   Brief Alt-Tab switches therefore do not immediately restart paused
-    activity
--   A slideshow paused manually remains paused when fullscreen mode ends
--   Fullscreen detection is enabled by default and can be disabled in
-    Settings
+## Visitor Mode
 
-Clipboard capture and E-Mail Watcher monitoring continue during automatic fullscreen pauses. Clipboard recording can be paused separately, and mail notifications can be held until fullscreen activity ends.
+Select a separate visitor image, MP4 video or media folder. Visitor Mode keeps normal slideshow activity from replacing that content and offers its own desktop toggle widget.
 
-## 🔄 Update Checks
+-   Choose a separate visitor image, MP4 video, or media folder
+-   Control visitor-folder playback with pause/resume, interval, shuffle, pinning, and Next/Previous actions
+-   Keep the enabled Next Wallpaper widget available for visitor folders
+-   Use the existing layout and transition settings without changing the normal playback snapshot
+-   Keep rejecting images and normal wallpaper history unavailable in Visitor Mode
+-   Copy the current normal image to the visitor folder only when an existing folder source is configured; retain originals and use numbered names on collisions
+-   Keep normal wallpaper changes and scheduling from replacing visitor media
+-   Retain the active mode across application restarts
+-   Restore the previous normal playback state when the mode is switched off, where available
+-   Keep the last safe image or a video still as native Windows wallpaper on exit
+-   Save video checkpoints every 15 seconds; a forced exit retains the last successful safe snapshot
+-   Use a configurable hotkey and a styled desktop toggle widget
+-   Hide the widget title for a compact toggle-only layout
 
-Wallpaper Control can check GitHub Releases for newer versions without
-taking control away from the user.
+<a id="widgets"></a>
 
--   Manual update check available from Settings
--   Optional automatic check whenever Wallpaper Control starts
--   While the application remains running, automatic checks repeat every
-    24 hours
--   Dedicated update dialogs show the installed and latest available
-    versions
--   The release page can be opened directly when a newer version is
-    available
--   Automatic update checks can be disabled in Settings
--   Wallpaper Control **never downloads or installs updates
-    automatically**
+## Desktop widgets
 
-If the installed version is already current, automatic checks remain
-silent. Manual checks always provide feedback.
+Enable and configure widgets in **Widgets**. They sit on the desktop, support individual placement/locking and retain their settings. Many offer Minimal, Clean and Glow styles.
 
-## 🕐 Desktop Widgets
+Appearance changes have a live preview. **Save** confirms the preview; **Discard** restores unconfirmed appearance, position and size. **Restore defaults** resets the displayed settings. **Data operations have their own save behavior:** launcher creation, activation, deletion, ordering, folder moves and conversions are saved immediately after success; the outer Discard button does not undo them. Other managers likewise save their explicit data actions. Launcher appearance remains a widget-specific preview until saved.
 
-Wallpaper Control includes native desktop widgets that integrate
-directly with the Windows desktop.
+| Widget — select for details |
+|---|
+| [Clock](#clock) |
+| [System](#system) |
+| [Weather](#weather) |
+| [Calendar](#calendar) |
+| [Web](#web) |
+| [Wallpaper info](#wallpaper-info) |
+| [Package tracking](#packages) |
+| [Twitch](#twitch) |
+| [Notes & reminders](#notes) |
+| [Pinned note](#pinned-notes) |
+| [PriceWatch](#pricewatch) |
+| [Feeds](#feeds) |
+| [Now Playing](#now-playing) |
+| [Clipboard](#clipboard) |
+| [Quick launcher](#launcher) |
+| [Email watcher](#email) |
+| [Next Wallpaper](#next-wallpaper) |
+| [Visitor mode](#visitor) |
 
-Widgets can be positioned independently and locked in place. Their
-positions and settings are remembered between application sessions.
+<a id="snapping"></a>
 
-Widget changes are previewed immediately while configuring them in the
-dedicated Widgets area. They are permanently applied when the settings
-are saved. Cancelling the settings restores the previous widget state
-and position.
-
-### 🧲 Widget snapping
+### Widget snapping
 
 - Align widget edges and centerlines, or keep a consistent 10-pixel gap
 - Horizontal and vertical snapping work independently
 - DPI-aware tolerance, hysteresis and visible alignment guides
 - Hold **Alt** while dragging to temporarily bypass snapping
 - A global Settings option enables or disables snapping
+
+<a id="clock"></a>
 
 ### Clock
 
@@ -353,7 +189,9 @@ The desktop clock provides:
 The clock automatically follows the language selected in Wallpaper
 Control.
 
-### 🖥️ System Monitor
+<a id="system"></a>
+
+### System
 
 The System widget provides an at-a-glance overview of important hardware
 and system information directly on the desktop.
@@ -379,8 +217,9 @@ application.
 
 Selected local drives can be displayed individually, with a configurable free-space warning threshold (10% by default). Drives below the threshold are highlighted in red.
 
+<a id="weather"></a>
 
-### 🌦️ Weather
+### Weather
 
 The Weather widget displays current weather information directly on the
 desktop.
@@ -404,7 +243,9 @@ be refreshed automatically at selectable intervals.
 The Weather widget offers **Minimal**, **Clean** and **Glow** styles and
 can be positioned and locked independently.
 
-### 📅 Calendar
+<a id="calendar"></a>
+
+### Calendar
 
 The Calendar widget provides a compact overview of upcoming appointments
 directly on the desktop.
@@ -465,7 +306,9 @@ indicates when cached calendar data may be outdated and clears the
 warning after all configured feeds refresh successfully. Cached events
 are retained for the current application session.
 
-### 🌐 Web
+<a id="web"></a>
+
+### Web
 
 The Web widget embeds a configured website directly on the desktop using
 **Microsoft WebView2**.
@@ -484,12 +327,11 @@ The Web widget embeds a configured website directly on the desktop using
     independent
 -   Localized loading/error states; popups and downloads are blocked
 
-Wallpaper Control does **not** read or store website passwords.
-Credentials and sessions are handled by the WebView2 browser profile.
-The Web widget remains integrated with the existing Show Desktop and
-fullscreen handling.
+WebView2 keeps cookies and sessions in a persistent browser profile; credential data may also remain there. WallpaperControl does not implement its own password vault. The widget supports Show Desktop and fullscreen handling.
 
-### ℹ️ Wallpaper Info
+<a id="wallpaper-info"></a>
+
+### Wallpaper info
 
 The compact Wallpaper Info widget can show the current wallpaper name,
 its display count and the total number of available wallpapers. An
@@ -499,10 +341,9 @@ be hidden, and multiple comma-separated filename suffixes can be removed
 from the displayed name only. Long names are automatically shortened.
 The widget supports **Minimal**, **Clean** and **Glow** styles.
 
-### 📦 Package Tracking
+<a id="packages"></a>
 
-Wallpaper Control 2.1.0 adds a native desktop widget for shipment
-tracking.
+### Package tracking
 
 -   Shipment tracking through **Ship24**
 -   Add, rename, edit and remove shipments
@@ -540,18 +381,11 @@ recognized locally and do not consume Ship24 tracking requests. Live
 shipment details remain available through Amazon. These shipments can be
 marked as delivered manually, and that mark can be reverted.
 
-When **Video Wallpaper** mode is active, the **Wallpaper Info** and
-**Next Wallpaper** widgets are temporarily hidden because they apply to
-image wallpapers. Switching back to Image Slideshow restores them
-automatically if they are enabled. Their settings and positions are
-preserved.
+A delivered shipment moves into the Delivered group after midnight at the beginning of the next day; it remains available there.
 
-When **Video Wallpaper** mode is active, the **Wallpaper Info** and **Next Wallpaper** widgets are temporarily hidden because they apply to image wallpapers. Switching back to Image Slideshow restores them automatically if they are enabled. Their settings and positions are preserved.
+<a id="twitch"></a>
 
-Delivered shipments move to the **Delivered** group only after midnight at the start of the following day. Refresh diagnostics include additional details about Ship24 responses and stored results.
-
-
-### 📺 Twitch
+### Twitch
 
 The Twitch widget shows which channels you follow are currently live.
 
@@ -575,38 +409,23 @@ The Twitch widget shows which channels you follow are currently live.
 Twitch authentication uses the public-device authorization flow and
 requests only the permission required to read followed channels.
 
-### 📝 Notes & Reminders
+<a id="notes"></a>
 
-The Notes & Reminders widget provides lightweight local task and
-reminder management directly on the desktop. Notes can contain a title,
-description and optional date/time. Entries can be created, edited,
-completed, deleted and reopened through the widget and its dedicated
-manager.
+### Notes & reminders
 
-Choose no recurrence, daily, monthly, yearly or a custom interval with a positive number of days, weeks, months or years (for example, every two weeks or three months). Dates are calculated from the original reference date so month ends and leap years do not permanently shift the schedule. Local times are preserved across daylight-saving changes; invalid intervals and date overflows are rejected when saving.
+Create, edit, complete, reopen and delete tasks with title, description and optional due date/time. Recurrence can be none, daily, monthly, yearly or a positive custom interval in days, weeks, months or years. Dates use the original reference so month ends and leap years do not permanently shift the schedule; invalid dates/intervals are rejected.
 
-Recurring entries appear and count in the desktop widget only from their due date. Overdue entries remain visible until completed; completion selects the next future occurrence, which stays hidden until due. Tasks completed today are grouped with their completion time in **Completed Today**. Recurrence suffixes and the daily recurrence icon are no longer shown in widget rows. The manager and editor support the new options, with improved disabled-checkbox contrast in dark mode, DPI layout and translations in all five desktop languages.
+Recurring tasks appear when due; overdue tasks remain until completed. Completing one schedules the next future occurrence; items completed today are grouped with their completion time. Reminders can appear at the due time or 5/10 minutes earlier, without stealing focus. Fullscreen activity defers reminders. Done, Close and Later/snooze actions are available; reminder/snooze state survives restarts. Long content scrolls below a fixed header, with configurable maximum height. Data is local JSON with backup and damaged-file protection. This task manager is distinct from [Pinned note](#pinned-notes).
 
-Popup reminders can be configured for the due time or **5 / 10 minutes
-before**, including for recurring tasks. They appear above normal
-windows without taking focus. While a fullscreen application is active,
-reminders are held back until fullscreen mode ends. The complete note
-text is displayed and longer content can be scrolled.
+<a id="pinned-notes"></a>
 
-Reminder popups provide **Done**, **Close** and a context-sensitive
-**Later** action. With multiple postponement options, Later opens a
-selection menu; with only one option, it is applied directly. Reminder
-and snooze state is preserved across application restarts.
+### Pinned note
 
-The compact layout reduces vertical space for short entries. The content
-scrolls below a fixed header, maximum height is configurable, and
-controls remain usable while the widget position is locked. The manager
-and editor follow the current Light/Dark theme. Data is stored locally
-as JSON using atomic writes, backup and damaged-file protection.
-Existing notes remain compatible. The widget supports **Minimal**,
-**Clean** and **Glow** styles.
+Enable the desktop composer in **Widgets → Pinned note** and choose **Leave a message …**. Create multiple independent paper notes with handwriting, a curled corner and a randomly assigned pin color. Move each note independently; double-click the paper to edit and click its pin to remove it. Enter saves/pins, Shift+Enter inserts a line break. Text wraps and shrinks to a readable minimum; oversized text is rejected instead of clipped. Notes, positions and colors survive restarts. Capacity depends on monitor working areas and Windows DPI scaling; existing notes remain when screen space decreases. These are persistent messages, not scheduled tasks.
 
-### 🎮 PriceWatch
+<a id="pricewatch"></a>
+
+### PriceWatch
 
 - Search for games and add or remove them from a persistent watchlist; cover art and scrolling long titles.
 - Resizable game details with developer, publisher and release date; size is remembered and can be locked.
@@ -616,10 +435,12 @@ Existing notes remain compatible. The widget supports **Minimal**,
 - Refresh manually; failed requests retain saved prices. Automatic target-price checks at **08:00 and 20:00** while the application and widget are running, with missed checks caught up at startup when needed.
 - Windows notifications when the target price is reached, with persistent duplicate suppression; monitoring and notifications are independently configurable.
 - Price history for **7, 30 and 90 days**, with independent chart-only retailer filters, smooth curves, retailer colors, legend, target-price line and point details via tooltip or keyboard selection.
-- Distinguish supplied historical prices, local observations and the last recorded price; local observations are additionally stored in SQLite. A separate offline test-data mode is available.
+- Distinguish supplied historical prices, local observations and the last recorded price; local observations are additionally stored in SQLite.
 - Supports **Minimal**, **Clean** and **Glow** and different DPI settings.
 
-### 📰 Feeds
+<a id="feeds"></a>
+
+### Feeds
 
 - RSS and Atom subscriptions with images and article previews
 - Manage multiple feeds; show one selected feed or combine all feeds
@@ -627,16 +448,20 @@ Existing notes remain compatible. The widget supports **Minimal**,
 - Filter by day, week, month or all entries
 - Configurable refresh intervals and optional notifications per feed; a bell identifies enabled notifications in feed management
 
-### 🎵 Now Playing
+<a id="now-playing"></a>
+
+### Now Playing
 
 - Display artwork, title, artist, album and playback progress from compatible Windows media sessions
 - Previous, play/pause and next controls; automatic or manual session selection
 - Optional mouse-wheel control of Windows system volume
-- Improved artwork recognition and readable app names instead of technical package IDs
+- Artwork recognition and readable app names
 - Handles track changes without flickering; waits five seconds before hiding after a session disappears
 - When hide-empty is enabled, media-session errors also disappear after five seconds; a returning session restores the widget
 
-### 📋 Clipboard
+<a id="clipboard"></a>
+
+### Clipboard
 
 - Keep 5, 10, 20 or 50 text entries **only in RAM**; text history is cleared when disabled or on exit
 - Capture screenshots and other compatible clipboard images, including screenshots taken with Print Screen or Win + Shift + S
@@ -650,22 +475,9 @@ Existing notes remain compatible. The widget supports **Minimal**,
 - Clipboard recording continues during automatic fullscreen pauses, and the widget stays usable while other dialogs are open
 - Respects supported Windows clipboard privacy flags; passwords cannot reliably be identified
 
-### 🚀 Quick Launcher
+<a id="email"></a>
 
-Multiple independent widgets, nested folders and mini launchers, multistarters, cross-widget Move/Ctrl-copy/Esc, and folder/widget conversion are described in the 2.8.0 section above.
-
-- Launch applications, files, folders and websites, with automatic icons
-- Optional executable arguments; edit, delete and reorder entries
-- Icons only or icons with names, arranged in 2–6 columns
-- Drag and drop from the desktop and Start menu, even when widget position is locked
-- Imported Windows shortcuts are stored as separately managed copies, so the originals can be removed
-
-- Website icons are discovered automatically and cached locally for offline use; a globe is used if no icon is available
-- Choose a custom PNG, JPG, ICO or WEBP image, or switch back to the website icon; custom images are copied locally so moving the original does not break them
-- Preview website icons while editing, and use suggested website names without overwriting your own names
-- A small globe overlay distinguishes websites from applications
-
-### ✉️ E-Mail Watcher
+### Email watcher
 
 Enable the widget, configure one IMAP account, add rules, and save. The connection test checks your settings before you start monitoring.
 
@@ -682,6 +494,8 @@ Enable the widget, configure one IMAP account, add rules, and save. The connecti
 
 Access is read-only: the watcher does not mark mail as read, move it or delete it. Use the provider's official server name and a valid certificate. Credentials are protected for your Windows user; message content is not saved as a local mail archive.
 
+<a id="next-wallpaper"></a>
+
 ### Next Wallpaper
 
 The Next Wallpaper widget provides a compact desktop button for
@@ -689,27 +503,59 @@ immediately advancing to the next wallpaper.
 
 It offers **Minimal**, **Clean** and **Glow** styles. Style changes are
 shown immediately in the live preview, and the selected style is
-remembered between application sessions. Existing configurations
-continue to use the previous **Minimal** appearance by default.
+remembered between application sessions. The default appearance is **Minimal**.
 
 It can be positioned and locked independently from the other widgets and
 uses the same wallpaper switching and transition handling as the main
 application.
 
-## 🔔 Notifications
+<a id="launcher"></a>
 
-Notification sounds can be configured **separately for Twitch, Package Tracking, Feeds and Notes & Reminders**, including additional sounds, Windows Default and Off. Twitch live notifications name the channel directly (for example, “Gronkh is now live”).
+## Quick Launcher 2.0
 
+### Targets and import
 
-Wallpaper Control uses a shared notification system for Notes &
-Reminders, package tracking, Feeds and Twitch.
+Launch programs, Windows shortcuts, files, filesystem folders and HTTP/HTTPS sites. Direct programs support optional arguments and a working directory; shortcuts retain their embedded settings. Import by dragging from the desktop, Explorer or Windows Start menu. Edit, duplicate, delete and reorder entries.
 
-When multiple Twitch
-or package notifications arrive together, they are shown one after
-another with the appropriate click action. Queued notifications that are
-no longer useful expire after two minutes.
+### Independent widgets and appearance
 
-## 📊 Statistics
+Create, activate/deactivate, rename, duplicate and delete launchers from widget management. Deactivation hides a launcher without deleting entries. Each has its own title, position, width/height, appearance and position lock. Hide the title; choose icons only or icons with names, and icon sizes 24/32/48/64. Automatic layout and independent sizing are supported. The column setting remains **2–6**; a narrow widget may display fewer columns, with scrolling as needed. The old 100-entry cap does not apply to the active 2.0 document, but validation and resource limits still apply—capacity is not unlimited. Deleting a widget requires a confirmation naming it and removes its entire contents, not other widgets.
+
+### Folders and mini launchers
+
+Create nested folders explicitly or hold a suitable single launcher over another launcher's center to combine them; edge placement reorders instead. Open folders in connected mini-window cascades; navigate back and drag entries between levels. Edit, duplicate or delete a folder; deletion can keep its contents in the parent. **Only a folder reduced from two entries to one by an actual removal/move is dissolved**, promoting the remaining entry. Empty or existing one-entry folders are not automatically dissolved on loading, adding or copying.
+
+### Multistarters
+
+Run an ordered list of launch jobs with one click, without blocking the interface. Add targets by drag & drop; edit, duplicate, remove or drag jobs to reorder them. Each job has a delay after it (except the last); handled failures/skips also use that delay if the sequence continues. Continue after errors is the default; abort on error is optional. Progress, tooltips and a result summary show started, skipped, failed or not-run jobs. Repeated clicks do not start the same sequence in parallel; independent sequences may run concurrently. Edits affect the next run. Deleting the owning widget or exiting cancels pending starts/waits, **not programs already launched**.
+
+Skip-running is enabled for new jobs. Reliable checking is limited to direct executable paths; arguments/profiles are not compared, shortcut process identity is not inferred, and inaccessible/unknown states cause a launch rather than an assumed skip.
+
+### Drag & drop and conversions
+
+Move within a widget, between folders/minis or between independent widgets. Drag without a modifier moves; **Ctrl** copies; **Esc** cancels. Ctrl can change while dragging, with distinct move/copy feedback. Nested folders and multistarters are copied completely with independent identities; immutable icon/shortcut resources may be shared. Moving out across widgets and converting a busy owner are blocked while its multistarter is running; copying is a separate operation and must not stop that run.
+
+Turn a folder into an independent launcher, or move a launcher into another as a folder. Contents and relevant appearance are retained; the destination may have its own placement. Empty and one-entry folders/widgets are valid conversions and are not flattened just because of the conversion. The source is removed only after success.
+
+### Icons and names
+
+Program icons are detected automatically. Website icons are downloaded and cached locally, with a fallback icon when unavailable. Choose a PNG, JPG, ICO or WEBP image; imported images and shortcuts are managed as local copies. Preview icons in the editor and optionally accept website-name suggestions without overwriting your own name. Automatic website icons/names require network requests; see [Privacy](#privacy).
+
+<a id="android"></a>
+
+## Android Remote
+
+WallpaperControl Remote **1.1.7** requires Android 12+ on ARM64; its interface is currently German. Install the APK as an update without uninstalling if you want to retain pairing.
+
+On the PC enable WallpaperControl Remote in General settings and select a private physical network adapter; the local HTTPS server is disabled by default. Pair by QR code, compare codes and confirm on the PC. An optional restricted Windows firewall rule is available. Rename/revoke devices and assign permissions, including separate permission to disable Visitor Mode.
+
+Control Visitor Mode, pause/resume, next image, interval, shuffle, display layout and configured video. State synchronizes with the PC; pairing persists and reconnection follows network/host interruptions. Local discovery, manual address assistance, diagnostics and licenses are included. Compact 1×1 and Switch 2×1 Android widgets can activate Visitor Mode; deactivation requires fresh state, permission and confirmation. Offline/unknown/stale states are visible; failed commands are not blindly replayed.
+
+TLS certificate pinning and individual device credentials protect the connection. Windows secrets use DPAPI; Android credentials use SecureStorage/Keystore. This is local-network control, not a cloud remote-desktop service.
+
+<a id="statistics"></a>
+
+## Statistics
 
 Wallpaper Control keeps persistent statistics about wallpapers displayed
 through its slideshow.
@@ -731,20 +577,21 @@ The statistics dashboard can show:
 
 Statistics are stored locally and survive application restarts.
 
-Wallpaper Control keeps the previous statistics file as a backup. If the
-main statistics file cannot be loaded, it can automatically fall back to
-the backup while preserving damaged files for possible recovery.
-Statistics are written through unique temporary files to reduce the risk
-of save collisions or incomplete replacements.
+Statistics load before startup consumers can save. Existing tracking start dates are preserved; tracking is not retroactively invented. A valid backup can be loaded if the primary file is damaged, with a warning about potentially missing newer counts. Damaged originals are protected. If neither source can be read/validated, statistics remain unavailable and writes are blocked instead of replacing them with an empty document. Failed saves are reported; dirty data may still be in memory. Individual removal/reset requires confirmation. Previously lost history is not automatically reconstructed; backups do not guarantee recovery in every situation.
 
-Time-based statistics and recurrence tracking begin when the
-corresponding tracking data is first initialized. Historical daily or
-recurrence data from before tracking began is not reconstructed.
+<a id="windows"></a>
 
-The recent wallpaper history remains session-based and is cleared when
-Wallpaper Control is completely closed.
+## Windows integration and hotkeys
 
-## 🗑️ Rejecting Wallpapers
+The main window separates Wallpaper, Widgets, Settings and About. Choose System, Light or Dark appearance, adjust opacity and restore the saved window position. It is a fixed-size DPI-scaled window with minimize support. The tray can keep the application running; Close to Tray makes X hide the window. Double-click the tray icon to restore it and use Exit to stop completely.
+
+Optional Windows autostart and default file-manager integration are supported. Only one primary instance runs per Windows user. On exit, native Windows wallpaper handling is restored.
+
+Global hotkeys control Next Wallpaper, Pause/Resume, opening the current image location and rejecting it. Customize/disable them; duplicate assignments and failed Windows registration are reported. The default rejection shortcut is Ctrl+Alt+Shift+R. The recent wallpaper history is session-only, supports opening images and hover previews, and clears on full exit.
+
+<a id="reject-history"></a>
+
+### Rejecting wallpapers
 
 Don't like the wallpaper currently on screen?
 
@@ -760,12 +607,14 @@ folder or configured as a global rejection folder.
 Accidentally rejected the wrong image? The last rejection can be undone
 during the current session.
 
-## 🕹️ External Control
+<a id="external-control"></a>
+
+### External control
 
 Wallpaper Control can receive commands from external applications,
 scripts, shortcuts or desktop tools while it is already running.
 
-### Next Wallpaper
+#### Next Wallpaper
 
 The following command is supported:
 
@@ -789,7 +638,7 @@ This makes it possible to integrate Wallpaper Control with custom
 scripts, launchers, automation tools or other desktop applications
 without opening the main window.
 
-### Clock Widget State
+#### Clock Widget State
 
 External applications can determine whether the native Wallpaper Control
 clock is enabled by reading:
@@ -819,134 +668,119 @@ The registry value represents the saved widget setting. Preview changes
 made while the settings window is open are not permanently applied until
 the settings are saved.
 
-## 🩺 Diagnostics
+<a id="updates"></a>
 
-Wallpaper Control includes lightweight diagnostic logging for unexpected
-errors and failures.
+### Update checks
 
-Logs are created only when needed and are stored in:
+Wallpaper Control can check GitHub Releases for newer versions without
+taking control away from the user.
 
-``` text
-%APPDATA%\WallpaperControl\Logs
-```
+-   Manual update check available from Settings
+-   Optional automatic check whenever Wallpaper Control starts
+-   While the application remains running, automatic checks repeat every
+    24 hours
+-   Dedicated update dialogs show the installed and latest available
+    versions
+-   The release page can be opened directly when a newer version is
+    available
+-   Automatic update checks can be disabled in Settings
+-   Wallpaper Control **never downloads or installs updates
+    automatically**
 
-The main log file is:
+If the installed version is already current, automatic checks remain
+silent. Manual checks always provide feedback.
 
-``` text
-wallpaper-control.log
-```
+<a id="notifications"></a>
 
-Logging is designed for troubleshooting and does not require any
-additional configuration during normal use. Diagnostic entries include
-relevant slideshow scheduling, wallpaper-change, fullscreen-pause and
-Web widget lifecycle failures while avoiding sensitive browser content.
+## Notifications
 
-## 🌍 Languages
+Notification sounds can be configured **separately for Twitch, Package Tracking, Feeds and Notes & Reminders**, including additional sounds, Windows Default and Off. Twitch live notifications name the channel directly (for example, “Gronkh is now live”).
 
-Wallpaper Control currently includes:
+Wallpaper Control uses a shared notification system for Notes &
+Reminders, package tracking, Feeds and Twitch.
 
--   🇩🇪 German
--   🇬🇧 English
--   🇫🇷 French
--   🇪🇸 Spanish
--   🇯🇵 Japanese
+When multiple Twitch
+or package notifications arrive together, they are shown one after
+another with the appropriate click action. Queued notifications that are
+no longer useful expire after two minutes.
 
-The interface language can be changed directly from the application
-settings.
+<a id="requirements"></a>
 
-Desktop widget text and date formatting follow the selected application
-language.
+## Requirements
 
-## 💻 Requirements
+- **Windows x64:** installer minimum Windows 10 version 1809 (build 17763). Windows 11 was tested; Windows 10 compatibility is targeted but not personally tested in this release. No universal hardware/monitor/DPI guarantee.
+- The installer includes .NET 10; no separate .NET runtime installation is needed.
+- The Web widget needs Microsoft Edge WebView2 Runtime; a missing runtime is reported. It is distinct from the included .NET runtime.
+- The Standard video engine uses the included pinned native runtime; available graphics drivers/codecs and hardware affect playback and sensors.
+- Installation is for the current Windows user without administrator rights. Individual hardware sensors or optional firewall configuration may require additional permissions.
+- Android Remote: Android 12+ (API 31), ARM64, access to the PC on the local network.
 
--   **Windows 11:** supported and tested
--   **Windows 10:** expected to be compatible, currently untested
--   64-bit Windows
--   No separate .NET installation required
+<a id="install"></a>
 
-## 🚀 Installation
+## Installation and upgrade
 
-The **official installation method** for Wallpaper Control is the
-Windows x64 installer provided with each release.
+1. Download the **Windows x64 installer from the current release** using the links above. Optionally compare its SHA-256.
+2. Exit all running copies through the tray before installation/upgrade; X may only hide the window.
+3. Run setup for your current Windows user; an optional desktop shortcut is offered.
+4. Start from the Start menu or shortcut. Launching automatically at setup completion is optional and unchecked by default.
 
-1.  Download `WallpaperControl-2.0.2-Setup-x64.exe` from the latest
-    GitHub release.
-2.  Completely exit an existing Wallpaper Control instance from the
-    system tray before installing or upgrading.
-3.  Run the installer.
-4.  Optionally select a Desktop shortcut during setup.
-5.  Start Wallpaper Control from the Start Menu or Desktop shortcut.
+The install location is `%LOCALAPPDATA%\Programs\Wallpaper Control`. The stable installer identity preserves upgrade continuity. Existing settings and statistics are retained; enabled autostart is redirected to the installed EXE, while an absent/empty entry stays disabled. New users enable autostart in the app. Uninstall removes program files and shortcuts, removes autostart only if it still points here, and retains user settings/statistics. Portable folders are not deleted. Back up the full profile before upgrading; see [Recovery](#recovery) for launcher takeover and downgrade restrictions.
 
-Wallpaper Control is installed for the current Windows user and **does
-not require administrator privileges**.
+<a id="recovery"></a>
 
-The installer includes the required **.NET runtime**, so no separate
-.NET installation is necessary. A Start Menu shortcut is created
-automatically, while the Desktop shortcut is optional.
+## Data safety and launcher recovery
 
-When upgrading from an existing installation, Wallpaper Control settings
-and statistics are preserved. If automatic startup was already enabled,
-its entry is updated to use the installed application path.
+Existing healthy 2.0 data opens without remigration. Legacy takeover uses a review/confirmation flow and keeps protected originals and local backups. Structure changes are saved immediately only after confirmation by the application; do not delete recovery evidence or managed resources to bypass a warning.
 
-Uninstalling Wallpaper Control removes the application and its shortcuts
-while preserving user settings and statistics, allowing them to be
-reused by a later installation.
+The recovery assistant diagnoses inconsistent data and offers suitable verified recovery points when available. Review the selected state and explicitly confirm a restore; unclear or foreign evidence stays blocked. Keep a complete backup of settings, resources and recovery files. No absolute data-loss or universal recovery guarantee is made.
 
-The installer is currently **not digitally signed**. Windows may
-therefore display a security warning when the setup file is launched.
+An older release cannot generally represent new folders, multistarters, independent widgets or recovery checkpoints. Starting an old EXE is **not a lossless downgrade**. Any return needs a matching full backup and a separately planned procedure; later changes may be lost. Do not mix old program files with new data or automatically reset it.
 
-## 🔒 Privacy
+<a id="privacy"></a>
 
-Clipboard **text** stays in RAM and is cleared when the widget is disabled or the application exits. **Screenshots are stored locally**, with optional retention across restarts (enabled by default); configure capture, lifetime and limits in the widget settings. Supported Windows clipboard privacy flags are respected, but passwords cannot reliably be detected.
+## Privacy
 
-Quick Launcher stores targets, imported shortcuts and website icons locally. Automatic website icons and names require requests to the entered websites; manually chosen images are copied locally. The E-Mail Watcher connects to your configured IMAP server, protects passwords for the current Windows user, and does not modify server messages or save a local mail archive.
+No central WallpaperControl account is required for local desktop functions. Optional services have their own access requirements. Data is stored under the current Windows user; local storage does **not** mean all data is encrypted or all features are offline.
 
+- **Settings and content:** Registry/application-data folders contain widget settings, launcher targets, managed icons/shortcuts, recovery backups, pinned messages, notes/reminders, statistics, shipment/price state and notification history. Treat backups as potentially sensitive. Pinned messages and notes are separate local stores.
+- **Clipboard:** text history is RAM-only; screenshots are local PNGs with configurable lifetime/retention. Recording and restart retention are enabled by default (20 images, 24 hours). Windows privacy flags are respected where supported; passwords cannot reliably be detected. Clearing entries deletes their stored screenshots.
+- **PriceWatch:** authenticated requests go to `https://api.nightmahr.de/`, whose response identifies IsThereAnyDeal as the price source. Search titles, game IDs and retailer/history selections are sent to that service; game artwork may be fetched from returned image hosts. The desktop does not query all seven retailers directly for prices. Credentials use Windows-user protection; local observations/history are saved, including SQLite.
+- **Feeds:** configured RSS/Atom URLs and article-image hosts receive requests. Thumbnails are cached in memory; notification history is local. Feed/article content is not necessarily private simply because the widget is local.
+- **Weather:** Open-Meteo receives configured/search location information; no API key is required.
+- **Calendar:** read-only requests to configured ICS URLs. Private source addresses are protected with Windows DPAPI; sessions can retain cached appointments. Feed providers receive requests.
+- **Twitch:** direct OAuth/device authorization and Twitch API/image requests read followed live channels. Tokens use Windows-user protection; disconnect/revoke access when no longer needed.
+- **Packages:** Ship24 receives supported tracking requests and the configured protected API credential. Supported Amazon Logistics DE/TBA IDs are classified locally without Ship24 requests; opening live details contacts Amazon in your browser.
+- **Web:** WebView2 contacts the configured site and its third-party resources and keeps a persistent local browser profile for cookies/sessions. Do not assume it is anonymous or has no credential data. The application does not implement its own password vault. Popups, downloads and permission requests are blocked.
+- **Updates and launchers:** optional update checks contact GitHub; updates are not downloaded/installed automatically. Automatic website icons/name suggestions contact the entered sites and candidate image hosts; imported images are local copies.
+- **E-Mail Watcher:** connects to the configured IMAP server with password/app-password credentials protected for the Windows user. Matching mail can be shown/notified, but the watcher does not modify server messages or create a local message archive. Monitoring checkpoints/rules are stored locally. No OAuth or multiple-account claim.
+- **Android Remote:** a deliberately enabled local HTTPS server, discovery traffic and paired devices exchange commands/state. Windows DPAPI and Android SecureStorage/Keystore protect stored secrets; the selected network/firewall remains your responsibility.
+- **Diagnostics:** local logs/exports can include paths, technical state and error details despite targeted redaction. Review an export before sharing it; no automatic public upload is implied.
 
-Wallpaper Control stores application settings, wallpaper statistics, notes and reminders locally on your computer.
+<a id="languages"></a>
 
-No Wallpaper Control account is required.
+## Languages
 
-Most functionality, including wallpaper management, slideshow control, transitions, fullscreen detection and statistics, works entirely locally.
+Desktop interface and widget text support **German, English, French, Spanish and Japanese**. Select the language in settings; date/text formatting follows it where supported. The separate Android 1.1.7 interface remains German.
 
-Some optional features require an internet connection:
+<a id="development"></a>
 
--   The **Weather widget** connects to Open-Meteo to retrieve weather information.
--   The **Calendar widget** connects to configured iCalendar / ICS addresses. Private ICS addresses are protected for the current Windows user using DPAPI. Calendar access is read-only.
--   The optional **Update Check** connects to GitHub Releases. Automatic checks can be disabled, and Wallpaper Control never downloads or installs updates automatically.
--   The **Web widget** connects to the website you configure and uses a persistent Microsoft WebView2 browser profile for cookies and website sessions. Wallpaper Control does not read or store website passwords.
--   The **Package Tracking widget** connects to Ship24 for supported shipments. The Ship24 API key is protected for the current Windows user using DPAPI. Supported Amazon Logistics DE/TBA shipments are handled locally and do not use Ship24 requests.
--   The **Twitch widget** connects directly to Twitch to authenticate the user and retrieve currently live followed channels and profile images. OAuth tokens are protected for the current Windows user using DPAPI.
+## Development and further documentation
 
-Diagnostic logs are stored locally and are only created when needed for troubleshooting.
+C# / .NET 10 / Windows Forms, native Windows/COM integration and WebView2. Source and contributions are welcome.
 
-## 🛠️ Built With
+- [Testing and analyzer guidance](TESTING.md) and [regression harness](WallpaperControl.RegressionTests/README.md).
+- [Installer build and isolated installation checks](installer/README.md).
+- [Launcher requirements and evidence](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md) and [release validation](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+- [Changelog](CHANGELOG.md), [release notes](docs/release-notes-2.8.0.md) and [this README audit](docs/README_2_8_0_AUDIT_REPORT.md). Historical reports retain their original scope; they are not current feature specifications.
 
-Developer verification: run `pwsh -File ./Test.ps1` from the repository
-root for the complete regression suite. See [TESTING.md](TESTING.md) for
-release/analyzer commands, calendar limits and the manual Windows
-checklist.
+<a id="diagnostics"></a>
 
--   C#
--   .NET 10
--   Windows Forms
--   Microsoft WebView2
--   Native Windows APIs / COM integration
--   Open-Meteo
--   iCalendar / ICS
+### Diagnostics
 
-## 📄 License
+Logs are written under `%APPDATA%\WallpaperControl\Logs` (`wallpaper-control.log`, with rotation). Wallpaper diagnostics can be exported from the application for troubleshooting. Exported technical state may contain personal paths; inspect it before sharing. User-independent logging claims do not replace a privacy review.
 
-Copyright (c) 2026 Yasmin Mahr
+<a id="license"></a>
 
-Wallpaper Control is free and open-source software licensed under the
-**GNU General Public License v3.0 (GPL-3.0)**.
+## License
 
-You are free to use, study, modify and redistribute Wallpaper Control
-under the terms of the GNU General Public License v3.0.
-
-See the `LICENSE` file for the full license text.
-
-------------------------------------------------------------------------
-
-**Wallpaper Control**\
-A little more control over what Windows puts on your desktop. 🖼️
+Copyright © 2026 Yasmin Mahr. Free and open source under **GNU GPL v3.0 only**; see [LICENSE](LICENSE). Third-party libraries and the bundled video runtime have their own included license/notices and corresponding-source materials.
