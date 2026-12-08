@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.8.0 — locally prepared / lokal vorbereitet, not published / nicht veröffentlicht
+## 2.8.0 — 2026-12-08
+
+[Published GitHub release / veröffentlichter GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 ### Added / Neu
 

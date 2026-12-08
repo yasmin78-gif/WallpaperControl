@@ -1,6 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 
 🌐 **言語:** [English](README.md) · [Deutsch](README.de.md) ·
@@ -16,7 +16,11 @@ Windows
 デスクトップに自然に統合され、アプリケーション終了時には Windows
 標準の壁紙処理を復元します。
 
-**準備中のバージョン: v2.8.0（未公開）· Android Remote: v1.1.7**
+**現在のバージョン: v2.8.0 · Android Remote: v1.1.7**
+
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+
+
 
 2.8.0: Quick Launcher 2.0 / Schnellstarter 2.0. [English](README.md) · [Deutsch](README.de.md) · [Release notes EN/DE](docs/release-notes-2.8.0.md). Previous public 2.7.0 downloads and other widget features remain documented below.
 

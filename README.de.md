@@ -1,6 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 
 🌐 **Sprache:** [English](README.md) · [Deutsch](README.de.md) ·
@@ -18,7 +18,11 @@ Desktop gerenderte Übergangseffekte und optionale Desktop-Widgets. Dabei
 integriert es sich sauber in den Windows-Desktop und stellt beim Beenden
 der Anwendung die native Wallpaper-Verwaltung von Windows wieder her.
 
-**Vorbereitete Version: v2.8.0 (noch nicht veröffentlicht) · Android-Remote-App: v1.1.7**
+**Aktuelle Version: v2.8.0 · Android-Remote-App: v1.1.7**
+
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+
+
 
 ## ✨ Neu in 2.8.0 — Schnellstarter 2.0
 
@@ -32,7 +36,7 @@ der Anwendung die native Wallpaper-Verwaltung von Windows wieder her.
 
 **Vor dem Upgrade:** über das Tray beenden und eine vollständige Profilsicherung behalten. Alte Programmstände können neue Ordner, Multistarter, Widgets und Recovery-Checkpoints nicht verlustfrei abbilden. Ein Start von 2.7.0 ist kein sicherer Downgrade; ein Rückwechsel benötigt eine passende vollständige Sicherung und einen gesonderten Ablauf. Android Remote bleibt **1.1.7**; kein Android-Update erforderlich.
 
-Version 2.8.0 ist lokal vorbereitet und noch nicht veröffentlicht. [Vorbereitete deutsche/englische Release Notes](docs/release-notes-2.8.0.md). Die folgenden 2.7.0-Links bleiben bis zur Veröffentlichung die bisherigen öffentlichen Downloads.
+Version 2.8.0 ist veröffentlicht und unabhängig per Download verifiziert. [Vorbereitete deutsche/englische Release Notes](docs/release-notes-2.8.0.md). Die folgenden 2.7.0-Links bleiben als historische Release-Downloads erhalten.
 
 ## Bisherige Veröffentlichung: 2.7.0
 

@@ -1,5 +1,8 @@
 # Phase 07D.3 – konkreter Veröffentlichungsplan 2.8.0
 
+> **Ausgeführt am 08.12.2026:** GitHub-Veröffentlichung und unabhängige öffentliche Downloadverifikation erfolgreich; Release-Commit 30c4f5d, Tag v2.8.0 unverändert. Website ausdrücklich separat beauftragt und nicht bearbeitet. Die folgende Planung dokumentiert den historischen Ablauf; der frühere Website-Schritt ist durch die aktuelle Freigabe ausdrücklich aus diesem Auftrag ausgegrenzt.
+
+
 Stand 08.12.2026. **D2-B01/D2-B02 mit 07D.2A geschlossen; lokale Vorbereitung abgeschlossen. Veröffentlichung weiterhin ausdrücklich gesperrt.** **Nur vorbereitet, nicht ausgeführt. Ausdrückliche Veröffentlichungsfreigabe erforderlich.** Lokale Grundlage: [07D.1](QUICKLAUNCHER_20_PHASE_07D1_REPORT.md), [07D.2](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
 
 1. Freigabe und den Release-Commit dieses Berichts anhand von `artifacts/release-2.8.0/RELEASE-MANIFEST.json` sowie `SHA256SUMS.txt` bestimmen. Finalen lokalen Release-Commit mit dem privaten externen Artefaktmanifest, Dateigrößen und SHA-256-Werten abgleichen. `master` sauber, Index leer; keine offenen Blocker. Installer nicht produktiv ausführen.

@@ -1,6 +1,6 @@
 # 🖼️ Wallpaper Control
 
-> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+> **2.8.0 veröffentlicht / published:** [GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).
 
 
 🌐 **Language:** [English](README.md) · [Deutsch](README.de.md) ·
@@ -18,7 +18,11 @@ optional desktop widgets, while integrating cleanly with the Windows
 desktop and restoring native wallpaper handling when the application
 exits.
 
-**Prepared release: v2.8.0 (not yet published) · Android Remote app: v1.1.7**
+**Current release: v2.8.0 · Android Remote app: v1.1.7**
+
+[Windows x64 2.8.0](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes EN/DE](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0)
+
+
 
 ## ✨ New in 2.8.0 — Quick Launcher 2.0
 
@@ -32,7 +36,7 @@ exits.
 
 **Before upgrading:** exit from the tray and keep a complete backup of your profile. An older application cannot safely represent new folders, multistarters, widgets or recovery checkpoints; launching 2.7.0 is not a lossless downgrade. Restore a matching full backup only through a separately planned return procedure. Android Remote remains **1.1.7**; no Android update is required.
 
-Version 2.8.0 is locally prepared, not published yet. [Prepared English/German release notes](docs/release-notes-2.8.0.md). The 2.7.0 links below remain the previous public downloads until publication.
+Version 2.8.0 is published and independently download-verified. [Prepared English/German release notes](docs/release-notes-2.8.0.md). The 2.7.0 links below are retained as historical release downloads.
 
 ## Previous release: 2.7.0
 

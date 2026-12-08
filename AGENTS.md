@@ -1,6 +1,6 @@
 # Projektanweisungen
 
-> **Aktueller Abschluss 07D.2A, 08.12.2026:** D2-B01 und D2-B02 gezielt korrigiert und technisch nachgewiesen; lokale Release-Vorbereitung **2.8.0** abgeschlossen. [Nachweise, Endartefaktmanifest und verbleibende Grenzen](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). **CONDITIONAL GO**, Veröffentlichung nur nach ausdrücklicher 07D.3-Freigabe. Finaler Release-Commit ist der Commit dieses Abschlussstands; exakter Hash im externen Artefaktmanifest. Auf master bleiben; produktive Anwendung unverändert lassen. Keine Tags/Pushes/Uploads/Websiteänderung oder Installation. Die älteren Halte-/NO-GO-Angaben darunter sind historische Stände.
+> **Aktueller Stand 07D.3, 08.12.2026:** [WallpaperControl 2.8.0 – Schnellstarter 2.0](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) stabil auf GitHub veröffentlicht und anonym unabhängig heruntergeladen/verifiziert. Unveränderlicher Release-Commit `30c4f5da73302fef329fdd106aa4310cf72411f0`, annotierter Tag `v2.8.0`; fünf öffentliche Originalassets bytegenau bestätigt. D2-B01/D2-B02 geschlossen. Nachgelagerte Dokumentation darf separat regulär committed/gepusht werden; Tag nicht verschieben. **Website separat beauftragt, keine Website-Dateien oder Deployments.** Produktive Instanz und Benutzerdaten unverändert lassen. Frühere Freigabehalte/NO-GOs unten sind historische Stände.
 
 
 ## Aktueller verbindlicher Stand – Phase 07D.1/07D.2
