@@ -112,3 +112,20 @@ UI/Fokus/OLE-Gruppen weiter sequenziell. Keine reale App durch Agent starten/sto
 Der vorbereitete reguläre F5-/Ctrl+F5-/Debug-/Release-Pfad bietet den einmaligen Übergang ausschließlich bei separater profil-, bestands-, sicherungs- und buildgebundener Einmalfreigabe sowie ausdrücklicher Dialogzustimmung an. Private Entwürfe unaktiviert/offline, **keine Datei im aktiven Startpfad**. Keine reale Umstellung oder Altbelegfreigabe durch Vorbereitung oder nächsten normalen F5-Start. Zustimmung wird im eingefrorenen Publishintent und anschließend dauerhaft mit Hash in beiden Heads gebunden; Routinebetrieb danach ohne Zusatzargumente oder separate Kandidaten. Aktuelle Lockerung betrifft ausschließlich autorisierte technische Vorbereitung, kein Start/Stop produktiver Instanzen durch Agenten.
 
 Neue 07C.2C-Implementierungs-/Test-/Dokumentationsänderungen separat uncommittet/unstaged zur Review. Konkrete Bestands-, Backup-, Ablauf-, Unterbrechungs-, Downgrade- und Performancebewertung: [Vorbereitungsbericht](docs/QUICKLAUNCHER_20_PHASE_07C2C_PREPARATION_REPORT.md), [spätere persönliche Kurzabnahme](docs/QUICKLAUNCHER_20_PHASE_07C2C_MANUAL_ACCEPTANCE.md). C-H01 nicht endgültig geschlossen, C-B01 separat offen; 07C.3/07D gesperrt. Auf ausdrückliche produktive Übergangsfreigabe warten. Keine Installation/Versions-/Autostartänderung, Ressourcenbereinigung, Merge/Rebase/Push. Späterer vollständiger freigegebener Git-Abschluss bleibt verpflichtend.
+
+## Aktueller Haltepunkt nach Phase 07C.3
+
+Statistikfix und produktive 5/5-Abnahme mit 35 geprüften Dateien lokal als
+9ec4f4f gesichert. Branch feature/quicklauncher-20-phase-07 beibehalten.
+Technische Endbewertung CONDITIONAL GO für den regulären Release-Abschluss;
+Bericht docs/QUICKLAUNCHER_20_PHASE_07C3_REPORT.md. Frühere NO-GO-/offene
+Befundstände oben sind historisch. C-B01 (Programmfehler) und C-H01
+(freigegebene Recovery-Architektur/regulärer Betrieb) geschlossen. Historische
+Statistikrettung 07C.1C zurückgestellt, keine Release-Voraussetzung; Belege schützen.
+Aktuelle 07C.3-Unterlagen uncommittet/unstaged zur 07D-Review belassen.
+Laufende persönlich gestartete Anwendung weder stoppen noch neu starten.
+Keine weitere persönliche Wiederholungsabnahme ohne konkreten neuen Befund.
+Auf ausdrückliche 07D-Freigabe warten. Vorschlag 2.8.0, noch keine Versionsänderung.
+Keine Installation/Autostartänderung/Migration/Recovery-Umstellung/Bereinigung,
+Statistikreparatur, Merge/Rebase/Push/Veröffentlichung. Verbindlicher späterer
+11-Schritte-Abschluss: docs/QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md.

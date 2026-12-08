@@ -1,3 +1,48 @@
+# Schnellstarter 2.0 – aktuelle Release-Fähigkeit nach Phase 07C.3
+
+Stand 07.12.2026, Commit **9ec4f4f**, Branch `feature/quicklauncher-20-phase-07`.
+
+**CONDITIONAL GO für den regulären Release-Abschluss 07D.** Kein aktuell nachgewiesener offener Produktfehler blockiert den bewerteten Umfang. Bedingungen sind die noch ausstehenden Integrations-, Abschlussprüfungs-, Paket-/Datenschutz- und Veröffentlichungsarbeiten. Keine Ausführungs- oder Veröffentlichungsfreigabe für 07D. Nächste Version vorgeschlagen **2.8.0**, noch keine Anhebung.
+
+[Abschließender Bericht](QUICKLAUNCHER_20_PHASE_07C3_REPORT.md) · [vollständige Matrix](QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md) · [persönliche Abnahmen](QUICKLAUNCHER_20_PERSONAL_ACCEPTANCE_OVERVIEW.md) · [verbindlicher 07D-Plan](QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md).
+
+## Aktuelle Befundübersicht
+
+| ID | Status / tatsächliche Release-Relevanz | Nachweis / verbleibende Grenze |
+|---|---|---|
+| C-B01 | Programmursache geschlossen | 07C.1B technische Prüfungen und persönliche 5/5, Load-before-use und Fail-closed. Historische Statistikrettung 07C.1C optional zurückgestellt, keine Release-Voraussetzung |
+| C-H01 | Freigegebene Recovery-Architektur und regulärer Betrieb geschlossen | Begrenztes Journal, zwei Checkpoints, rollierende Backups; Plateau-/4096-/Abbruchnachweise, 07C.2B 9/9, produktiver Übergang und kombinierte 5/5 |
+| C-H02 | Konkrete Testzugriffswege korrigiert | Eigene Test-HKCU/Dateien/Logs; historischer Vorfall bleibt dokumentiert, kein pauschal folgenloser Altprüflauf behauptet |
+| C-H03 | Akzeptierter Automationsfehlschlag | Native OLE-Gruppe 240 Sekunden überschritten, auf Altstand reproduziert; persönliche Phase-06-Praxis erfolgreich. Kein bestandener aktueller Defaultlauf |
+| C-M01 | Korrigiert und persönlich abgeschlossen | Ergebnisablage nur bestätigter IDs unter Runner-Gate; Abschlussrennen/Wiederholungen, aktuelle Retention-Prüfung |
+| C-M02 | Korrigiert | Redigierte Favicon-Logs, aktueller Offline-Pipeline-Test; keine reale Website kontaktiert |
+| C-M03 | Testfehler korrigiert | Relative PriceWatch-Fakedaten, Assertions unverändert; kein Produktfehler vorgetäuscht |
+| C-M04 | Sichtbare Qualitätsarbeit, kein konkret belegter neuer Release-Blocker | Erweitertes Rebuild 1.651 Warnungen/0 Fehler (anderer Projektumfang als frühere 1.798); gezielte Ownership/UI/Async-/SQL-Triage, keine pauschale Unterdrückung |
+| C-L01 | Reguläre Release-Bedingung für 07D | Aktuelle Dokumentation/35 Commitdateien/379-Dateien-Diff geprüft. Git-Historie, eingebettete PDB/Buildpfade, Drittanbieterprovenienz und endgültiges Paket vor Veröffentlichung gezielt prüfen; kein stilles History-Rewrite |
+| C-D01 | Akzeptierte System-/Hardwaregrenze | Keine universelle reale Windows-/DPI-/Monitor-/Explorer-/UAC-/Medien-/Geräteabnahme behaupten |
+
+Zusätzlicher 07C.3-Prüfbefund: einmaliger Phase-04-UI-Timeout beim synthetischen Icon-Import während paralleler erweiterter Analyse. Derselbe ursprüngliche Aufruf danach sequenziell **332/332 erfolgreich**, unveränderte Isolation/Assertions/Zeitlimits. Weiterer Fixture-Diagnoselauf ebenfalls 332/332, Produktregistry bytegleich. Genaue transiente Ursache ungeklärt; kein reproduzierbarer neuer Produktfehler belegt. Erstfehlschlag bleibt im Bericht und in den Prüfdaten erhalten, in 07D beachten.
+
+## Technischer Abschlussstatus
+
+Normale Debug-/Release-Builds einschließlich Desktop-Abhängigkeiten und Harness jeweils **0 Fehler/0 Warnungen**. **25 aktuelle abschließende Fokusgruppen, 2.191 Assertions erfolgreich**. Historische 9.970 und später separat 8.452 sind keine vollständige aktuelle Default-Suite. Aktuelle Statistikänderungen zusätzlich bereits durch 07C.1B-20-Gruppen/4.249-Assertions und zwei technisch/persönlich erfolgreiche Benutzerstarts abgedeckt. Keine Schutzprüfung entfernt/abgeschwächt. [Aktuelle Prüfdaten](validation/quicklauncher-07c3/check-summary.json).
+
+R01–R21/D01–D12 und neue R20-N1–N3/R21-N1–N3 innerhalb der vereinbarten Verträge belegt; R04/R16/D04 wegen nicht verfügbarer realer Hardwarevarianten teilweise. Keine bereits vollständig abgenommene Funktion erneut zur persönlichen Abnahme vorlegen.
+
+Akzeptierte Grenzen: native OLE-Automation nicht bestanden, kein abrupter VM-Neustart, keine physische Stromausfallsicherheitsgarantie, keine universelle Hardware-/DPI-Abdeckung, keine allgemeine Mehrprozess-Statistikdatenbank, keine vollständige historische Statistikrekonstruktion. Produktiver Restore bewusst nicht künstlich getestet.
+
+## Reguläre Restarbeiten und Haltepunkt
+
+07D muss die verbleibenden Änderungen sichern, echten Remote-Stand prüfen, vollständigen Featurestand in master integrieren, dort Builds/Regressionen abschließen, Version/Installer/READMEs/Changelog aktualisieren, endgültige Artefakte auf Datenschutz prüfen und Release-Änderungen committen. Danach nur ausdrücklich freigegebener Push von master/Tag, Remote-Verifikation, GitHub-Release und Websiteaktualisierung. Vollständige elf Schritte im Gitplan. Neue konkrete Befunde bei diesen Schritten erneut bewerten.
+
+Optionale spätere Arbeit: gezielter Analyzer-Qualitätsabbau, zusätzliche isolierte Hardwareabdeckung, gesondert beauftragte Statistikrettung. Keine neue Architektur-/Komfortfunktion erforderlich.
+
+Anwendung läuft unverändert weiter. 07C.1B gesichert; neue 07C.3-Unterlagen uncommittet/unstaged. **Auf ausdrückliche 07D-Freigabe warten.** Keine Installation, Versions-/Autostartänderung, Migration, Recovery-Umstellung, Ressourcenbereinigung, Statistikreparatur, Merge/Rebase/Push oder Veröffentlichung.
+
+## Historische Readiness- und NO-GO-Stände vor 07C.3
+
+Die folgenden Angaben sind unveränderte zeitgebundene Belege. Damalige offene Status-/Commit-/Freigabeangaben sind durch die aktuelle Bewertung oben ersetzt; frühere Fehlschläge und NO-GOs werden nicht als damalige Erfolge umgeschrieben.
+
 # Schnellstarter 2.0 – technische Release-Fähigkeit 07C
 
 > Stand 07.12.2026: **07C.1B produktiv technisch und persönlich 5/5 abgenommen.** Beide normalen Benutzerstarts, reguläres Beenden, zusätzliche ruhende Aufnahme und Neustartvergleich erfolgreich. **C-B01 hinsichtlich des Programmfehlers und C-H01 hinsichtlich der freigegebenen neuen Recovery-Architektur/des regulären Betriebs geschlossen.** Unterbrochene persönliche 07C.2C-Restabnahme abgeschlossen. Keine historische Statistik repariert. OLE-Automationsfehlschlag bleibt akzeptierte Testeinschränkung, VM-Neustart fehlt weiterhin; keine physische Stromausfallsicherheit oder nicht vorhandene Hardware-/DPI-Abnahme behaupten. [Abnahmebericht](QUICKLAUNCHER_20_PHASE_07C1B_PRODUCTION_ACCEPTANCE_REPORT.md).
