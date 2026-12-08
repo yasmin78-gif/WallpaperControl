@@ -1,5 +1,11 @@
 # Schnellstarter 2.0 – aktuelle Release-Fähigkeit nach Phase 07C.3
 
+> **Aktueller Abschluss 07D.2A, 08.12.2026:** D2-B01 und D2-B02 gezielt korrigiert und technisch nachgewiesen; lokale Release-Vorbereitung **2.8.0** abgeschlossen. [Nachweise, Endartefaktmanifest und verbleibende Grenzen](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). **CONDITIONAL GO**, Veröffentlichung nur nach ausdrücklicher 07D.3-Freigabe. Finaler Release-Commit ist der Commit dieses Abschlussstands; exakter Hash im externen Artefaktmanifest. Auf master bleiben; produktive Anwendung unverändert lassen. Keine Tags/Pushes/Uploads/Websiteänderung oder Installation. Die älteren Halte-/NO-GO-Angaben darunter sind historische Stände.
+
+
+> Aktueller Auftrag 08.12.2026: 07C.3 akzeptiert; lokale Integration und Release-Vorbereitung **2.8.0** ausdrücklich freigegeben. Vollständiger Featurestand per Fast-forward lokal in `master` integriert (194b9a3), origin/master durch Fetch/Serverabgleich auf 5ffe617 bestätigt. [07D.1](QUICKLAUNCHER_20_PHASE_07D1_REPORT.md) · [07D.2](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). Frühere Halte-/Versions-/Branchangaben unten sind historische Phasenstände. **Keine Veröffentlichungsfreigabe**; nach lokaler Vorbereitung auf 07D.3 warten. Android unverändert 1.1.7, produktive Instanz unverändert weiterlaufen lassen.
+
+
 Stand 07.12.2026, Commit **9ec4f4f**, Branch `feature/quicklauncher-20-phase-07`.
 
 **CONDITIONAL GO für den regulären Release-Abschluss 07D.** Kein aktuell nachgewiesener offener Produktfehler blockiert den bewerteten Umfang. Bedingungen sind die noch ausstehenden Integrations-, Abschlussprüfungs-, Paket-/Datenschutz- und Veröffentlichungsarbeiten. Keine Ausführungs- oder Veröffentlichungsfreigabe für 07D. Nächste Version vorgeschlagen **2.8.0**, noch keine Anhebung.

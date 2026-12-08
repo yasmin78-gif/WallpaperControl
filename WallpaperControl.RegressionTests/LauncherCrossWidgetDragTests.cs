@@ -9,6 +9,11 @@ using static LauncherPhase03DTests;
 
 internal static partial class LauncherConversionTests
 {
+    // Focused release gate; the complete native OLE suite remains unchanged.
+    internal static void RunDragDomain(Action<bool,string> check)
+    {
+        Exception? error=null;var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());DragDomain(check);DragSafety(check);}catch(Exception ex){error=ex;}}){IsBackground=true};thread.SetApartmentState(ApartmentState.STA);thread.Start();if(!thread.Join(240000))throw new TimeoutException("Phase06 domain/safety suite");if(error!=null)throw new Exception("Phase06 domain/safety",error);
+    }
     internal static void RunDrag(Action<bool,string> check)
     {
         Exception? error=null;var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());DragDomain(check);DragSafety(check);DragUi(check);}catch(Exception ex){error=ex;}}){IsBackground=true};thread.SetApartmentState(ApartmentState.STA);thread.Start();if(!thread.Join(240000))throw new TimeoutException("Phase06 suite");if(error!=null)throw new Exception("Phase06",error);

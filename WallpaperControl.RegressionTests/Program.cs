@@ -104,6 +104,7 @@ try
 
     string instanceName = @"Local\WallpaperControl.Tests." + Guid.NewGuid().ToString("N");
     int passed = 0;
+    if(args.Length==1&&args[0]=="--launcher-buildidentity-checks") {using var profile=new StatisticsRegressionIsolation(); LauncherBuildIdentityTests.Run(Check);Console.WriteLine($"All {passed} build identity checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--statistics-consumer-checks") { using var profile = new StatisticsRegressionIsolation(); WallpaperInfoTests.Run(Check); Console.WriteLine($"All {passed} statistics consumer checks passed."); return 0; }
     if(args.Length==2&&args[0]=="--statistics-270-compatibility") { using var profile = new StatisticsRegressionIsolation(); StatisticsVersionCompatibilityTests.Run(args[1],Check); Console.WriteLine($"All {passed} actual 2.7.0 statistics compatibility checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--statistics-safety-checks") { using var profile = new StatisticsRegressionIsolation(); StatisticsSafetyTests.Run(Check); StatisticsTests.Run(Check); StatisticsLegacyStorageTests.Run(Check); Console.WriteLine($"All {passed} statistics and active-startup safety checks passed."); return 0; }
@@ -183,6 +184,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-07c-leak-checks"){LauncherTechnicalAcceptanceTests.Leak(Check);Console.WriteLine($"All {passed} retention checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07c-checks"){LauncherTechnicalAcceptanceTests.Run(Check);Console.WriteLine($"All {passed} technical acceptance checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-07-checks") {LauncherRecoveryTests.Run(Check);Console.WriteLine($"All {passed} phase07 recovery checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-06-domain-checks") {LauncherConversionTests.RunDragDomain(Check);Console.WriteLine($"All {passed} phase06 domain/safety checks passed; native OLE is NOT included.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-06-checks") {LauncherConversionTests.RunDrag(Check);Console.WriteLine($"All {passed} phase06 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-startup-checks") {LauncherRegularStartupTests.Run(Check);Console.WriteLine($"All {passed} regular startup checks passed.");return 0;}

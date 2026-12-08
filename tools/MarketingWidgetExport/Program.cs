@@ -82,7 +82,7 @@ internal static class Program
                     pngBytes = new FileInfo(path).Length });
             }
             File.WriteAllText(Path.Combine(output, "export-manifest.json"), JsonSerializer.Serialize(new {
-                schema = 1, productVersion = "2.7.0", sourceProfileVersion = "2.6.1", width = Canvas.Width,
+                schema = 1, productVersion = "2.8.0", sourceProfileVersion = "2.6.1", width = Canvas.Width,
                 height = Canvas.Height, dpi = 96, method = "native-renderers-direct-rgba",
                 frozenTime = demo.Now, demoMetrics = demo.Metrics, zOrderBackToFront = demo.ZOrder,
                 widgets = manifest }, Json));

@@ -1,5 +1,11 @@
 # Schnellstarter 2.0 – Git-Integrationsplan für Phase 07D
 
+> **Aktueller Abschluss 07D.2A, 08.12.2026:** D2-B01 und D2-B02 gezielt korrigiert und technisch nachgewiesen; lokale Release-Vorbereitung **2.8.0** abgeschlossen. [Nachweise, Endartefaktmanifest und verbleibende Grenzen](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). **CONDITIONAL GO**, Veröffentlichung nur nach ausdrücklicher 07D.3-Freigabe. Finaler Release-Commit ist der Commit dieses Abschlussstands; exakter Hash im externen Artefaktmanifest. Auf master bleiben; produktive Anwendung unverändert lassen. Keine Tags/Pushes/Uploads/Websiteänderung oder Installation. Die älteren Halte-/NO-GO-Angaben darunter sind historische Stände.
+
+
+> Aktuell 08.12.2026: 07D.1/07D.2 freigegeben. 13 Abschlussdateien als 194b9a3 gesichert. Fetch/ls-remote bestätigen master auf 5ffe617; 42 neue Commits geprüft, vollständiger Featurestand per Fast-forward in lokalen master integriert. Entwicklungsbranches erhalten. [Integrationsbericht](QUICKLAUNCHER_20_PHASE_07D1_REPORT.md) · [Release-Vorbereitung](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md) · [konkreter 07D.3-Plan](QUICKLAUNCHER_20_PHASE_07D3_PUBLICATION_PLAN.md). Die folgende 07C.3-Planung beschreibt den historischen Ausgangsstand. Veröffentlichung bleibt gesperrt.
+
+
 Stand 07.12.2026, Phase 07C.3. **Nur Planung, keine Integration ausgeführt.** Technische Entscheidung: [CONDITIONAL GO](QUICKLAUNCHER_20_PHASE_07C3_REPORT.md). Phase 07D benötigt weiterhin ausdrückliche Freigabe.
 
 ## Verifizierter lokaler Ausgangsstand

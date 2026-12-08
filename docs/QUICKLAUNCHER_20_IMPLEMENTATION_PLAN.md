@@ -1,5 +1,11 @@
 # Schnellstarter 2.0 – Umsetzungsplan
 
+> **Aktueller Abschluss 07D.2A, 08.12.2026:** D2-B01 und D2-B02 gezielt korrigiert und technisch nachgewiesen; lokale Release-Vorbereitung **2.8.0** abgeschlossen. [Nachweise, Endartefaktmanifest und verbleibende Grenzen](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). **CONDITIONAL GO**, Veröffentlichung nur nach ausdrücklicher 07D.3-Freigabe. Finaler Release-Commit ist der Commit dieses Abschlussstands; exakter Hash im externen Artefaktmanifest. Auf master bleiben; produktive Anwendung unverändert lassen. Keine Tags/Pushes/Uploads/Websiteänderung oder Installation. Die älteren Halte-/NO-GO-Angaben darunter sind historische Stände.
+
+
+> Aktueller Auftrag 08.12.2026: 07C.3 akzeptiert; lokale Integration und Release-Vorbereitung **2.8.0** ausdrücklich freigegeben. Vollständiger Featurestand per Fast-forward lokal in `master` integriert (194b9a3), origin/master durch Fetch/Serverabgleich auf 5ffe617 bestätigt. [07D.1](QUICKLAUNCHER_20_PHASE_07D1_REPORT.md) · [07D.2](QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). Frühere Halte-/Versions-/Branchangaben unten sind historische Phasenstände. **Keine Veröffentlichungsfreigabe**; nach lokaler Vorbereitung auf 07D.3 warten. Android unverändert 1.1.7, produktive Instanz unverändert weiterlaufen lassen.
+
+
 > Aktueller Endstand 07C.3 (07.12.2026), Commit `9ec4f4f`: **CONDITIONAL GO** für den später gesondert freizugebenden regulären Release-Abschluss 07D. C-B01 als verursachender Programmfehler und C-H01 im freigegebenen Recovery-/Betriebsumfang geschlossen; kombinierte persönliche Abnahme 5/5. Historische Statistikrettung 07C.1C zurückgestellt und keine Release-Voraussetzung. Keine neue Produkt-/Architekturänderung. Frühere offene Statusangaben unten sind historische Phasenstände. [Endbericht](QUICKLAUNCHER_20_PHASE_07C3_REPORT.md) · [Gitplan](QUICKLAUNCHER_20_GIT_INTEGRATION_PLAN.md) · [persönliche Übersicht](QUICKLAUNCHER_20_PERSONAL_ACCEPTANCE_OVERVIEW.md). 07D noch nicht begonnen; vorgeschlagen 2.8.0, Version unverändert.
 
 

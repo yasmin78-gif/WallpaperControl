@@ -7,17 +7,15 @@ Optional path to ISCC.exe from Inno Setup 6.3 or later.
 The setup executable and its SHA-256 checksum in artifacts/installer.
 #>
 [CmdletBinding()]
-param([string]$InnoCompiler)
+param([string]$InnoCompiler, [string]$SourceRevision)
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repo 'WallpaperControl/WallpaperControl.csproj'
-[xml]$projectXml = Get-Content -LiteralPath $project -Raw
-$version = [string]$projectXml.Project.PropertyGroup.Version
-if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Unsupported release version: $version" }
-$fileVersion = [string]$projectXml.Project.PropertyGroup.FileVersion
-if (!$fileVersion) { $fileVersion = "$version.0" }
-if ($fileVersion -notmatch ('^' + [regex]::Escape($version) + '\.\d+$')) { throw "File version does not match release version: $fileVersion" }
+. (Join-Path $PSScriptRoot 'Read-ReleaseVersion.ps1')
+$releaseVersion = Get-ReleaseVersion -ProjectPath $project
+$version = $releaseVersion.Version
+$fileVersion = $releaseVersion.FileVersion
 
 if (!$InnoCompiler) {
     $compilerCommand = Get-Command ISCC.exe -ErrorAction SilentlyContinue
@@ -41,8 +39,13 @@ $output = Join-Path $repo 'artifacts/installer'
 $publish = Join-Path $output ('publish-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $publish | Out-Null
 try {
+    $publishProperties = @('-p:DebugType=None', '-p:DebugSymbols=false', "-p:PathMap=$repo=/_/WallpaperControl")
+    if ($SourceRevision) {
+        if ($SourceRevision -notmatch '^[a-fA-F0-9]{40}$') { throw 'SourceRevision must be a complete Git commit hash.' }
+        $publishProperties += "-p:SourceRevisionId=$SourceRevision"
+    }
     & dotnet publish $project -c Release -r win-x64 --self-contained true `
-        -p:PublishSingleFile=true -p:PublishReadyToRun=false -o $publish
+        -p:PublishSingleFile=true -p:PublishReadyToRun=false @publishProperties -o $publish
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
     $exe = Join-Path $publish 'WallpaperControl.exe'
     if ((Get-Item -LiteralPath $exe).VersionInfo.FileVersion -ne $fileVersion) {
@@ -72,6 +75,23 @@ try {
     $installer = Join-Path $output "WallpaperControl-$version-Setup-x64.exe"
     $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
     "$hash  $([IO.Path]::GetFileName($installer))" | Set-Content -LiteralPath "$installer.sha256" -Encoding ascii
+    $payloadFiles = @(Get-ChildItem -LiteralPath $publish -Recurse -File | Sort-Object FullName | ForEach-Object {
+        [ordered]@{
+            Path = [IO.Path]::GetRelativePath($publish, $_.FullName).Replace('\', '/')
+            Bytes = $_.Length
+            SHA256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+    })
+    [ordered]@{
+        Version = $version
+        FileVersion = $fileVersion
+        SourceCommit = $SourceRevision
+        Architecture = 'win-x64'
+        SelfContained = $true
+        ProductMode = 'normal'
+        Installer = [ordered]@{ Path = [IO.Path]::GetFileName($installer); Bytes = (Get-Item $installer).Length; SHA256 = $hash }
+        Payload = $payloadFiles
+    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$installer.manifest.json" -Encoding UTF8
     Get-Item -LiteralPath $installer, "$installer.sha256"
 }
 finally {

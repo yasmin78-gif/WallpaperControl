@@ -10,7 +10,7 @@ internal sealed record LauncherRecoveryTransitionApproval(int FormatVersion,stri
     internal const string RequiredPurpose="WallpaperControl.RecoveryCheckpointTransition.v1";
     internal const string Confirmation="Explicitly approved productive recovery transition and evidence release";
     internal static string Location(LauncherStartupIdentity identity)=>Path.GetFullPath(identity.ResourceRoot)+".recovery-transition.json";
-    internal static string BuildHash=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(LauncherRecoveryTransitionApproval).Assembly.Location)));
+    internal static string BuildHash=>LauncherBuildIdentity.Hash;
     internal static bool IsFixture(string root)
     {
         string full=Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));string name=Path.GetFileName(full);const string prefix="WallpaperControl.LauncherIntegration-";

@@ -1,0 +1,111 @@
+{
+  "Version": "2.8.0",
+  "Prior07DAssertions": 6933,
+  "PriorScopeRetained": true,
+  "NewVersionChecks": 16,
+  "OrdinaryBuildIdentityAndRecoveryGroups": [
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-buildidentity-checks",
+      "ExitCode": 0,
+      "Assertions": 12
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-transition-preparation-checks",
+      "ExitCode": 0,
+      "Assertions": 31
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-05-startup-checks",
+      "ExitCode": 0,
+      "Assertions": 52
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-checkpoint-checks",
+      "ExitCode": 0,
+      "Assertions": 109
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-checkpoint-continuation-checks",
+      "ExitCode": 0,
+      "Assertions": 8
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-checkpoint-ui-checks",
+      "ExitCode": 0,
+      "Assertions": 15
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-buildidentity-checks",
+      "ExitCode": 0,
+      "Assertions": 12
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-transition-preparation-checks",
+      "ExitCode": 0,
+      "Assertions": 31
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-05-startup-checks",
+      "ExitCode": 0,
+      "Assertions": 52
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-checks",
+      "ExitCode": 0,
+      "Assertions": 109
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-continuation-checks",
+      "ExitCode": 0,
+      "Assertions": 8
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-ui-checks",
+      "ExitCode": 0,
+      "Assertions": 15
+    }
+  ],
+  "OrdinaryAssertions": 454,
+  "ActualBundledProductHookAssertions": 12,
+  "IndependentActualExeHashMatch": true,
+  "ProductMainEntered": false,
+  "PrecommitInstallerAssertions": 92,
+  "NormalBuilds": {
+    "Debug": {
+      "Errors": 0,
+      "Warnings": 0
+    },
+    "Release": {
+      "Errors": 0,
+      "Warnings": 0
+    }
+  },
+  "OfficialSingleFilePublish": {
+    "Errors": 0,
+    "Warnings": 0,
+    "IL3000": false
+  },
+  "PrecommitPayloadAudit": {
+    "Files": 72,
+    "ForbiddenPrivatePdbOrToolFiles": 0,
+    "CurrentPrivateBuildPathMatches": 0,
+    "PinnedRuntimeDllsExact": 4,
+    "OwnManagedPdbEntries": 0
+  },
+  "InitialHookSetupFailure": "Temporary log-root validation rejected a non-TEMP log path; test hook corrected to the required GUID TEMP namespace. Production guard unchanged.",
+  "NoCurrentDefaultSuitePassClaim": true,
+  "FullSeparateWindowsUserProductStart": false,
+  "FinalPostcommitArtifactEvidence": "external release manifest and private final logs; generated after final commit"
+}

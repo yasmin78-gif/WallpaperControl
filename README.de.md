@@ -1,5 +1,8 @@
 # 🖼️ Wallpaper Control
 
+> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+
+
 🌐 **Sprache:** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
 [日本語](README.ja.md)
@@ -15,9 +18,23 @@ Desktop gerenderte Übergangseffekte und optionale Desktop-Widgets. Dabei
 integriert es sich sauber in den Windows-Desktop und stellt beim Beenden
 der Anwendung die native Wallpaper-Verwaltung von Windows wieder her.
 
-**Aktuelle Version: v2.7.0 · Android-Remote-App: v1.1.7**
+**Vorbereitete Version: v2.8.0 (noch nicht veröffentlicht) · Android-Remote-App: v1.1.7**
 
-## ✨ Neu in 2.7.0
+## ✨ Neu in 2.8.0 — Schnellstarter 2.0
+
+- Mehrere unabhängige Schnellstarter mit eigenen Titeln, Positionen, Größen und Darstellungen. Titel bei Bedarf ausblenden; nur Symbole oder Symbole mit Namen anzeigen.
+- Programme, Windows-Verknüpfungen, Dateien, Ordner und HTTP-/HTTPS-Websites in Ordnern und Unterordnern organisieren. Mini-Schnellstarter öffnen sich als zusammenhängende Navigationskaskade.
+- Multistarter führen mehrere Startaufträge geordnet mit individuellen Wartezeiten aus. Direkte Programme unterstützen Argumente und Arbeitsverzeichnis. Bei neuen Aufträgen ist „Bereits laufendes Programm überspringen“ standardmäßig aktiv; bei unbekanntem Zustand wird gestartet.
+- Einträge innerhalb eines Schnellstarters, zwischen seinen Minis und zwischen unabhängigen Widgets ziehen: ohne Taste verschieben, mit **Strg** kopieren, mit **Esc** abbrechen. Strg kann während des Ziehens geändert werden. Ordner und Multistarter werden vollständig kopiert.
+- Ordner als eigenständige Widgets auslagern oder Widgets als Ordner in einen anderen Schnellstarter verschieben.
+- Bestehende Schnellstarter werden über den integrierten Übernahmeablauf erhalten. Geschützte Originale, Sicherungen und ein Wiederherstellungsassistent verbessern die Datensicherheit; eine angeforderte Übernahme bitte prüfen und bestätigen. Unklare Bestände werden nicht still verworfen.
+- **Wichtige Fehlerkorrektur:** Statistiken werden vor den schreibenden Startverbrauchern geladen. Vorhandene Statistiken und Tracking-Anfänge bleiben erhalten; bereits verlorene Historie wird **nicht** rekonstruiert.
+
+**Vor dem Upgrade:** über das Tray beenden und eine vollständige Profilsicherung behalten. Alte Programmstände können neue Ordner, Multistarter, Widgets und Recovery-Checkpoints nicht verlustfrei abbilden. Ein Start von 2.7.0 ist kein sicherer Downgrade; ein Rückwechsel benötigt eine passende vollständige Sicherung und einen gesonderten Ablauf. Android Remote bleibt **1.1.7**; kein Android-Update erforderlich.
+
+Version 2.8.0 ist lokal vorbereitet und noch nicht veröffentlicht. [Vorbereitete deutsche/englische Release Notes](docs/release-notes-2.8.0.md). Die folgenden 2.7.0-Links bleiben bis zur Veröffentlichung die bisherigen öffentlichen Downloads.
+
+## Bisherige Veröffentlichung: 2.7.0
 
 - **Pinnzettel:** Mehrere unabhängige Nachrichten auf buttergelbem Papier mit eingerollter Ecke, Handschrift und zufällig zugewiesenen Pin-Farben hinterlassen.
 - **Direkt vom Desktop schreiben:** Unter **Widgets → Pinnzettel** das Nachrichten-Widget einschalten und **Nachricht hinterlassen …** wählen. Der Dialog übernimmt Minimal, Clean oder Glow sowie das App-Design.
@@ -666,6 +683,8 @@ unterstützt **Minimal**, **Clean** und **Glow**.
 - Unterstützte Windows-Datenschutzmarkierungen werden berücksichtigt; Passwörter lassen sich nicht zuverlässig erkennen
 
 ### 🚀 Schnellstarter
+
+Mehrere unabhängige Widgets, verschachtelte Ordner und Minis, Multistarter, widgetübergreifendes Verschieben/Strg-Kopieren/Esc sowie Ordner-/Widget-Umwandlungen sind oben im Abschnitt zu 2.8.0 beschrieben.
 
 - Programme, Dateien, Ordner und URLs mit automatisch erkannten Symbolen starten
 - Optionale EXE-Argumente; Einträge bearbeiten, löschen und umsortieren

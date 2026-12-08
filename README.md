@@ -1,5 +1,8 @@
 # 🖼️ Wallpaper Control
 
+> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+
+
 🌐 **Language:** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
 [日本語](README.ja.md)
@@ -15,9 +18,23 @@ optional desktop widgets, while integrating cleanly with the Windows
 desktop and restoring native wallpaper handling when the application
 exits.
 
-**Current release: v2.7.0 · Android Remote app: v1.1.7**
+**Prepared release: v2.8.0 (not yet published) · Android Remote app: v1.1.7**
 
-## ✨ New in 2.7.0
+## ✨ New in 2.8.0 — Quick Launcher 2.0
+
+- Create multiple independent launcher widgets with their own titles, positions, sizes and appearance. Hide a title or choose icons only / icons with names.
+- Organize programs, Windows shortcuts, files, folders and HTTP/HTTPS websites in folders and subfolders. Mini launchers open as a connected navigation cascade.
+- Create multistarters with ordered launch jobs, individual delays, optional executable arguments and working directories. Already-running programs are skipped by default for new jobs; unknown status still starts the target.
+- Drag entries within a launcher, through its minis or between independent widgets: drag to move, **Ctrl+drag** to copy, **Esc** to cancel. Change Ctrl during the drag; folders and multistarters are copied in full.
+- Turn a folder into an independent widget, or move a widget into another launcher as a folder.
+- Existing launcher configurations are taken over through the built-in upgrade flow, with protected originals, backups and a recovery assistant. Review and confirm the migration when requested; uncertain data is protected instead of silently discarded.
+- **Important fix:** statistics are loaded before startup consumers can save them. Existing statistics and tracking start dates are preserved; previously lost history is **not** reconstructed.
+
+**Before upgrading:** exit from the tray and keep a complete backup of your profile. An older application cannot safely represent new folders, multistarters, widgets or recovery checkpoints; launching 2.7.0 is not a lossless downgrade. Restore a matching full backup only through a separately planned return procedure. Android Remote remains **1.1.7**; no Android update is required.
+
+Version 2.8.0 is locally prepared, not published yet. [Prepared English/German release notes](docs/release-notes-2.8.0.md). The 2.7.0 links below remain the previous public downloads until publication.
+
+## Previous release: 2.7.0
 
 - **Pinned notes:** Leave multiple independent messages on butter-yellow paper with curled corners, handwriting and randomly assigned pin colors.
 - **Write from the desktop:** Enable the message widget under **Widgets → Pinned note** and choose **Leave a message …**. The editor follows Minimal, Clean or Glow and the app theme.
@@ -630,6 +647,8 @@ Existing notes remain compatible. The widget supports **Minimal**,
 - Respects supported Windows clipboard privacy flags; passwords cannot reliably be identified
 
 ### 🚀 Quick Launcher
+
+Multiple independent widgets, nested folders and mini launchers, multistarters, cross-widget Move/Ctrl-copy/Esc, and folder/widget conversion are described in the 2.8.0 section above.
 
 - Launch applications, files, folders and websites, with automatic icons
 - Optional executable arguments; edit, delete and reorder entries

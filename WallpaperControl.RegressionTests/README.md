@@ -268,3 +268,7 @@ It never activates a productive profile or changes a real approval. The group
 also participates in the full runner; all eleven previous groups remain intact.
 See [the report](../docs/QUICKLAUNCHER_20_PHASE_02C_REPORT.md) and
 [prepared acceptance runbook](../docs/QUICKLAUNCHER_20_PHASE_02_ACCEPTANCE_RUNBOOK.md).
+
+## Focused cross-widget drag domain gate
+
+`--launcher-06-domain-checks` executes the existing Phase-06 domain and safety assertions in isolation, including move/copy identities, full trees, rejected targets and uncertain persistence. It deliberately does not run native OLE UI automation. The original `--launcher-06-checks` and all of its native assertions/timeouts remain unchanged. Use `--statistics-isolated-group` with this entry point to redirect test HKCU; run UI suites sequentially.

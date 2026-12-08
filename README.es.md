@@ -1,5 +1,8 @@
 # 🖼️ Wallpaper Control
 
+> 2.8.0: local release preparation completed; publication requires separate approval. [Status / Stand](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
+
+
 🌐 **Idioma:** [English](README.md) · [Deutsch](README.de.md) ·
 [Français](README.fr.md) · [Español](README.es.md) ·
 [日本語](README.ja.md)
@@ -15,7 +18,10 @@ transición renderizados directamente en el escritorio y widgets
 opcionales. Se integra limpiamente con el escritorio de Windows y
 restaura la gestión nativa de fondos al cerrar la aplicación.
 
-**Versión actual: v2.7.0 · Aplicación Android Remote: v1.1.7**
+**Versión preparada: v2.8.0 (aún no publicada) · Android Remote: v1.1.7**
+
+2.8.0: Quick Launcher 2.0 / Schnellstarter 2.0. [English](README.md) · [Deutsch](README.de.md) · [Release notes EN/DE](docs/release-notes-2.8.0.md). Previous public 2.7.0 downloads and other widget features remain documented below.
+
 
 ## ✨ Novedades de la versión 2.7.0
 

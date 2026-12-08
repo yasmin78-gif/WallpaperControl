@@ -1,0 +1,264 @@
+{
+  "IntegratedCommit": "194b9a36857e1a693d2ea8ed86ca20089d2570cc",
+  "VersionedWorkingTree": true,
+  "ReleaseCommit": null,
+  "FinalGroups": 30,
+  "Assertions": 6933,
+  "Groups": [
+    {
+      "Configuration": "Debug",
+      "Group": "statistics-safety-checks",
+      "ExitCode": 0,
+      "Assertions": 153,
+      "Seconds": 7.21,
+      "Summary": "All 153 statistics and active-startup safety checks passed."
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "statistics-consumer-checks",
+      "ExitCode": 0,
+      "Assertions": 140,
+      "Seconds": 4.27,
+      "Summary": "All 140 statistics consumer checks passed."
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "localization-checks",
+      "ExitCode": 0,
+      "Assertions": 12,
+      "Seconds": 0.08,
+      "Summary": "All 12 localization checks passed."
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-05-startup-checks",
+      "ExitCode": 0,
+      "Assertions": 52,
+      "Seconds": 1.89,
+      "Summary": "All 52 regular startup checks passed."
+    },
+    {
+      "Configuration": "Debug",
+      "Group": "launcher-checkpoint-checks",
+      "ExitCode": 0,
+      "Assertions": 109,
+      "Seconds": 36.61,
+      "Summary": "All 109 independent checkpoint checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "statistics-safety-checks",
+      "ExitCode": 0,
+      "Assertions": 153,
+      "Seconds": 7.04,
+      "Summary": "All 153 statistics and active-startup safety checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "statistics-consumer-checks",
+      "ExitCode": 0,
+      "Assertions": 140,
+      "Seconds": 4.28,
+      "Summary": "All 140 statistics consumer checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "localization-checks",
+      "ExitCode": 0,
+      "Assertions": 12,
+      "Seconds": 0.08,
+      "Summary": "All 12 localization checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-05-startup-checks",
+      "ExitCode": 0,
+      "Assertions": 52,
+      "Seconds": 1.9,
+      "Summary": "All 52 regular startup checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-checks",
+      "ExitCode": 0,
+      "Assertions": 109,
+      "Seconds": 34.15,
+      "Summary": "All 109 independent checkpoint checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-document-checks",
+      "ExitCode": 0,
+      "Assertions": 100,
+      "Seconds": 0.35,
+      "Summary": "All 100 launcher document checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-persistence-checks",
+      "ExitCode": 0,
+      "Assertions": 92,
+      "Seconds": 2.09,
+      "Summary": "All 92 launcher persistence checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-migration-checks",
+      "ExitCode": 0,
+      "Assertions": 90,
+      "Seconds": 1.49,
+      "Summary": "All 90 launcher migration checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-integration-checks",
+      "ExitCode": 0,
+      "Assertions": 92,
+      "Seconds": 18.98,
+      "Summary": "All 92 launcher integration checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-multi-widget-checks",
+      "ExitCode": 0,
+      "Assertions": 70,
+      "Seconds": 5.25,
+      "Summary": "All 70 multi-widget checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-appearance-checks",
+      "ExitCode": 0,
+      "Assertions": 820,
+      "Seconds": 5.18,
+      "Summary": "All 820 launcher appearance checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-03d-checks",
+      "ExitCode": 0,
+      "Assertions": 93,
+      "Seconds": 4.77,
+      "Summary": "All 93 phase 03D checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-03e-checks",
+      "ExitCode": 0,
+      "Assertions": 260,
+      "Seconds": 22.55,
+      "Summary": "All 260 phase 03E checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-03f-checks",
+      "ExitCode": 0,
+      "Assertions": 275,
+      "Seconds": 19.51,
+      "Summary": "All 275 phase 03F checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-04-checks",
+      "ExitCode": 0,
+      "Assertions": 332,
+      "Seconds": 11.32,
+      "Summary": "All 332 phase 04 checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-05-checks",
+      "ExitCode": 0,
+      "Assertions": 371,
+      "Seconds": 9.15,
+      "Summary": "All 371 conversion checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-06-domain-checks",
+      "ExitCode": 0,
+      "Assertions": 144,
+      "Seconds": 5.78,
+      "Summary": "All 144 phase06 domain/safety checks passed; native OLE is NOT included."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-continuation-checks",
+      "ExitCode": 0,
+      "Assertions": 8,
+      "Seconds": 2.52,
+      "Summary": "All 8 continuation checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-checkpoint-ui-checks",
+      "ExitCode": 0,
+      "Assertions": 15,
+      "Seconds": 1.62,
+      "Summary": "All 15 checkpoint UI checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-transition-preparation-checks",
+      "ExitCode": 0,
+      "Assertions": 31,
+      "Seconds": 4.92,
+      "Summary": "All 31 transition preparation checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-07c-privacy-checks",
+      "ExitCode": 0,
+      "Assertions": 1,
+      "Seconds": 0.18,
+      "Summary": "All 1 privacy checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "launcher-07c-leak-checks",
+      "ExitCode": 0,
+      "Assertions": 3,
+      "Seconds": 0.51,
+      "Summary": "All 3 retention checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "video",
+      "ExitCode": 0,
+      "Assertions": 402,
+      "Seconds": 3.73,
+      "Summary": "All 402 video checks passed."
+    },
+    {
+      "Configuration": "Release",
+      "Group": "visitor-regression-checks",
+      "ExitCode": 0,
+      "Assertions": 2797,
+      "SameBinaryInShortPrivatePath": true
+    },
+    {
+      "Configuration": "Release",
+      "Group": "statistics-270-compatibility",
+      "ExitCode": 0,
+      "Assertions": 5
+    }
+  ],
+  "EarlierFailures": [
+    {
+      "Configuration": "Release",
+      "Group": "visitor-regression-checks",
+      "AssertionsBeforeFailure": 187,
+      "Failure": "GDI+ image save under long private fixture path; unchanged binary passes in shorter isolated directory"
+    }
+  ],
+  "DefaultSuiteCompletePass": false,
+  "NormalDebugReleaseErrors": 0,
+  "NormalDebugReleaseWarnings": 0,
+  "SingleFilePublishWarnings": [
+    "IL3000: recovery transition BuildHash uses Assembly.Location"
+  ],
+  "InstallerBlocked": "XML version extraction produces leading whitespace with multiple PropertyGroup elements",
+  "InstallerTestsExecuted": false,
+  "FinalArtifactExists": false,
+  "ProductInstanceStartedOrStopped": false
+}

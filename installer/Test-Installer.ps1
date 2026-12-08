@@ -11,14 +11,15 @@ Installation logs under artifacts/installer/test-<unique identifier>.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$InnoCompiler,
-    [Parameter(Mandatory)][string]$PublishDir
+    [Parameter(Mandatory)][string]$PublishDir,
+    [string]$PreviousPublishDir
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-[xml]$project = Get-Content (Join-Path $repo 'WallpaperControl/WallpaperControl.csproj') -Raw
-$version = [string]$project.Project.PropertyGroup.Version
-$fileVersion = [string]$project.Project.PropertyGroup.FileVersion
-if (!$fileVersion) { $fileVersion = "$version.0" }
+. (Join-Path $PSScriptRoot 'Read-ReleaseVersion.ps1')
+$releaseVersion = Get-ReleaseVersion -ProjectPath (Join-Path $repo 'WallpaperControl/WallpaperControl.csproj')
+$version = $releaseVersion.Version
+$fileVersion = $releaseVersion.FileVersion
 $id = 'WCTest.' + [guid]::NewGuid().ToString('N')
 $testRoot = Join-Path $repo "artifacts/installer/test-$id"
 $installDir = Join-Path $testRoot 'Installed App'
@@ -78,6 +79,33 @@ try {
     New-ItemProperty $registryProviderPath -Name WallpaperControl -Value $otherCommand -PropertyType String -Force | Out-Null
     Invoke-TestProcess $uninstall @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$testRoot/uninstall-other-copy.log`"")
     Assert-Installer ((Get-ItemPropertyValue $registryProviderPath WallpaperControl) -eq $otherCommand) 'Uninstall preserves autostart redirected to another copy.'
+    if ($PreviousPublishDir) {
+        $previousExe = Join-Path $PreviousPublishDir 'WallpaperControl.exe'
+        if ((Get-Item -LiteralPath $previousExe).VersionInfo.FileVersion -ne '2.7.0.0') { throw 'Upgrade fixture must be the actual 2.7.0 payload.' }
+        & $InnoCompiler /Q /DAppVersion=2.7.0 "/DPublishDir=$([IO.Path]::GetFullPath($PreviousPublishDir))" `
+            "/DOutputDir=$testRoot" "/DInstallerAppId=$id" "/DProductName=$id" "/DStartupKey=$registryPath" `
+            (Join-Path $PSScriptRoot 'WallpaperControl.iss')
+        if ($LASTEXITCODE -ne 0) { throw 'Previous-version fixture compilation failed.' }
+        $previousSetup = Join-Path $testRoot 'WallpaperControl-2.7.0-Setup-x64.exe'
+        Invoke-TestProcess $previousSetup ($commonArgs + "/LOG=`"$testRoot/previous-270.log`"")
+        Assert-Installer ((Get-Item $installedExe).VersionInfo.FileVersion -eq '2.7.0.0') 'Upgrade fixture installs the actual 2.7.0 executable.'
+        $dataDir = Join-Path $testRoot 'Preserved User Data'
+        New-Item -ItemType Directory -Force $dataDir | Out-Null
+        foreach ($name in @('settings.json', 'statistics.json', 'legacy-launcher.json')) {
+            '{"SyntheticOnly":true,"Sentinel":"preserve exact bytes"}' | Set-Content -LiteralPath (Join-Path $dataDir $name) -Encoding UTF8
+        }
+        $dataHashes = @{}
+        Get-ChildItem -LiteralPath $dataDir -File | ForEach-Object { $dataHashes[$_.Name] = (Get-FileHash -LiteralPath $_.FullName).Hash }
+        New-Item $registryProviderPath -Force | Out-Null
+        New-ItemProperty $registryProviderPath -Name PreservedSettings -Value 'synthetic settings sentinel' -PropertyType String -Force | Out-Null
+        Invoke-TestProcess $setup ($commonArgs + "/LOG=`"$testRoot/upgrade-270-to-280.log`"")
+        Assert-Installer ((Get-Item $installedExe).VersionInfo.FileVersion -eq $fileVersion) 'Actual 2.7.0 payload upgrades to the current file version.'
+        Assert-Installer ((Get-ItemPropertyValue $registryProviderPath PreservedSettings) -eq 'synthetic settings sentinel') 'Upgrade preserves isolated registry settings.'
+        foreach ($name in $dataHashes.Keys) { Assert-Installer ((Get-FileHash -LiteralPath (Join-Path $dataDir $name)).Hash -eq $dataHashes[$name]) "Upgrade preserves synthetic user data: $name" }
+        Invoke-TestProcess $uninstall @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$testRoot/uninstall-upgrade.log`"")
+        Assert-Installer ((Get-ItemPropertyValue $registryProviderPath PreservedSettings) -eq 'synthetic settings sentinel') 'Uninstall preserves isolated registry settings.'
+        foreach ($name in $dataHashes.Keys) { Assert-Installer ((Get-FileHash -LiteralPath (Join-Path $dataDir $name)).Hash -eq $dataHashes[$name]) "Uninstall preserves synthetic user data: $name" }
+    }
     Write-Output "Installer tests passed. Logs: $testRoot"
 }
 finally {

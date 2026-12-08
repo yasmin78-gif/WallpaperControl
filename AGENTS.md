@@ -1,5 +1,68 @@
 # Projektanweisungen
 
+> **Aktueller Abschluss 07D.2A, 08.12.2026:** D2-B01 und D2-B02 gezielt korrigiert und technisch nachgewiesen; lokale Release-Vorbereitung **2.8.0** abgeschlossen. [Nachweise, Endartefaktmanifest und verbleibende Grenzen](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md). **CONDITIONAL GO**, Veröffentlichung nur nach ausdrücklicher 07D.3-Freigabe. Finaler Release-Commit ist der Commit dieses Abschlussstands; exakter Hash im externen Artefaktmanifest. Auf master bleiben; produktive Anwendung unverändert lassen. Keine Tags/Pushes/Uploads/Websiteänderung oder Installation. Die älteren Halte-/NO-GO-Angaben darunter sind historische Stände.
+
+
+## Aktueller verbindlicher Stand – Phase 07D.1/07D.2
+
+Ausdrücklicher Auftrag vom 08.12.2026: lokale Integration und vollständige lokale
+Release-Vorbereitung **2.8.0** freigegeben. 07C.3 CONDITIONAL GO akzeptiert.
+07C.1B-Implementierung/Abnahme 9ec4f4f, 13 Abschlussunterlagen 194b9a3.
+Remote durch Fetch und ls-remote bestätigt: origin/master 5ffe617;
+v2.7.0 letzte vorhandene Release-Version. Vollständiger Featurestand lokal
+per Fast-forward in master integriert, keine Entwicklungsbranches löschen.
+Aktuelle Ergebnisse: docs/QUICKLAUNCHER_20_PHASE_07D1_REPORT.md und
+ docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md.
+
+Die produktive Instanz läuft persönlich gestartet weiter. Nicht selbst beenden,
+neu starten oder ihre Binärdateien überschreiben. Builds/Tests/Paketierung privat
+und isoliert. Keine produktive Installation/Deinstallation, Autostartänderung,
+Migration, Recovery-Umstellung, Ressourcenbereinigung oder Statistikreparatur.
+Historische Statistikrettung 07C.1C zurückgestellt, keine Release-Voraussetzung.
+
+Phasen 01–06 vollständig persönlich abgenommen; 07AB A 4/4+B 11/11;
+07C.2B 9/9 und kombinierte 07C.1B/2C 5/5 abgeschlossen. C-B01 als verursachender
+Programmfehler und C-H01 im freigegebenen Recovery-/Betriebsumfang geschlossen.
+D01–D12/Schema 2 und R20-N1–N3/R21-N1–N3 bleiben maßgeblich. Keine neue
+Produktfunktion, pauschale Analyzer-Bereinigung oder Architekturänderung.
+
+Testharnesses mit eigenen Dateien/Logs und Test-HKCU; UI-Gruppen sequenziell,
+nicht parallel zu Analyzer-Builds. Keine Assertions/Timeouts abschwächen.
+Native OLE-Automation bleibt fehlgeschlagen und akzeptierte Grenze; persönliche
+Praxis erfolgreich. Keine vollständige Default-Suite oder nicht vorhandene
+Hardware-/DPI-/VM-/Stromausfallprüfung behaupten. Keine neue persönliche
+Wiederholungsabnahme ohne konkreten neuen Befund.
+
+Veröffentlichung **nicht freigegeben**: kein Push, endgültiger Release-Tag,
+GitHub-Release/Artefaktupload, Websiteänderung/Deployment. Kein Rebase/Force-Push
+oder History-Rewrite. Nach lokaler Vorbereitung auf ausdrückliche 07D.3-Freigabe
+warten. Private Daten/Rohbelege/Aktivierungen/Sicherungen außerhalb Git.
+
+## Branch-Namen
+
+Neue Branch-Namen enthalten keinen Bestandteil `codex`. Verwende nach Zweck:
+
+- `feature/` für neue Funktionen.
+- `fix/` für Fehlerbehebungen.
+- `refactor/` für technische Überarbeitungen.
+- `docs/` für Dokumentationsänderungen.
+- `release/` für Release-Vorbereitungen.
+
+Aktueller Integrations-/Release-Branch: `master`. Entwicklungsbranch
+`feature/quicklauncher-20-phase-07` und alle früheren Phasenbranches erhalten.
+Abgeschlossene Schnellstarter-Branches: `feature/quicklauncher-20-phase-00` und
+`feature/quicklauncher-20-phase-01`. Der geerbte Ausgangsbranch heißt
+`feature/marketing-widget-export`. Der Marketing-Export wurde geprüft und als benötigtes internes Werkzeug akzeptiert;
+Produkt- und Marketing-Builds strikt trennen. Keine Historienbereinigung ohne Auftrag.
+Historische Abschlussberichte behalten ihre damaligen Branch-Bezeichnungen.
+
+
+## Historische Projektanweisungen bis einschließlich 07C.3
+
+Die folgenden Freigabe-/Sperrstände sind historisch; aktuelle Autorisierung steht oben.
+
+# Projektanweisungen
+
 > Stand 07.12.2026: **07C.1B produktiv technisch und persönlich 5/5 abgenommen.** Beide normalen Benutzerstarts, reguläres Beenden, zusätzliche ruhende Aufnahme und Neustartvergleich erfolgreich. **C-B01 hinsichtlich des Programmfehlers und C-H01 hinsichtlich der freigegebenen neuen Recovery-Architektur/des regulären Betriebs geschlossen.** Unterbrochene persönliche 07C.2C-Restabnahme abgeschlossen. Keine historische Statistik repariert. OLE-Automationsfehlschlag bleibt akzeptierte Testeinschränkung, VM-Neustart fehlt weiterhin; keine physische Stromausfallsicherheit oder nicht vorhandene Hardware-/DPI-Abnahme behaupten. [Abnahmebericht](docs/QUICKLAUNCHER_20_PHASE_07C1B_PRODUCTION_ACCEPTANCE_REPORT.md).
 
 Die persönlich gestartete korrigierte Anwendung läuft weiter; Agent nicht eigenständig starten/beenden. Neue Korrektur- und Abnahmeänderungen bleiben uncommittet/unstaged auf `feature/quicklauncher-20-phase-07`, HEAD `16c5a00`. Keine Datenreparatur/-zusammenführung, Remigration, automatische Rücksicherung, Ressourcenbereinigung, Installation, Versions-/Autostartänderung oder Git-Integration. 07C.1C, 07C.3 und 07D nicht beginnen. Vollständiger späterer Git-Abschluss bleibt nach ausdrücklicher Freigabe verpflichtend. Auf neuen Auftrag warten. Ältere offene Statusangaben unten sind historische Phasenstände; Schutzverträge bleiben gültig.
