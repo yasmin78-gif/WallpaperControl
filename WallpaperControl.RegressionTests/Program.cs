@@ -188,6 +188,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-06-checks") {LauncherConversionTests.RunDrag(Check);Console.WriteLine($"All {passed} phase06 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-startup-checks") {LauncherRegularStartupTests.Run(Check);Console.WriteLine($"All {passed} regular startup checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--power-widget-checks") { PowerWidgetTests.Run(Check, args[1]); Console.WriteLine($"All {passed} Power-Widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--localization-checks") {LocalizationResourceTests.Run(Check);Console.WriteLine($"All {passed} localization checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-04-checks") {LauncherPhase04Tests.Run(Check);Console.WriteLine($"All {passed} phase 04 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-03f-checks") {LauncherPhase03FTests.Run(Check);Console.WriteLine($"All {passed} phase 03F checks passed.");return 0;}
@@ -271,6 +272,7 @@ try
     LauncherPhase03Tests.Run(1,Check);LauncherPhase03Tests.Run(2,Check);LauncherPhase03Tests.Run(3,Check);
     LauncherUsabilityTests.Run(Check);
     LauncherMultiWidgetTests.Run(Check);
+    PowerWidgetTests.Run(Check, Path.Combine(Path.GetTempPath(), "WallpaperControl-PowerChecks-" + Guid.NewGuid().ToString("N")));
     LauncherAppearanceTests.Run(Check);
     LauncherCompletionTests.Run(Check);
     LauncherProductionHostTests.Run(Check);

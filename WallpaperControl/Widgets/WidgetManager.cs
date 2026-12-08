@@ -47,11 +47,12 @@ namespace WallpaperControl
         /// <param name="next">The callback that requests the next wallpaper.</param>
         public WidgetManager(Action next, Func<bool, WallpaperInfoSnapshot>? wallpaperInfoSource = null,
             string registryPath = WidgetSettings.RegistryPath, NotesStore? notesStore = null,
-            PackageTrackingService? packageTrackingService = null, TrackingCredentialStore? packageCredentials = null, Func<IEmailMailbox>? emailMailboxFactory = null, LauncherAggregateContext? launcherContext = null)
+            PackageTrackingService? packageTrackingService = null, TrackingCredentialStore? packageCredentials = null, Func<IEmailMailbox>? emailMailboxFactory = null, LauncherAggregateContext? launcherContext = null, IPowerActionService? powerActions = null)
         {
             if (launcherContext?.IsStopping == true) throw new ObjectDisposedException(nameof(LauncherAggregateContext));
             if (launcherContext != null && launcherContext.RegistryPath != registryPath) throw new ArgumentException("Launcher context/store mismatch.");
             this.launcherContext = launcherContext;
+            powerController = new(powerActions ?? new WindowsPowerActionService());
             this.emailMailboxFactory=emailMailboxFactory;
             this.next = next;
             this.wallpaperInfoSource = wallpaperInfoSource;
@@ -111,6 +112,7 @@ namespace WallpaperControl
             // Keep locations from the current live widget state. This allows
             // a widget to be moved while the settings dialog is open without
             // every checkbox/size change snapping it back to the old position.
+            settings.PowerWidgets = CopyPowerSettings(previewSettings.PowerWidgets, settings.PowerWidgets);
             var visitorLocation = settings.Visitor.Location;
             settings.Visitor = previewSettings.Visitor.Clone(); settings.Visitor.Location = visitorLocation;
             WebWidgetSettings webPreview = previewSettings.Web.Clone();
@@ -228,6 +230,7 @@ namespace WallpaperControl
             PreserveFeedContents(committedSettings); committedSettings.NowPlaying.Location = settings.NowPlaying.Location; committedSettings.Clipboard.Location = settings.Clipboard.Location;
             committedSettings.PinnedComposerLocation = settings.PinnedComposerLocation;
             committedSettings.PinnedNotes = settings.PinnedNotes.ToList();
+            committedSettings.PowerWidgets = CopyPowerSettings(committedSettings.PowerWidgets, settings.PowerWidgets);
             settings = committedSettings.Clone();
             settings.Web.CopyGeometry(webGeometry);
             settings.Visitor.Location = visitorLocation;
@@ -276,6 +279,7 @@ namespace WallpaperControl
         /// <param name="restoreLocations">True to restore saved positions as well as visual preferences.</param>
         private void ApplyVisualState(WidgetSettings target, bool restoreLocations)
         {
+            ApplyPowerWidgets(restoreLocations);
             UpdateVisitorWidget(restoreLocations);
             NotificationSound = NotificationSounds.Normalize((int)target.NotificationSound);
             ApplyEmailWatcher(target,restoreLocations);
@@ -782,7 +786,7 @@ namespace WallpaperControl
             manager.ShowDialog(owner);
         }
 
-        internal void RefreshWebTheme(bool dark) { emailWidget?.ApplyTheme(dark); webWidget?.ApplyTheme(dark); packageWidget?.ApplyTheme(dark); twitchWidget?.ApplyTheme(dark); feedWidget?.ApplyTheme(dark); priceWatchWidget?.ApplyTheme(dark); nowPlayingWidget?.ApplyTheme(dark); clipboardWidget?.ApplyTheme(dark); ForEachLauncher(w=>w.ApplyTheme(dark)); }
+        internal void RefreshWebTheme(bool dark) { ApplyPowerTheme(dark); emailWidget?.ApplyTheme(dark); webWidget?.ApplyTheme(dark); packageWidget?.ApplyTheme(dark); twitchWidget?.ApplyTheme(dark); feedWidget?.ApplyTheme(dark); priceWatchWidget?.ApplyTheme(dark); nowPlayingWidget?.ApplyTheme(dark); clipboardWidget?.ApplyTheme(dark); ForEachLauncher(w=>w.ApplyTheme(dark)); }
 
         private void ApplyWebWidget(WidgetSettings target, bool restoreLocations)
         {
@@ -844,6 +848,7 @@ namespace WallpaperControl
         public void Dispose()
         {
             DisconnectLauncherContext();
+            DisposePowerWidgets();
             DisposePinnedComposer(); DisposePinnedWidget(); DisposeVisitorWidget();
             DisposeEmailWatcher();
             DisposeTwitch();

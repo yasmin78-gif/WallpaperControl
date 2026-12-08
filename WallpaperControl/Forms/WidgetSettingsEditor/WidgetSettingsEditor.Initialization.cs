@@ -13,8 +13,9 @@
         // tiny bounds during tray/handle transitions. WinForms scales MinimumSize with DPI.
         private readonly FlowLayoutPanel navigation = new() { Dock = DockStyle.Left, Width = 218, MinimumSize = new Size(218, 0), AutoScroll = true, WrapContents = false, FlowDirection = FlowDirection.TopDown, Padding = new Padding(8) };
         private readonly List<(string Key, string Icon, TabPage Page, Button Button)> entries = new();
-        internal WidgetSettingsEditor(WidgetSettings settings, bool dark = false, string? language = null, Action<WidgetSettings>? preview = null)
+        internal WidgetSettingsEditor(WidgetSettings settings, bool dark = false, string? language = null, Action<WidgetSettings>? preview = null, IPowerActionService? powerActions = null)
         {
+            if (powerActions != null) PowerAvailabilitySource = powerActions.UnavailableReason;
             initialWidgetSettings = settings.Clone(); calendarSources = new(settings.CalendarSources);
             darkMode = dark; previewLanguageCode = language ?? Localization.CurrentLanguage; widgetPreviewChanged = preview;
             AutoScaleMode = AutoScaleMode.Dpi; AutoScaleDimensions = new SizeF(96, 96);
@@ -38,6 +39,7 @@
             InitializeEmailWatcherPage(AddPage("EmailTitle", "✉"));
             InitializeTwitchPage(AddPage("TwitchTitle", "◈"));
             InitializeVisitorPage(AddPage("VisitorTitle", "◉"));
+            InitializePowerPage(AddPage("PowerTitle", "⏻"));
             #region Clock widget page
 
             Label widgetsTitle = new Label

@@ -2137,4 +2137,37 @@
   <data name="RecoveryTransitionApprovalBlocked" xml:space="preserve"><value>一度限りの復旧許可が現在のプロファイル、データ、ビルドと一致しないか、読み取れません。移行は開始されていません。許可とバックアップを再確認してください。</value></data>
   <data name="StatisticsPersistenceUnavailable" xml:space="preserve"><value>壁紙の統計を正しく読み込み、または保存できませんでした。既存のファイルとバックアップは保持されています。通常の方法でアプリを終了し、統計のエラーを確認してください。その他の機能は引き続き使用できます。</value></data>
   <data name="StatisticsBackupLoaded" xml:space="preserve"><value>壁紙の統計を有効なバックアップから読み込みました。以前のメインファイルは証拠として保持されています。新しい集計が含まれていない可能性があるため、統計を確認してください。</value></data>
+  <data name="PowerTitle" xml:space="preserve"><value>Power-Widget</value></data>
+  <data name="PowerShutdown" xml:space="preserve"><value>シャットダウン</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>スリープ</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>休止状態</value></data>
+  <data name="PowerRestart" xml:space="preserve"><value>再起動</value></data>
+  <data name="PowerLock" xml:space="preserve"><value>コンピューターをロック</value></data>
+  <data name="PowerSignOut" xml:space="preserve"><value>サインアウト</value></data>
+  <data name="PowerActionLabel" xml:space="preserve"><value>システム操作</value></data>
+  <data name="PowerTitleLabel" xml:space="preserve"><value>カスタムタイトル（空欄の場合は操作名）</value></data>
+  <data name="PowerShowTitle" xml:space="preserve"><value>タイトルを表示</value></data>
+  <data name="PowerConfirmation" xml:space="preserve"><value>実行前に確認する（推奨）</value></data>
+  <data name="PowerEnabled" xml:space="preserve"><value>インスタンスを有効にする</value></data>
+  <data name="PowerDisabled" xml:space="preserve"><value>無効</value></data>
+  <data name="PowerIconSize" xml:space="preserve"><value>アイコンのサイズ</value></data>
+  <data name="PowerButtonSize" xml:space="preserve"><value>ボタンのサイズ</value></data>
+  <data name="PowerIconColor" xml:space="preserve"><value>アイコンの色</value></data>
+  <data name="PowerAdd" xml:space="preserve"><value>追加</value></data>
+  <data name="PowerDuplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="PowerDelete" xml:space="preserve"><value>削除</value></data>
+  <data name="PowerDeactivate" xml:space="preserve"><value>無効にする</value></data>
+  <data name="PowerConfigure" xml:space="preserve"><value>設定 …</value></data>
+  <data name="PowerPreviewSafe" xml:space="preserve"><value>システム操作を実行しないプレビューです。ドラッグで位置を調整できます。移動中は操作を実行しません。</value></data>
+  <data name="PowerAvailable" xml:space="preserve"><value>このシステムで利用可能です。Windows は要求を再確認します。</value></data>
+  <data name="PowerUnavailable" xml:space="preserve"><value>このシステムでは現在この操作を利用できません。</value></data>
+  <data name="PowerPolicy" xml:space="preserve"><value>Windows ポリシーによりこの操作は制限されています。</value></data>
+  <data name="PowerPrivilege" xml:space="preserve"><value>必要な Windows ユーザー権限を利用できません。</value></data>
+  <data name="PowerFailed" xml:space="preserve"><value>Windows は要求を実行できませんでした。別の操作は要求していません。</value></data>
+  <data name="PowerConfirmMessage" xml:space="preserve"><value>システム操作「{0}」を今すぐ実行しますか？</value></data>
+  <data name="PowerExecute" xml:space="preserve"><value>今すぐ実行</value></data>
+  <data name="PowerCancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="PowerClose" xml:space="preserve"><value>閉じる</value></data>
+  <data name="PowerDeleteConfirm" xml:space="preserve"><value>Power-Widget「{0}」を削除しますか？</value></data>
+  <data name="PowerEmpty" xml:space="preserve"><value>Power-Widget はまだありません。「追加」をクリックして作成してください。</value></data>
 </root>

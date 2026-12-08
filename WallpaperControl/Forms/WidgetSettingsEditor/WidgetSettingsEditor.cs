@@ -33,6 +33,7 @@ namespace WallpaperControl
                 if (replaceBaseline) initialWidgetSettings = value.Clone();
                 calendarSources = new(value.CalendarSources);
                 LoadVisitorControls(value);
+                LoadPowerControls(value);
                 LoadEmailControls(value);
                 LoadWebControls(value.Web);
                 LoadPackageControls(value);
@@ -132,6 +133,7 @@ namespace WallpaperControl
                 SettingsControlTheme.Apply(Controls, dark, BackColor, ForeColor, AppTheme.InputBackground(dark), AppTheme.ControlBackground(dark));
                 systemDriveList.BackColor = AppTheme.InputBackground(dark); systemDriveList.ForeColor = AppTheme.TextPrimary(dark);
                 LocalizeWebControls();
+                RefreshPowerPresentation();
                 LocalizePackageInterval(PackageIntervalMinutes);
                 UpdatePackageConnection();
                 UpdateTwitchConnection();
@@ -163,6 +165,7 @@ namespace WallpaperControl
         {
             if (disposing)
             {
+                DisposePowerControls();
                 DisposeEmailControls();
                 DisposeWebControls();
                 DisposeTwitchControls();
