@@ -96,6 +96,7 @@ internal static class PowerWidgetTests
     {
         Dialogs(check, output);
         EmptyState(check, output);
+        Tooltips(check);
         string key = @"Software\WallpaperControl.RegressionTests-Power-" + Guid.NewGuid().ToString("N");
         try
         {
@@ -219,6 +220,38 @@ internal static class PowerWidgetTests
                 check(raw!.GetValue("PowerWidgetConfigurations") as string == "[{\"Action\":999}]", "Power incomplete load protects original persisted bytes from overwrite");
         }
         finally { Registry.CurrentUser.DeleteSubKeyTree(key, false); }
+    }
+
+    private static void Tooltips(Action<bool, string> check)
+    {
+        FakePower fake = new();
+        using App.PowerWidgetForm first = new(new(fake), () => true, _ => { });
+        using App.PowerWidgetForm second = new(new(fake), () => true, _ => { });
+        var firstTooltip = Field<ToolTip>(first, "tooltip");
+        var secondTooltip = Field<ToolTip>(second, "tooltip");
+        _ = first.Handle; _ = second.Handle;
+        check(firstTooltip.ShowAlways && secondTooltip.ShowAlways, "Power tooltip is enabled for inactive desktop windows");
+        var firstValue = Value(); firstValue.ShowTitle = false; firstValue.Title = "Custom title";
+        var secondValue = Value(App.PowerAction.Lock); secondValue.ShowTitle = false;
+        second.Apply(secondValue, "en");
+        string[] german = ["Herunterfahren", "Energie sparen", "Ruhezustand", "Neustart", "Computer sperren", "Abmelden"];
+        string[] english = ["Shut down", "Sleep", "Hibernate", "Restart", "Lock computer", "Sign out"];
+        foreach (var language in new[] { "de", "en" })
+        foreach (var action in Enum.GetValues<App.PowerAction>())
+        {
+            firstValue.Action = action;
+            first.Apply(firstValue, language);
+            check(firstTooltip.GetToolTip(first) == (language == "de" ? german : english)[(int)action],
+                $"Power hidden caption: tooltip immediately follows action/language, not custom title: {language}/{action}");
+        }
+        check(secondTooltip.GetToolTip(second) == "Lock computer", "Power action/language updates do not alter another instance tooltip");
+        firstValue.ShowTitle = true; first.Apply(firstValue, "de");
+        check(string.IsNullOrEmpty(firstTooltip.GetToolTip(first)) && first.AccessibleDescription == "Abmelden", "Power visible caption removes tooltip while preserving accessible action description");
+        firstValue.Action = App.PowerAction.Restart; first.Apply(firstValue, "en");
+        check(string.IsNullOrEmpty(firstTooltip.GetToolTip(first)), "Power visible caption stays without tooltip through action and language changes");
+        firstValue.ShowTitle = false; first.Apply(firstValue, "en");
+        check(firstTooltip.GetToolTip(first) == "Restart" && secondTooltip.GetToolTip(second) == "Lock computer", "Power hiding caption again immediately restores current action tooltip independently");
+        check(fake.Requests.Count == 0, "Power tooltip changes never execute a system action");
     }
 
     private static void EmptyState(Action<bool, string> check, string output)
