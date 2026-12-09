@@ -8,7 +8,7 @@ internal sealed class PowerWidgetForm : Form
     private readonly PowerActionController controller;
     private readonly Func<bool> blocked;
     private readonly WidgetDragHandler drag;
-    private readonly ToolTip tooltip = new();
+    private readonly ToolTip tooltip = new() { ShowAlways = true };
     private PowerWidgetSettings settings = new();
     private string language = "de";
     private Rectangle buttonBounds;
@@ -53,7 +53,7 @@ internal sealed class PowerWidgetForm : Form
         settings = value.Clone(); language = languageCode;
         AccessibleName = settings.Caption(language);
         AccessibleDescription = Localization.Get("Power" + settings.Action, language);
-        tooltip.SetToolTip(this, AccessibleDescription); Render();
+        tooltip.SetToolTip(this, settings.ShowTitle ? null : AccessibleDescription); Render();
     }
     internal void ApplyTheme(bool darkMode) => dark = darkMode;
     internal async Task<PowerActionResult> ActivateAsync()
