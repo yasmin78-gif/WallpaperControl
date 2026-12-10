@@ -10,26 +10,29 @@
 
 ## Versiones actuales y descargas
 
-**Windows: 2.8.0 · Android Remote: 1.1.7**
+**Windows: 2.8.1 · Android Remote: 1.1.7**
 
-[Lanzamiento en GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Instalador Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sumas SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifiesto](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notas de versión](docs/release-notes-2.8.0.md)
+[Lanzamiento en GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Instalador Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sumas SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Manifiesto](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Notas de versión](docs/release-notes-2.8.1.md)
 
 El instalador de Windows **no está firmado**. Windows puede mostrar un aviso de editor o SmartScreen. Las sumas SHA-256 verifican la integridad, pero no sustituyen una firma del editor. Android 1.1.7 no ha cambiado; su APK sigue en el lanzamiento anterior porque no se necesita una nueva compilación Android.
 
 <a id="new"></a>
 
-## Novedades de 2.8.0
+## Novedades de 2.8.1
 
-- Lanzadores independientes, carpetas, minilanzadores, lanzamientos múltiples y arrastre entre widgets: [Lanzador rápido 2.0](#launcher).
-- Incorporación protegida, copias y asistente de recuperación: [Protección de datos](#recovery).
-- Carga de estadísticas antes de guardarlas al inicio, conservando contadores y fechas de seguimiento: [Estadísticas](#statistics). El historial ya perdido no se reconstruye.
+- Nuevo [Power-Widget](#power): botones independientes para seis acciones de energía/sesión de Windows, con aspecto y confirmación configurables.
+- Los [minilanzadores](#launcher) salen de su propio icono de carpeta y regresan a él, también en niveles anidados. Al cambiar, primero se cierra el anterior y después se abre la última selección. Esc o un clic fuera cancelan una apertura pendiente.
+- Corregida la apertura con la ventana principal activa; las animaciones conservan el foco.
+- Corregido el veto involuntario de WallpaperControl al reiniciar, apagar o cerrar sesión en Windows; una cancelación deja la aplicación operativa.
+- Power-Widget: estado vacío legible, altura de vista previa adaptada, confirmaciones completamente visibles, información de acción e icono de reinicio corregidos.
+- Los cinco README reorganizados y actualizados, incluidos privacidad, instalación y recuperación.
 
 <a id="contents"></a>
 
 ## Contenido
 
 - [Versiones actuales y descargas](#downloads)
-- [Novedades de 2.8.0](#new)
+- [Novedades de 2.8.1](#new)
 - [Presentación de fondos y transiciones](#wallpaper)
 - [Fondos de vídeo](#video)
 - [Modo Visitante](#visitor)
@@ -141,6 +144,7 @@ La apariencia se previsualiza al cambiarla. **Guardar** la confirma; **Descartar
 
 | Widget — enlace a su descripción |
 |---|
+| [Power-Widget](#power) |
 | [Reloj](#clock) |
 | [Sistema](#system) |
 | [Tiempo](#weather) |
@@ -159,6 +163,14 @@ La apariencia se previsualiza al cambiarla. **Guardar** la confirma; **Descartar
 | [Vigilante de correo](#email) |
 | [Siguiente fondo](#next-wallpaper) |
 | [Modo de visitas](#visitor) |
+
+<a id="power"></a>
+
+### Power-Widget
+
+Configura instancias independientes en **Widgets → Power-Widget**. Cada botón realiza una acción: **Apagar, Suspender, Hibernar, Reiniciar, Bloquear el equipo o Cerrar sesión**. Añade, duplica, activa/desactiva o elimina botones. Título/visibilidad, posición/bloqueo, tamaño del botón/icono, colores, estilo y opacidad del fondo hasta 0 % son individuales. La vista previa sigue Guardar/Descartar; configurar o arrastrar no ejecuta acciones.
+
+La confirmación está activa por defecto, identifica la acción y selecciona Cancelar. Un bloqueo compartido rechaza clics repetidos entre instancias. Se comprueban disponibilidad, permisos y directivas; no se habilita automáticamente la hibernación ni se sustituye una acción no disponible. Apagar/reiniciar/cerrar sesión no fuerzan el cierre de otros programas. Confirmaciones y errores quedan dentro del área de trabajo del monitor. Con título oculto, la información emergente indica la acción real incluso con otra aplicación activa; con título visible no aparece información redundante.
 
 <a id="snapping"></a>
 
@@ -531,6 +543,8 @@ Crea, activa/desactiva, renombra, duplica y elimina lanzadores en la gestión de
 
 Crea carpetas anidadas explícitamente o mantén un lanzador individual sobre el centro de otro para agruparlos; en el borde se reordena. Las carpetas abren cascadas de miniventanas conectadas; vuelve al nivel superior y arrastra entre niveles. Edita, duplica o elimina carpetas, pudiendo conservar sus contenidos en la carpeta superior. **Solo se disuelve una carpeta que pase de dos entradas a una por una eliminación o un movimiento real**, subiendo la entrada restante. Las carpetas vacías o que ya tienen una entrada no se disuelven al cargar, añadir o copiar.
 
+Cada minilanzador se despliega desde su propio icono y vuelve a él en unos 180 ms, con zoom, fundido y un suave efecto de embudo, también en niveles anidados. Un cambio termina el cierre anterior antes de abrir la última selección; Esc o un clic fuera cancelan la apertura pendiente. Se conserva el foco de la ventana principal. La apertura por arrastre sigue siendo inmediata y se respeta la opción de animación de menús de Windows.
+
 ### Lanzamientos múltiples
 
 Un clic ejecuta una lista ordenada de forma asíncrona, sin bloquear la interfaz. Añade destinos por arrastre; edita, duplica, retira y reordena tareas en el editor. Cada tarea tiene una espera posterior salvo la última; fallos tratados y omisiones también la respetan si continúa la secuencia. Continuar tras un error es el valor predeterminado; detenerse es opcional. Progreso, ayudas y resumen muestran tareas iniciadas, omitidas, fallidas o no ejecutadas. Varios clics no duplican la misma secuencia; las independientes pueden coexistir. Los cambios se aplican en la próxima ejecución. Eliminar el widget propietario o salir cancela inicios/esperas pendientes, **sin cerrar programas ya iniciados**.
@@ -593,6 +607,8 @@ La ventana separa fondo, widgets, ajustes e información de la aplicación. Tema
 Hay inicio automático opcional y uso del gestor de archivos predeterminado. Una instancia principal por usuario Windows. Al salir se restaura la gestión nativa del fondo.
 
 Atajos globales para siguiente fondo, pausa/reanudación, abrir la ubicación del archivo y descartarlo. Se personalizan/desactivan; se avisa de duplicados y registros Windows fallidos. Descartar por defecto: Ctrl+Alt+Mayús+R. El historial reciente es de sesión, permite abrir/vista previa y se borra al salir.
+
+Reiniciar, apagar o cerrar sesión en Windows ya no usa el cierre asíncrono normal hacia la bandeja, que podía bloquear involuntariamente la finalización. Si Windows cancela, WallpaperControl sigue funcionando. Al confirmarse, guarda posición/estadísticas y termina las tareas del lanzador y los medios, sin aplicar borradores de ajustes ni mostrar diálogos estadísticos bloqueantes. Otros programas aún pueden impedir el apagado; una terminación forzada o un fallo físico no garantiza conservar todos los cambios.
 
 <a id="reject-history"></a>
 
@@ -765,6 +781,8 @@ No se necesita una cuenta central de WallpaperControl para las funciones locales
 - **Android Remote:** servidor HTTPS activado expresamente, descubrimiento y dispositivos emparejados intercambian órdenes/estado. DPAPI Windows y SecureStorage/Keystore Android protegen secretos; red y cortafuegos siguen bajo tu responsabilidad.
 - **Diagnóstico:** registros/exportaciones locales pueden incluir rutas, estado técnico y errores pese a ocultaciones selectivas. Revísalos antes de compartir; no se implica subida pública automática.
 
+- **Power-Widget:** guarda su configuración localmente y ejecuta la acción Windows elegida mediante el proceso de ejecución/confirmación; configurar y previsualizar no ejecuta acciones del sistema.
+
 <a id="languages"></a>
 
 ## Idiomas
@@ -779,8 +797,8 @@ C# / .NET 10 / Windows Forms, Windows/COM nativo y WebView2. Se agradecen códig
 
 - [Pruebas y analizadores](TESTING.md), [herramienta de regresión](WallpaperControl.RegressionTests/README.md).
 - [Compilación del instalador y pruebas aisladas](installer/README.md).
-- [Requisitos/evidencias del lanzador](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [arquitectura](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validación](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
-- [Historial de cambios](CHANGELOG.md), [notas de versión](docs/release-notes-2.8.0.md), [auditoría de README](docs/README_2_8_0_AUDIT_REPORT.md). Los informes históricos conservan su alcance original, no definen las funciones actuales.
+- [Requisitos/evidencias del lanzador](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [arquitectura](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validación](docs/RELEASE_2_8_1_REPORT.md).
+- [Historial de cambios](CHANGELOG.md), [notas de versión](docs/release-notes-2.8.1.md), [auditoría de README](docs/README_2_8_0_AUDIT_REPORT.md). Los informes históricos conservan su alcance original, no definen las funciones actuales.
 
 <a id="diagnostics"></a>
 

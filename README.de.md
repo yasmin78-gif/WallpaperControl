@@ -10,26 +10,29 @@
 
 ## Aktuelle Versionen und Downloads
 
-**Windows: 2.8.0 · Android Remote: 1.1.7**
+**Windows: 2.8.1 · Android Remote: 1.1.7**
 
-[GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Release-Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release Notes](docs/release-notes-2.8.0.md)
+[GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Release-Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Release Notes](docs/release-notes-2.8.1.md)
 
 Der Windows-Installer ist **unsigniert**. Windows kann eine Herausgeber- oder SmartScreen-Warnung anzeigen. SHA-256-Prüfsummen bestätigen die Dateiintegrität, ersetzen aber keine Herausgebersignatur. Android 1.1.7 ist unverändert; die APK bleibt beim bisherigen Release, da kein neuer Android-Build benötigt wird.
 
 <a id="new"></a>
 
-## Neu in 2.8.0
+## Neu in 2.8.1
 
-- Unabhängige Widgets, Ordner und Minis, Multistarter und widgetübergreifendes Drag & Drop: [Schnellstarter 2.0](#launcher).
-- Geschützte Datenübernahme, Sicherungen und Wiederherstellungsassistent: [Datensicherheit](#recovery).
-- Statistiken werden vor schreibenden Startverbrauchern geladen; vorhandene Zähler und Tracking-Anfänge bleiben erhalten: [Statistiken](#statistics). Bereits verlorene Historie wird nicht rekonstruiert.
+- Neues [Power-Widget](#power): unabhängige Desktop-Schaltflächen für sechs Windows-Energie-/Sitzungsaktionen mit eigener Darstellung und Bestätigung.
+- [Ordner-Minis](#launcher) kommen animiert aus ihrem jeweiligen Ordnersymbol und kehren dorthin zurück, auch verschachtelt. Beim Wechsel erst schließen, dann öffnen; bei schnellen Klicks zählt das letzte Ziel. Esc/Außenklick brechen vorgemerkte Öffnungen ab.
+- Ordneröffnung bei aktivem Hauptfenster korrigiert; Animationen erhalten den Fokus.
+- Unbeabsichtigtes WallpaperControl-Veto bei Windows-Neustart, Herunterfahren und Abmelden behoben; nach abgebrochenem Sitzungsende bleibt die Anwendung bedienbar.
+- Power-Widget-Korrekturen: lesbarer leerer Verwaltungsbereich, passende Vorschauhöhe, vollständig sichtbare Sicherheitsdialoge, korrekte Aktions-Tooltips und Neustart-Symbol.
+- Alle fünf READMEs neu gegliedert und aktualisiert, einschließlich Datenschutz, Installation und Wiederherstellung.
 
 <a id="contents"></a>
 
 ## Inhalt
 
 - [Aktuelle Versionen und Downloads](#downloads)
-- [Neu in 2.8.0](#new)
+- [Neu in 2.8.1](#new)
 - [Wallpaper-Diashow und Übergänge](#wallpaper)
 - [Video-Hintergründe](#video)
 - [Besuchermodus](#visitor)
@@ -146,6 +149,7 @@ Darstellungsänderungen erscheinen als Live-Vorschau. **Speichern** bestätigt s
 
 | Widget — Verweis auf die Beschreibung |
 |---|
+| [Power-Widget](#power) |
 | [Uhr](#clock) |
 | [System](#system) |
 | [Wetter](#weather) |
@@ -164,6 +168,14 @@ Darstellungsänderungen erscheinen als Live-Vorschau. **Speichern** bestätigt s
 | [E-Mail-Wächter](#email) |
 | [Weiter](#next-wallpaper) |
 | [Besuchermodus](#visitor) |
+
+<a id="power"></a>
+
+### Power-Widget
+
+Konfiguriere unter **Widgets → Power-Widget** unabhängige Instanzen. Jede führt genau eine Aktion aus: **Herunterfahren, Energie sparen, Ruhezustand, Neustart, Computer sperren oder Abmelden**. Schaltflächen lassen sich hinzufügen, duplizieren, aktivieren/deaktivieren und löschen. Titel/Sichtbarkeit, Position/Fixierung, Knopf-/Symbolgröße, Farben, Stil und Hintergrunddeckkraft bis 0 % sind individuell einstellbar. Die Live-Vorschau folgt Speichern/Verwerfen; Konfigurieren oder Ziehen führt keine Aktion aus.
+
+Die Bestätigung ist standardmäßig aktiv, nennt die Aktion und bietet Abbrechen als Vorgabe. Eine gemeinsame Ausführungssperre verhindert Mehrfachklicks über alle Instanzen. Verfügbarkeit, Rechte und Richtlinien werden geprüft; fehlender Ruhezustand wird nicht automatisch aktiviert und keine Ersatzaktion ausgeführt. Herunterfahren/Neustart/Abmelden erzwingen kein Schließen anderer Programme. Bestätigungs-/Fehlerdialoge bleiben im Monitorarbeitsbereich. Bei ausgeblendetem Titel nennt ein lokalisierter Tooltip die tatsächliche Aktion, auch wenn eine andere Anwendung aktiv ist; bei sichtbarem Titel entfällt der zusätzliche Tooltip.
 
 <a id="snapping"></a>
 
@@ -544,6 +556,8 @@ Erstelle, aktiviere/deaktiviere, benenne um, dupliziere oder lösche Schnellstar
 
 Erstelle verschachtelte Ordner ausdrücklich oder halte einen geeigneten Einzelstarter über die Mitte eines anderen, um beide zusammenzufassen. Am Rand wird stattdessen umsortiert. Ordner öffnen zusammenhängende Mini-Fensterkaskaden; navigiere zurück und ziehe Inhalte zwischen Ebenen. Ordner lassen sich bearbeiten, duplizieren und löschen; beim Löschen können die Inhalte im Elternordner erhalten bleiben. **Nur ein durch tatsächliches Entfernen/Verschieben von zwei auf einen Eintrag reduzierter Ordner wird aufgelöst** und der letzte Eintrag nach oben übernommen. Leere oder schon einteilige Ordner werden beim Laden, Hinzufügen oder Kopieren nicht automatisch aufgelöst.
 
+Minis bewegen sich in etwa 180 ms mit weichem Zoom, Ein-/Ausblenden und Trichtereffekt vom eigenen Ordnersymbol zur endgültigen Position und zurück. Das gilt für jede verschachtelte Ebene. Beim Ordnerwechsel endet erst die alte Schließanimation, danach öffnet das zuletzt gewählte Ziel. Esc oder Außenklick brechen vorgemerkte Öffnungen ab. Der Fokus des Hauptfensters bleibt erhalten. Automatisches Aufklappen während Drag & Drop bleibt unmittelbar; die Windows-Einstellung für Menüanimationen wird berücksichtigt.
+
 ### Multistarter
 
 Ein Klick startet eine geordnete Liste asynchron, ohne die Oberfläche zu blockieren. Ziehe Ziele in den Editor; bearbeite, dupliziere, entferne oder verschiebe Startaufträge per Drag & Drop. Jeder Auftrag hat eine Wartezeit danach, außer der letzte. Auch behandelte Fehler/übersprungene Aufträge berücksichtigen die Wartezeit, sofern die Sequenz fortgesetzt wird. Standard ist Fortsetzen bei Fehlern; Abbruch bei Fehlern ist wählbar. Fortschritt, Kurzinfos und Ergebnisübersicht zeigen gestartete, übersprungene, fehlgeschlagene und nicht ausgeführte Aufträge. Mehrfachklick startet dieselbe Sequenz nicht parallel; unabhängige Sequenzen können gleichzeitig laufen. Bearbeitungen wirken im nächsten Lauf. Beim Löschen des besitzenden Widgets oder Beenden werden ausstehende Starts/Wartezeiten abgebrochen, **bereits gestartete Programme nicht beendet**.
@@ -608,6 +622,8 @@ Das Hauptfenster trennt Wallpaper, Widgets, Einstellungen und Über. Wähle Syst
 Optionaler Windows-Autostart und der Standarddateimanager werden unterstützt. Pro Windows-Benutzer läuft eine primäre Instanz. Beim Beenden wird die native Windows-Wallpaperverwaltung wiederhergestellt.
 
 Globale Hotkeys steuern Weiter, Pause/Fortsetzen, Öffnen des aktuellen Bildorts und Aussortieren. Sie sind anpassbar/deaktivierbar; doppelte Zuweisungen und gescheiterte Windows-Registrierungen werden gemeldet. Standard für Aussortieren ist Strg+Alt+Umschalt+R. Der letzte Wallpaper-Verlauf gilt nur für die Sitzung, bietet Bildöffnung und Vorschau und wird beim vollständigen Beenden geleert.
+
+Windows-Neustart, Herunterfahren und Abmelden laufen nicht mehr durch den gewöhnlichen asynchronen Tray-Schließpfad, der das Sitzungsende unbeabsichtigt verhindern konnte. Bricht Windows den Vorgang ab, läuft WallpaperControl weiter. Erst beim bestätigten Sitzungsende werden Fensterposition/Statistik gesichert und Launcher-/Medienarbeit geordnet beendet, ohne offene Einstellungsentwürfe zu übernehmen oder blockierende Statistikdialoge anzuzeigen. Andere Programme können weiterhin das Herunterfahren verhindern; erzwungenes Prozessende und Hardwarefehler sind nicht verlustfrei abzusichern.
 
 <a id="reject-history"></a>
 
@@ -778,6 +794,8 @@ Für lokale Desktopfunktionen ist kein zentraler WallpaperControl-Zugang nötig.
 - **Android Remote:** ausdrücklich aktivierter lokaler HTTPS-Server, Suchverkehr und gekoppelte Geräte tauschen Befehle/Zustand aus. Windows-DPAPI und Android SecureStorage/Keystore schützen gespeicherte Geheimnisse; Netzwerk- und Firewallauswahl bleiben zu beachten.
 - **Diagnose:** lokale Logs/Exporte können trotz gezielter Redigierung Pfade, technischen Zustand und Fehlerdetails enthalten. Vor dem Teilen prüfen; kein automatischer öffentlicher Upload zugesagt.
 
+- **Power-Widget:** speichert seine Konfiguration lokal und führt die gewählte Windows-Aktion nur über den Ausführungs-/Bestätigungsablauf aus. Konfiguration und Vorschau lösen keine Systemaktion aus.
+
 <a id="languages"></a>
 
 ## Sprachen
@@ -792,8 +810,8 @@ C# / .NET 10 / Windows Forms, native Windows-/COM-Integration und WebView2. Quel
 
 - [Prüf- und Analyzerhinweise](TESTING.md), [Regressionsharness](WallpaperControl.RegressionTests/README.md).
 - [Installerbau und isolierte Installationsprüfungen](installer/README.md).
-- [Schnellstarter-Anforderungen und Nachweise](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Architektur](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [Release-Prüfung](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
-- [Changelog](CHANGELOG.md), [Release Notes](docs/release-notes-2.8.0.md), [README-Bestandsprüfung](docs/README_2_8_0_AUDIT_REPORT.md). Historische Berichte behalten ihren damaligen Umfang; sie sind keine aktuelle Funktionsbeschreibung.
+- [Schnellstarter-Anforderungen und Nachweise](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Architektur](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [Release-Prüfung](docs/RELEASE_2_8_1_REPORT.md).
+- [Changelog](CHANGELOG.md), [Release Notes](docs/release-notes-2.8.1.md), [README-Bestandsprüfung](docs/README_2_8_0_AUDIT_REPORT.md). Historische Berichte behalten ihren damaligen Umfang; sie sind keine aktuelle Funktionsbeschreibung.
 
 <a id="diagnostics"></a>
 

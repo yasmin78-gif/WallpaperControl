@@ -10,26 +10,29 @@
 
 ## Versions actuelles et téléchargements
 
-**Windows : 2.8.0 · Android Remote : 1.1.7**
+**Windows : 2.8.1 · Android Remote : 1.1.7**
 
-[Version GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Notes de version](docs/release-notes-2.8.0.md)
+[Version GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Notes de version](docs/release-notes-2.8.1.md)
 
 L’installateur Windows est **non signé** : Windows peut afficher un avertissement d’éditeur ou SmartScreen. Les sommes SHA-256 vérifient l’intégrité, sans remplacer une signature de l’éditeur. Android 1.1.7 est inchangé ; son APK reste hébergé dans la version précédente, car aucune nouvelle compilation Android n’est nécessaire.
 
 <a id="new"></a>
 
-## Nouveautés de 2.8.0
+## Nouveautés de 2.8.1
 
-- Lanceurs indépendants, dossiers, mini-lanceurs, lancements multiples et glisser-déposer entre widgets : [Lanceur rapide 2.0](#launcher).
-- Reprise protégée, sauvegardes et assistant de récupération : [Protection des données](#recovery).
-- Chargement des statistiques avant toute sauvegarde au démarrage, conservation des compteurs et dates de suivi : [Statistiques](#statistics). L’historique déjà perdu n’est pas reconstitué.
+- Nouveau [Power-Widget](#power) : boutons de bureau indépendants pour six actions Windows, avec apparence et confirmation configurables.
+- Les [mini-lanceurs](#launcher) sortent de leur propre icône de dossier et y retournent, à chaque niveau imbriqué. Un changement ferme d’abord le dossier précédent ; seul le dernier choix est ouvert. Échap ou un clic extérieur annule l’ouverture en attente.
+- Correction de l’ouverture avec la fenêtre principale active ; les animations préservent le focus.
+- Correction du veto involontaire de WallpaperControl au redémarrage, à l’arrêt ou à la fermeture de session Windows ; une annulation laisse l’application utilisable.
+- Power-Widget : état vide lisible, hauteur d’aperçu adaptée, confirmations entièrement visibles, infobulles d’action et icône de redémarrage corrigées.
+- Les cinq README sont réorganisés et actualisés, notamment confidentialité, installation et récupération.
 
 <a id="contents"></a>
 
 ## Sommaire
 
 - [Versions actuelles et téléchargements](#downloads)
-- [Nouveautés de 2.8.0](#new)
+- [Nouveautés de 2.8.1](#new)
 - [Diaporama et transitions](#wallpaper)
 - [Fonds d’écran vidéo](#video)
 - [Mode Visiteur](#visitor)
@@ -142,6 +145,7 @@ L’apparence est prévisualisée immédiatement. **Enregistrer** la confirme ; 
 
 | Widget — lien vers la description |
 |---|
+| [Power-Widget](#power) |
 | [Horloge](#clock) |
 | [Système](#system) |
 | [Météo](#weather) |
@@ -160,6 +164,14 @@ L’apparence est prévisualisée immédiatement. **Enregistrer** la confirme ; 
 | [Veille des e-mails](#email) |
 | [Fond suivant](#next-wallpaper) |
 | [Mode visiteurs](#visitor) |
+
+<a id="power"></a>
+
+### Power-Widget
+
+Créez des instances indépendantes dans **Widgets → Power-Widget**. Chaque bouton exécute une seule action : **Arrêter, Mettre en veille, Veille prolongée, Redémarrer, Verrouiller l’ordinateur ou Fermer la session**. Ajoutez, dupliquez, activez/désactivez et supprimez les boutons. Titre/visibilité, position/verrouillage, tailles du bouton/de l’icône, couleurs, style et opacité du fond jusqu’à 0 % sont individuels. L’aperçu suit Enregistrer/Abandonner ; configurer ou déplacer n’exécute aucune action.
+
+La confirmation, active par défaut, nomme l’action et propose Annuler par défaut. Un verrou commun rejette les clics répétés entre instances. Disponibilité, droits et stratégies sont vérifiés ; la veille prolongée indisponible n’est pas activée et aucune autre action n’est substituée. Arrêt/redémarrage/fermeture de session ne forcent pas les autres programmes à quitter. Les confirmations/erreurs restent dans la zone de travail du moniteur. Titre masqué : une infobulle localisée indique l’action réelle, même si une autre application est active ; titre visible : pas d’infobulle supplémentaire.
 
 <a id="snapping"></a>
 
@@ -538,6 +550,8 @@ Créez, activez/désactivez, renommez, dupliquez et supprimez des lanceurs dans 
 
 Créez des dossiers imbriqués explicitement ou maintenez un lanceur simple sur le centre d’un autre pour les regrouper ; le bord sert à réordonner. Les dossiers ouvrent une cascade de mini-fenêtres reliées ; revenez au parent et glissez entre niveaux. Modifiez, dupliquez ou supprimez un dossier, en conservant éventuellement son contenu dans le parent. **Seul un dossier réduit de deux entrées à une par une suppression ou un déplacement réel est dissous**, en remontant l’entrée restante. Les dossiers vides ou déjà à une entrée ne sont pas dissous au chargement, à l’ajout ou à la copie.
 
+Chaque mini-lanceur se déploie depuis son icône de dossier et y revient en environ 180 ms, avec zoom/fondu et effet d’entonnoir souple, y compris aux niveaux imbriqués. Un changement termine la fermeture précédente avant d’ouvrir le dernier choix ; Échap ou un clic extérieur annule l’ouverture en attente. Le focus de la fenêtre principale est préservé. L’ouverture au survol pendant un glisser-déposer reste immédiate ; le réglage Windows des animations de menus est respecté.
+
 ### Lancements multiples
 
 Un clic exécute une liste ordonnée de façon asynchrone, sans bloquer l’interface. Ajoutez des cibles par glisser-déposer ; modifiez, dupliquez, retirez ou réordonnez les tâches dans l’éditeur. Chaque tâche peut attendre après son traitement, sauf la dernière ; échecs et sauts utilisent aussi ce délai si la séquence continue. Continuer après erreur est le défaut ; arrêter sur erreur est facultatif. Progression, infobulles et bilan indiquent les tâches lancées, ignorées, échouées ou non exécutées. Des clics répétés ne lancent pas deux fois la même séquence ; des séquences indépendantes peuvent fonctionner simultanément. Les modifications valent pour l’exécution suivante. Supprimer le widget propriétaire ou quitter annule les lancements/attentes restants, **sans arrêter les programmes déjà lancés**.
@@ -601,6 +615,8 @@ La fenêtre sépare fond d’écran, widgets, paramètres et informations sur l�
 Démarrage Windows facultatif et gestionnaire de fichiers par défaut sont pris en charge. Une instance principale par utilisateur Windows. À la sortie, la gestion native du fond d’écran est rétablie.
 
 Les raccourcis globaux commandent fond suivant, pause/reprise, ouverture de l’emplacement du fichier et exclusion. Ils sont personnalisables/désactivables ; doublons et refus Windows sont signalés. Exclusion par défaut : Ctrl+Alt+Maj+R. L’historique récent est limité à la session, permet ouverture et aperçu et s’efface à la sortie complète.
+
+Redémarrer, arrêter ou fermer la session Windows ne passe plus par la fermeture asynchrone ordinaire vers la zone de notification, qui pouvait opposer un veto involontaire. Une annulation laisse WallpaperControl en fonctionnement. Une fin de session confirmée sauvegarde position/statistiques et termine les opérations des lanceurs/médias, sans valider les réglages non enregistrés ni afficher de dialogue statistique bloquant. D’autres programmes peuvent encore empêcher l’arrêt ; une fin forcée ou une panne matérielle ne garantit pas la conservation de tout état.
 
 <a id="reject-history"></a>
 
@@ -775,6 +791,8 @@ Aucun compte central WallpaperControl n’est nécessaire pour les fonctions loc
 - **Android Remote :** serveur HTTPS activé explicitement, découverte locale et appareils associés échangent commandes/état. DPAPI Windows et SecureStorage/Keystore Android protègent les secrets stockés ; réseau et pare-feu restent à configurer avec soin.
 - **Diagnostic :** journaux/exports locaux peuvent contenir chemins, état technique et erreurs malgré des masquages ciblés. Vérifiez avant partage ; aucun envoi public automatique n’est impliqué.
 
+- **Power-Widget :** configuration locale ; l’action Windows choisie passe par le processus d’exécution/confirmation. Configuration et aperçu ne déclenchent aucune action système.
+
 <a id="languages"></a>
 
 ## Langues
@@ -789,8 +807,8 @@ C# / .NET 10 / Windows Forms, Windows/COM natif et WebView2. Code source et cont
 
 - [Tests et analyseurs](TESTING.md), [outil de régression](WallpaperControl.RegressionTests/README.md).
 - [Construction de l’installateur et tests isolés](installer/README.md).
-- [Exigences/preuves du lanceur](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validation de version](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
-- [Historique](CHANGELOG.md), [notes de version](docs/release-notes-2.8.0.md), [audit des README](docs/README_2_8_0_AUDIT_REPORT.md). Les rapports historiques gardent leur portée initiale et ne définissent pas les fonctions actuelles.
+- [Exigences/preuves du lanceur](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validation de version](docs/RELEASE_2_8_1_REPORT.md).
+- [Historique](CHANGELOG.md), [notes de version](docs/release-notes-2.8.1.md), [audit des README](docs/README_2_8_0_AUDIT_REPORT.md). Les rapports historiques gardent leur portée initiale et ne définissent pas les fonctions actuelles.
 
 <a id="diagnostics"></a>
 

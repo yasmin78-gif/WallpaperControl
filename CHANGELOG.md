@@ -1,5 +1,58 @@
 # Changelog
 
+## 2.8.1 — 2026-12-10
+
+[GitHub release / GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1).
+
+### Added / Neu
+
+- **Power-Widget:** independent desktop buttons for shutdown, sleep, hibernate,
+  restart, lock and sign-out. Per-instance appearance, title, size, transparency,
+  position/lock, activation, duplication and removal; Save/Discard preview,
+  default confirmation, availability checks and shared repeat-click protection.
+- **Animated folder minis:** about 180 ms from the owning folder icon to the mini
+  and back, including nested levels, with zoom/fade and a soft funnel effect.
+- **Power-Widget:** unabhängige Desktop-Schaltflächen für Herunterfahren, Energie
+  sparen, Ruhezustand, Neustart, Sperren und Abmelden. Eigene Darstellung, Titel,
+  Größe, Transparenz, Position/Fixierung, Aktivierung, Duplizieren und Löschen;
+  Vorschau mit Speichern/Verwerfen, standardmäßige Bestätigung, Verfügbarkeitsprüfung
+  und gemeinsame Mehrfachklicksperre.
+- **Animierte Ordner-Minis:** etwa 180 ms vom eigenen Ordnersymbol zum Mini und
+  zurück, auch verschachtelt, mit Zoom, Ein-/Ausblenden und weichem Trichtereffekt.
+
+### Fixed / Behoben
+
+- Folder switches finish closing before the last selected target opens. Esc and
+  outside clicks cancel queued openings. Fixed immediate dismissal with the main
+  window active; animations preserve focus without undoing deliberate switches.
+- Windows restart/shutdown/sign-out no longer enters the ordinary asynchronous
+  close-to-tray flow and unintentionally vetoes session termination. Cancellation
+  leaves the app running; confirmed termination saves/drains existing state without
+  applying unsaved settings or showing blocking statistics dialogs.
+- Power-Widget: readable empty management state, adaptive preview height,
+  monitor-bounded confirmation/error dialogs, action tooltips only without a visible
+  title (also while inactive), and corrected restart icon.
+- Ordnerwechsel schließen erst vollständig und öffnen danach das letzte Ziel.
+  Esc/Außenklick brechen vorgemerkte Öffnungen ab. Sofortiges Schließen bei aktivem
+  Hauptfenster behoben; bewusste Fokuswechsel bleiben erhalten.
+- Windows-Neustart/Herunterfahren/Abmelden durchlaufen nicht mehr den gewöhnlichen
+  asynchronen Tray-Schließpfad mit unbeabsichtigtem Veto. Bei Abbruch läuft die App
+  weiter; bestätigtes Sitzungsende sichert/beendet den Bestand ohne Übernahme offener
+  Einstellungsentwürfe oder blockierende Statistikdialoge.
+- Power-Widget: lesbarer leerer Verwaltungsbereich, passende Vorschauhöhe,
+  bildschirmbegrenzte Sicherheits-/Fehlerdialoge, Aktions-Tooltips nur bei verborgenem
+  Titel (auch inaktiv) und korrigiertes Neustart-Symbol.
+
+### Documentation / Dokumentation
+
+All five READMEs reorganized and updated: current features/downloads, privacy,
+installation, statistics/recovery and removal of outdated/repeated release history.
+Alle fünf READMEs neu gegliedert und aktualisiert: aktuelle Funktionen/Downloads,
+Datenschutz, Installation, Statistik/Wiederherstellung; veraltete/doppelte Historie entfernt.
+
+Android remains / bleibt **1.1.7**. The Windows installer is unsigned / Windows-Installer
+unsigniert. [Full release notes EN/DE](docs/release-notes-2.8.1.md).
+
 ## 2.8.0 — 2026-12-08
 
 [Published GitHub release / veröffentlichter GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0).

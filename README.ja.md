@@ -10,26 +10,29 @@
 
 ## 現在のバージョンとダウンロード
 
-**Windows：2.8.0 · Android Remote：1.1.7**
+**Windows：2.8.1 · Android Remote：1.1.7**
 
-[GitHub リリース](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [リリースマニフェスト](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [リリースノート](docs/release-notes-2.8.0.md)
+[GitHub リリース](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [リリースマニフェスト](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [リリースノート](docs/release-notes-2.8.1.md)
 
 Windows インストーラーは**未署名**です。発行元や SmartScreen の警告が表示される場合があります。SHA-256 はファイルの一致を確認するもので、発行元の署名の代わりにはなりません。Android 1.1.7 は変更されていないため、新しくビルドせず、以前のリリースの APK を使用します。
 
 <a id="new"></a>
 
-## 2.8.0 の新機能
+## 2.8.1 の新機能
 
-- 独立したランチャー、フォルダーとミニランチャー、複数起動、ウィジェット間のドラッグ＆ドロップ：[クイックランチャー 2.0](#launcher)。
-- 既存データの保護、バックアップ、復旧アシスタント：[データ保護](#recovery)。
-- 起動処理が保存する前に統計を読み込み、既存のカウントと記録開始日時を保持：[統計](#statistics)。すでに失われた履歴は復元しません。
+- 新しい [Power-Widget](#power)：Windows の 6 種類の電源・セッション操作を行う独立ボタン。外観と確認を設定できます。
+- [ミニランチャー](#launcher)は各階層のフォルダーアイコンから開き、閉じると戻ります。切り替えは前のウィンドウを閉じ終えてから最後の選択先を開き、Esc・外側クリックで予約を取り消せます。
+- メインウィンドウがアクティブな場合のフォルダー起動を修正し、アニメーション中もフォーカスを保持します。
+- Windows の再起動・シャットダウン・サインアウトを WallpaperControl が意図せず拒否する問題を修正。中止時は引き続き操作できます。
+- Power-Widget の空状態、プレビューの高さ、確認画面の表示範囲、操作ツールヒント、再起動アイコンを改善・修正しました。
+- 5 言語すべての README を再構成し、プライバシー・インストール・復旧の説明も更新しました。
 
 <a id="contents"></a>
 
 ## 目次
 
 - [現在のバージョンとダウンロード](#downloads)
-- [2.8.0 の新機能](#new)
+- [2.8.1 の新機能](#new)
 - [壁紙スライドショーと切り替え効果](#wallpaper)
 - [動画壁紙](#video)
 - [来客モード](#visitor)
@@ -131,6 +134,7 @@ Windows インストーラーは**未署名**です。発行元や SmartScreen �
 
 | ウィジェット — 詳細へのリンク |
 |---|
+| [Power-Widget](#power) |
 | [時計](#clock) |
 | [システム](#system) |
 | [天気](#weather) |
@@ -149,6 +153,14 @@ Windows インストーラーは**未署名**です。発行元や SmartScreen �
 | [メールウォッチャー](#email) |
 | [次の壁紙](#next-wallpaper) |
 | [来客モード](#visitor) |
+
+<a id="power"></a>
+
+### Power-Widget
+
+**ウィジェット → Power-Widget** で独立したインスタンスを設定します。各ボタンは **シャットダウン、スリープ、休止状態、再起動、コンピューターをロック、サインアウト** のいずれか 1 つを実行します。追加・複製・有効／無効化・削除に対応し、タイトルと表示、位置と固定、ボタン・アイコンのサイズ、色、スタイル、背景の不透明度（0 % まで）を個別に指定できます。プレビューは保存・破棄に従い、設定やドラッグでは操作を実行しません。
+
+確認は初期状態で有効で、操作名を示し、キャンセルが既定です。共通の実行ロックでインスタンス間の連打も防ぎます。利用可能性・権限・ポリシーを確認し、無効な休止状態を自動で有効にしたり、別の操作で代用したりしません。シャットダウン・再起動・サインアウトは他のプログラムを強制終了しません。確認・エラー画面はモニターの作業領域内に収まります。タイトル非表示時だけ、別アプリがアクティブでも実際の操作をツールヒントで表示します。
 
 <a id="snapping"></a>
 
@@ -472,6 +484,8 @@ Twitch
 
 フォルダーを明示的に作成するか、対象の単独ランチャーを別の単独ランチャーの中央に重ねて待つと、両者をフォルダーにまとめられます。端では並べ替えます。フォルダーはつながったミニウィンドウのカスケードで開き、親へ戻ったり階層間でドラッグしたりできます。編集・複製・削除に対応し、削除時に内容を親へ残すこともできます。**実際の削除・移動により 2 項目から 1 項目へ減ったフォルダーだけを解消し、残る項目を親へ移します。** 空や、すでに 1 項目のフォルダーは、読み込み・追加・コピーでは自動解消しません。
 
+ミニは各階層のフォルダーアイコンから最終位置へ約 180 ms で展開し、閉じると戻ります。ズーム・フェードと柔らかな漏斗状の変形を使います。切り替えは前の終了アニメーション後に最後の選択先を開き、Esc・外側クリックで予約を中止できます。メインウィンドウのフォーカスを保持します。ドラッグ中の自動展開は即時のままで、Windows のメニューアニメーション設定を尊重します。
+
 ### 複数起動
 
 クリックすると指定順に非同期で実行し、画面操作を止めません。起動先をドラッグして追加し、タスクを編集・複製・削除・ドラッグで並べ替えます。最後のタスクを除き、処理後の待ち時間を指定できます。継続する場合、失敗・スキップ後にもその待ち時間を適用します。エラー時は継続が標準で、中止も選べます。進捗、ツールヒント、結果一覧で、起動・スキップ・失敗・未実行を確認できます。連打しても同じ実行は重複開始せず、独立した実行は同時に動作できます。編集内容は次回の実行に反映します。所有ウィジェットの削除やアプリ終了は未実行の起動と待機を中止しますが、**起動済みのプログラムは終了しません。**
@@ -533,6 +547,8 @@ Wallpaper Control
 Windows 起動時の自動実行と既定のファイルマネージャーに対応し、Windows ユーザーごとに主インスタンスは 1 つです。終了時に Windows 標準の壁紙処理を戻します。
 
 次の壁紙、一時停止・再開、画像の場所を開く、壁紙の除外をグローバルショートカットで操作します。変更・無効化ができ、重複や登録失敗を通知します。除外の既定値は Ctrl+Alt+Shift+R です。最近の壁紙履歴はセッション内のみで、画像の表示・プレビューができ、完全終了時に消去します。
+
+Windows の再起動・シャットダウン・サインアウトを、トレイへの通常の非同期終了処理が意図せず拒否する問題を修正しました。Windows が中止すると WallpaperControl は動作を続けます。確定時に位置・統計を保存してランチャーとメディアの処理を終了し、未保存の設定を勝手に適用したり、統計の警告画面で終了を妨げたりしません。他のプログラムが終了を止める場合はあり、強制終了やハードウェア障害での完全な保持は保証しません。
 
 <a id="reject-history"></a>
 
@@ -687,6 +703,8 @@ Twitch
 - **Android Remote：** 明示的に有効にした HTTPS サーバー、端末検索、ペアリングした端末で命令・状態を交換します。秘密情報は Windows DPAPI と Android SecureStorage/Keystore で保護します。ネットワークとファイアウォールにも注意してください。
 - **診断：** ローカルログ・エクスポートには、一部を伏せてもパスや技術状態、エラー詳細が含まれる場合があります。共有前に確認してください。自動的に公開アップロードすることはありません。
 
+- **Power-Widget：** 設定はローカルに保存し、選択した Windows 操作を実行・確認の手順で行います。設定とプレビューはシステム操作を実行しません。
+
 <a id="languages"></a>
 
 ## 言語
@@ -701,8 +719,8 @@ C# / .NET 10 / Windows Forms、Windows・COM 連携と WebView2 を使用しま�
 
 - [テスト・アナライザー](TESTING.md)、[回帰検証ツール](WallpaperControl.RegressionTests/README.md)。
 - [インストーラーのビルドと分離テスト](installer/README.md)。
-- [ランチャーの要件と証跡](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md)、[設計](docs/QUICKLAUNCHER_20_ARCHITECTURE.md)、[リリース検証](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md)。
-- [変更履歴](CHANGELOG.md)、[リリースノート](docs/release-notes-2.8.0.md)、[README 監査](docs/README_2_8_0_AUDIT_REPORT.md)。過去の報告は当時の範囲の記録で、現在の機能仕様ではありません。
+- [ランチャーの要件と証跡](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md)、[設計](docs/QUICKLAUNCHER_20_ARCHITECTURE.md)、[リリース検証](docs/RELEASE_2_8_1_REPORT.md)。
+- [変更履歴](CHANGELOG.md)、[リリースノート](docs/release-notes-2.8.1.md)、[README 監査](docs/README_2_8_0_AUDIT_REPORT.md)。過去の報告は当時の範囲の記録で、現在の機能仕様ではありません。
 
 <a id="diagnostics"></a>
 

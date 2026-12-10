@@ -68,4 +68,16 @@ Pass `-PreviousPublishDir <verified-2.7.0-publish>` to additionally install the 
 
 The shared `Read-ReleaseVersion.ps1` requires exactly one unconditional Version and FileVersion element. Multiple unrelated PropertyGroups are supported; missing, conditional, conflicting or duplicate declarations are rejected. `Test-ReleaseVersion.ps1` checks the real product project and synthetic invalid variants. The normal builder emits an external `.manifest.json` containing the source commit (when explicitly supplied), installer hash/size and every payload hash/size. It contains relative paths only.
 
+## 2.8.1 release preparation
+
+Version 2.8.1 uses the same normal per-user installer identity and pinned runtime.
+Build from the committed source with `-SourceRevision <full-commit>`.
+`-KeepPublish` optionally retains the exact fresh payload for isolated installer
+tests and hash inspection; the default still removes the temporary publish.
+Use this switch only in a private build checkout. It does not install or start the
+application. The version-parser regression now checks the actual 2.8.1 project;
+its synthetic invalid/ambiguous-version cases are retained.
+
+Current user-facing changes and upgrade limits: [2.8.1 release notes](../docs/release-notes-2.8.1.md).
+
 Recovery transition build identities retain the product DLL hash in ordinary builds. Single-file publication compiles a separate branch that requires the product to be the entry assembly and the running executable to be WallpaperControl.exe, then hashes that exact file. A dotnet/testhost, absent/relative path or unreadable file cannot supply an alternative identity. Approval generation and checking use the same BuildHash property; old DLL approvals are not reinterpreted as EXE approvals. A healthy established recovery basis does not require a new transition approval.

@@ -10,26 +10,29 @@
 
 ## Current versions and downloads
 
-**Windows: 2.8.0 · Android Remote: 1.1.7**
+**Windows: 2.8.1 · Android Remote: 1.1.7**
 
-[GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.0) · [Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/WallpaperControl-2.8.0-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/SHA256SUMS.txt) · [Release manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.0/RELEASE-MANIFEST.json) · [Release notes](docs/release-notes-2.8.0.md)
+[GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Release manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Release notes](docs/release-notes-2.8.1.md)
 
 The Windows installer is **unsigned**. Windows may show a publisher or SmartScreen warning. SHA-256 checksums verify file integrity; they are not a publisher signature. Android 1.1.7 is unchanged; its APK is hosted in the earlier release because no new Android build is needed.
 
 <a id="new"></a>
 
-## New in 2.8.0
+## New in 2.8.1
 
-- Independent launchers, folders and mini launchers, multistarters and cross-widget drag & drop: [Quick Launcher 2.0](#launcher).
-- Protected configuration takeover, backups and a recovery assistant: [Data safety](#recovery).
-- Statistics are loaded before startup components can save them, preserving existing counts and tracking dates: [Statistics](#statistics). Already lost history is not reconstructed.
+- New [Power-Widget](#power): independent desktop buttons for six Windows power/session actions, configurable appearance and confirmation.
+- [Folder minis](#launcher) animate out of their own folder icons and back, including nested levels. Folder switches close first, then open; rapid choices use the last target, with Esc/outside-click cancellation.
+- Fixed folder opening with the main window active; animations retain focus correctly.
+- Fixed an unintended WallpaperControl veto during Windows restart/shutdown/sign-out; cancelled session endings keep the application usable.
+- Power-Widget usability fixes: readable empty management state, adaptive preview, fully visible confirmation dialogs, correct action tooltips and restart icon.
+- All five READMEs reorganized and updated, including privacy, installation and recovery guidance.
 
 <a id="contents"></a>
 
 ## Contents
 
 - [Current versions and downloads](#downloads)
-- [New in 2.8.0](#new)
+- [New in 2.8.1](#new)
 - [Wallpaper slideshow and transitions](#wallpaper)
 - [Video wallpapers](#video)
 - [Visitor Mode](#visitor)
@@ -143,6 +146,7 @@ Appearance changes have a live preview. **Save** confirms the preview; **Discard
 
 | Widget — select for details |
 |---|
+| [Power-Widget](#power) |
 | [Clock](#clock) |
 | [System](#system) |
 | [Weather](#weather) |
@@ -161,6 +165,14 @@ Appearance changes have a live preview. **Save** confirms the preview; **Discard
 | [Email watcher](#email) |
 | [Next Wallpaper](#next-wallpaper) |
 | [Visitor mode](#visitor) |
+
+<a id="power"></a>
+
+### Power-Widget
+
+Configure independent instances under **Widgets → Power-Widget**. Each instance performs one action: **Shut down, Sleep, Hibernate, Restart, Lock computer or Sign out**. Add, duplicate, activate/deactivate or delete buttons; customize title visibility, position/lock, button/icon sizes, colors, style and background opacity down to 0%. Live preview follows Save/Discard; configuring or dragging never executes an action.
+
+Confirmation is enabled by default, names the action and defaults to Cancel. A shared execution guard rejects repeated clicks across instances. Availability, rights and policies are checked; unavailable hibernation is not enabled automatically and no alternative action is substituted. Shutdown/restart/sign-out do not force other programs to close. Confirmation/error dialogs stay within the monitor working area. With the title hidden, a localized tooltip identifies the actual action even while another application is active; a visible title suppresses the extra tooltip.
 
 <a id="snapping"></a>
 
@@ -525,6 +537,8 @@ Create, activate/deactivate, rename, duplicate and delete launchers from widget 
 
 Create nested folders explicitly or hold a suitable single launcher over another launcher's center to combine them; edge placement reorders instead. Open folders in connected mini-window cascades; navigate back and drag entries between levels. Edit, duplicate or delete a folder; deletion can keep its contents in the parent. **Only a folder reduced from two entries to one by an actual removal/move is dissolved**, promoting the remaining entry. Empty or existing one-entry folders are not automatically dissolved on loading, adding or copying.
 
+Minis animate from their own folder icon to their final position and back in about 180 ms, with a soft zoom/fade and funnel effect. This applies to every nested level. Switching folders completes the old closing animation before opening the last selected target; Esc or an outside click cancels a queued opening. Animations retain main-window focus. Hover-open during drag & drop remains immediate, and Windows menu-animation preferences are respected.
+
 ### Multistarters
 
 Run an ordered list of launch jobs with one click, without blocking the interface. Add targets by drag & drop; edit, duplicate, remove or drag jobs to reorder them. Each job has a delay after it (except the last); handled failures/skips also use that delay if the sequence continues. Continue after errors is the default; abort on error is optional. Progress, tooltips and a result summary show started, skipped, failed or not-run jobs. Repeated clicks do not start the same sequence in parallel; independent sequences may run concurrently. Edits affect the next run. Deleting the owning widget or exiting cancels pending starts/waits, **not programs already launched**.
@@ -588,6 +602,8 @@ The main window separates Wallpaper, Widgets, Settings and About. Choose System,
 Optional Windows autostart and default file-manager integration are supported. Only one primary instance runs per Windows user. On exit, native Windows wallpaper handling is restored.
 
 Global hotkeys control Next Wallpaper, Pause/Resume, opening the current image location and rejecting it. Customize/disable them; duplicate assignments and failed Windows registration are reported. The default rejection shortcut is Ctrl+Alt+Shift+R. The recent wallpaper history is session-only, supports opening images and hover previews, and clears on full exit.
+
+Windows restart, shutdown and sign-out no longer enter the ordinary asynchronous close-to-tray path and unintentionally veto session termination. If Windows cancels the session end, WallpaperControl keeps running. On confirmed session termination it saves window position/statistics and drains launcher/media work without committing open settings drafts or showing blocking statistics dialogs. Other applications can still block shutdown; forced termination and hardware failures cannot be made lossless.
 
 <a id="reject-history"></a>
 
@@ -756,6 +772,8 @@ No central WallpaperControl account is required for local desktop functions. Opt
 - **Android Remote:** a deliberately enabled local HTTPS server, discovery traffic and paired devices exchange commands/state. Windows DPAPI and Android SecureStorage/Keystore protect stored secrets; the selected network/firewall remains your responsibility.
 - **Diagnostics:** local logs/exports can include paths, technical state and error details despite targeted redaction. Review an export before sharing it; no automatic public upload is implied.
 
+- **Power-Widget:** stores its configuration locally and invokes the chosen Windows action only through its execution/confirmation flow; configuring and previewing buttons do not run system actions.
+
 <a id="languages"></a>
 
 ## Languages
@@ -770,8 +788,8 @@ C# / .NET 10 / Windows Forms, native Windows/COM integration and WebView2. Sourc
 
 - [Testing and analyzer guidance](TESTING.md) and [regression harness](WallpaperControl.RegressionTests/README.md).
 - [Installer build and isolated installation checks](installer/README.md).
-- [Launcher requirements and evidence](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md) and [release validation](docs/QUICKLAUNCHER_20_PHASE_07D2_REPORT.md).
-- [Changelog](CHANGELOG.md), [release notes](docs/release-notes-2.8.0.md) and [this README audit](docs/README_2_8_0_AUDIT_REPORT.md). Historical reports retain their original scope; they are not current feature specifications.
+- [Launcher requirements and evidence](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md) and [release validation](docs/RELEASE_2_8_1_REPORT.md).
+- [Changelog](CHANGELOG.md), [release notes](docs/release-notes-2.8.1.md) and [this README audit](docs/README_2_8_0_AUDIT_REPORT.md). Historical reports retain their original scope; they are not current feature specifications.
 
 <a id="diagnostics"></a>
 

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Join-Path ([IO.Path]::GetTempPath()) ('WC-Version-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $root | Out-Null
 $actual = Get-ReleaseVersion -ProjectPath (Join-Path $PSScriptRoot '../WallpaperControl/WallpaperControl.csproj')
-if ($actual.Version -ne '2.8.0' -or $actual.FileVersion -ne '2.8.0.0') { throw 'Actual product version mismatch' }
+if ($actual.Version -ne '2.8.1' -or $actual.FileVersion -ne '2.8.1.0') { throw 'Actual product version mismatch' }
 $count = 1
 Write-Output 'PASS: Actual multiple-PropertyGroup product project.'
 $valid = '<PropertyGroup><Version>2.8.0</Version><FileVersion>2.8.0.0</FileVersion></PropertyGroup>'

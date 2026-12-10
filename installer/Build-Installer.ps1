@@ -7,7 +7,7 @@ Optional path to ISCC.exe from Inno Setup 6.3 or later.
 The setup executable and its SHA-256 checksum in artifacts/installer.
 #>
 [CmdletBinding()]
-param([string]$InnoCompiler, [string]$SourceRevision)
+param([string]$InnoCompiler, [string]$SourceRevision, [switch]$KeepPublish)
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -39,7 +39,7 @@ $output = Join-Path $repo 'artifacts/installer'
 $publish = Join-Path $output ('publish-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $publish | Out-Null
 try {
-    $publishProperties = @('-p:DebugType=None', '-p:DebugSymbols=false', "-p:PathMap=$repo=/_/WallpaperControl")
+    $publishProperties = @('-p:DebugType=None', '-p:DebugSymbols=false', '-p:MarketingExport=false', "-p:PathMap=$repo=/_/WallpaperControl")
     if ($SourceRevision) {
         if ($SourceRevision -notmatch '^[a-fA-F0-9]{40}$') { throw 'SourceRevision must be a complete Git commit hash.' }
         $publishProperties += "-p:SourceRevisionId=$SourceRevision"
@@ -101,5 +101,6 @@ finally {
     if (!$resolvedPublish.StartsWith($resolvedOutput, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'Refusing to clean a publish directory outside the installer output folder.'
     }
-    if (Test-Path -LiteralPath $resolvedPublish) { Remove-Item -LiteralPath $resolvedPublish -Recurse -Force }
+    if (!$KeepPublish -and (Test-Path -LiteralPath $resolvedPublish)) { Remove-Item -LiteralPath $resolvedPublish -Recurse -Force }
+    elseif ($KeepPublish) { Write-Output "Retained publish for isolated payload validation: $resolvedPublish" }
 }
