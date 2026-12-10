@@ -1,5 +1,7 @@
 # WallpaperControl 2.8.1 – Release-Prüfung und Veröffentlichung
 
+**Abgeschlossen:** [WallpaperControl 2.8.1](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) als stabiler neuester GitHub-Release veröffentlicht und unabhängig anonym verifiziert. Veröffentlichung laut GitHub: `2026-12-10T09:31:24Z` (UTC).
+
 Stand: 10.12.2026. Ausdrücklicher Auftrag zur Vorbereitung und anschließenden
 GitHub-Veröffentlichung; keine Websiteänderung oder produktive Installation.
 
@@ -83,7 +85,7 @@ GitHub-Release-Entwurf mit Assets, anschließend Veröffentlichung als stabiler 
 Danach unabhängiger anonymer Download und Byte-/Größenvergleich aller fünf Assets
 sowie Kontrolle von API, Remote-master, Tagziel und README-Verweisen.
 
-**Stand dieses Quellsnapshots:** Produkt-/Versions-/Dokumentationsprüfungen oben
+**Historischer Vorbereitungsvermerk im unveränderlichen Buildcommit:** Produkt-/Versions-/Dokumentationsprüfungen oben
 ausgeführt; endgültige Paket-/Installer- und Veröffentlichungsprüfung folgt aus
 diesem Commit. Deren tatsächliche Ergebnisse werden anschließend hier in einem
 reinen Dokumentationscommit ergänzt; das ursprüngliche Tag-/Buildziel wird nicht
@@ -101,3 +103,58 @@ ein realer Neustart-/Stromausfalltest und eine neue vollständige Hardware-/DPI-
 sind nicht Teil dieses Nachweises. Historisch verlorene Statistiken werden nicht
 rekonstruiert. Downgrades können neuere Einstellungen verlieren. Frühere akzeptierte
 OLE-Automationsgrenzen bleiben vom persönlich erfolgreichen Drag & Drop getrennt.
+
+## Tatsächlicher Abschluss und öffentliche Nachweise
+
+- Unveränderlicher Release-/Buildcommit: **`d6e847f6513f5eb0c547cf69616552fc52057cce`**.
+- Annotierter, unsignierter Tag **v2.8.1**, Tagobjekt **`0471f0a4645b7f3d8d6c6760a85e0d2e7c52b254`**.
+- Exakte Nutzlast aus dem sauberen Git-Archiv dieses Commits gebaut; Produktversion
+  2.8.1, Dateiversion 2.8.1.0, Informationsversion mit demselben Quellcommit.
+  Normaler win-x64-Single-File-Modus, .NET enthalten, keine Marketing-Ausgabe,
+  keine PDB-Dateien. Die vier festgelegten Video-DLLs sind unverändert.
+- **72 Publish-Dateien** vollständig auf Größe/SHA-256 geprüft. Drittanbieter-
+  Hinweise, Lizenzen und Video-Corresponding-Source enthalten; die Produkt-LICENSE
+  wird zusätzlich durch die unveränderte Setupdefinition installiert und im
+  öffentlichen Gesamtmanifest separat ausgewiesen.
+- **82 Installerassertions erfolgreich:** isolierte AppId und Testregistrierung,
+  Installation/repetierte Installation derselben aktuellen Nutzlast, Payloadhashes,
+  Shortcuts, eigener/fehlender/fremder Autostart und Deinstallation. Kein Produktstart.
+  Ein erneuter tatsächlicher 2.8.0-Payload-Upgradeversuch wurde hier nicht ausgeführt;
+  stabile Installer-Identität und bisherige Upgrade-Nachweise bleiben getrennt.
+- Private Release- und Installer-Builds ohne gemeldete Fehler oder Warnungen.
+  Zusätzlich 1.173 Produkt- und 16 Versionsprüfungen wie oben dokumentiert.
+- Alle fünf Dateien zunächst in einen GitHub-Entwurf hochgeladen und Größe sowie
+  GitHub-Digest gegen die lokalen Originale geprüft. Erst danach als regulären
+  stabilen Release veröffentlicht und als neuester Release bestätigt.
+- **Alle fünf öffentlichen Assets anschließend anonym vollständig heruntergeladen**:
+  HTTP 200, Dateigrößen und SHA-256 jeweils bytegenau bestätigt. Öffentliche
+  SHA256SUMS gegen die heruntergeladenen Dateien geprüft; Manifest bindet exakt
+  Version und Buildcommit. Keine lediglich erfolgreiche Uploadmeldung als Nachweis.
+- Alle fünf READMEs, Changelog und Release Notes öffentlich bytegenau gegen den
+  Commit geprüft. Sprachwechsel, 42 Anker je README, relative Dokumentationsziele
+  und alle sechs externen README-Linkziele einschließlich Android: erfolgreich,
+  externe Ziele HTTP 200. Android weiterhin unverändert 1.1.7.
+- master per Fast-forward von a6c304b zum Releasecommit integriert und regulär
+  gepusht. Tagziel unabhängig per ls-remote und GitHub-Git-API bestätigt.
+  Nachgelagerte Änderung dieses Berichts/AGENTS ausschließlich Dokumentation;
+  vollständige Commit-OID in der GitHub-Historie. Kein Verschieben des Buildtags.
+- v2.8.0: Tagobjekt und aufgelöster alter Quellcommit unverändert. Alle fünf alten
+  Assetdatensätze einschließlich IDs, Größen, Digests und Änderungszeiten
+  gegenüber der Aufnahme vor Veröffentlichung unverändert.
+
+### Verifizierte öffentliche Dateien
+
+| Datei | Bytes | SHA-256 |
+|---|---:|---|
+| [RELEASE-MANIFEST.json](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) | 14786 | `ad49c58f2d8896d2293354a195f60470f335841c63f29f7f425d0be6f760172a` |
+| [SHA256SUMS.txt](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) | 422 | `979e28bf6ae13bb19ac7fc726f9b3a28da52c16d1db22122801a932ccb705118` |
+| [WallpaperControl-2.8.1-Setup-x64.exe](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) | 146151824 | `2d29cf43f3ae23cc9babd338e74a207134bbe89678d6b77774171b4da0ebc176` |
+| [WallpaperControl-2.8.1-Setup-x64.exe.manifest.json](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe.manifest.json) | 13666 | `d6a4b736f251e81b3231f3c408bad17e0d9839078a8184df9dae78e8e9c85662` |
+| [WallpaperControl-2.8.1-Setup-x64.exe.sha256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe.sha256) | 104 | `75859a02352c788b052320fb682e5cf34ded774b0b2aa3f9bd7c822201407310` |
+
+Installer weiterhin **unsigniert**; Prüfsummen ersetzen keine Herausgebersignatur.
+Die bestehenden Grenzen oben bleiben bestehen. Keine produktive Installation,
+keine Autostartänderung, kein Agenten-Start/Stop und keine Websiteänderung.
+Arbeitsverzeichnis und Index nach dem reinen Dokumentationsabschluss sauber;
+master wird danach erneut direkt gegen den Server abgeglichen. Release- und
+Entwicklungsbranches bleiben erhalten.
