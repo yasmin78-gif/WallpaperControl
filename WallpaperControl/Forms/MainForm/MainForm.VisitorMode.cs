@@ -392,6 +392,12 @@ public partial class MainForm
 
     private async Task StopVisitorAndCloseAsync()
     {
+        await StopVisitorForCloseAsync();
+        if (!IsDisposed) Close();
+    }
+
+    private async Task StopVisitorForCloseAsync()
+    {
         visitorTransitionCancellation.Cancel();
         visitorTimer.Stop(); ++wallpaperModeRequest;
         videoWallpaper?.CancelPendingStart();
@@ -409,6 +415,5 @@ public partial class MainForm
             videoShutdownFinished = true;
         }
         finally { wallpaperModeChange.Release(); }
-        if (!IsDisposed) Close();
     }
 }

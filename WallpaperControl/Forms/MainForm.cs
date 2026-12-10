@@ -276,13 +276,25 @@ namespace WallpaperControl
         private async Task FinishLauncherCloseAsync()
         {
             await Task.Yield(); // Assign the owned task before navigation can complete synchronously.
+            if (windowsSessionEnding) return;
             if(!await ResolveWidgetNavigationAsync()) { launcherCloseTask=null; return; }
+            if (windowsSessionEnding) return;
             if(!(closeToTrayEnabled&&!exitRequested))await widgetManager.StopLauncherAsync();
             launcherCloseReady=true; if(!IsDisposed)Close();
         }
         protected override void OnFormClosing(
             FormClosingEventArgs e)
         {
+            // Query only: no async-close veto, draft dialog or playback restore.
+            // Persistence/draining starts only after WM_ENDSESSION(true).
+            if (e.CloseReason == CloseReason.WindowsShutDown)
+            {
+                base.OnFormClosing(e); return;
+            }
+            if (windowsSessionEnding)
+            {
+                e.Cancel = true; base.OnFormClosing(e); return;
+            }
             if(widgetManager.LauncherContext!=null&&!launcherCloseReady)
             {
                 e.Cancel=true; launcherCloseTask ??= FinishLauncherCloseAsync(); base.OnFormClosing(e); return;

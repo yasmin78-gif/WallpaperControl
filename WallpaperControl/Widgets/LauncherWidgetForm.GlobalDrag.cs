@@ -31,7 +31,7 @@ internal sealed partial class LauncherWidgetForm
         e.Effect=DragDropEffects.None;var source=activeDragSource;
         string? token=null;try{token=e.Data?.GetData(InternalDragFormat,false) as string;}catch{}
         if(source?.itemPointer==null||token!=source.DragToken||ScopedBinding?.Editable!=true||!ReferenceEquals(source.settings.Binding?.Context,settings.Binding?.Context)||suspended||powerSuspended||LauncherDialogs.IsActive(this))return true;
-        source.oleTarget=this;source.dragKeyOverride=(e.KeyState&8)!=0;
+        FinishMiniOpening();source.oleTarget=this;source.dragKeyOverride=(e.KeyState&8)!=0;
         source.MoveInternalPointer(source.FromScreenPoint(new(e.X,e.Y)));
         var kind=source.itemPointer?.Target.Kind;
         bool valid=kind is LauncherDropKind.Reorder or LauncherDropKind.IntoFolder or LauncherDropKind.ToParent or LauncherDropKind.Combine;

@@ -188,6 +188,7 @@ try
     if(args.Length==1&&args[0]=="--launcher-06-checks") {LauncherConversionTests.RunDrag(Check);Console.WriteLine($"All {passed} phase06 checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-checks") {LauncherConversionTests.Run(Check);Console.WriteLine($"All {passed} conversion checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-05-startup-checks") {LauncherRegularStartupTests.Run(Check);Console.WriteLine($"All {passed} regular startup checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--windows-session-checks") { WindowsSessionTests.Run(Check); Console.WriteLine($"All {passed} Windows session checks passed."); return 0; }
     if(args.Length==2&&args[0]=="--power-widget-checks") { PowerWidgetTests.Run(Check, args[1]); Console.WriteLine($"All {passed} Power-Widget checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--localization-checks") {LocalizationResourceTests.Run(Check);Console.WriteLine($"All {passed} localization checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-04-checks") {LauncherPhase04Tests.Run(Check);Console.WriteLine($"All {passed} phase 04 checks passed.");return 0;}

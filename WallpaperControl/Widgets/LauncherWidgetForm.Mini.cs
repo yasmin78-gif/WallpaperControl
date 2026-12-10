@@ -59,6 +59,8 @@ internal sealed partial class LauncherWidgetForm
     private LauncherWidgetForm? dragSource,dragTarget;
     private bool structuralPending,refreshingFamily;
     private readonly System.Windows.Forms.Timer miniGuard=new(){Interval=40};
+    private readonly System.Windows.Forms.Timer miniSwitchTimer=new(){Interval=16};
+    private Guid? pendingMiniOpen,pendingMiniContainer;
     private IntPtr foregroundAtOpen;
     private bool pointerWasDown,escapeWasDown;
     private Guid? requestedManagerContainer;
@@ -78,6 +80,7 @@ internal sealed partial class LauncherWidgetForm
     }
     private void ConnectPopupLifetime()
     {
+        miniSwitchTimer.Tick+=(_,_)=>TryOpenPendingMini();
         if(!IsMini&&settings.Binding is {} binding){binding.Context.Changed+=FamilyChanged;binding.Context.MultiRunner.Changed+=MultiChanged;}
         miniGuard.Tick+=(_,_)=>CheckMiniDismissal(Cursor.Position,(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0,(GetAsyncKeyState(0x1B)&0x8000)!=0,Foreground());
     }
@@ -99,13 +102,34 @@ internal sealed partial class LauncherWidgetForm
     private void OpenMini(Guid id)
     {
         var root=FamilyRoot;
-        if(LauncherDialogs.IsActive(root)||navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||root.structuralPending||ScopedBinding is not {} binding)return;
+        if(disposed||suspended||powerSuspended||LauncherDialogs.IsActive(root)||navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||root.structuralPending||ScopedBinding is not {} binding)return;
+        if(pendingMiniOpen==id){CancelPendingMiniOpen();return;}
         if(mini?.miniAnchor==id){CloseMini();return;}CloseMini();
+        if(root.closingMiniAnimations.Count>0&&activeDragSource==null&&root.dragSource==null)
+        {
+            pendingMiniOpen=id;pendingMiniContainer=CurrentContainerId;miniSwitchTimer.Start();
+            root.foregroundAtOpen=Foreground();root.pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;root.escapeWasDown=(GetAsyncKeyState(0x1B)&0x8000)!=0;root.miniGuard.Start();
+            return;
+        }
         if(AreaForChild(id).IsEmpty){tooltip.Show(Localization.Get("LauncherMiniNoSpace",language),this,10,10,4000);return;}
         var popup=new LauncherWidgetForm(binding.Context.ProjectWidget(binding.WidgetId),language,_=>{},_=>throw new InvalidOperationException("Popup uses central container operations"),()=>{if(mini==null)return;root.requestedManagerContainer=mini.CurrentContainerId;root.structuralPending=true;try{root.manage();}finally{root.structuralPending=false;root.requestedManagerContainer=null;}},popupOwner:this,popupFolder:id);
         popup.FolderEditorForChecks=FolderEditorForChecks;popup.FolderRemovalForChecks=FolderRemovalForChecks;popup.EntryEditorForChecks=EntryEditorForChecks;popup.MiniRemovalForChecks=MiniRemovalForChecks;popup.MultiEditorForChecks=MultiEditorForChecks;popup.MultiRemovalForChecks=MultiRemovalForChecks;
-        mini=popup;popup.TopMost=true;popup.ApplyTheme(dark);popup.Show();popup.PositionMini();
+        FinishMiniOpening();mini=popup;popup.PrepareMiniOpening();popup.TopMost=true;popup.ApplyTheme(dark);using(var focus=new LauncherMiniFocusScope(popup)){popup.Show();popup.PositionMini();}
         root.foregroundAtOpen=Foreground();root.pointerWasDown=(Control.MouseButtons&(MouseButtons.Left|MouseButtons.Right))!=0;root.escapeWasDown=(GetAsyncKeyState(0x1B)&0x8000)!=0;root.miniGuard.Start();
+    }
+    private void CancelPendingMiniOpen()
+    {
+        pendingMiniOpen=null;pendingMiniContainer=null;miniSwitchTimer.Stop();
+        if(FamilyRoot.mini==null&&FamilyRoot.pendingMiniOpen==null)FamilyRoot.miniGuard.Stop();
+    }
+    private void TryOpenPendingMini()
+    {
+        if(pendingMiniOpen is not Guid id)return;
+        var root=FamilyRoot;var binding=ScopedBinding;
+        if(disposed||!Visible||suspended||powerSuspended||root.disposed||!root.Visible||root.suspended||root.powerSuspended||pendingMiniContainer!=CurrentContainerId||binding?.Editable!=true||binding.Context.Widgets.FirstOrDefault(w=>w.Id==binding.WidgetId)?.Enabled!=true||navigation?.Current?.Items.OfType<FolderLauncherItem>().Any(f=>f.Id==id)!=true||LauncherDialogs.IsActive(root)||root.structuralPending)
+        {CancelPendingMiniOpen();return;}
+        if(root.closingMiniAnimations.Count!=0)return;
+        CancelPendingMiniOpen();OpenMini(id);
     }
     private Rectangle AreaForChild(Guid anchor)
     {
@@ -130,19 +154,21 @@ internal sealed partial class LauncherWidgetForm
     }
     private void CheckMiniDismissal(Point screen,bool down,bool escape,IntPtr foreground)
     {
-        if(mini==null)return;bool click=down&&!pointerWasDown,escapePressed=escape&&!escapeWasDown;pointerWasDown=down;escapeWasDown=escape;
+        if(mini==null&&pendingMiniOpen==null)return;bool click=down&&!pointerWasDown,escapePressed=escape&&!escapeWasDown;pointerWasDown=down;escapeWasDown=escape;
         var surfaces=FamilySurfaces.ToArray();
         if(LauncherDialogs.IsActive(this)||structuralPending||activeDragSource!=null||dragSource!=null||surfaces.Any(f=>f.entryActionPending||f.resizing||f.thumbDragging||f.blankPress!=null||f.menu.Visible||f.newTypes?.Visible==true))return;
         if(escapePressed){CloseDeepestMini();return;}
         if(click&&SurfaceAt(screen)==null||foreground!=foregroundAtOpen&&!surfaces.Any(f=>f.Handle==foreground))CloseMini();
     }
-    private void CloseDeepestMini(){var deepest=FamilySurfaces.Last();if(deepest.IsMini)deepest.CloseBranch();}
+    private void CloseDeepestMini(){var pending=FamilySurfaces.LastOrDefault(f=>f.pendingMiniOpen!=null);if(pending!=null){pending.CancelPendingMiniOpen();return;}var deepest=FamilySurfaces.Last();if(deepest.IsMini)deepest.CloseBranch();}
     private void CloseBranch()=>popupOwner?.CloseMini();
     private void CloseMini()
     {
-        var root=FamilyRoot;var popup=mini;mini=null;if(popup==null)return;
-        if(root.dragSource!=null)root.dragSource.CancelInternalPointer();popup.Close();popup.Dispose();
-        if(root.mini==null)root.miniGuard.Stop();
+        CancelPendingMiniOpen();var root=FamilyRoot;var popup=mini;mini=null;if(popup==null)return;
+        if(root.dragSource!=null)root.dragSource.CancelInternalPointer();
+        if(!disposed)for(var surface=popup;surface!=null;surface=surface.mini)surface.ShowMiniClosingAnimation(root);
+        popup.Close();popup.Dispose();
+        if(root.mini==null&&root.pendingMiniOpen==null)root.miniGuard.Stop();
     }
     private bool IsBlankPoint(PointF p)
     {
@@ -155,7 +181,7 @@ internal sealed partial class LauncherWidgetForm
     {
         if(ReferenceEquals(activeDragSource,this)||ReferenceEquals(activeDragSource?.FamilyRoot.dragTarget,this))activeDragSource?.CancelInternalPointer();
         if(!IsMini&&settings.Binding is {} binding){binding.Context.Changed-=FamilyChanged;binding.Context.MultiRunner.Changed-=MultiChanged;}
-        CloseMini();
+        CancelPendingMiniOpen();DisposeMiniAnimations();CloseMini();miniSwitchTimer.Dispose();
         if(IsMini&&ReferenceEquals(popupOwner!.mini,this))popupOwner.mini=null;
         if(FamilyRoot.mini==null)FamilyRoot.miniGuard.Stop();miniGuard.Dispose();
     }

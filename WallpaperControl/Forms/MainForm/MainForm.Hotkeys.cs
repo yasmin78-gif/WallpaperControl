@@ -17,7 +17,7 @@ namespace WallpaperControl
         /// <param name="command">The supported command to send or dispatch.</param>
         internal void ExecuteRemoteCommand(string command)
         {
-            if (IsDisposed || Disposing)
+            if (IsDisposed || Disposing || windowsSessionEnding)
                 return;
 
             if (InvokeRequired)
@@ -141,8 +141,10 @@ namespace WallpaperControl
         protected override void WndProc(
             ref Message m)
         {
+            if (HandleWindowsSessionEnd(ref m)) return;
             if (m.Msg == WM_HOTKEY)
             {
+                if (windowsSessionEnding) return;
                 int id =
                     m.WParam.ToInt32();
 

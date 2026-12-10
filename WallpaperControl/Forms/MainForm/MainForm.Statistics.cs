@@ -21,12 +21,13 @@ public partial class MainForm
     private void StatisticsPersistenceFailed()
     {
         // Early load failures are presented after construction, never as an empty successful load.
-        if (!statisticsWarningShown && IsHandleCreated && !IsDisposed)
+        if (!windowsSessionEnding && !statisticsWarningShown && IsHandleCreated && !IsDisposed)
             BeginInvoke(() => ShowStatisticsFailureIfNeeded());
     }
 
     private void ShowStatisticsFailureIfNeeded()
     {
+        if (windowsSessionEnding) return;
         bool failed = !statistics.CanWrite || statistics.LastSaveSucceeded == false;
         if (statisticsWarningShown || !failed && statistics.LoadState != StatisticsLoadState.Backup) return;
         statisticsWarningShown = true;

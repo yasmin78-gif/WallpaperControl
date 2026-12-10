@@ -12,7 +12,7 @@ internal static class LauncherPhase03ETests
     internal static void Run(Action<bool,string> check)
     {
         Exception? error=null;
-        var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());Domain(check);Placement(check);Lifecycle(check);BlankClicks(check);Drags(check);RemovalDialogs(check);ExtraFamilyChecks(check);Visual(check);}catch(Exception ex){error=ex;}}){IsBackground=true};
+        var thread=new Thread(()=>{try{App.Localization.RefreshAvailableLanguages();using var marshal=new Control();_=marshal.Handle;SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());LauncherMiniAnimationTests.Run(check);Domain(check);Placement(check);Lifecycle(check);BlankClicks(check);Drags(check);RemovalDialogs(check);ExtraFamilyChecks(check);Visual(check);}catch(Exception ex){error=ex;}}){IsBackground=true};
         thread.SetApartmentState(ApartmentState.STA);thread.Start();if(!thread.Join(180000))throw new TimeoutException("Phase 03E isolated UI suite");if(error!=null)throw new Exception("Phase 03E",error);
     }
     internal static Fixture Nested(string language="de")
@@ -30,7 +30,7 @@ internal static class LauncherPhase03ETests
     internal static App.LauncherWidgetForm[] Cascade(Fixture f,App.LauncherWidgetForm root,int depth=3)
     {
         var result=new List<App.LauncherWidgetForm>{root};IEnumerable<App.LauncherItem> items=f.Context.Widgets[0].Root.Items;
-        for(int i=0;i<depth;i++){var folder=FirstFolder(items);Click(result[^1],folder.Id);result.Add(result[^1].MiniForChecks??throw new Exception("Missing cascade level "+i));items=folder.Content.Items;}
+        for(int i=0;i<depth;i++){var folder=FirstFolder(items);Click(result[^1],folder.Id);Until(()=>result[^1].MiniForChecks!=null);result.Add(result[^1].MiniForChecks??throw new Exception("Missing cascade level "+i));items=folder.Content.Items;}
         return result.ToArray();
     }
     internal static App.FolderLauncherItem Folder(Fixture f,App.LauncherWidgetForm form)=>(App.FolderLauncherItem)App.LauncherOperations.Locate(f.Context.Widgets[0],form.CurrentContainerId!.Value)!.Value.Item;
@@ -83,7 +83,7 @@ internal static class LauncherPhase03ETests
             Invoke(root,"CheckMiniDismissal",Point.Empty,false,true,root.Handle);check(chain[4].IsDisposed&&!chain[3].IsDisposed&&root.FamilySurfaces.Count()==4,"Escape closes only deepest level");
             Invoke(root,"CheckMiniDismissal",Point.Empty,false,true,root.Handle);check(root.FamilySurfaces.Count()==4,"Held Escape does not drain multiple cascade levels");
             Invoke(root,"CheckMiniDismissal",Point.Empty,false,false,root.Handle);Invoke(root,"CheckMiniDismissal",Point.Empty,false,true,root.Handle);check(chain[3].IsDisposed&&root.FamilySurfaces.Count()==3,"Next Escape closes next deepest level");
-            var parentFolder=Folder(f,chain[1]);var alternate=parentFolder.Content.Items.OfType<App.FolderLauncherItem>().Last();Click(chain[1],alternate.Id);check(chain[2].IsDisposed&&!chain[1].IsDisposed&&chain[1].MiniForChecks?.CurrentContainerId==alternate.Id,"Sibling switch replaces only descendant branch");
+            var parentFolder=Folder(f,chain[1]);var alternate=parentFolder.Content.Items.OfType<App.FolderLauncherItem>().Last();Click(chain[1],alternate.Id);Until(()=>chain[1].MiniForChecks?.CurrentContainerId==alternate.Id);check(chain[2].IsDisposed&&!chain[1].IsDisposed&&chain[1].MiniForChecks?.CurrentContainerId==alternate.Id,"Sibling switch replaces only descendant branch");
             var branch=chain[1].MiniForChecks!;Mouse(branch,"OnMouseDown",new(branch.Width-16,20));check(branch.IsDisposed&&!chain[1].IsDisposed&&root.MiniForChecks==chain[1],"Closing mini retains parent and root");
             Invoke(root,"CloseMini");chain=Cascade(f,root,3);
             var repeated=Message.Create(root.Handle,0x100,new IntPtr(0x1B),new IntPtr(1L<<30));Invoke(root,"ProcessCmdKey",repeated,Keys.Escape);check(root.FamilySurfaces.Count()==4,"Native keyboard autorepeat does not drain cascade");

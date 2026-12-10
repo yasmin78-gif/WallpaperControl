@@ -63,15 +63,15 @@ internal sealed partial class LauncherWidgetForm : Form
     internal void ApplyTheme(bool value) { dark=value; Render();mini?.ApplyTheme(value); }
     internal void SetActivitySuspended(bool value) { suspended=value; UpdateSuspension(); }
     internal void SetPowerSuspended(bool value) { powerSuspended=value; UpdateSuspension(); }
-    private void UpdateSuspension() {if(suspended||powerSuspended)FamilyRoot.CloseMini(); AllowDrop=!suspended&&!powerSuspended; StopDrag(); tooltip.Hide(this); if(!suspended&&!powerSuspended) { DrainIcons(); Render(); } }
-    protected override void OnShown(EventArgs e) { base.OnShown(e); AppLogger.Info($"Launcher drop target ready: allowDrop={AllowDrop} enabled={Enabled} positionLocked={settings.Locked}"); Render(); }
+    private void UpdateSuspension() {if(suspended||powerSuspended){FamilyRoot.CloseMini();foreach(var animation in FamilyRoot.closingMiniAnimations.ToArray())animation.Dispose();} AllowDrop=!suspended&&!powerSuspended; StopDrag(); tooltip.Hide(this); if(!suspended&&!powerSuspended) { DrainIcons(); Render(); } }
+    protected override void OnShown(EventArgs e) { base.OnShown(e); AppLogger.Info($"Launcher drop target ready: allowDrop={AllowDrop} enabled={Enabled} positionLocked={settings.Locked}"); Render(); if(miniOpening)miniAnimationTimer.Start(); }
     protected override void OnDpiChanged(DpiChangedEventArgs e) { base.OnDpiChanged(e); Render(); }
     protected override void WndProc(ref Message m)
     { if(DesktopWidgetNative.HandleMouseActivation(ref m))return; if(m.Msg==0x020A&&!suspended&&!powerSuspended) { viewport.Wheel((short)(m.WParam.ToInt64()>>16),SystemInformation.MouseWheelScrollLines); Render(); m.Result=0; return; } base.WndProc(ref m); }
     private void Render()
     {
         if(disposed||suspended||powerSuspended||!IsHandleCreated)return;
-        using var bitmap=RenderBitmap(Screen.FromControl(this).WorkingArea.Height,DeviceDpi,Screen.FromControl(this).WorkingArea.Width); RequestIcons(); ClientSize=bitmap.Size; if(!IsMini&&!settings.LegacyLayout&&!resizing)Location=LauncherAppearance.VisibleLocation(Location,Size,Screen.FromControl(this).WorkingArea); if(IsMini)PositionMini();if(disposed)return;LayeredWidgetBitmap.Update(Handle,Location,bitmap);
+        using var bitmap=RenderBitmap(Screen.FromControl(this).WorkingArea.Height,DeviceDpi,Screen.FromControl(this).WorkingArea.Width); RequestIcons(); ClientSize=bitmap.Size; if(!IsMini&&!settings.LegacyLayout&&!resizing)Location=LauncherAppearance.VisibleLocation(Location,Size,Screen.FromControl(this).WorkingArea); if(IsMini)PositionMini();if(disposed)return;PresentMiniBitmap(bitmap);
     }
     internal Bitmap RenderBitmap(int workHeight=2000,int dpi=96,int workWidth=10000)
     {
@@ -150,7 +150,7 @@ internal sealed partial class LauncherWidgetForm : Form
     private void PruneIcons() { failedIcons.Clear(); foreach(var key in icons.Keys.Where(key=>!IconEntries().Any(e=>string.Equals(IconKey(e),key,StringComparison.OrdinalIgnoreCase))).ToArray()) { icons[key].Dispose(); icons.Remove(key);iconResolutions.Remove(key); } }
     protected override void OnMouseDown(MouseEventArgs e)
     {
-        if(suspended||powerSuspended)return; LauncherDialogs.Remember(this,settings.Binding); RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
+        if(suspended||powerSuspended)return; FinishMiniOpening(); LauncherDialogs.Remember(this,settings.Binding); RefreshTree(); var p=new PointF(e.X/viewport.Scale,e.Y/viewport.Scale);
         if(e.Button==MouseButtons.Left&&resized!=null&&!settings.Locked&&p.X>=renderWidth-24&&p.Y>=viewport.LogicalHeight-24) {resizeBaseline=settings.LogicalSize;resizeWasLegacy=settings.LegacyLayout;resizing=true;resizeOrigin=Cursor.Position;resizeStart=new(renderWidth,(int)viewport.LogicalHeight);Capture=true;return;}
         if(IsMini&&e.Button==MouseButtons.Left&&p.Y<54&&p.X>=renderWidth-32){CloseBranch();return;}
         if(e.Button==MouseButtons.Left&&CanNavigateBack&&p.Y<54&&p.X<42) {NavigateBack();return;}

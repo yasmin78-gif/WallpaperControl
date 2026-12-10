@@ -136,7 +136,13 @@ internal static class PowerWidgetRenderer
                     moon.CloseFigure(); g.DrawPath(pen, moon);
                 } break;
             case PowerAction.Restart:
-                g.DrawArc(pen, 2, 2, 20, 20, -60, 300); g.DrawLines(pen, [new(22, 1), new(22, 8), new(15, 8)]); break;
+                using (GraphicsPath restart = new())
+                {
+                    restart.AddArc(2, 2, 20, 20, 30, 300);
+                    restart.AddLine(20.66f, 7, 22, 8);
+                    g.DrawPath(pen, restart);
+                }
+                g.DrawLines(pen, [new(22, 1), new(22, 8), new(15, 8)]); break;
             case PowerAction.Lock:
                 g.DrawArc(pen, 7, 0, 10, 15, 180, 180); g.DrawRectangle(pen, 3, 10, 18, 13); g.DrawLine(pen, 12, 15, 12, 19); break;
             case PowerAction.Hibernate:
