@@ -75,11 +75,55 @@ internal static class ExtendedRecurrenceTests
         check(store.Complete(monthly.Id, true) && new App.NotesStore(path).Entries.Single().EffectiveDueDate(now) == new DateOnly(2027, 4, 30), "Repeated late completion and cutoff survive restart");
         var completedSeries = store.Entries.Single();
         check(store.SaveEntry(completedSeries with { Description = "Edited details" }) && store.Entries.Single().EffectiveDueDate(now) == new DateOnly(2027, 4, 30), "Editing details preserves current occurrence");
+        CompletionBased(check, Path.GetDirectoryName(path)!);
         Exception? failure = null;
         Thread thread = new(() => { try { Ui(check, path); } catch (Exception ex) { failure = ex; } });
         thread.SetApartmentState(ApartmentState.STA); thread.Start(); thread.Join();
         if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
+    private static void CompletionBased(Action<bool, string> check, string folder)
+    {
+        DateTime now = new(2026, 12, 10, 14, 0, 0);
+        string path = Path.Combine(folder, "completion-based.json");
+        var store = new App.NotesStore(path, () => now);
+        var task = new App.NoteEntry { Title = "Weekly task", HasReminder = true,
+            DueDate = new(2026, 12, 1), DueTime = new(9, 0), Repeat = App.NoteRepeat.Custom,
+            RepeatInterval = 7, RepeatUnit = App.NoteRepeatUnit.Days,
+            RepeatAfterCompletion = true, PopupReminder = true };
+        check(store.SaveEntry(task), "Completion-based series saves");
+        check(store.Entries.Single().IsOverdue(now), "Uncompleted task remains overdue");
+        check(store.Complete(task.Id, true), "Late completion succeeds");
+        var saved = store.Entries.Single();
+        check(saved.EffectiveDueDate(now) == new DateOnly(2026, 12, 17), "Seven days start at completion, not original date");
+        check((saved with { RepeatAfterCompletion = false }).EffectiveDueDate(now) == new DateOnly(2026, 12, 15), "Fixed rhythm remains anchored to start date");
+        check(App.NoteReminderSchedule.Completed(saved, new(2026, 12, 1, 9, 0, 0)), "Completion closes old popup");
+        check(App.NoteReminderSchedule.Occurrence(saved, new(2026, 12, 17, 8, 59, 0)) == null
+            && App.NoteReminderSchedule.Occurrence(saved, new(2026, 12, 17, 9, 0, 0)) == new DateTime(2026, 12, 17, 9, 0, 0), "Popup follows completion-based date and configured time");
+        check(File.ReadAllText(path).Contains("\"Version\": 5"), "New semantics use downgrade-protected document version");
+        var reloaded = new App.NotesStore(path, () => now);
+        check(reloaded.Entries.Single().RepeatAfterCompletion && reloaded.Entries.Single().EffectiveDueDate(now) == new DateOnly(2026, 12, 17), "Completion-based date survives reload");
+        check(reloaded.SaveEntry(reloaded.Entries.Single() with { Description = "Edited" })
+            && reloaded.Entries.Single().EffectiveDueDate(now) == new DateOnly(2026, 12, 17), "Detail editing preserves completion-based date");
+        now = new(2026, 12, 20, 15, 0, 0);
+        check(reloaded.Entries.Single().IsOverdue(now), "Next unfinished occurrence stays overdue");
+        check(reloaded.Complete(task.Id, true) && reloaded.Entries.Single().EffectiveDueDate(now) == new DateOnly(2026, 12, 27), "Next completion restarts interval");
+        check(reloaded.Complete(task.Id, false) && reloaded.Entries.Single().CompletedAt == null
+            && reloaded.Entries.Single().EffectiveDueDate(now) == task.DueDate, "Undo completion restores original open date");
+        var early = task with { IsCompleted = true, CompletedAt = new(2026, 11, 29, 14, 0, 0) };
+        check(early.EffectiveDueDate(now) == new DateOnly(2026, 12, 6), "Early completion also starts interval on actual completion date");
+        foreach (var unit in Enum.GetValues<App.NoteRepeatUnit>())
+        {
+            var entry = task with { RepeatUnit = unit, RepeatInterval = 2, IsCompleted = true,
+                CompletedAt = new(2028, 1, 31, 14, 0, 0) };
+            DateOnly anchor = new(2028, 1, 31);
+            var expected = unit switch { App.NoteRepeatUnit.Days => anchor.AddDays(2),
+                App.NoteRepeatUnit.Weeks => anchor.AddDays(14), App.NoteRepeatUnit.Months => anchor.AddMonths(2),
+                _ => anchor.AddYears(2) };
+            check(entry.EffectiveDueDate(now) == expected, $"Completion-based {unit} uses calendar interval");
+        }
+        check(!(task with { Repeat = App.NoteRepeat.None }).IsValid, "Completion basis requires custom recurrence");
+    }
+
     private static void Ui(Action<bool, string> check, string path)
     {
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
@@ -98,8 +142,10 @@ internal static class ExtendedRecurrenceTests
         repeat.SelectedIndex = 2; Application.DoEvents();
         check(!Field<FlowLayoutPanel>(editor, "customRow").Visible && editor.Height < expanded, "Hidden custom row releases height");
         repeat.SelectedIndex = 4;
+        Field<ComboBox>(editor, "repeatBasis").SelectedIndex = 1;
         check(editor.SaveEntry(), "Valid custom draft saves");
         var saved = new App.NotesStore(path).Entries.Single(e => e.Title == "Custom test");
+        check(saved.RepeatAfterCompletion, "Editor persists completion basis");
         check(saved.RepeatInterval == 2 && saved.RepeatUnit == App.NoteRepeatUnit.Weeks, "Custom settings round trip");
         foreach (string language in new[] { "de", "en", "fr", "es", "ja" })
         foreach (bool dark in new[] { false, true })
@@ -134,6 +180,7 @@ internal static class ExtendedRecurrenceTests
         }
         using var editing = new App.NoteEditorForm(store, saved, "de", darkMode: false);
         check(Field<ComboBox>(editing, "repeat").SelectedIndex == 4 && Field<TextBox>(editing, "interval").Text == "2", "Editor restores custom values");
+        check(Field<ComboBox>(editing, "repeatBasis").SelectedIndex == 1, "Editor restores completion basis");
         DateTime widgetNow = new(2026, 11, 24, 12, 0, 0);
         var widgetStore = new App.NotesStore(Path.Combine(Path.GetDirectoryName(path)!, "visibility.json"), () => widgetNow);
         widgetStore.SaveEntry(new App.NoteEntry { Title = "Undated" });

@@ -2198,4 +2198,6 @@ Voulez-vous ouvrir la page de la version ?</value>
   <data name="PowerClose" xml:space="preserve"><value>Fermer</value></data>
   <data name="PowerDeleteConfirm" xml:space="preserve"><value>Supprimer le Power-Widget « {0} » ?</value></data>
   <data name="PowerEmpty" xml:space="preserve"><value>Aucun Power-Widget. Cliquez sur « Ajouter » pour créer une instance.</value></data>
+  <data name="NotesRepeatFixed" xml:space="preserve"><value>Dates fixes depuis la date de début</value></data>
+  <data name="NotesRepeatFromCompletion" xml:space="preserve"><value>Intervalle après validation</value></data>
 </root>

@@ -2198,4 +2198,6 @@ Would you like to open the release page?</value>
   <data name="PowerClose" xml:space="preserve"><value>Close</value></data>
   <data name="PowerDeleteConfirm" xml:space="preserve"><value>Delete Power-Widget “{0}”?</value></data>
   <data name="PowerEmpty" xml:space="preserve"><value>No Power-Widget yet. Click “Add” to create an instance.</value></data>
+  <data name="NotesRepeatFixed" xml:space="preserve"><value>Fixed dates from start date</value></data>
+  <data name="NotesRepeatFromCompletion" xml:space="preserve"><value>Interval from completion</value></data>
 </root>

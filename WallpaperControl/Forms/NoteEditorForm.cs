@@ -19,6 +19,7 @@ namespace WallpaperControl
         private readonly FlowLayoutPanel customRow = new() { AutoSize = true, WrapContents = false };
         private readonly TextBox interval = new() { Text = "1", Width = 65, MaxLength = 10 };
         private readonly ComboBox unit = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
+        private readonly ComboBox repeatBasis = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 440 };
         private readonly Label customSummary = new() { AutoSize = true };
         private bool completionChanged;
         private readonly DateTimePicker date = new() { Format = DateTimePickerFormat.Short, Width = 190 };
@@ -54,6 +55,9 @@ namespace WallpaperControl
             interval.Text = original.RepeatInterval.ToString(System.Globalization.CultureInfo.InvariantCulture);
             unit.SelectedIndex = (int)original.RepeatUnit;
             layout.Controls.Add(customRow); layout.Controls.Add(customSummary);
+            repeatBasis.Items.AddRange(new object[] { Localization.Get("NotesRepeatFixed", language), Localization.Get("NotesRepeatFromCompletion", language) });
+            repeatBasis.SelectedIndex = original.RepeatAfterCompletion ? 1 : 0;
+            layout.Controls.Add(repeatBasis);
             interval.TextChanged += (_, _) => UpdateCustomSummary();
             unit.SelectedIndexChanged += (_, _) => UpdateCustomSummary();
             repeatHint.Text = Localization.Get("NotesDailyHint", language); layout.Controls.Add(repeatHint);
@@ -131,7 +135,7 @@ namespace WallpaperControl
         {
             bool daily = repeat.SelectedIndex == 1;
             bool recurring = repeat.SelectedIndex > 0;
-            customRow.Visible = customSummary.Visible = repeat.SelectedIndex == 4;
+            customRow.Visible = customSummary.Visible = repeatBasis.Visible = repeat.SelectedIndex == 4;
             UpdateCustomSummary();
             if (recurring && !reminder.Checked) reminder.Checked = true;
             reminder.Enabled = !recurring;
@@ -156,7 +160,8 @@ namespace WallpaperControl
             if (string.IsNullOrWhiteSpace(titleBox.Text)) { error.Text = Localization.Get("NotesTitleRequired", language); titleBox.Focus(); return false; }
             if (repeat.SelectedIndex == 4 && !TryInterval(out _)) { error.Text = customSummary.Text; interval.Focus(); return false; }
             DateOnly selectedDate = DateOnly.FromDateTime(date.Value);
-            bool sameRhythm = original.EffectiveRepeat == (NoteRepeat)repeat.SelectedIndex && original.DueDate == (reminder.Checked ? selectedDate : (DateOnly?)null)
+            bool afterCompletion = repeat.SelectedIndex == 4 && repeatBasis.SelectedIndex == 1;
+            bool sameRhythm = original.RepeatAfterCompletion == afterCompletion && original.EffectiveRepeat == (NoteRepeat)repeat.SelectedIndex && original.DueDate == (reminder.Checked ? selectedDate : (DateOnly?)null)
                 && (repeat.SelectedIndex != 4 || (TryInterval(out int count) && count == original.RepeatInterval && unit.SelectedIndex == (int)original.RepeatUnit));
             NoteEntry draft = original with
             {
@@ -165,6 +170,7 @@ namespace WallpaperControl
                 DueTime = reminder.Checked && timed.Checked ? new TimeOnly(time.Value.Hour, time.Value.Minute) : null,
                 RepeatsDaily = repeat.SelectedIndex == 1,
                 Repeat = (NoteRepeat)repeat.SelectedIndex,
+                RepeatAfterCompletion = afterCompletion,
                 RepeatInterval = TryInterval(out int intervalValue) ? intervalValue : 1,
                 RepeatUnit = (NoteRepeatUnit)Math.Max(0, unit.SelectedIndex),
                 RepeatAnchor = sameRhythm ? original.RepeatAnchor : selectedDate,

@@ -2198,4 +2198,6 @@ Versión instalada: {0}
   <data name="PowerClose" xml:space="preserve"><value>Cerrar</value></data>
   <data name="PowerDeleteConfirm" xml:space="preserve"><value>¿Eliminar el Power-Widget «{0}»?</value></data>
   <data name="PowerEmpty" xml:space="preserve"><value>Todavía no hay ningún Power-Widget. Pulse «Añadir» para crear una instancia.</value></data>
+  <data name="NotesRepeatFixed" xml:space="preserve"><value>Fechas fijas desde la fecha de inicio</value></data>
+  <data name="NotesRepeatFromCompletion" xml:space="preserve"><value>Intervalo desde la finalización</value></data>
 </root>

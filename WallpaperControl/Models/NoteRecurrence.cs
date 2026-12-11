@@ -3,7 +3,7 @@ namespace WallpaperControl;
 internal enum NoteRepeat { None = 0, Daily = 1, Monthly = 2, Yearly = 3, Custom = 4 }
 internal enum NoteRepeatUnit { Days = 0, Weeks = 1, Months = 2, Years = 3 }
 
-/// <summary>All occurrences are computed from the original local calendar anchor, never chained.</summary>
+/// <summary>Calendar intervals use the original start date or, when selected, the actual completion date.</summary>
 internal static class NoteRecurrence
 {
     internal static DateOnly? At(NoteEntry entry, int index)
@@ -39,6 +39,8 @@ internal static class NoteRecurrence
     {
         DateOnly start = entry.DueDate!.Value;
         if (!entry.IsCompleted || entry.CompletedAt is not DateTime completed) return start;
+        if (entry.RepeatAfterCompletion)
+            return At(entry with { RepeatAnchor = DateOnly.FromDateTime(completed) }, 1);
         DateOnly cutoff = entry.RepeatCompletedThrough ?? start;
         DateOnly completedDate = DateOnly.FromDateTime(completed);
         // A missed older occurrence may be completed before today's scheduled time.

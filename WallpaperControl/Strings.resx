@@ -2198,4 +2198,6 @@ Möchtest du die Release-Seite öffnen?</value>
   <data name="PowerClose" xml:space="preserve"><value>Schließen</value></data>
   <data name="PowerDeleteConfirm" xml:space="preserve"><value>Power-Widget „{0}“ löschen?</value></data>
   <data name="PowerEmpty" xml:space="preserve"><value>Noch kein Power-Widget vorhanden. Klicke auf „Hinzufügen“, um eine Instanz anzulegen.</value></data>
+  <data name="NotesRepeatFixed" xml:space="preserve"><value>Feste Termine ab Startdatum</value></data>
+  <data name="NotesRepeatFromCompletion" xml:space="preserve"><value>Intervall ab Abhaken</value></data>
 </root>
