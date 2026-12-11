@@ -1,5 +1,19 @@
 # Projektanweisungen
 
+> **Veröffentlicht 11.12.2026 – WallpaperControl 2.8.2:** stabiler neuester
+> [GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2).
+> Unveränderlicher Build-/Tagcommit `aae6324074e0441ce8635d2198932a8bffd52ee7`.
+> Notizwiederholung ab Erledigung und Speicher-/Startoptimierung persönlich
+> akzeptiert. 2.246 gezielte Produktprüfungen, 16 Versionsprüfungen, 82 isolierte
+> Installerassertions; fünf öffentliche Assets unabhängig anonym bytegenau bestätigt.
+> Keine vollständig grüne Default-Suite behaupten; bekannter Multistarter-UI-
+> Import-Timeout auch im Original reproduziert. Bericht: docs/RELEASE_2_8_2_REPORT.md.
+> Android 1.1.7 sowie bestehende Tags/Assets erhalten. Nachgelagerter regulärer
+> Dokumentationscommit/-push und die separat beauftragte Websiteaktualisierung
+> autorisiert; produktive Anwendung/Benutzerdaten unverändert lassen.
+> Produkt-Website DE/EN ebenfalls auf 2.8.2 veröffentlicht; 188/188 Soll-Dateien
+> per SFTP und anonymem HTTPS hashgenau bestätigt, keine Löschungen.
+
 > **Aktueller Auftrag 11.12.2026 – Release 2.8.2 und Website:** Speicher- und
 > Startoptimierungen persönlich mit F5 geprüft und vollständig freigegeben.
 > Alle offenen zugehörigen Änderungen committen, regulär in master integrieren
