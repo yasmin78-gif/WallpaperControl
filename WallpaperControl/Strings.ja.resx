@@ -2170,4 +2170,6 @@
   <data name="PowerClose" xml:space="preserve"><value>閉じる</value></data>
   <data name="PowerDeleteConfirm" xml:space="preserve"><value>Power-Widget「{0}」を削除しますか？</value></data>
   <data name="PowerEmpty" xml:space="preserve"><value>Power-Widget はまだありません。「追加」をクリックして作成してください。</value></data>
+  <data name="NotesRepeatFixed" xml:space="preserve"><value>開始日を基準に繰り返す</value></data>
+  <data name="NotesRepeatFromCompletion" xml:space="preserve"><value>完了日を基準に繰り返す</value></data>
 </root>

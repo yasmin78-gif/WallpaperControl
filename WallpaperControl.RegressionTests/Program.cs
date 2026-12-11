@@ -110,6 +110,7 @@ try
     if(args.Length==1&&args[0]=="--statistics-safety-checks") { using var profile = new StatisticsRegressionIsolation(); StatisticsSafetyTests.Run(Check); StatisticsTests.Run(Check); StatisticsLegacyStorageTests.Run(Check); Console.WriteLine($"All {passed} statistics and active-startup safety checks passed."); return 0; }
     if (args.Contains("--recurrence-preview")) { ExtendedRecurrenceTests.Preview(); return 0; }
     if (args.Contains("--recurrence-core")) { ExtendedRecurrenceTests.Run(Check); Console.WriteLine($"All {passed} recurrence core checks passed."); return 0; }
+    if (args.Contains("--note-recurrence-checks")) { ExtendedRecurrenceTests.Run(Check); Console.WriteLine($"All {passed} note recurrence checks passed."); return 0; }
     if (args.Contains("--extended-recurrence")) { ExtendedRecurrenceTests.Run(Check); NotesTests.Run(Check); DailyNotesTests.Run(Check); NoteReminderTests.Run(Check); Console.WriteLine($"All {passed} extended recurrence checks passed."); return 0; }
     if(args.Length==3&&args[0]=="--visitor-handoff-native-checks") { VisitorHandoffTests.Native(args[1], args[2], Check); Console.WriteLine($"All {passed} native visitor handoff checks passed."); return 0; }
     if(args.Length==1&&args[0]=="--visitor-flash-checks") { VisitorFlashTests.Run(Check); Console.WriteLine($"All {passed} visitor flash checks passed."); return 0; }

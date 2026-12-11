@@ -14,6 +14,7 @@ namespace WallpaperControl
         public NoteRepeat Repeat { get; init; }
         public int RepeatInterval { get; init; } = 1;
         public NoteRepeatUnit RepeatUnit { get; init; }
+        public bool RepeatAfterCompletion { get; init; }
         public DateOnly? RepeatAnchor { get; init; }
         public DateOnly? RepeatCompletedThrough { get; init; }
         internal NoteRepeat EffectiveRepeat => Repeat == NoteRepeat.None && RepeatsDaily ? NoteRepeat.Daily : Repeat;
@@ -31,6 +32,7 @@ namespace WallpaperControl
             && HasReminder == DueDate.HasValue && (HasReminder || !DueTime.HasValue)
             && IsCompleted == CompletedAt.HasValue
             && (!IsRecurring || HasReminder)
+            && (!RepeatAfterCompletion || EffectiveRepeat == NoteRepeat.Custom)
             && Enum.IsDefined(Repeat) && Enum.IsDefined(RepeatUnit)
             && (!ExtendedRepeat || (RepeatInterval > 0 && NoteRecurrence.Next(this, DueDate!.Value) != null))
             && PopupLeadMinutes is 0 or 5 or 10
