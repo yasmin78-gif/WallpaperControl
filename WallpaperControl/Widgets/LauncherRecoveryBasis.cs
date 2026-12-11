@@ -32,12 +32,16 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
     internal string ActiveDirectory=>Path.Combine(Home,"Active-"+Current().Id.ToString("N"));
     private static LauncherManagedAssets Assets(string root)=>new(Path.Combine(root,"Shortcuts"),Path.Combine(root,"Icons"));
     private static LauncherBackupStore Backups(string root)=>new(Path.Combine(root,"Backups"),Assets(root));
-    internal static string OriginHash(string root)
+    internal static string OriginHash(string root) => OriginHash(root,out _);
+    private static string OriginHash(string root,out IReadOnlyDictionary<Guid,LauncherBackupPackage>? packages,bool retainPackages=false)
     {
+        packages=null;
         using var directory=new LauncherSafeDirectory(root,false);
         if(directory.Exists(LauncherNativeProfile.OriginFile))return Hash(directory.Read(LauncherNativeProfile.OriginFile,64*1024));
         using var catalog=new LauncherSafeDirectory(Path.Combine(root,"Backups"),false);
-        var origins=catalog.Directories().Where(n=>Guid.TryParseExact(n,"N",out _)).Select(n=>Backups(root).Read(Guid.ParseExact(n,"N"))).Where(p=>p.Manifest.Protected&&p.Manifest.FormatVersion==2).ToArray();
+        IEnumerable<LauncherBackupPackage> read=catalog.Directories().Where(n=>Guid.TryParseExact(n,"N",out _)).Select(n=>Backups(root).Read(Guid.ParseExact(n,"N")));
+        if(retainPackages){packages=read.ToDictionary(p=>p.Manifest.Id);read=packages.Values;}
+        var origins=read.Where(p=>p.Manifest.Protected&&p.Manifest.FormatVersion==2).ToArray();
         if(origins.Length!=1)throw Error();using var original=new LauncherSafeDirectory(Path.Combine(catalog.PathName,origins[0].Manifest.Id.ToString("N")),false);return Hash(original.Read("manifest.json",4*1024*1024));
     }
     private Head? ReadSlot(string name)
@@ -63,7 +67,9 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
         }
         else if(expectedConsentHash!=null||!LauncherRecoveryTransitionApproval.IsFixture(root))throw new IOException("Productive recovery transition has no confirmed authorization");
     }
-    internal Head Current()
+    internal Head Current() => Current(out _,out _);
+    // Reuse fully verified values only inside this synchronous inspection. No cross-operation cache.
+    private Head Current(out Basis current,out IReadOnlyDictionary<Guid,LauncherBackupPackage>? packages,bool retainPackages=false)
     {
         var a=ReadSlot("head0.json");var b=ReadSlot("head1.json");if(a!=null&&a.Binding!=binding||b!=null&&b.Binding!=binding)throw new LauncherRecoveryException("LauncherRecoveryForeign");if(a==null||a!=b||a.FormatVersion!=Format||a.Binding!=binding||a.Id==Guid.Empty||a.Reserve==Guid.Empty)throw Error();
         if(a.ConsentHash==null&&!LauncherRecoveryTransitionApproval.IsFixture(root))throw Error();
@@ -72,12 +78,13 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
         if(!directory.Exists("published.json")||Decode<Head>(directory.Read("published.json",16*1024))!=a)throw new LauncherRecoveryException("LauncherRecoveryUnresolved");
         using(var catalog=new LauncherSafeDirectory(Path.Combine(root,"Backups"),false))if(!catalog.Read("recovery-format2.guard",1024).SequenceEqual(Guard))throw Error();
         using(var fence=new LauncherSafeDirectory(Path.Combine(root,"Recovery"),false))if(!fence.Read("format2.guard",1024).SequenceEqual(Guard))throw Error();
-        var current=Read(a.Id,a.Hash);var reserve=Read(a.Reserve,a.ReserveHash);if(current.Sequence!=a.Sequence||reserve.Sequence>a.Sequence||LauncherRepositoryState.Decode(reserve.Value).Version!.Revision>LauncherRepositoryState.Decode(current.Value).Version!.Revision)throw Error();return a;
+        string origin=OriginHash(root,out packages,retainPackages);current=Read(a.Id,a.Hash,origin);var reserve=Read(a.Reserve,a.ReserveHash,origin);if(current.Sequence!=a.Sequence||reserve.Sequence>a.Sequence||LauncherRepositoryState.Decode(reserve.Value).Version!.Revision>LauncherRepositoryState.Decode(current.Value).Version!.Revision)throw Error();return a;
     }
-    internal Basis Read(Guid id,string expected)
+    internal Basis Read(Guid id,string expected) => Read(id,expected,OriginHash(root));
+    private Basis Read(Guid id,string expected,string origin)
     {
         using var directory=new LauncherSafeDirectory(Generation(id),false);var bytes=directory.Read("basis.json",BasisMetadataBytes);if(Hash(bytes)!=expected)throw Error();var wire=Decode<BasisWire>(bytes);var documentRaw=LauncherMigrationEncoding.Decode(directory.Read("document.raw",LauncherDocumentLimits.MaximumJsonBytes*2L));var value=Materialize(wire,new(documentRaw,wire.IsJsonString,wire.NativeKind));if(value.Value.Hash!=value.StateHash)throw Error();
-        if(value.FormatVersion!=Format||value.Id!=id||value.Binding!=binding||value.Sequence<1||value.OriginHash!=OriginHash(root)||value.Assets==null||value.Backups==null||value.Backups.Length>20)throw Error();
+        if(value.FormatVersion!=Format||value.Id!=id||value.Binding!=binding||value.Sequence<1||value.OriginHash!=origin||value.Assets==null||value.Backups==null||value.Backups.Length>20)throw Error();
         var state=LauncherRepositoryState.Decode(value.Value);if(state.Status!=LauncherLoadStatus.Valid)throw Error();
         var allowed=new HashSet<string>(StringComparer.OrdinalIgnoreCase){"basis.json","document.raw"};var assets=Assets(root);var references=LauncherDocumentResources.Collect(state.GetDocument()!).Where(r=>assets.Owns(r.Path,r.Kind)).DistinctBy(r=>(r.Path.ToUpperInvariant(),r.Kind)).ToArray();
         if(references.Length!=value.Assets.Length||value.Assets.Select(a=>(a.Original.ToUpperInvariant(),a.Kind)).Distinct().Count()!=value.Assets.Length)throw Error();
@@ -95,11 +102,15 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
     }
     internal IReadOnlyList<LauncherBackupPackage> Catalog(IEnumerable<LauncherRecoveryJournal.Evidence> evidence,bool allowPrepared=false,LauncherStoredValue? current=null)
     {
-        var head=Current();var basis=Read(head.Id,head.Hash);var result=new List<LauncherBackupPackage>();string path=Path.Combine(root,"Backups");using var directory=new LauncherSafeDirectory(path,false);
+        Current(out var basis,out var packages,true);return Catalog(basis,evidence,allowPrepared,current,packages);
+    }
+    private IReadOnlyList<LauncherBackupPackage> Catalog(Basis basis,IEnumerable<LauncherRecoveryJournal.Evidence> evidence,bool allowPrepared,LauncherStoredValue? current,IReadOnlyDictionary<Guid,LauncherBackupPackage>? verifiedPackages)
+    {
+        var result=new List<LauncherBackupPackage>();string path=Path.Combine(root,"Backups");using var directory=new LauncherSafeDirectory(path,false);
         if(directory.Files().Any(n=>n!="recovery-format2.guard"))throw Error();
         foreach(var name in directory.Directories())
         {
-            if(!Guid.TryParseExact(name,"N",out var id))throw Error();var package=Backups(root).Read(id);if(package.Manifest.Protected){if(package.Manifest.FormatVersion!=2)throw Error();continue;}
+            if(!Guid.TryParseExact(name,"N",out var id))throw Error();var package=verifiedPackages!=null&&verifiedPackages.TryGetValue(id,out var verified)?verified:Backups(root).Read(id);if(package.Manifest.Protected){if(package.Manifest.FormatVersion!=2)throw Error();continue;}
             if(package.Manifest.FormatVersion!=1||!package.Manifest.ResourcesComplete||package.Manifest.Revision is not long revision||package.Manifest.Assets.Any(a=>a.State==LauncherBackupAssetState.Missing))throw Error();
             using var child=new LauncherSafeDirectory(Path.Combine(path,name),false);string manifest=Hash(child.Read("manifest.json",4*1024*1024));
             bool proven=basis.Backups.Any(a=>a.Id==id&&a.ManifestHash==manifest&&a.RawHash==package.Stored.Hash&&a.Revision==revision)||evidence.Any(e=>e.Intent.BackupId==id&&e.Intent.OldHash==package.Stored.Hash&&e.Intent.OldRevision==revision);
@@ -109,7 +120,17 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
     }
     internal void Validate(LauncherRepositoryState state,IReadOnlyList<LauncherRecoveryJournal.Evidence> evidence,bool allowPending,bool verifyResources=true)
     {
-        var head=Current();var basis=Read(head.Id,head.Hash);if(state.Status!=LauncherLoadStatus.Valid||state.Version!.Revision<LauncherRepositoryState.Decode(basis.Value).Version!.Revision)throw Error();
+        Current(out var basis,out var packages,true);Validate(basis,state,evidence,allowPending,verifyResources,packages);
+    }
+    internal IReadOnlyList<LauncherRecoveryJournal.Evidence> Inspect(LauncherRepositoryState state,bool allowPending,Func<string,IReadOnlyList<LauncherRecoveryJournal.Evidence>> readEvidence)
+    {
+        var head=Current(out var basis,out var packages,true);
+        var evidence=readEvidence(Path.Combine(Home,"Active-"+head.Id.ToString("N")));
+        Validate(basis,state,evidence,allowPending,true,packages);return evidence;
+    }
+    private void Validate(Basis basis,LauncherRepositoryState state,IReadOnlyList<LauncherRecoveryJournal.Evidence> evidence,bool allowPending,bool verifyResources,IReadOnlyDictionary<Guid,LauncherBackupPackage>? packages)
+    {
+        if(state.Status!=LauncherLoadStatus.Valid||state.Version!.Revision<LauncherRepositoryState.Decode(basis.Value).Version!.Revision)throw Error();
         var known=new Dictionary<long,string>{{LauncherRepositoryState.Decode(basis.Value).Version!.Revision,basis.Value.Hash}};
         long revision=LauncherRepositoryState.Decode(basis.Value).Version!.Revision;string hash=basis.Value.Hash;var remaining=evidence.ToList();int pending=0;
         while(remaining.Count>0)
@@ -121,9 +142,9 @@ internal sealed class LauncherRecoveryBasis(string root,string binding,Action<st
             else {if(item.Completion.Outcome!="NewConfirmed")throw Error();hash=item.Intent.NewHash;revision=item.Intent.NewRevision;}
             if(known.TryGetValue(revision,out var other)&&other!=hash)throw Error();known[revision]=hash;
         }
-        if(pending>1||hash!=state.Stored!.Hash||revision!=state.Version!.Revision)throw Error();Catalog(evidence,allowPending,state.Stored);
+        if(pending>1||hash!=state.Stored!.Hash||revision!=state.Version!.Revision)throw Error();Catalog(basis,evidence,allowPending,state.Stored,packages);
         if(!verifyResources)return;
-        var assets=Assets(root);foreach(var reference in LauncherDocumentResources.Collect(state.GetDocument()!).Where(r=>assets.Owns(r.Path,r.Kind))){using var directory=new LauncherSafeDirectory(Path.GetDirectoryName(reference.Path)!,false);var bytes=directory.Read(Path.GetFileName(reference.Path),64L*1024*1024);var witness=basis.Assets.FirstOrDefault(a=>a.Original==reference.Path);if(witness!=null&&Hash(bytes)!=witness.Hash)throw Error();}
+        var assets=Assets(root);foreach(var reference in LauncherDocumentResources.Collect(state.GetDocument()!).Where(r=>assets.Owns(r.Path,r.Kind)).DistinctBy(r=>(r.Path,r.Kind))){using var directory=new LauncherSafeDirectory(Path.GetDirectoryName(reference.Path)!,false);var bytes=directory.Read(Path.GetFileName(reference.Path),64L*1024*1024);var witness=basis.Assets.FirstOrDefault(a=>a.Original==reference.Path);if(witness!=null&&Hash(bytes)!=witness.Hash)throw Error();}
     }
     internal sealed record TransitionPlan(string Binding,string SourceHash,string? LegacyHash,string InventoryHash,long Revision,LauncherRecoveryCounts Counts,int NormalBackups,int ProtectedOrigins,int JournalTransactions,long DocumentRawBytes,long ManagedAssetBytes,long ConservativeAdditionalBytes,FileProof[] ExistingReleaseFiles,LauncherRecoveryFile[] CompleteInventory);
     internal static TransitionPlan PreviewTransition(LauncherStartupIdentity identity,ILauncherDocumentStore store,ILauncherLegacySource legacy)

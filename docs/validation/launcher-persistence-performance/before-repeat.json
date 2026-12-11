@@ -1,0 +1,224 @@
+{
+  "SyntheticOnly": true,
+  "Entries": 40,
+  "AssetBytes": 163840,
+  "NormalBackups": 20,
+  "Rows": [
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "Add",
+      "Milliseconds": 2377.4779
+    },
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "Move",
+      "Milliseconds": 2424.2916
+    },
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "CreateFolder",
+      "Milliseconds": 2416.2492
+    },
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "Combine",
+      "Milliseconds": 2412.3612
+    },
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 2441.9992
+    },
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 2447.7887
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "Add",
+      "Milliseconds": 2428.9377
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "Move",
+      "Milliseconds": 2440.3764
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "CreateFolder",
+      "Milliseconds": 2487.8825
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "Combine",
+      "Milliseconds": 2445.704
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 2463.0901
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 2432.512
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "Add",
+      "Milliseconds": 2449.1706
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "Move",
+      "Milliseconds": 2440.2562
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "CreateFolder",
+      "Milliseconds": 2470.2229
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "Combine",
+      "Milliseconds": 2462.8665
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 2456.3739
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 2452.3857
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "Add",
+      "Milliseconds": 12137.0314
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "Move",
+      "Milliseconds": 12973.0308
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "CreateFolder",
+      "Milliseconds": 12998.327
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "Combine",
+      "Milliseconds": 13077.2336
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 12972.131
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 13071.8713
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "Add",
+      "Milliseconds": 13050.5329
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "Move",
+      "Milliseconds": 13002.268
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "CreateFolder",
+      "Milliseconds": 13071.1988
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "Combine",
+      "Milliseconds": 13072.2399
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 13145.6222
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 11864.3458
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "Add",
+      "Milliseconds": 5686.1656
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "Move",
+      "Milliseconds": 5744.2984
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "CreateFolder",
+      "Milliseconds": 5704.6842
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "Combine",
+      "Milliseconds": 5720.6758
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "FolderToWidget",
+      "Milliseconds": 5815.7517
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "Operation": "WidgetToFolder",
+      "Milliseconds": 5770.8581
+    }
+  ]
+}

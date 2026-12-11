@@ -26,12 +26,13 @@ namespace WallpaperControl
             if (!servicesEnabled) return;
             ShowStatisticsFailureIfNeeded();
             if (statisticsIsolation != null) return;
+            StartupTiming.Mark("main-window-shown");
             if (visitorMode?.Active == true)
             {
                 FitMainWindowToMonitor();
                 await UpdateFullscreenPauseAsync();
                 await visitorMode.SetActiveAsync(true, startup: true);
-                if (!IsDisposed) widgetManager.Start();
+                if (!IsDisposed) { widgetManager.Start(); StartupTiming.Mark("widgets-started"); }
                 InitializeRemote();
                 await CheckForUpdatesAutomaticallyAsync();
                 if (!IsDisposed) automaticUpdateCheckTimer.Start();
@@ -89,12 +90,14 @@ namespace WallpaperControl
             finally
             {
                 initializingDesktop = false;
+                StartupTiming.Mark("desktop-preparation-finished");
                 if (!IsDisposed)
                 {
                     // Widgets belong to the persistent desktop host. Starting
                     // them only after the host warm-up prevents the full-screen
                     // wallpaper surface from being placed in front of them.
                     widgetManager.Start();
+                    StartupTiming.Mark("widgets-started");
                     if (widgetEditSession?.Active == true) widgetManager.SetEditing(true);
                     CheckSlideshowStatus();
                 }

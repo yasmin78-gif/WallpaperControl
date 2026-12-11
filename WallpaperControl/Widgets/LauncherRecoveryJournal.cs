@@ -111,7 +111,7 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
     }
     internal IReadOnlyList<Evidence> Inspect(LauncherRepositoryState state,bool allowPending=false)
     {
-        if(Basis is {} basis){var active=ReadEvidence();basis.Validate(state,active,allowPending);return active;}
+        if(Basis is {} basis)return basis.Inspect(state,allowPending,path=>ReadSegment(path,true));
         var head=LauncherRecoveryCheckpoint.Active(root,binding);var result=ReadEvidence();
         if(File.Exists(Path.Combine(DirectoryPath,"segment.json"))){var seal=ReadSeal(DirectoryPath);if(seal.Generation!=Generation||seal.StateHash!=state.Stored?.Hash||seal.Revision!=state.Version?.Revision)throw Error();}
         if(head!=null&&(state.Version==null||state.Version.Revision<head.Revision||state.Version.Revision==head.Revision&&state.Stored!.Hash!=head.TargetHash))throw Error("LauncherRecoveryForeign");
@@ -121,7 +121,16 @@ internal sealed partial class LauncherRecoveryJournal(string root,string binding
     }
     internal void RequireWritable(LauncherRepositoryState state,ILauncherDocumentStore? store=null,LauncherResourceProof? leases=null)
     {
-        if(Basis is {} basis){Inspect(state);long bytes=0;if(Directory.Exists(DirectoryPath))using(var directory=new LauncherSafeDirectory(DirectoryPath,false))foreach(var name in directory.Files())bytes=checked(bytes+directory.Length(name));if(ReadSegment(DirectoryPath,false).Count>=Budget||bytes+32*1024>LauncherRecoveryBasis.JournalBytes)basis.Rotate(store??throw new IOException("Checkpoint requires exclusive store"),state,ReadEvidence(),leases);return;}
+        if(Basis is {} basis)
+        {
+            string path="";
+            var evidence=basis.Inspect(state,false,active=>{path=active;return ReadSegment(active,true);});
+            long bytes=0;
+            if(Directory.Exists(path))using(var directory=new LauncherSafeDirectory(path,false))foreach(var name in directory.Files())bytes=checked(bytes+directory.Length(name));
+            if(evidence.Count>=Budget||bytes+32*1024>LauncherRecoveryBasis.JournalBytes)
+                basis.Rotate(store??throw new IOException("Checkpoint requires exclusive store"),state,evidence,leases);
+            return;
+        }
         Inspect(state);if(ReadSegment(DirectoryPath,false).Count>=Budget||File.Exists(Path.Combine(DirectoryPath,"segment.json")))Archive(state);
     }
     internal Intent Begin(LauncherRepositoryState old,LauncherStoredValue next,Guid backupId,bool restore)

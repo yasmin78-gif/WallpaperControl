@@ -16,6 +16,7 @@ namespace WallpaperControl
         [STAThread]
         static void Main()
         {
+            StartupTiming.Begin();
             if (VideoWallpaperTest.VideoTestEntry.TryRun(Environment.GetCommandLineArgs())) return;
             string? remoteCommand = GetRemoteCommand();
 
@@ -60,6 +61,7 @@ namespace WallpaperControl
 
             ApplicationConfiguration.Initialize();
             Localization.Initialize();
+            StartupTiming.Mark("localization-ready");
 
             bool recoveryRequested=Environment.GetCommandLineArgs().Any(a=>a=="--launcher-recovery");
             while(true)
@@ -94,8 +96,10 @@ namespace WallpaperControl
                 using var recovery=new LauncherRecoveryForm(LauncherRecoveryService.Production(instance,Localization.CurrentLanguage),Localization.CurrentLanguage,NotesDialogStyle.ResolveDarkMode());
                 if(LauncherDialogs.Show(recovery,null)!=DialogResult.OK)return;continue;
             }
+            StartupTiming.Mark("launcher-ready");
             using var launcherLifetime=launcher;
             MainForm form = new MainForm(launcher!);
+            StartupTiming.Mark("main-window-constructed");
             using RemoteCommandServer remoteServer =
                 new RemoteCommandServer(form.ExecuteRemoteCommand);
 

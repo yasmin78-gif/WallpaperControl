@@ -168,6 +168,9 @@ try
     if(args.Length==1&&args[0]=="--launcher-07-crash-checks") {LauncherRecoveryTests.Crashes(Check);LauncherRecoveryTests.FullBudget(Check);Console.WriteLine($"All {passed} recovery crash/budget checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-recovery-preview") {LauncherRecoveryTests.Preview();return 0;}
     if(args.Length==1&&args[0]=="--launcher-07-ui-checks") {LauncherRecoveryTests.Ui(Check);Console.WriteLine($"All {passed} recovery UI checks passed.");return 0;}
+    if(args.Length==1&&args[0]=="--launcher-persistence-optimization-checks"){LauncherPersistenceOptimizationTests.Run(Check);Console.WriteLine($"All {passed} persistence optimization checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--launcher-startup-performance"){LauncherPersistencePerformanceTests.Measure(args[1],Check,true);Console.WriteLine($"All {passed} isolated startup performance checks passed.");return 0;}
+    if(args.Length==2&&args[0]=="--launcher-persistence-performance"){LauncherPersistencePerformanceTests.Measure(args[1],Check);Console.WriteLine($"All {passed} persistence performance checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-budget-checks"){LauncherCheckpointTests.FullBudget(Check);Console.WriteLine($"All {passed} production checkpoint budget checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-ui-checks"){LauncherCheckpointTests.Ui(Check);Console.WriteLine($"All {passed} checkpoint UI checks passed.");return 0;}
     if(args.Length==1&&args[0]=="--launcher-checkpoint-preview"){LauncherCheckpointTests.Preview();return 0;}

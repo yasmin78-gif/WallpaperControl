@@ -1,0 +1,51 @@
+{
+  "SyntheticOnly": true,
+  "StartupOnly": true,
+  "Entries": 40,
+  "AssetBytes": 163840,
+  "NormalBackups": 20,
+  "Rows": [
+    {
+      "Migrated": false,
+      "Repeat": 0,
+      "PrepareMs": 87.6251,
+      "InitializeMs": 361.35310000000004,
+      "TotalMs": 448.9782
+    },
+    {
+      "Migrated": false,
+      "Repeat": 1,
+      "PrepareMs": 83.9661,
+      "InitializeMs": 330.51230000000004,
+      "TotalMs": 414.4784
+    },
+    {
+      "Migrated": false,
+      "Repeat": 2,
+      "PrepareMs": 83.3699,
+      "InitializeMs": 332.9664,
+      "TotalMs": 416.3363
+    },
+    {
+      "Migrated": true,
+      "Repeat": 0,
+      "PrepareMs": 198.4816,
+      "InitializeMs": 309.00380000000007,
+      "TotalMs": 507.4854
+    },
+    {
+      "Migrated": true,
+      "Repeat": 1,
+      "PrepareMs": 196.946,
+      "InitializeMs": 308.7046,
+      "TotalMs": 505.6506
+    },
+    {
+      "Migrated": true,
+      "Repeat": 2,
+      "PrepareMs": 200.4524,
+      "InitializeMs": 308.5969,
+      "TotalMs": 509.0493
+    }
+  ]
+}

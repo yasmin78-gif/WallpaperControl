@@ -1,5 +1,18 @@
 # Projektanweisungen
 
+> **Aktueller Auftrag 11.12.2026 – Release 2.8.2 und Website:** Speicher- und
+> Startoptimierungen persönlich mit F5 geprüft und vollständig freigegeben.
+> Alle offenen zugehörigen Änderungen committen, regulär in master integrieren
+> und pushen. Anschließend 2.8.2 mit Notizwiederholung ab Erledigung und den
+> Optimierungen veröffentlichen; alle fünf READMEs, Changelog/Release Notes
+> und die bestehende Produkt-Website aktualisieren und veröffentlichen.
+> Normale isolierte Builds/Paket-/Installerprüfungen, neuer Tag und GitHub-Release
+> autorisiert; bestehende Tags/Assets erhalten. Produktive Anwendung und Daten
+> nicht starten/stoppen/verändern, keine Installation oder Autostartänderung.
+> Bekannter Multistarter-UI-Import-Timeout auch im Original reproduziert, keine
+> komplette grüne Default-Suite behaupten. Frühere Website-/Push-Sperren historisch.
+
+
 > **VerÃ¶ffentlicht 10.12.2026 â€“ WallpaperControl 2.8.1:** stabiler neuester
 > [GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1),
 > fÃ¼nf Assets unabhÃ¤ngig anonym heruntergeladen und bytegenau verifiziert.

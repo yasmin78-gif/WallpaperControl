@@ -69,11 +69,12 @@ internal sealed partial class LauncherBackupStore : ILauncherBackupStore
         var doc = migrationPlan == null ? LauncherRepositoryState.Decode(value).GetDocument() : null;
         var rawBytes = migrationPlan == null ? utf8.GetBytes(value.Raw) : LauncherMigrationEncoding.Encode(value.Raw);
         if (rawBytes.Length > LauncherDocumentLimits.MaximumJsonBytes) throw new IOException("Backup raw budget exceeded.");
+        var header = Header(value);
         var manifest = new LauncherBackupManifest
         {
             Id = migrationId ?? Guid.NewGuid(), CreatedUtc = DateTimeOffset.UtcNow, Protected = protect,
             NativeKind = value.NativeKind, IsJsonString = value.IsJsonString,
-            RawHash = Hash(rawBytes), SchemaVersion = Header(value).Schema, Revision = Header(value).Revision,
+            RawHash = Hash(rawBytes), SchemaVersion = header.Schema, Revision = header.Revision,
             ResourcesComplete = doc != null, FormatVersion = migrationPlan == null ? 1 : 2,
             RawEncoding = migrationPlan == null ? "utf8" : "utf16le",
             MigrationPlanHash = migrationPlan == null ? null : Hash(utf8.GetBytes(migrationPlan)),
@@ -154,7 +155,8 @@ internal sealed partial class LauncherBackupStore : ILauncherBackupStore
             using var parsedPlan = JsonDocument.Parse(plan);
             if (parsedPlan.RootElement.GetProperty("MigrationId").GetGuid() != manifest.Id || parsedPlan.RootElement.GetProperty("SourceHash").GetString() != value.Hash) throw new IOException("Migration identity mismatch.");
         }
-        if (manifest.ResourcesComplete != (doc != null) || manifest.SchemaVersion != Header(value).Schema || manifest.Revision != Header(value).Revision)
+        var header = Header(value);
+        if (manifest.ResourcesComplete != (doc != null) || manifest.SchemaVersion != header.Schema || manifest.Revision != header.Revision)
             throw new IOException("Backup metadata/document mismatch.");
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "document.json", "manifest.json", "manifest.sha256" };
         if (plan != null) allowed.Add("plan.json");
@@ -179,9 +181,12 @@ internal sealed partial class LauncherBackupStore : ILauncherBackupStore
                 LauncherSafeDirectory.FileName(name);
                 if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(name), "N", out _) || Path.GetExtension(name) != (asset.Kind == LauncherResourceKind.ManagedShortcut ? ".lnk" : ".png") || !allowed.Add(name))
                     throw new IOException("Invalid resource filename.");
-                packageBytes = checked(packageBytes + directory.Length(name));
-                if (packageBytes > retention.MaximumBytes) throw new IOException("Backup package size budget exceeded.");
-                var bytes = directory.Read(name, 64L * 1024 * 1024);
+                // Read checks the length on the same no-follow handle before allocation.
+                // Avoid a second open just to obtain a length that is checked again by Read.
+                long remaining = retention.MaximumBytes - packageBytes;
+                if (remaining < 0) throw new IOException("Backup package size budget exceeded.");
+                var bytes = directory.Read(name, Math.Min(64L * 1024 * 1024, remaining));
+                packageBytes = checked(packageBytes + bytes.LongLength);
                 if (bytes.LongLength != asset.Length || Hash(bytes) != asset.Hash) throw new IOException("Backup asset hash mismatch.");
                 files.Add(name, bytes);
             }
