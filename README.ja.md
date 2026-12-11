@@ -10,29 +10,27 @@
 
 ## 現在のバージョンとダウンロード
 
-**Windows：2.8.1 · Android Remote：1.1.7**
+**Windows：2.8.2 · Android Remote：1.1.7**
 
-[GitHub リリース](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [リリースマニフェスト](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [リリースノート](docs/release-notes-2.8.1.md)
+[GitHub リリース](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2) · [Windows x64 インストーラー](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/WallpaperControl-2.8.2-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 チェックサム](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/SHA256SUMS.txt) · [リリースマニフェスト](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/RELEASE-MANIFEST.json) · [リリースノート](docs/release-notes-2.8.2.md)
 
 Windows インストーラーは**未署名**です。発行元や SmartScreen の警告が表示される場合があります。SHA-256 はファイルの一致を確認するもので、発行元の署名の代わりにはなりません。Android 1.1.7 は変更されていないため、新しくビルドせず、以前のリリースの APK を使用します。
 
 <a id="new"></a>
 
-## 2.8.1 の新機能
+## 2.8.2 の新機能
 
-- 新しい [Power-Widget](#power)：Windows の 6 種類の電源・セッション操作を行う独立ボタン。外観と確認を設定できます。
-- [ミニランチャー](#launcher)は各階層のフォルダーアイコンから開き、閉じると戻ります。切り替えは前のウィンドウを閉じ終えてから最後の選択先を開き、Esc・外側クリックで予約を取り消せます。
-- メインウィンドウがアクティブな場合のフォルダー起動を修正し、アニメーション中もフォーカスを保持します。
-- Windows の再起動・シャットダウン・サインアウトを WallpaperControl が意図せず拒否する問題を修正。中止時は引き続き操作できます。
-- Power-Widget の空状態、プレビューの高さ、確認画面の表示範囲、操作ツールヒント、再起動アイコンを改善・修正しました。
-- 5 言語すべての README を再構成し、プライバシー・インストール・復旧の説明も更新しました。
+- [ノート](#notes)：日・週・月・年のカスタム繰り返しに **完了日を基準に繰り返す** を追加。チェックした実際の日を基準に次回の期限を計算します。従来の固定日程が引き続き既定です。
+- [クイックランチャー](#launcher)：重複する保存検証を削減し、追加・移動・フォルダー作成・フォルダーとウィジェットの相互変換を高速化。完全バックアップ・整合性検証・復旧保護は維持します。
+- メインウィンドウ表示前のランチャー準備も高速化。実際の所要時間はプロファイルとシステムに依存します。
+- 5 言語の README とダウンロードリンクを 2.8.2 に更新。Android Remote は 1.1.7 のままです。
 
 <a id="contents"></a>
 
 ## 目次
 
 - [現在のバージョンとダウンロード](#downloads)
-- [2.8.1 の新機能](#new)
+- [2.8.2 の新機能](#new)
 - [壁紙スライドショーと切り替え効果](#wallpaper)
 - [動画壁紙](#video)
 - [来客モード](#visitor)
@@ -376,7 +374,11 @@ Twitch
 
 ### メモとリマインダー
 
-タイトル、説明、任意の期限日時を持つタスクを作成・編集・完了・再開・削除できます。繰り返しはなし、毎日、毎月、毎年、または正の数の日・週・月・年の間隔です。月末やうるう年で予定がずれ続けないよう最初の基準日から計算し、不正な日付や間隔は保存できません。
+**繰り返し → カスタム** で **開始日を基準に繰り返す**（従来どおりの既定）または **完了日を基準に繰り返す** を選択できます。後者は実際に完了した日から次回を計算します。例：7 日間隔で 12 月 10 日にチェックすると、次回は 12 月 17 日です。早め・遅めの完了でも実際の日を使い、設定した時刻を保持します。初回期限は設定した日付のままです。未完了のノートは期限超過として残り、完了すると次回期限まで非表示になります。編集や再起動後も計算済みの日付を保持します。
+
+新モードを使うノートはノート文書バージョン 5 が必要です。旧アプリは固定日程として誤解釈せず、この形式を拒否します。更新や旧版へ戻す前に完全なバックアップを保持してください。新モードを使わない文書は従来の文書バージョンを維持します。
+
+タイトル、説明、任意の期限日時を持つタスクを作成・編集・完了・再開・削除できます。繰り返しはなし、毎日、毎月、毎年、または正の数の日・週・月・年の間隔です。固定日程では、月末やうるう年で予定がずれ続けないよう最初の基準日から計算し、不正な日付や間隔は保存できません。
 
 繰り返しタスクは期限から表示され、期限超過は完了するまで残ります。完了すると次の将来の予定を設定します。当日完了分は時刻付きでまとめます。リマインダーは期限時刻または 5/10 分前に、フォーカスを奪わず表示し、フルスクリーン中は保留します。完了、閉じる、後で通知する操作があり、通知・延期状態は再起動後も保持されます。長い内容は固定ヘッダーの下でスクロールし、最大高さを設定できます。ローカル JSON にはバックアップと破損保護があります。[伝言メモ](#pinned-notes)とは別のタスク管理機能です。
 
@@ -471,6 +473,8 @@ Twitch
 <a id="launcher"></a>
 
 ## クイックランチャー 2.0
+
+2.8.2 では一回の検査内で重複するバックアップ・復旧検証を削減し、構造変更と起動時のランチャー準備を高速化しました。即時の確定保存、リソースを含む完全バックアップ、整合性検証、独立した復旧チェックポイントは維持します。ランチャーのデータスキーマは変更しません。時間はプロファイル、ストレージ、システム負荷によって異なります。
 
 ### 起動先とインポート
 
@@ -720,7 +724,7 @@ C# / .NET 10 / Windows Forms、Windows・COM 連携と WebView2 を使用しま�
 - [テスト・アナライザー](TESTING.md)、[回帰検証ツール](WallpaperControl.RegressionTests/README.md)。
 - [インストーラーのビルドと分離テスト](installer/README.md)。
 - [ランチャーの要件と証跡](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md)、[設計](docs/QUICKLAUNCHER_20_ARCHITECTURE.md)、[リリース検証](docs/RELEASE_2_8_1_REPORT.md)。
-- [変更履歴](CHANGELOG.md)、[リリースノート](docs/release-notes-2.8.1.md)、[README 監査](docs/README_2_8_0_AUDIT_REPORT.md)。過去の報告は当時の範囲の記録で、現在の機能仕様ではありません。
+- [変更履歴](CHANGELOG.md)、[リリースノート](docs/release-notes-2.8.2.md)、[README 監査](docs/README_2_8_0_AUDIT_REPORT.md)。過去の報告は当時の範囲の記録で、現在の機能仕様ではありません。
 
 <a id="diagnostics"></a>
 

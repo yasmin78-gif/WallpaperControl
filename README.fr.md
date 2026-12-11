@@ -10,29 +10,27 @@
 
 ## Versions actuelles et téléchargements
 
-**Windows : 2.8.1 · Android Remote : 1.1.7**
+**Windows : 2.8.2 · Android Remote : 1.1.7**
 
-[Version GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Notes de version](docs/release-notes-2.8.1.md)
+[Version GitHub](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2) · [Installateur Windows x64](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/WallpaperControl-2.8.2-Setup-x64.exe) · [APK Android 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [Sommes SHA-256](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/SHA256SUMS.txt) · [Manifeste](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/RELEASE-MANIFEST.json) · [Notes de version](docs/release-notes-2.8.2.md)
 
 L’installateur Windows est **non signé** : Windows peut afficher un avertissement d’éditeur ou SmartScreen. Les sommes SHA-256 vérifient l’intégrité, sans remplacer une signature de l’éditeur. Android 1.1.7 est inchangé ; son APK reste hébergé dans la version précédente, car aucune nouvelle compilation Android n’est nécessaire.
 
 <a id="new"></a>
 
-## Nouveautés de 2.8.1
+## Nouveautés de 2.8.2
 
-- Nouveau [Power-Widget](#power) : boutons de bureau indépendants pour six actions Windows, avec apparence et confirmation configurables.
-- Les [mini-lanceurs](#launcher) sortent de leur propre icône de dossier et y retournent, à chaque niveau imbriqué. Un changement ferme d’abord le dossier précédent ; seul le dernier choix est ouvert. Échap ou un clic extérieur annule l’ouverture en attente.
-- Correction de l’ouverture avec la fenêtre principale active ; les animations préservent le focus.
-- Correction du veto involontaire de WallpaperControl au redémarrage, à l’arrêt ou à la fermeture de session Windows ; une annulation laisse l’application utilisable.
-- Power-Widget : état vide lisible, hauteur d’aperçu adaptée, confirmations entièrement visibles, infobulles d’action et icône de redémarrage corrigées.
-- Les cinq README sont réorganisés et actualisés, notamment confidentialité, installation et récupération.
+- [Notes](#notes) : **Intervalle après validation** pour les répétitions personnalisées par jour, semaine, mois ou année. La prochaine échéance part du jour réel où vous cochez la note ; le calendrier fixe reste le choix par défaut.
+- [Lanceur rapide](#launcher) : ajout, déplacement, création de dossiers et conversion dossier/widget accélérés en réduisant les validations redondantes. Sauvegardes complètes, contrôles d’intégrité et protection de récupération conservés.
+- Préparation du lanceur plus rapide avant la fenêtre principale. Les délais réels dépendent du profil et du système.
+- Les cinq README et les liens de téléchargement sont à jour pour 2.8.2 ; Android Remote reste en 1.1.7.
 
 <a id="contents"></a>
 
 ## Sommaire
 
 - [Versions actuelles et téléchargements](#downloads)
-- [Nouveautés de 2.8.1](#new)
+- [Nouveautés de 2.8.2](#new)
 - [Diaporama et transitions](#wallpaper)
 - [Fonds d’écran vidéo](#video)
 - [Mode Visiteur](#visitor)
@@ -438,7 +436,11 @@ ne demande que l'autorisation nécessaire pour lire les chaînes suivies.
 
 ### Notes et rappels
 
-Créez, modifiez, terminez, rouvrez ou supprimez des tâches avec titre, description et date/heure facultative. Répétition : aucune, quotidienne, mensuelle, annuelle ou intervalle positif en jours, semaines, mois ou années. Le calcul conserve la référence initiale pour éviter une dérive aux fins de mois et années bissextiles ; dates/intervalles invalides refusés.
+Dans **Répétition → Personnalisée**, choisissez **Dates fixes depuis la date de début** (choix existant par défaut) ou **Intervalle après validation**. La seconde option calcule la prochaine échéance depuis le jour réel de validation : sept jours, note cochée le 10 décembre → 17 décembre. Une validation anticipée ou tardive utilise ce jour réel ; l’heure choisie est conservée. La première échéance reste la date définie. Une note non terminée reste en retard ; une fois cochée, elle disparaît jusqu’à la prochaine échéance. Modifications et redémarrages conservent la date calculée.
+
+Le nouveau mode nécessite la version 5 du document de notes. Les anciennes applications refusent ce format au lieu de le convertir silencieusement en calendrier fixe. Conservez une sauvegarde complète avant mise à jour ou retour à une ancienne version. Sans le nouveau mode, la version existante du document est conservée.
+
+Créez, modifiez, terminez, rouvrez ou supprimez des tâches avec titre, description et date/heure facultative. Répétition : aucune, quotidienne, mensuelle, annuelle ou intervalle positif en jours, semaines, mois ou années. Pour les dates fixes, le calcul conserve la référence initiale pour éviter une dérive aux fins de mois et années bissextiles ; dates/intervalles invalides refusés.
 
 Les tâches récurrentes apparaissent à échéance, les tâches en retard restent jusqu’à leur achèvement. Celui-ci programme la prochaine occurrence future. Les tâches terminées aujourd’hui sont regroupées avec leur heure. Les rappels s’affichent à l’échéance ou 5/10 minutes avant, sans prendre le focus ; le plein écran les diffère. Terminer, Fermer et Plus tard/report sont disponibles ; états de rappel/report conservés au redémarrage. Le contenu défile sous un en-tête fixe, avec hauteur maximale réglable. Les données JSON locales disposent de sauvegardes et d’une protection des fichiers endommagés. Ce gestionnaire est distinct du [Petit mot](#pinned-notes).
 
@@ -537,6 +539,8 @@ l'application principale.
 <a id="launcher"></a>
 
 ## Lanceur rapide 2.0
+
+La version 2.8.2 réduit les validations de sauvegarde/récupération répétées au sein d’une inspection, ce qui accélère les modifications structurelles et la préparation du lanceur au démarrage. Enregistrement immédiat confirmé, sauvegardes complètes avec ressources, contrôles d’intégrité et points de récupération indépendants sont conservés. Le schéma du lanceur ne change pas. Les délais dépendent du profil, du stockage et de la charge du système.
 
 ### Cibles et importation
 
@@ -808,7 +812,7 @@ C# / .NET 10 / Windows Forms, Windows/COM natif et WebView2. Code source et cont
 - [Tests et analyseurs](TESTING.md), [outil de régression](WallpaperControl.RegressionTests/README.md).
 - [Construction de l’installateur et tests isolés](installer/README.md).
 - [Exigences/preuves du lanceur](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [validation de version](docs/RELEASE_2_8_1_REPORT.md).
-- [Historique](CHANGELOG.md), [notes de version](docs/release-notes-2.8.1.md), [audit des README](docs/README_2_8_0_AUDIT_REPORT.md). Les rapports historiques gardent leur portée initiale et ne définissent pas les fonctions actuelles.
+- [Historique](CHANGELOG.md), [notes de version](docs/release-notes-2.8.2.md), [audit des README](docs/README_2_8_0_AUDIT_REPORT.md). Les rapports historiques gardent leur portée initiale et ne définissent pas les fonctions actuelles.
 
 <a id="diagnostics"></a>
 

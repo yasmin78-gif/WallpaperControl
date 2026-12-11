@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.8.2 — 2026-12-11
+
+[GitHub release / GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2).
+
+### Added / Neu
+
+- Notes: custom **Interval from completion** recurrence calculates the next due date from the actual completion day, retaining time and day/week/month/year interval. Fixed schedules remain the default. New-mode notes use document version 5 with explicit rejection by older readers.
+- Notizen: **Intervall ab Abhaken** berechnet den nächsten Termin aus dem tatsächlichen Erledigungstag; Uhrzeit und Tages-/Wochen-/Monats-/Jahresintervall bleiben erhalten. Feste Termine bleiben Standard. Neuer Modus mit Notiz-Dokumentversion 5 und ausdrücklicher Ablehnung durch ältere Leser.
+
+### Improved / Verbessert
+
+- Faster launcher adding, moving, folder creation and bidirectional folder/widget conversion, plus faster regular startup preparation, by reusing fully verified evidence inside a single inspection. Full backups, integrity/durability checks, independent recovery checkpoints and fresh validation at operation/write boundaries remain. Launcher schema unchanged.
+- Schnellere Schnellstarter-Strukturaktionen und reguläre Startvorbereitung durch Wiederverwendung vollständig geprüfter Belege innerhalb eines Prüfdurchlaufs. Vollständige Sicherungen, Integritäts-/Dauerhaftigkeitsprüfungen, unabhängige Recovery-Checkpoints und frische Prüfung je Aktion/Schreibgrenze bleiben erhalten. Schnellstarter-Schema unverändert.
+- Debug-only startup phase timings in Visual Studio output; all five READMEs and download links updated.
+- Startzeitmarken ausschließlich im Debug-Ausgabefenster; alle fünf READMEs und Downloadlinks aktualisiert.
+
+Android remains / bleibt **1.1.7**. Installer unsigned / unsigniert. Keep a complete backup before updating or downgrading / vor Update oder Rückwechsel vollständig sichern. [Release notes EN/DE](docs/release-notes-2.8.2.md).
+
 ## 2.8.1 — 2026-12-10
 
 [GitHub release / GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1).

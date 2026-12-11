@@ -126,6 +126,6 @@ Die Fixture-Erstellung und ihre Warmups sind nicht Teil der gemessenen Aktions-/
 - [Start optimiert, Release](validation/launcher-persistence-performance/startup-after.json)
 - [Start optimiert, Debug](validation/launcher-persistence-performance/startup-debug.json)
 
-## 7. Persönliche Abnahme und Git-Freigabe
+## 7. PersÃ¶nliche Abnahme und Git-Freigabe
 
-Am 11.12.2026 bestätigt der Benutzer nach F5-Test: deutlich schneller und alles funktioniert. Commit sämtlicher Änderungen, Integration in master, regulärer Push sowie nächstes Release, Aktualisierung aller fünf READMEs und der Produkt-Website ausdrücklich beauftragt. Die früheren Angaben „uncommittet/unstaged“ und „persönliche Abnahme ausstehend“ oben beschreiben den ursprünglichen Übergabestand. Keine zusätzliche Monitor-/DPI-/Hardware-Abnahme daraus ableiten. Der separat auch im Original reproduzierte automatisierte Multistarter-Icon-Import-Timeout bleibt transparent dokumentiert.
+Am 11.12.2026 bestÃ¤tigt der Benutzer nach F5-Test: deutlich schneller und alles funktioniert. Commit sÃ¤mtlicher Ã„nderungen, Integration in master, regulÃ¤rer Push sowie nÃ¤chstes Release, Aktualisierung aller fÃ¼nf READMEs und der Produkt-Website ausdrÃ¼cklich beauftragt. Die frÃ¼heren Angaben â€uncommittet/unstagedâ€œ und â€persÃ¶nliche Abnahme ausstehendâ€œ oben beschreiben den ursprÃ¼nglichen Ãœbergabestand. Keine zusÃ¤tzliche Monitor-/DPI-/Hardware-Abnahme daraus ableiten. Der separat auch im Original reproduzierte automatisierte Multistarter-Icon-Import-Timeout bleibt transparent dokumentiert.

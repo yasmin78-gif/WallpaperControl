@@ -10,29 +10,27 @@
 
 ## Aktuelle Versionen und Downloads
 
-**Windows: 2.8.1 · Android Remote: 1.1.7**
+**Windows: 2.8.2 · Android Remote: 1.1.7**
 
-[GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Release-Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Release Notes](docs/release-notes-2.8.1.md)
+[GitHub-Release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2) · [Windows-x64-Installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/WallpaperControl-2.8.2-Setup-x64.exe) · [Android-APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256-Prüfsummen](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/SHA256SUMS.txt) · [Release-Manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/RELEASE-MANIFEST.json) · [Release Notes](docs/release-notes-2.8.2.md)
 
 Der Windows-Installer ist **unsigniert**. Windows kann eine Herausgeber- oder SmartScreen-Warnung anzeigen. SHA-256-Prüfsummen bestätigen die Dateiintegrität, ersetzen aber keine Herausgebersignatur. Android 1.1.7 ist unverändert; die APK bleibt beim bisherigen Release, da kein neuer Android-Build benötigt wird.
 
 <a id="new"></a>
 
-## Neu in 2.8.1
+## Neu in 2.8.2
 
-- Neues [Power-Widget](#power): unabhängige Desktop-Schaltflächen für sechs Windows-Energie-/Sitzungsaktionen mit eigener Darstellung und Bestätigung.
-- [Ordner-Minis](#launcher) kommen animiert aus ihrem jeweiligen Ordnersymbol und kehren dorthin zurück, auch verschachtelt. Beim Wechsel erst schließen, dann öffnen; bei schnellen Klicks zählt das letzte Ziel. Esc/Außenklick brechen vorgemerkte Öffnungen ab.
-- Ordneröffnung bei aktivem Hauptfenster korrigiert; Animationen erhalten den Fokus.
-- Unbeabsichtigtes WallpaperControl-Veto bei Windows-Neustart, Herunterfahren und Abmelden behoben; nach abgebrochenem Sitzungsende bleibt die Anwendung bedienbar.
-- Power-Widget-Korrekturen: lesbarer leerer Verwaltungsbereich, passende Vorschauhöhe, vollständig sichtbare Sicherheitsdialoge, korrekte Aktions-Tooltips und Neustart-Symbol.
-- Alle fünf READMEs neu gegliedert und aktualisiert, einschließlich Datenschutz, Installation und Wiederherstellung.
+- [Notizen](#notes): **Intervall ab Abhaken** für individuelle Tages-, Wochen-, Monats- oder Jahresintervalle. Der nächste Termin berechnet sich aus dem tatsächlichen Erledigungsdatum; feste Termine bleiben der Standard.
+- [Schnellstarter](#launcher): schnelleres Hinzufügen, Verschieben, Erstellen von Ordnern und Umwandeln zwischen Ordner und Widget durch gezielt reduzierte doppelte Speicherprüfungen. Vollständige Sicherungen, Integritätsprüfungen und Recovery-Schutz bleiben erhalten.
+- Schnellere Schnellstarter-Vorbereitung vor dem Hauptfenster. Tatsächliche Start- und Aktionszeiten hängen von Profil und System ab.
+- Alle fünf READMEs und Downloadlinks auf 2.8.2 aktualisiert; Android Remote bleibt 1.1.7.
 
 <a id="contents"></a>
 
 ## Inhalt
 
 - [Aktuelle Versionen und Downloads](#downloads)
-- [Neu in 2.8.1](#new)
+- [Neu in 2.8.2](#new)
 - [Wallpaper-Diashow und Übergänge](#wallpaper)
 - [Video-Hintergründe](#video)
 - [Besuchermodus](#visitor)
@@ -444,7 +442,11 @@ fordert nur die Berechtigung zum Lesen der gefolgten Kanäle an.
 
 ### Notizen & Reminder
 
-Erstelle, bearbeite, erledige, öffne erneut oder lösche Aufgaben mit Titel, Beschreibung und optionalem Datum/Uhrzeit. Wiederholungen sind ohne, täglich, monatlich, jährlich oder als positives Intervall in Tagen, Wochen, Monaten oder Jahren möglich. Die Berechnung verwendet das ursprüngliche Bezugsdatum, damit Monatsenden und Schaltjahre den Zeitplan nicht dauerhaft verschieben; ungültige Daten und Intervalle werden abgelehnt.
+Unter **Wiederholung → Individuell** wählst du **Feste Termine ab Startdatum** (bisheriger Standard) oder **Intervall ab Abhaken**. Die zweite Variante berechnet den nächsten Termin aus dem tatsächlichen Erledigungstag: sieben Tage, am 10. Dezember abgehakt → 17. Dezember. Frühes wie spätes Abhaken verwenden den tatsächlichen Tag; die eingestellte Uhrzeit bleibt erhalten. Der erste Termin bleibt das eingestellte Datum. Eine unerledigte Notiz bleibt überfällig; nach dem Abhaken verschwindet sie bis zum nächsten Fälligkeitstag. Änderungen und Neustarts erhalten den berechneten Termin.
+
+Notizen mit dem neuen Modus benötigen Notiz-Dokumentversion 5. Ältere Anwendungen lehnen dieses Format ab, statt es stillschweigend als feste Termine zu behandeln. Vor Update oder Rückwechsel eine vollständige Sicherung behalten. Ohne neuen Modus bleibt die bisherige Dokumentversion erhalten.
+
+Erstelle, bearbeite, erledige, öffne erneut oder lösche Aufgaben mit Titel, Beschreibung und optionalem Datum/Uhrzeit. Wiederholungen sind ohne, täglich, monatlich, jährlich oder als positives Intervall in Tagen, Wochen, Monaten oder Jahren möglich. Bei festen Terminen verwendet die Berechnung das ursprüngliche Bezugsdatum, damit Monatsenden und Schaltjahre den Zeitplan nicht dauerhaft verschieben; ungültige Daten und Intervalle werden abgelehnt.
 
 Wiederholte Aufgaben erscheinen ab Fälligkeit, überfällige bleiben bis zum Erledigen sichtbar. Danach wird der nächste zukünftige Termin geplant. Heute erledigte Aufgaben erscheinen mit Erledigungszeit in einer eigenen Gruppe. Erinnerungen können zur Fälligkeit oder 5/10 Minuten vorher erscheinen, ohne den Fokus zu stehlen; bei Vollbild werden sie zurückgehalten. Erledigen, Schließen und Später/Verschieben stehen zur Verfügung; Erinnerungs- und Verschiebestatus überleben Neustarts. Lange Inhalte scrollen unter einem festen Titel, die Maximalhöhe ist einstellbar. Lokale JSON-Daten besitzen Sicherung und Schutz beschädigter Dateien. Diese Aufgabenverwaltung ist vom [Pinnzettel](#pinned-notes) getrennt.
 
@@ -543,6 +545,8 @@ die Hauptanwendung.
 <a id="launcher"></a>
 
 ## Schnellstarter 2.0
+
+Version 2.8.2 reduziert wiederholte Backup-/Recovery-Prüfungen innerhalb eines Prüfdurchlaufs und beschleunigt Strukturänderungen und Schnellstarter-Startvorbereitung. Sofortige bestätigte Speicherung, vollständige Sicherungen einschließlich Ressourcen, Integritätsprüfung und unabhängige Recovery-Checkpoints bleiben erhalten. Das Schnellstarter-Datenschema bleibt unverändert. Laufzeiten hängen von Profilgröße, Datenträger und Systemlast ab.
 
 ### Startziele und Import
 
@@ -811,7 +815,7 @@ C# / .NET 10 / Windows Forms, native Windows-/COM-Integration und WebView2. Quel
 - [Prüf- und Analyzerhinweise](TESTING.md), [Regressionsharness](WallpaperControl.RegressionTests/README.md).
 - [Installerbau und isolierte Installationsprüfungen](installer/README.md).
 - [Schnellstarter-Anforderungen und Nachweise](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [Architektur](docs/QUICKLAUNCHER_20_ARCHITECTURE.md), [Release-Prüfung](docs/RELEASE_2_8_1_REPORT.md).
-- [Changelog](CHANGELOG.md), [Release Notes](docs/release-notes-2.8.1.md), [README-Bestandsprüfung](docs/README_2_8_0_AUDIT_REPORT.md). Historische Berichte behalten ihren damaligen Umfang; sie sind keine aktuelle Funktionsbeschreibung.
+- [Changelog](CHANGELOG.md), [Release Notes](docs/release-notes-2.8.2.md), [README-Bestandsprüfung](docs/README_2_8_0_AUDIT_REPORT.md). Historische Berichte behalten ihren damaligen Umfang; sie sind keine aktuelle Funktionsbeschreibung.
 
 <a id="diagnostics"></a>
 

@@ -10,29 +10,27 @@
 
 ## Current versions and downloads
 
-**Windows: 2.8.1 · Android Remote: 1.1.7**
+**Windows: 2.8.2 · Android Remote: 1.1.7**
 
-[GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.1) · [Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/WallpaperControl-2.8.1-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/SHA256SUMS.txt) · [Release manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.1/RELEASE-MANIFEST.json) · [Release notes](docs/release-notes-2.8.1.md)
+[GitHub release](https://github.com/yasmin78-gif/WallpaperControl/releases/tag/v2.8.2) · [Windows x64 installer](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/WallpaperControl-2.8.2-Setup-x64.exe) · [Android APK 1.1.7](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.7.0/WallpaperControl.Remote-1.1.7.apk) · [SHA-256 checksums](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/SHA256SUMS.txt) · [Release manifest](https://github.com/yasmin78-gif/WallpaperControl/releases/download/v2.8.2/RELEASE-MANIFEST.json) · [Release notes](docs/release-notes-2.8.2.md)
 
 The Windows installer is **unsigned**. Windows may show a publisher or SmartScreen warning. SHA-256 checksums verify file integrity; they are not a publisher signature. Android 1.1.7 is unchanged; its APK is hosted in the earlier release because no new Android build is needed.
 
 <a id="new"></a>
 
-## New in 2.8.1
+## New in 2.8.2
 
-- New [Power-Widget](#power): independent desktop buttons for six Windows power/session actions, configurable appearance and confirmation.
-- [Folder minis](#launcher) animate out of their own folder icons and back, including nested levels. Folder switches close first, then open; rapid choices use the last target, with Esc/outside-click cancellation.
-- Fixed folder opening with the main window active; animations retain focus correctly.
-- Fixed an unintended WallpaperControl veto during Windows restart/shutdown/sign-out; cancelled session endings keep the application usable.
-- Power-Widget usability fixes: readable empty management state, adaptive preview, fully visible confirmation dialogs, correct action tooltips and restart icon.
-- All five READMEs reorganized and updated, including privacy, installation and recovery guidance.
+- [Notes](#notes): choose **Interval from completion** for custom daily, weekly, monthly or yearly repeats. The next due date is calculated from the actual day you check the note off. Existing fixed schedules remain the default.
+- [Quick Launcher](#launcher): faster adding, moving, folder creation and folder/widget conversions through targeted reductions in repeated storage checks. Full backups, integrity checks and recovery safeguards remain.
+- Faster launcher preparation before the main window appears. Actual startup and action times depend on your profile and system.
+- All five READMEs and download links updated for 2.8.2; Android Remote remains 1.1.7.
 
 <a id="contents"></a>
 
 ## Contents
 
 - [Current versions and downloads](#downloads)
-- [New in 2.8.1](#new)
+- [New in 2.8.2](#new)
 - [Wallpaper slideshow and transitions](#wallpaper)
 - [Video wallpapers](#video)
 - [Visitor Mode](#visitor)
@@ -425,7 +423,11 @@ requests only the permission required to read followed channels.
 
 ### Notes & reminders
 
-Create, edit, complete, reopen and delete tasks with title, description and optional due date/time. Recurrence can be none, daily, monthly, yearly or a positive custom interval in days, weeks, months or years. Dates use the original reference so month ends and leap years do not permanently shift the schedule; invalid dates/intervals are rejected.
+In **Repeat → Custom**, choose **Fixed dates from start date** (the existing default) or **Interval from completion**. The second option schedules the next occurrence from the actual completion day: seven days, checked off on December 10 → December 17. Early and late completion both use the real day; the selected time is retained. The first due date remains the date you set. An unfinished note stays overdue; completing it hides it until the next due day. Changes and restarts retain the calculated date.
+
+Notes using the new mode require note-document version 5. Older applications reject this format instead of silently treating it as a fixed schedule. Keep a complete backup before updating or downgrading. Notes without the new mode retain their existing document version.
+
+Create, edit, complete, reopen and delete tasks with title, description and optional due date/time. Recurrence can be none, daily, monthly, yearly or a positive custom interval in days, weeks, months or years. For fixed schedules, dates use the original reference so month ends and leap years do not permanently shift the schedule; invalid dates/intervals are rejected.
 
 Recurring tasks appear when due; overdue tasks remain until completed. Completing one schedules the next future occurrence; items completed today are grouped with their completion time. Reminders can appear at the due time or 5/10 minutes earlier, without stealing focus. Fullscreen activity defers reminders. Done, Close and Later/snooze actions are available; reminder/snooze state survives restarts. Long content scrolls below a fixed header, with configurable maximum height. Data is local JSON with backup and damaged-file protection. This task manager is distinct from [Pinned note](#pinned-notes).
 
@@ -524,6 +526,8 @@ application.
 <a id="launcher"></a>
 
 ## Quick Launcher 2.0
+
+Version 2.8.2 reduces repeated backup/recovery validation inside a single inspection, improving structural changes and launcher startup preparation. Immediate confirmed saving, full resource-inclusive backups, integrity validation and independent recovery checkpoints are retained. The launcher document schema is unchanged. Timings depend on profile size, storage and system load.
 
 ### Targets and import
 
@@ -789,7 +793,7 @@ C# / .NET 10 / Windows Forms, native Windows/COM integration and WebView2. Sourc
 - [Testing and analyzer guidance](TESTING.md) and [regression harness](WallpaperControl.RegressionTests/README.md).
 - [Installer build and isolated installation checks](installer/README.md).
 - [Launcher requirements and evidence](docs/QUICKLAUNCHER_20_REQUIREMENTS_TRACEABILITY.md), [architecture](docs/QUICKLAUNCHER_20_ARCHITECTURE.md) and [release validation](docs/RELEASE_2_8_1_REPORT.md).
-- [Changelog](CHANGELOG.md), [release notes](docs/release-notes-2.8.1.md) and [this README audit](docs/README_2_8_0_AUDIT_REPORT.md). Historical reports retain their original scope; they are not current feature specifications.
+- [Changelog](CHANGELOG.md), [release notes](docs/release-notes-2.8.2.md) and [this README audit](docs/README_2_8_0_AUDIT_REPORT.md). Historical reports retain their original scope; they are not current feature specifications.
 
 <a id="diagnostics"></a>
 

@@ -1,16 +1,16 @@
 # Projektanweisungen
 
-> **Aktueller Auftrag 11.12.2026 – Release 2.8.2 und Website:** Speicher- und
-> Startoptimierungen persönlich mit F5 geprüft und vollständig freigegeben.
-> Alle offenen zugehörigen Änderungen committen, regulär in master integrieren
-> und pushen. Anschließend 2.8.2 mit Notizwiederholung ab Erledigung und den
-> Optimierungen veröffentlichen; alle fünf READMEs, Changelog/Release Notes
-> und die bestehende Produkt-Website aktualisieren und veröffentlichen.
-> Normale isolierte Builds/Paket-/Installerprüfungen, neuer Tag und GitHub-Release
+> **Aktueller Auftrag 11.12.2026 â€“ Release 2.8.2 und Website:** Speicher- und
+> Startoptimierungen persÃ¶nlich mit F5 geprÃ¼ft und vollstÃ¤ndig freigegeben.
+> Alle offenen zugehÃ¶rigen Ã„nderungen committen, regulÃ¤r in master integrieren
+> und pushen. AnschlieÃŸend 2.8.2 mit Notizwiederholung ab Erledigung und den
+> Optimierungen verÃ¶ffentlichen; alle fÃ¼nf READMEs, Changelog/Release Notes
+> und die bestehende Produkt-Website aktualisieren und verÃ¶ffentlichen.
+> Normale isolierte Builds/Paket-/InstallerprÃ¼fungen, neuer Tag und GitHub-Release
 > autorisiert; bestehende Tags/Assets erhalten. Produktive Anwendung und Daten
-> nicht starten/stoppen/verändern, keine Installation oder Autostartänderung.
+> nicht starten/stoppen/verÃ¤ndern, keine Installation oder AutostartÃ¤nderung.
 > Bekannter Multistarter-UI-Import-Timeout auch im Original reproduziert, keine
-> komplette grüne Default-Suite behaupten. Frühere Website-/Push-Sperren historisch.
+> komplette grÃ¼ne Default-Suite behaupten. FrÃ¼here Website-/Push-Sperren historisch.
 
 
 > **VerÃ¶ffentlicht 10.12.2026 â€“ WallpaperControl 2.8.1:** stabiler neuester
